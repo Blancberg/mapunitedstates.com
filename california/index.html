@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore California with our detailed interactive map. View all counties, major cities, population data, and geographic information about the Golden State.">
+  <meta name="keywords" content="California map, California counties, California cities, Golden State, Sacramento, Los Angeles, San Francisco">
+  <link rel="canonical" href="https://mapunitedstates.com/california/">
+
+  <title>California Map - Counties, Cities & Geographic Information</title>
+
+  <!-- Critical CSS inline -->
+  <style>
+    :root{--navy:#1e3a5f;--white:#fff;--gray-50:#f9fafb;--gray-100:#f3f4f6;--gray-200:#e5e7eb;--gray-700:#374151;--gray-900:#111827;--red:#dc2626;--spacing-sm:1rem;--spacing-md:1.5rem;--spacing-lg:2rem;--spacing-xl:3rem;--font-system:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}body{font-family:var(--font-system);line-height:1.6;color:var(--gray-900);background:var(--white);min-height:100vh;display:flex;flex-direction:column}.header{background:var(--navy);color:var(--white);padding:var(--spacing-sm) 0;position:sticky;top:0;z-index:1000}
+  </style>
+
+  <link rel="stylesheet" href="/styles.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="/styles.css"></noscript>
+
+  <link rel="preconnect" href="https://unpkg.com">
+  <link rel="dns-prefetch" href="https://tile.openstreetmap.org">
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin="" media="print" onload="this.media='all'">
+
+  <!-- Structured Data - Place -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Place",
+    "name": "California",
+    "description": "The Golden State - Most populous state in the United States with diverse geography.",
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 36.7783,
+      "longitude": -119.4179
+    },
+    "containedInPlace": {
+      "@type": "Country",
+      "name": "United States"
+    }
+  }
+  </script>
+
+  <!-- Structured Data - BreadcrumbList -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [{
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://mapunitedstates.com/"
+    },{
+      "@type": "ListItem",
+      "position": 2,
+      "name": "California",
+      "item": "https://mapunitedstates.com/california/"
+    }]
+  }
+  </script>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-container">
+      <a href="/" class="logo">Map United States</a>
+      <nav class="nav" role="navigation" aria-label="Main navigation">
+        <a href="/">Home</a>
+        <a href="/time-zones/">Time Zones</a>
+        <a href="/history/">History</a>
+        <a href="/download/">Downloads</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main">
+    <!-- Breadcrumbs -->
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span>/</span>
+        <span aria-current="page">California</span>
+      </nav>
+    </div>
+
+    <!-- State Header -->
+    <section class="section">
+      <div class="container">
+        <h1>California - The Golden State</h1>
+        <p class="lead">California is the most populous state in the United States and the third-largest by area. Known for its diverse geography, ranging from beaches to mountains, and its influential economy.</p>
+
+        <!-- State SVG Outline -->
+        <svg class="svg-map" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="California state outline">
+          <title>California State Outline</title>
+          <path d="M 10,50 L 15,45 L 20,40 L 25,35 L 30,30 L 35,32 L 40,35 L 45,40 L 50,50 L 55,60 L 60,70 L 65,80 L 60,85 L 55,88 L 50,90 L 45,92 L 40,90 L 35,85 L 30,80 L 25,75 L 20,70 L 15,65 L 12,60 Z" />
+        </svg>
+      </div>
+    </section>
+
+    <!-- State Statistics -->
+    <section class="section" style="background: var(--gray-50);">
+      <div class="container">
+        <h2>Quick Facts</h2>
+        <table class="data-table">
+          <tbody>
+            <tr>
+              <th>Capital</th>
+              <td>Sacramento</td>
+            </tr>
+            <tr>
+              <th>Population</th>
+              <td>39,538,223</td>
+            </tr>
+            <tr>
+              <th>Area</th>
+              <td>163,696 sq mi</td>
+            </tr>
+            <tr>
+              <th>Time Zone</th>
+              <td>PST (UTC-8)</td>
+            </tr>
+            <tr>
+              <th>Neighboring States</th>
+              <td>Oregon, Nevada, Arizona</td>
+            </tr>
+            <tr>
+              <th>Coordinates</th>
+              <td>36.7783° N, 119.4179° W</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Interactive Map -->
+    <section class="section">
+      <div class="container">
+        <h2>Interactive State Map</h2>
+        <div id="map-state" class="map-container" data-map="state" data-state="california" role="img" aria-label="Interactive map of California">
+          <noscript>
+            <p style="text-align: center; padding: 2rem;">
+              JavaScript is required to view the interactive map. Please enable JavaScript in your browser.
+            </p>
+          </noscript>
+        </div>
+      </div>
+    </section>
+
+    <!-- Counties -->
+    <section class="section" style="background: var(--gray-50);">
+      <div class="container">
+        <h2>California Counties</h2>
+        <p>Explore all counties in California. Click on a county to view detailed information and maps.</p>
+        <div class="grid grid-3 mt-lg">
+          <a href="/los-angeles-county/" class="card-link">
+            <article class="card">
+              <h3>Los Angeles County</h3>
+            </article>
+          </a>
+          <a href="/orange-county/" class="card-link">
+            <article class="card">
+              <h3>Orange County</h3>
+            </article>
+          </a>
+          <a href="/san-diego-county/" class="card-link">
+            <article class="card">
+              <h3>San Diego County</h3>
+            </article>
+          </a>
+          <a href="/san-francisco-county/" class="card-link">
+            <article class="card">
+              <h3>San Francisco County</h3>
+            </article>
+          </a>
+          <a href="/sacramento-county/" class="card-link">
+            <article class="card">
+              <h3>Sacramento County</h3>
+            </article>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Major Cities -->
+    <section class="section">
+      <div class="container">
+        <h2>Major Cities in California</h2>
+        <p>Discover the most populous and notable cities across the Golden State.</p>
+        <div class="grid grid-2 mt-lg">
+          <a href="/los-angeles/" class="card-link">
+            <article class="card">
+              <h3>Los Angeles</h3>
+              <p>The entertainment capital of the world and second-largest city in the US. Population: 3,979,576</p>
+            </article>
+          </a>
+          <a href="/san-francisco/" class="card-link">
+            <article class="card">
+              <h3>San Francisco</h3>
+              <p>Cultural and financial center known for the Golden Gate Bridge. Population: 873,965</p>
+            </article>
+          </a>
+          <a href="/san-diego/" class="card-link">
+            <article class="card">
+              <h3>San Diego</h3>
+              <p>Coastal city known for beaches, parks, and warm climate. Population: 1,423,851</p>
+            </article>
+          </a>
+          <a href="/sacramento/" class="card-link">
+            <article class="card">
+              <h3>Sacramento</h3>
+              <p>The state capital at the confluence of the Sacramento and American Rivers. Population: 524,943</p>
+            </article>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Resources -->
+    <section class="section" style="background: var(--gray-50);">
+      <div class="container">
+        <h2>Related Resources</h2>
+        <div class="grid grid-2">
+          <a href="/time-zones/" class="card-link">
+            <article class="card">
+              <h3>California Time Zone</h3>
+              <p>California observes Pacific Standard Time (PST) and Pacific Daylight Time (PDT).</p>
+            </article>
+          </a>
+          <a href="/download/" class="card-link">
+            <article class="card">
+              <h3>Download California Maps</h3>
+              <p>Get high-resolution maps of California for educational or printing purposes.</p>
+            </article>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>Map United States</h3>
+          <p>Your comprehensive guide to American geography with interactive maps and detailed information.</p>
+        </div>
+        <div>
+          <h3>Explore</h3>
+          <a href="/">All States</a>
+          <a href="/time-zones/">Time Zones</a>
+          <a href="/history/">Historical Maps</a>
+          <a href="/download/">Downloads</a>
+        </div>
+        <div>
+          <h3>Resources</h3>
+          <a href="/about/">About Us</a>
+          <a href="/privacy/">Privacy Policy</a>
+          <a href="/sitemap.xml">Sitemap</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Map United States. All rights reserved. Educational use encouraged.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="/data.js"></script>
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""></script>
+  <script defer src="/app.js"></script>
+</body>
+</html>

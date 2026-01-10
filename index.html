@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore detailed interactive maps of the United States. Discover all 50 states, major cities, counties, time zones, and download high-resolution maps for educational and reference purposes.">
+  <meta name="keywords" content="US map, United States map, state maps, city maps, county maps, interactive map, time zones, geography">
+  <meta name="author" content="Map United States">
+  <link rel="canonical" href="https://mapunitedstates.com/">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mapunitedstates.com/">
+  <meta property="og:title" content="Map United States - Interactive US Maps, States, Cities & Counties">
+  <meta property="og:description" content="Explore detailed interactive maps of the United States. Discover all 50 states, major cities, counties, and time zones.">
+
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:url" content="https://mapunitedstates.com/">
+  <meta property="twitter:title" content="Map United States - Interactive US Maps">
+  <meta property="twitter:description" content="Explore detailed interactive maps of the United States.">
+
+  <title>Map United States - Interactive US Maps, States, Cities & Counties</title>
+
+  <!-- Critical CSS inline for above-the-fold content -->
+  <style>
+    :root{--navy:#1e3a5f;--white:#fff;--gray-50:#f9fafb;--gray-100:#f3f4f6;--gray-200:#e5e7eb;--gray-700:#374151;--gray-900:#111827;--red:#dc2626;--spacing-sm:1rem;--spacing-md:1.5rem;--spacing-lg:2rem;--spacing-xl:3rem;--font-system:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}body{font-family:var(--font-system);line-height:1.6;color:var(--gray-900);background:var(--white);min-height:100vh;display:flex;flex-direction:column}.header{background:var(--navy);color:var(--white);padding:var(--spacing-sm) 0;position:sticky;top:0;z-index:1000;box-shadow:0 2px 8px rgba(0,0,0,0.1)}.hero{background:linear-gradient(135deg,var(--navy) 0%,#2d5a8a 100%);color:var(--white);padding:var(--spacing-xl) var(--spacing-sm);text-align:center}
+  </style>
+
+  <!-- Full CSS (deferred) -->
+  <link rel="stylesheet" href="/styles.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="/styles.css"></noscript>
+
+  <!-- Preconnect to external domains -->
+  <link rel="preconnect" href="https://unpkg.com">
+  <link rel="dns-prefetch" href="https://tile.openstreetmap.org">
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin="" media="print" onload="this.media='all'">
+
+  <!-- Structured Data - Organization -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Map United States",
+    "url": "https://mapunitedstates.com/",
+    "description": "Interactive maps of the United States, including all states, cities, counties, and time zones.",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": "https://mapunitedstates.com/?search={search_term_string}",
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+
+  <!-- Structured Data - BreadcrumbList -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [{
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://mapunitedstates.com/"
+    }]
+  }
+  </script>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-container">
+      <a href="/" class="logo">Map United States</a>
+      <nav class="nav" role="navigation" aria-label="Main navigation">
+        <a href="/">Home</a>
+        <a href="/time-zones/">Time Zones</a>
+        <a href="/history/">History</a>
+        <a href="/download/">Downloads</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <h1>Explore the United States</h1>
+        <p>Interactive maps of all 50 states, major cities, counties, and time zones. Your comprehensive guide to American geography.</p>
+
+        <!-- Search Bar -->
+        <div class="search-wrapper">
+          <label for="search-input" class="sr-only">Search for states, cities, or counties</label>
+          <input
+            type="search"
+            id="search-input"
+            class="search-input"
+            placeholder="Find a State, City, or County..."
+            autocomplete="off"
+            aria-label="Search locations"
+            aria-controls="search-results"
+            aria-autocomplete="list">
+          <div id="search-results" class="search-results" role="listbox" aria-label="Search results"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Map Section -->
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">Interactive US Map</h2>
+        <div id="map-hero" class="map-container map-container-hero" data-map="us-overview" role="img" aria-label="Interactive map of the United States">
+          <noscript>
+            <p style="text-align: center; padding: 2rem;">
+              JavaScript is required to view the interactive map. Please enable JavaScript in your browser.
+            </p>
+          </noscript>
+        </div>
+      </div>
+    </section>
+
+    <!-- US Geography Stats -->
+    <section class="section" style="background: var(--gray-50);">
+      <div class="container">
+        <h2 class="section-title">United States at a Glance</h2>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-value">50</span>
+            <span class="stat-label">States</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value">3,143</span>
+            <span class="stat-label">Counties</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value">331M+</span>
+            <span class="stat-label">Population</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value">3.8M</span>
+            <span class="stat-label">Square Miles</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value">6</span>
+            <span class="stat-label">Time Zones</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Popular States -->
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">Explore States</h2>
+        <div class="grid" id="states-grid">
+          <a href="/california/" class="card-link">
+            <article class="card">
+              <h3>California</h3>
+              <p>The Golden State - Most populous state with diverse geography from beaches to mountains. Capital: Sacramento.</p>
+            </article>
+          </a>
+          <a href="/texas/" class="card-link">
+            <article class="card">
+              <h3>Texas</h3>
+              <p>The Lone Star State - Second-largest state by area and population. Capital: Austin.</p>
+            </article>
+          </a>
+          <a href="/florida/" class="card-link">
+            <article class="card">
+              <h3>Florida</h3>
+              <p>The Sunshine State - Known for beaches, theme parks, and subtropical climate. Capital: Tallahassee.</p>
+            </article>
+          </a>
+          <a href="/new-york/" class="card-link">
+            <article class="card">
+              <h3>New York</h3>
+              <p>The Empire State - Home to New York City, cultural and financial center. Capital: Albany.</p>
+            </article>
+          </a>
+          <a href="/pennsylvania/" class="card-link">
+            <article class="card">
+              <h3>Pennsylvania</h3>
+              <p>The Keystone State - Rich history and diverse economy. Capital: Harrisburg.</p>
+            </article>
+          </a>
+          <a href="/illinois/" class="card-link">
+            <article class="card">
+              <h3>Illinois</h3>
+              <p>The Prairie State - Home to Chicago and major transportation hub. Capital: Springfield.</p>
+            </article>
+          </a>
+        </div>
+        <div class="text-center mt-lg">
+          <p><strong>View all 50 states:</strong> <a href="#all-states">Complete state directory</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Major Cities -->
+    <section class="section" style="background: var(--gray-50);">
+      <div class="container">
+        <h2 class="section-title">Major Cities</h2>
+        <div class="grid grid-3">
+          <a href="/new-york-city/" class="card-link">
+            <article class="card">
+              <h3>New York City</h3>
+              <p>Most populous US city and global financial center.</p>
+            </article>
+          </a>
+          <a href="/los-angeles/" class="card-link">
+            <article class="card">
+              <h3>Los Angeles</h3>
+              <p>Entertainment capital and second-largest US city.</p>
+            </article>
+          </a>
+          <a href="/chicago/" class="card-link">
+            <article class="card">
+              <h3>Chicago</h3>
+              <p>Third-largest city known for architecture and culture.</p>
+            </article>
+          </a>
+          <a href="/houston/" class="card-link">
+            <article class="card">
+              <h3>Houston</h3>
+              <p>Energy capital and most populous city in Texas.</p>
+            </article>
+          </a>
+          <a href="/phoenix/" class="card-link">
+            <article class="card">
+              <h3>Phoenix</h3>
+              <p>Fifth-largest city with year-round sunshine.</p>
+            </article>
+          </a>
+          <a href="/philadelphia/" class="card-link">
+            <article class="card">
+              <h3>Philadelphia</h3>
+              <p>Historic city and birthplace of American democracy.</p>
+            </article>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Links Section -->
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">More Resources</h2>
+        <div class="grid grid-2">
+          <a href="/time-zones/" class="card-link">
+            <article class="card">
+              <h3>US Time Zones</h3>
+              <p>Explore the 6 time zones across the United States with our interactive color-coded map.</p>
+            </article>
+          </a>
+          <a href="/history/" class="card-link">
+            <article class="card">
+              <h3>Historical Maps</h3>
+              <p>Discover how the United States expanded from 13 colonies to 50 states through historical maps and timelines.</p>
+            </article>
+          </a>
+          <a href="/download/" class="card-link">
+            <article class="card">
+              <h3>Download Maps</h3>
+              <p>Download high-resolution PDF, JPG, and SVG maps perfect for educational use and printing.</p>
+            </article>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>Map United States</h3>
+          <p>Your comprehensive guide to American geography with interactive maps and detailed information.</p>
+        </div>
+        <div>
+          <h3>Explore</h3>
+          <a href="/">All States</a>
+          <a href="/time-zones/">Time Zones</a>
+          <a href="/history/">Historical Maps</a>
+          <a href="/download/">Downloads</a>
+        </div>
+        <div>
+          <h3>Resources</h3>
+          <a href="/about/">About Us</a>
+          <a href="/privacy/">Privacy Policy</a>
+          <a href="/sitemap.xml">Sitemap</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Map United States. All rights reserved. Educational use encouraged.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <!-- Data must load first -->
+  <script src="/data.js"></script>
+
+  <!-- Leaflet JS (deferred) -->
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""></script>
+
+  <!-- Main App JS (deferred) -->
+  <script defer src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore Connecticut's interactive map featuring Hartford, New Haven, and Yale University. Discover the Constitution State's colonial history, insurance industry, and charming New England towns.">
+  <meta name="keywords" content="connecticut map, hartford, new haven, yale university, constitution state, insurance capital, new england, mystic seaport">
+
+  <meta property="og:title" content="Connecticut Map - The Constitution State | Colonial History & Yale">
+  <meta property="og:description" content="Interactive map of Connecticut showing Hartford, New Haven, Yale University, and major cities. Explore New England heritage and innovation.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mapunitedstates.com/states/connecticut/">
+
+  <link rel="canonical" href="https://mapunitedstates.com/states/connecticut/">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32x32.png">
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#2563eb">
+
+  <title>Connecticut Map - Constitution State, Yale & Insurance Capital | Map United States</title>
+
+  <style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{font-size:16px;-webkit-text-size-adjust:100%}body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;line-height:1.6;color:#1f2937;background:#fff}.container{max-width:1280px;margin:0 auto;padding:0 1rem}.header{background:#fff;border-bottom:1px solid #e5e7eb;position:sticky;top:0;z-index:100}.nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 0}.logo{font-size:1.25rem;font-weight:700;color:#2563eb;text-decoration:none}h1,h2,h3{font-weight:700;line-height:1.2;color:#111827}h1{font-size:2.5rem;margin-bottom:1rem}@media(max-width:768px){h1{font-size:2rem}}.leaflet-control-attribution{display:none!important}</style>
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" media="print" onload="this.media='all'">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Place",
+    "name": "Connecticut",
+    "alternateName": "The Constitution State",
+    "description": "Connecticut is the 29th most populous state, known as the Constitution State for the Fundamental Orders of 1638. Home to Yale University, insurance industry headquarters, and rich colonial heritage.",
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": "41.6032",
+      "longitude": "-73.0877"
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "addressRegion": "CT",
+      "addressCountry": "US"
+    }
+  }
+  </script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9SES92580W"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-9SES92580W');
+</script></head>
+<body>
+  <a href="#main-content" class="skip-to-content">Skip to main content</a>
+
+  <header class="header">
+    <nav class="nav container">
+      <a href="/" class="logo">Map United States</a>
+      <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-menu">
+        <li><a href="/">Home</a></li>
+        <li><a href="/maps/time-zones/">Time Zones</a></li>
+        <li><a href="/compare/">Compare States</a></li>
+        <li><a href="/quiz/">Quiz</a></li>
+        <li><a href="/download/">Downloads</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span class="separator">/</span>
+        <a href="/">States</a>
+        <span class="separator">/</span>
+        <span aria-current="page">Connecticut</span>
+      </nav>
+
+      <article>
+        <header class="page-header">
+          <h1>Connecticut - The Constitution State</h1>
+          <p class="lead">Birthplace of American constitutionalism and home to Yale University</p>
+        </header>
+
+        <div class="grid grid-2">
+          <div class="card">
+            <h2>Quick Facts</h2>
+            <table class="info-table">
+              <tr><th>Capital</th><td>Hartford</td></tr>
+              <tr><th>Largest City</th><td>Bridgeport</td></tr>
+              <tr><th>Population</th><td>3,626,205 (2023)</td></tr>
+              <tr><th>Area</th><td>5,543 sq mi</td></tr>
+              <tr><th>Statehood</th><td>January 9, 1788 (5th)</td></tr>
+              <tr><th>Nickname</th><td>The Constitution State</td></tr>
+              <tr><th>Time Zone</th><td>Eastern (ET)</td></tr>
+              <tr><th>State Motto</th><td>"Qui Transtulit Sustinet" (He Who Transplanted Still Sustains)</td></tr>
+            </table>
+          </div>
+
+          <div class="map-container">
+            <div id="ct-map" style="height: 400px; border-radius: 8px; border: 2px solid #e5e7eb;"></div>
+            <p class="map-caption">Interactive map of Connecticut showing major cities</p>
+          </div>
+        </div>
+
+        <section class="content-section">
+          <h2>About Connecticut</h2>
+          <p>Connecticut, the 29th most populous state with 3.6 million residents, is the southernmost state in New England known as the Constitution State for adopting the Fundamental Orders in 1638-1639, often considered the first written constitution in history. Despite being the third-smallest state by area (only Rhode Island and Delaware are smaller), Connecticut wields outsized economic and cultural influence as home to Yale University, the insurance industry capital, and one of the nation's highest median incomes.</p>
+
+          <p>The state occupies a strategic position between New York and Boston along the Northeast Corridor. Hartford serves as the state capital and insurance industry center, while Bridgeport is the largest city. New Haven, home to Yale University (founded 1701), serves as Connecticut's cultural and educational hub. Stamford, in southwestern Connecticut, has become a major corporate headquarters location offering lower costs than Manhattan while providing easy access via Metro-North Railroad.</p>
+
+          <p>Connecticut's economy is one of the most prosperous in the nation, ranking first in per capita income. Major sectors include financial services and insurance (Hartford hosts Aetna, The Hartford, and Travelers), advanced manufacturing (particularly aerospace and submarines), healthcare and bioscience, and higher education. The state is home to the Electric Boat division of General Dynamics, which builds nuclear submarines for the U.S. Navy, and Pratt & Whitney, a major aircraft engine manufacturer.</p>
+        </section>
+
+        <section class="content-section">
+          <h2>Major Cities in Connecticut</h2>
+
+          <div class="city-grid">
+            <div class="city-card">
+              <h3>Bridgeport</h3>
+              <p><strong>Population:</strong> 148,654</p>
+              <p>Connecticut's largest city sits along Long Island Sound and serves as a regional commercial center. Once a major industrial city and home to P.T. Barnum (who served as mayor), Bridgeport has transitioned from manufacturing to service industries including healthcare and education. The city is working to revitalize its downtown and waterfront areas while maintaining affordability compared to nearby suburbs.</p>
+            </div>
+
+            <div class="city-card">
+              <h3>Stamford</h3>
+              <p><strong>Population:</strong> 135,470</p>
+              <p>Stamford has evolved into a major corporate hub, attracting companies seeking lower costs than Manhattan with easy rail access. Major employers include Charter Communications, Synchrony Financial, and numerous hedge funds and financial services firms. The city's downtown features modern office towers, upscale shopping, and a growing residential population. Stamford's proximity to New York (35 miles) makes it attractive for businesses and commuters alike.</p>
+            </div>
+
+            <div class="city-card">
+              <h3>New Haven</h3>
+              <p><strong>Population:</strong> 134,023</p>
+              <p>New Haven is dominated by Yale University, one of the world's most prestigious universities and a major economic driver. The city's economy revolves around Yale's employment (12,000+), healthcare (Yale New Haven Hospital), and research activities. New Haven claims to have served the first hamburger in America at Louis' Lunch in 1900. The city features world-class museums, performing arts, and a vibrant restaurant scene driven by Yale's international population and Frank Pepe Pizzeria's legendary New Haven-style pizza.</p>
+            </div>
+
+            <div class="city-card">
+              <h3>Hartford</h3>
+              <p><strong>Population:</strong> 121,054</p>
+              <p>Hartford earned the title "Insurance Capital of the World" for hosting major insurance companies including Aetna, The Hartford Financial Services Group, and Travelers. The Connecticut State Capitol building, completed in 1878, features stunning Victorian Gothic architecture. Despite economic challenges, Hartford remains Connecticut's political center and a regional employment hub. The Mark Twain House & Museum preserves the home where the author wrote his most famous works.</p>
+            </div>
+
+            <div class="city-card">
+              <h3>Waterbury</h3>
+              <p><strong>Population:</strong> 114,403</p>
+              <p>Known as "The Brass City," Waterbury was once the world's largest brass manufacturing center, producing buttons, buckles, and other brass goods. The Mattatuck Museum preserves this industrial heritage. While manufacturing has declined, Waterbury maintains regional importance with healthcare and education sectors. The city's historic architecture includes the stunning Basilica of the Immaculate Conception and numerous 19th-century buildings.</p>
+            </div>
+
+            <div class="city-card">
+              <h3>Norwalk</h3>
+              <p><strong>Population:</strong> 91,184</p>
+              <p>Norwalk is a coastal city offering a blend of residential neighborhoods, corporate offices, and maritime heritage. The Maritime Aquarium at Norwalk features marine life native to Long Island Sound. SoNo (South Norwalk) has evolved into an arts and entertainment district with galleries, restaurants, and nightlife. The city's proximity to New York and coastal location make it attractive for professionals and families seeking coastal New England character.</p>
+            </div>
+          </div>
+        </section>
+
+        <div class="facts-grid">
+          <h2 style="grid-column: 1/-1;">Interesting Facts About Connecticut</h2>
+
+          <div class="fact-card">
+            <h3>First Constitution</h3>
+            <p>The Fundamental Orders of 1638-1639 is considered the first written constitution in history</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Yale University</h3>
+            <p>Founded in 1701, Yale is the third-oldest university in the United States and an Ivy League institution</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Insurance Capital</h3>
+            <p>Hartford is the "Insurance Capital of the World," home to Aetna, Travelers, and The Hartford</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Highest Income</h3>
+            <p>Connecticut has the highest per capita income of any U.S. state</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Submarine Builder</h3>
+            <p>Electric Boat in Groton builds nuclear submarines for the U.S. Navy and is a major employer</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>First Hamburger</h3>
+            <p>Louis' Lunch in New Haven claims to have served the first hamburger in America in 1900</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Mark Twain Home</h3>
+            <p>Mark Twain lived in Hartford and wrote "The Adventures of Tom Sawyer" and "Huckleberry Finn" there</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Oldest Newspaper</h3>
+            <p>The Hartford Courant, founded 1764, is the oldest continuously published newspaper in America</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Nutmeg State</h3>
+            <p>Connecticut is called the "Nutmeg State," possibly from colonial traders selling wooden nutmegs</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Lollipop Invention</h3>
+            <p>The lollipop was invented in New Haven by George Smith in 1908</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Frisbee Origins</h3>
+            <p>The Frisbee was inspired by pie tins from the Frisbie Pie Company in Bridgeport</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Helicopter Pioneer</h3>
+            <p>Igor Sikorsky developed the first practical helicopter in Stratford, Connecticut in 1939</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Mystic Seaport</h3>
+            <p>Mystic Seaport is the nation's leading maritime museum, preserving 19th-century seafaring heritage</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Charter Oak</h3>
+            <p>The legendary Charter Oak hid Connecticut's colonial charter from the British governor in 1687</p>
+          </div>
+        </div>
+
+        <section class="content-section">
+          <h2>Neighboring States</h2>
+          <div class="neighbors-grid">
+            <a href="/states/massachusetts/" class="neighbor-card">
+              <h3>Massachusetts</h3>
+              <p>North • Bay State</p>
+            </a>
+            <a href="/states/rhode-island/" class="neighbor-card">
+              <h3>Rhode Island</h3>
+              <p>East • Ocean State</p>
+            </a>
+            <a href="/states/new-york/" class="neighbor-card">
+              <h3>New York</h3>
+              <p>West • Empire State</p>
+            </a>
+          </div>
+        </section>
+
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="footer-section">
+        <h3>Map United States</h3>
+        <p>Explore interactive maps and comprehensive information about all 50 U.S. states.</p>
+      </div>
+      <div class="footer-section">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/maps/time-zones/">Time Zones</a></li>
+          <li><a href="/compare/">Compare States</a></li>
+          <li><a href="/quiz/">Geography Quiz</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Neighboring States</h4>
+        <ul>
+          <li><a href="/states/massachusetts/">Massachusetts</a></li>
+          <li><a href="/states/rhode-island/">Rhode Island</a></li>
+          <li><a href="/states/new-york/">New York</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Popular States</h4>
+        <ul>
+          <li><a href="/states/california/">California</a></li>
+          <li><a href="/states/texas/">Texas</a></li>
+          <li><a href="/states/florida/">Florida</a></li>
+          <li><a href="/states/new-york/">New York</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Map United States. Educational resource for geography enthusiasts.</p>
+    </div>
+  </footer>
+
+  <script src="/assets/js/utils.js" defer></script>
+  <script>
+  (function() {
+    var s = document.createElement('script');
+    s.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+    s.async = true;
+    s.onload = function() {
+      var c = document.createElement('script');
+      c.src = '/assets/js/leaflet-config.js';
+      c.onload = function() {
+        var map = initStateMap('ct-map', 'connecticut');
+        var cities = [
+          {name: 'Hartford', coords: [41.7658, -72.6734], isCapital: true, population: '121K'},
+          {name: 'Bridgeport', coords: [41.1792, -73.1894], population: '149K'},
+          {name: 'Stamford', coords: [41.0534, -73.5387], population: '135K'},
+          {name: 'New Haven', coords: [41.3083, -72.9279], population: '134K'},
+          {name: 'Waterbury', coords: [41.5582, -73.0515], population: '114K'},
+          {name: 'Norwalk', coords: [41.1177, -73.4079], population: '91K'}
+        ];
+        if (map && typeof addCityMarkers === 'function') {
+          addCityMarkers(map, cities);
+        }
+      };
+      document.body.appendChild(c);
+    };
+    document.body.appendChild(s);
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Comprehensive guide to Pennsylvania - The Keystone State's cities, history, and landmarks. Interactive maps of Philadelphia, Pittsburgh, Harrisburg, and more.">
+  <meta name="keywords" content="pennsylvania map, philadelphia, pittsburgh, harrisburg, keystone state, pennsylvania history">
+  <meta property="og:title" content="Pennsylvania Map - Complete Guide to the Keystone State">
+  <meta property="og:url" content="https://mapunitedstates.com/states/pennsylvania/">
+  <link rel="canonical" href="https://mapunitedstates.com/states/pennsylvania/">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🗺️</text></svg>">
+  <title>Pennsylvania Map - Philadelphia, Pittsburgh & State Guide</title>
+  <style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{font-size:16px;-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased}body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;line-height:1.6;color:#1f2937;background:#fff}.container{max-width:1280px;margin:0 auto;padding:0 1rem}.header{background:#fff;border-bottom:1px solid #e5e7eb;position:sticky;top:0;z-index:100}.nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 0}.logo{font-size:1.25rem;font-weight:700;color:#2563eb;text-decoration:none}h1,h2,h3{font-weight:700;line-height:1.2;color:#111827}h1{font-size:2.5rem;margin-bottom:1rem}@media(max-width:768px){h1{font-size:2rem}}</style>
+  <link rel="preconnect" href="https://unpkg.com">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="/assets/css/leaflet-custom.css" media="print" onload="this.media='all'">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Place","name":"Pennsylvania","alternateName":"PA","description":"Pennsylvania, the Keystone State, played a crucial role in American history and remains a major center of industry, education, and culture.","geo":{"@type":"GeoCoordinates","latitude":"40.590752","longitude":"-77.209755"},"address":{"@type":"PostalAddress","addressRegion":"PA","addressCountry":"US"}}
+  </script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9SES92580W"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-9SES92580W');
+</script></head>
+<body>
+  <a href="#main-content" class="skip-to-content">Skip to main content</a>
+  <header class="header">
+    <nav class="nav container">
+      <a href="/" class="logo">🗺️ Map United States</a>
+      <button class="menu-toggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+      <ul class="nav-menu">
+        <li><a href="/">Home</a></li>
+        <li><a href="/maps/time-zones/">Time Zones</a></li>
+        <li><a href="/compare/">Compare</a></li>
+        <li><a href="/quiz/">Quiz</a></li>
+        <li><a href="/download/">Downloads</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main-content">
+    <div class="container">
+      <nav class="breadcrumbs"><a href="/">Home</a><span class="separator">/</span><a href="/">States</a><span class="separator">/</span><span>Pennsylvania</span></nav>
+      <article>
+        <header class="hero" style="background: linear-gradient(135deg, #dbeafe 0%, #eff6ff 100%); padding: 2rem; border-radius: 12px; margin-top: 1rem;">
+          <h1>Pennsylvania - The Keystone State</h1>
+          <p style="font-size: 1.125rem; color: var(--gray-700); margin-top: 0.5rem;"><strong>Capital:</strong> Harrisburg | <strong>Abbreviation:</strong> PA | <strong>Region:</strong> Northeast | <strong>Population:</strong> 13.0 million</p>
+        </header>
+        <div class="grid grid-2 mt-4">
+          <div class="card">
+            <h2>Quick Facts</h2>
+            <table class="data-table">
+              <tbody>
+                <tr><td><strong>Population</strong></td><td>12,972,008</td></tr>
+                <tr><td><strong>Area</strong></td><td>46,054 sq mi (119,280 km²)</td></tr>
+                <tr><td><strong>Population Rank</strong></td><td>5th</td></tr>
+                <tr><td><strong>Area Rank</strong></td><td>33rd</td></tr>
+                <tr><td><strong>Capital</strong></td><td>Harrisburg</td></tr>
+                <tr><td><strong>Largest City</strong></td><td>Philadelphia (1.6M)</td></tr>
+                <tr><td><strong>Statehood</strong></td><td>December 12, 1787 (2nd state)</td></tr>
+                <tr><td><strong>Time Zone</strong></td><td>Eastern (UTC-5 / UTC-4)</td></tr>
+                <tr><td><strong>Nickname</strong></td><td>The Keystone State</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="map-container">
+            <h2>Interactive Map</h2>
+            <div class="map-wrapper"><div id="pa-map" style="width: 100%; height: 400px;"></div></div>
+            <p class="text-center mt-2" style="font-size: 0.875rem; color: var(--gray-500);">🔴 Harrisburg (Capital)</p>
+          </div>
+        </div>
+        <section class="section">
+          <h2>About Pennsylvania</h2>
+          <p>Pennsylvania is located in the northeastern and Mid-Atlantic regions of the United States, with a population of nearly 13 million making it the fifth-most populous state. The state capital is Harrisburg, while Philadelphia is the largest city with 1.6 million residents and a metropolitan area of 6.2 million. Pittsburgh, the second-largest city, anchors western Pennsylvania with 302,000 residents and a metro area of 2.4 million.</p>
+          <p>Pennsylvania earned the nickname "Keystone State" because of its central location among the original thirteen colonies and its crucial role in the founding of the United States. Philadelphia served as the nation's capital from 1790-1800 and was where both the Declaration of Independence (1776) and US Constitution (1787) were signed. The state played a vital role in the American Revolution and Civil War, including the pivotal Battle of Gettysburg in 1863.</p>
+          <p>The state's economy is diverse, ranking 6th nationally in GDP. Major industries include finance, healthcare, manufacturing, agriculture, education, and technology. Pennsylvania is home to more Fortune 500 companies than any state except New York, California, and Texas. The state is known for its Amish communities in Lancaster County, Hershey chocolate, steel industry legacy in Pittsburgh, and historic Independence Hall in Philadelphia.</p>
+          <div class="info-box mt-3">
+            <h3>Geography & Climate</h3>
+            <p>Pennsylvania features diverse geography across its 46,000 square miles:</p>
+            <ul style="margin-left: 1.5rem; margin-top: 0.5rem; line-height: 1.8;">
+              <li><strong>Appalachian Mountains:</strong> Run diagonally across the state</li>
+              <li><strong>Pocono Mountains:</strong> Northeast region, popular recreation area</li>
+              <li><strong>Allegheny Plateau:</strong> Western region with rivers and valleys</li>
+              <li><strong>Great Lakes:</strong> 44 miles of Lake Erie shoreline in northwest</li>
+              <li><strong>Delaware River:</strong> Forms eastern border with New Jersey</li>
+              <li><strong>Climate:</strong> Humid continental with four distinct seasons</li>
+            </ul>
+          </div>
+        </section>
+        <section class="section">
+          <h2>Major Cities</h2>
+          <div class="grid grid-3">
+            <div class="card"><h3>Philadelphia</h3><p><strong>Population:</strong> 1,603,797<br><strong>Metro:</strong> 6.2M<br><strong>Known For:</strong> Independence Hall, Liberty Bell, birthplace of America, universities, museums, cheesesteaks</p></div>
+            <div class="card"><h3>Pittsburgh</h3><p><strong>Population:</strong> 302,971<br><strong>Metro:</strong> 2.4M<br><strong>Known For:</strong> Steel industry legacy, three rivers, tech hub, sports teams, universities, bridges</p></div>
+            <div class="card"><h3>Allentown</h3><p><strong>Population:</strong> 125,845<br><strong>Metro:</strong> 865K<br><strong>Known For:</strong> Lehigh Valley, manufacturing, Billy Joel song</p></div>
+            <div class="card"><h3>Reading</h3><p><strong>Population:</strong> 95,112<br><strong>Known For:</strong> Railroad history, outlet shopping, diverse population</p></div>
+            <div class="card"><h3>Erie</h3><p><strong>Population:</strong> 94,831<br><strong>Known For:</strong> Lake Erie port, beaches, Presque Isle State Park</p></div>
+            <div class="card"><h3>Harrisburg</h3><p><strong>Population:</strong> 50,135<br><strong>Metro:</strong> 591K<br><strong>Known For:</strong> State capital, Susquehanna River, government</p></div>
+          </div>
+        </section>
+        <section class="section" style="background: var(--gray-50); padding: 2rem; border-radius: 12px;">
+          <h2>Revolutionary History</h2>
+          <p>Pennsylvania was absolutely central to the founding of the United States:</p>
+          <ul style="margin-left: 1.5rem; margin-top: 1rem; line-height: 1.8;">
+            <li><strong>Independence Hall:</strong> Birthplace of America where Declaration of Independence (1776) and Constitution (1787) were signed</li>
+            <li><strong>Liberty Bell:</strong> Iconic symbol of American independence in Philadelphia</li>
+            <li><strong>Valley Forge:</strong> Site of Continental Army's winter encampment (1777-1778) under George Washington</li>
+            <li><strong>National Capital:</strong> Philadelphia served as US capital 1790-1800</li>
+            <li><strong>Battle of Gettysburg:</strong> Turning point of the Civil War (1863), site of Lincoln's Gettysburg Address</li>
+            <li><strong>Continental Congress:</strong> First and Second Continental Congresses met in Philadelphia</li>
+          </ul>
+        </section>
+        <section class="section">
+          <h2>Economy & Industry</h2>
+          <p>Pennsylvania has a strong, diversified economy:</p>
+          <ul style="margin-left: 1.5rem; margin-top: 1rem; line-height: 1.8;">
+            <li><strong>Healthcare:</strong> Major medical centers, pharmaceutical companies, health insurance</li>
+            <li><strong>Finance:</strong> Philadelphia is major banking center, insurance hub</li>
+            <li><strong>Manufacturing:</strong> Steel industry legacy, food processing, machinery</li>
+            <li><strong>Agriculture:</strong> Mushrooms, dairy, corn, livestock; Amish farming traditions</li>
+            <li><strong>Technology:</strong> Growing tech sector in Pittsburgh and Philadelphia</li>
+            <li><strong>Energy:</strong> Natural gas (Marcellus Shale), nuclear power, coal legacy</li>
+            <li><strong>Tourism:</strong> Historic sites, Hersheypark, Poconos, Gettysburg</li>
+          </ul>
+        </section>
+        <section class="section">
+          <h2>Interesting Facts</h2>
+          <div class="grid grid-2">
+            <ul style="margin-left: 1.5rem; line-height: 1.8;">
+              <li>Second state to ratify the Constitution (1787)</li>
+              <li>Pennsylvania means "Penn's Woods" after William Penn</li>
+              <li>Hershey is the "Chocolate Capital of the World"</li>
+              <li>First computer (ENIAC) built at University of Pennsylvania</li>
+              <li>Pittsburgh has more bridges than Venice (446)</li>
+              <li>First oil well drilled in Titusville (1859)</li>
+              <li>Groundhog Day celebrated in Punxsutawney</li>
+            </ul>
+            <ul style="margin-left: 1.5rem; line-height: 1.8;">
+              <li>Lancaster County has large Amish population</li>
+              <li>Crayola crayons made in Easton since 1903</li>
+              <li>Little League World Series held in Williamsport</li>
+              <li>Philadelphia cheesesteaks are world-famous</li>
+              <li>State has 121 state parks</li>
+              <li>Three Mile Island nuclear incident occurred here (1979)</li>
+              <li>Betsy Ross House in Philadelphia where first flag sewn</li>
+            </ul>
+          </div>
+        </section>
+        <section class="section">
+          <h2>Neighboring States</h2>
+          <div class="flex gap-2" style="flex-wrap: wrap;">
+            <a href="/states/new-york/" class="btn btn-secondary">New York (North)</a>
+            <a href="/states/new-jersey/" class="btn btn-secondary">New Jersey (East)</a>
+            <a href="/states/delaware/" class="btn btn-secondary">Delaware (Southeast)</a>
+            <a href="/states/maryland/" class="btn btn-secondary">Maryland (South)</a>
+            <a href="/states/west-virginia/" class="btn btn-secondary">West Virginia (Southwest)</a>
+            <a href="/states/ohio/" class="btn btn-secondary">Ohio (West)</a>
+          </div>
+        </section>
+        <section class="section">
+          <div class="card"><h2>Compare Pennsylvania</h2><p>See how Pennsylvania compares to other states.</p><a href="/compare/?states=pennsylvania" class="btn btn-primary mt-2">Compare Pennsylvania</a></div>
+        </section>
+      </article>
+    </div>
+  </main>
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div><h4>Navigation</h4><ul><li><a href="/">Home</a></li><li><a href="/compare/">Compare</a></li></ul></div>
+        <div><h4>Neighboring States</h4><ul><li><a href="/states/new-york/">New York</a></li><li><a href="/states/new-jersey/">New Jersey</a></li><li><a href="/states/ohio/">Ohio</a></li></ul></div>
+        <div><h4>Popular States</h4><ul><li><a href="/states/california/">California</a></li><li><a href="/states/texas/">Texas</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><p>&copy; 2026 Map United States.</p></div>
+    </div>
+  </footer>
+  <script src="/assets/js/utils.js" defer></script>
+  <script>
+    (function() {
+      var s = document.createElement('script');
+      s.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+      s.async = true;
+      s.onload = function() {
+        var c = document.createElement('script');
+        c.src = '/assets/js/leaflet-config.js';
+        c.onload = function() {
+          var map = initStateMap('pa-map', 'pennsylvania');
+          var cities = [
+            {name: 'Harrisburg', coords: [40.2732, -76.8867], isCapital: true, population: '50K'},
+            {name: 'Philadelphia', coords: [39.9526, -75.1652], population: '1.60M'},
+            {name: 'Pittsburgh', coords: [40.4406, -79.9959], population: '303K'},
+            {name: 'Allentown', coords: [40.6084, -75.4902], population: '126K'},
+            {name: 'Erie', coords: [42.1292, -80.0851], population: '95K'}
+          ];
+          if (map && typeof addCityMarkers === 'function') { addCityMarkers(map, cities); }
+        };
+        document.body.appendChild(c);
+      };
+      document.body.appendChild(s);
+    })();
+  </script>
+</body>
+</html>

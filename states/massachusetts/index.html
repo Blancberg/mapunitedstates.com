@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Comprehensive guide to Massachusetts - The Bay State. Interactive maps of Boston, Cambridge, Worcester, and more.">
+  <meta name="keywords" content="massachusetts map, boston, cambridge, worcester, bay state, massachusetts history">
+  <meta property="og:title" content="Massachusetts Map - Complete Guide to the Bay State">
+  <meta property="og:description" content="Explore Massachusetts with interactive maps, major cities, and comprehensive state information.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mapunitedstates.com/states/massachusetts/">
+  <link rel="canonical" href="https://mapunitedstates.com/states/massachusetts/">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🗺️</text></svg>">
+  <title>Massachusetts Map - Boston, Cape Cod & Complete Guide</title>
+  <style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{font-size:16px;-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased}body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;line-height:1.6;color:#1f2937;background:#fff}.container{max-width:1280px;margin:0 auto;padding:0 1rem}.header{background:#fff;border-bottom:1px solid #e5e7eb;position:sticky;top:0;z-index:100}.nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 0}.logo{font-size:1.25rem;font-weight:700;color:#2563eb;text-decoration:none}h1,h2,h3{font-weight:700;line-height:1.2;color:#111827}h1{font-size:2.5rem;margin-bottom:1rem}@media(max-width:768px){h1{font-size:2rem}}</style>
+  <link rel="preconnect" href="https://unpkg.com">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="/assets/css/leaflet-custom.css" media="print" onload="this.media='all'">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Place","name":"Massachusetts","alternateName":"MA","description":"Massachusetts, the Bay State, is rich in American history, home to world-class universities, and a leader in technology, healthcare, and finance.","geo":{"@type":"GeoCoordinates","latitude":"42.407211","longitude":"-71.382437"},"address":{"@type":"PostalAddress","addressRegion":"MA","addressCountry":"US"}}
+  </script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9SES92580W"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-9SES92580W');
+</script></head>
+<body>
+  <a href="#main-content" class="skip-to-content">Skip to main content</a>
+  <header class="header">
+    <nav class="nav container">
+      <a href="/" class="logo">🗺️ Map United States</a>
+      <button class="menu-toggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+      <ul class="nav-menu">
+        <li><a href="/">Home</a></li>
+        <li><a href="/maps/time-zones/">Time Zones</a></li>
+        <li><a href="/compare/">Compare</a></li>
+        <li><a href="/quiz/">Quiz</a></li>
+        <li><a href="/download/">Downloads</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main-content">
+    <div class="container">
+      <nav class="breadcrumbs"><a href="/">Home</a><span class="separator">/</span><a href="/">States</a><span class="separator">/</span><span>Massachusetts</span></nav>
+      <article>
+        <header class="hero" style="background: linear-gradient(135deg, #dbeafe 0%, #eff6ff 100%); padding: 2rem; border-radius: 12px; margin-top: 1rem;">
+          <h1>Massachusetts - The Bay State</h1>
+          <p style="font-size: 1.125rem; color: var(--gray-700); margin-top: 0.5rem;"><strong>Capital:</strong> Boston | <strong>Abbreviation:</strong> MA | <strong>Region:</strong> New England | <strong>Population:</strong> 7.0 million</p>
+        </header>
+        <div class="grid grid-2 mt-4">
+          <div class="card">
+            <h2>Quick Facts</h2>
+            <table class="data-table">
+              <tbody>
+                <tr><td><strong>Population</strong></td><td>7,029,917</td></tr>
+                <tr><td><strong>Area</strong></td><td>10,554 sq mi (27,336 km²)</td></tr>
+                <tr><td><strong>Population Rank</strong></td><td>15th</td></tr>
+                <tr><td><strong>Area Rank</strong></td><td>44th (7th smallest)</td></tr>
+                <tr><td><strong>Capital</strong></td><td>Boston</td></tr>
+                <tr><td><strong>Largest City</strong></td><td>Boston (675K)</td></tr>
+                <tr><td><strong>Statehood</strong></td><td>February 6, 1788 (6th state)</td></tr>
+                <tr><td><strong>Time Zone</strong></td><td>Eastern (UTC-5 / UTC-4)</td></tr>
+                <tr><td><strong>Nickname</strong></td><td>The Bay State</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="map-container">
+            <h2>Interactive Map</h2>
+            <div class="map-wrapper"><div id="ma-map" style="width: 100%; height: 400px;"></div></div>
+            <p class="text-center mt-2" style="font-size: 0.875rem; color: var(--gray-500);">🔴 Boston (Capital)</p>
+          </div>
+        </div>
+        <section class="section">
+          <h2>About Massachusetts</h2>
+          <p>Massachusetts is a New England state with a population of 7 million, making it the fifteenth-most populous state despite being the seventh smallest by area. The state capital and largest city is Boston, with 675,000 residents and a metropolitan area of 4.9 million. Massachusetts was one of the original Thirteen Colonies and the sixth state to ratify the US Constitution on February 6, 1788. The state's name comes from the Massachusett Native American tribe.</p>
+          <p>Massachusetts played an absolutely pivotal role in American history. The Pilgrims landed at Plymouth Rock in 1620, establishing Plymouth Colony. Boston became a center of revolutionary fervor with events like the Boston Tea Party (1773), Boston Massacre (1770), and the battles of Lexington and Concord (1775) that began the Revolutionary War. Massachusetts is the birthplace of American independence and home to the Freedom Trail, a 2.5-mile path connecting 16 historic sites in Boston.</p>
+          <p>Today, Massachusetts has one of the most educated populations and highest median household incomes in the nation. The state is a global leader in higher education with over 100 colleges and universities, including Harvard (oldest in the US, founded 1636) and MIT. Massachusetts excels in biotechnology, pharmaceuticals, finance, technology, and healthcare. Route 128 corridor and Cambridge are major technology and innovation hubs. The state also has a rich cultural heritage with world-class museums, symphony orchestras, and the beloved Boston Red Sox, Celtics, Bruins, and Patriots sports teams.</p>
+          <div class="info-box mt-3">
+            <h3>Geography & Climate</h3>
+            <p>Massachusetts features diverse geography from Atlantic coast to Berkshire Mountains:</p>
+            <ul style="margin-left: 1.5rem; margin-top: 0.5rem; line-height: 1.8;">
+              <li><strong>Coastal Plain:</strong> Eastern region with beaches, Cape Cod, islands (Martha's Vineyard, Nantucket)</li>
+              <li><strong>Boston Harbor:</strong> Major seaport, historic harbor with 34 islands</li>
+              <li><strong>Central Upland:</strong> Worcester region with hills, forests, agriculture</li>
+              <li><strong>Connecticut River Valley:</strong> Fertile agricultural region in western part</li>
+              <li><strong>Berkshire Mountains:</strong> Western region with peaks, forests, cultural attractions</li>
+              <li><strong>Climate:</strong> Humid continental with four distinct seasons, cold winters, warm summers</li>
+            </ul>
+          </div>
+        </section>
+        <section class="section">
+          <h2>Major Cities</h2>
+          <div class="grid grid-3">
+            <div class="card"><h3>Boston</h3><p><strong>Population:</strong> 675,647<br><strong>Metro:</strong> 4.9M<br><strong>Known For:</strong> State capital, Freedom Trail, universities, hospitals, finance, sports teams</p></div>
+            <div class="card"><h3>Worcester</h3><p><strong>Population:</strong> 206,518<br><strong>Known For:</strong> Second-largest city, manufacturing heritage, colleges, central location</p></div>
+            <div class="card"><h3>Springfield</h3><p><strong>Population:</strong> 155,929<br><strong>Known For:</strong> Basketball Hall of Fame, Connecticut River, manufacturing, diverse population</p></div>
+            <div class="card"><h3>Cambridge</h3><p><strong>Population:</strong> 118,403<br><strong>Known For:</strong> Harvard University, MIT, tech hub, innovation, biotech</p></div>
+            <div class="card"><h3>Lowell</h3><p><strong>Population:</strong> 115,554<br><strong>Known For:</strong> Industrial Revolution heritage, textile mills, National Historical Park</p></div>
+            <div class="card"><h3>New Bedford</h3><p><strong>Population:</strong> 101,079<br><strong>Known For:</strong> Whaling history, fishing port, Moby-Dick setting, Portuguese heritage</p></div>
+          </div>
+        </section>
+        <section class="section" style="background: var(--gray-50); padding: 2rem; border-radius: 12px;">
+          <h2>Revolutionary War History</h2>
+          <p>Massachusetts was the epicenter of the American Revolution:</p>
+          <ul style="margin-left: 1.5rem; margin-top: 1rem; line-height: 1.8;">
+            <li><strong>Battles of Lexington and Concord (1775):</strong> "Shot heard 'round the world" began Revolutionary War on April 19, 1775</li>
+            <li><strong>Boston Tea Party (1773):</strong> Colonists dumped British tea into harbor to protest taxation without representation</li>
+            <li><strong>Boston Massacre (1770):</strong> British soldiers killed five colonists, inflaming revolutionary sentiment</li>
+            <li><strong>Bunker Hill (1775):</strong> Early Revolutionary War battle, "Don't fire until you see the whites of their eyes"</li>
+            <li><strong>Paul Revere's Ride (1775):</strong> Warned colonists "The British are coming!" before Lexington and Concord</li>
+            <li><strong>Samuel Adams & John Adams:</strong> Founding Fathers from Massachusetts, key revolutionary leaders</li>
+            <li><strong>Freedom Trail:</strong> 2.5-mile trail connecting 16 historic sites in Boston</li>
+          </ul>
+        </section>
+        <section class="section">
+          <h2>Education & Innovation</h2>
+          <p>Massachusetts is America's education capital with unparalleled academic excellence:</p>
+          <div class="grid grid-2 mt-3">
+            <div>
+              <h3 style="font-size: 1.125rem; margin-bottom: 0.75rem;">World-Class Universities</h3>
+              <ul style="margin-left: 1.5rem; line-height: 1.8;">
+                <li><strong>Harvard University:</strong> Oldest US university (1636), world's most prestigious</li>
+                <li><strong>MIT:</strong> Leading technology and science university, innovation powerhouse</li>
+                <li><strong>Boston University, Tufts, Northeastern:</strong> Top research universities</li>
+                <li><strong>Williams, Amherst:</strong> Elite liberal arts colleges</li>
+                <li><strong>100+ Colleges:</strong> Over 250,000 college students in Greater Boston</li>
+              </ul>
+            </div>
+            <div>
+              <h3 style="font-size: 1.125rem; margin-bottom: 0.75rem;">Innovation & Research</h3>
+              <ul style="margin-left: 1.5rem; line-height: 1.8;">
+                <li>Kendall Square: "Most innovative square mile on planet"</li>
+                <li>Biotechnology hub with hundreds of biotech companies</li>
+                <li>Route 128 technology corridor</li>
+                <li>Highest percentage of residents with graduate degrees</li>
+                <li>Nobel Prize winners, research breakthroughs</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+        <section class="section">
+          <h2>Economy & Industry</h2>
+          <p>Massachusetts has a highly educated, innovation-driven economy:</p>
+          <ul style="margin-left: 1.5rem; margin-top: 1rem; line-height: 1.8;">
+            <li><strong>Biotechnology & Pharmaceuticals:</strong> World leader in biotech, drug development, medical devices - Moderna, Biogen, Takeda</li>
+            <li><strong>Healthcare:</strong> Massachusetts General Hospital, Brigham and Women's, medical research, health insurance</li>
+            <li><strong>Technology:</strong> Software, robotics, artificial intelligence, cybersecurity - major tech companies and startups</li>
+            <li><strong>Finance & Insurance:</strong> Fidelity Investments, State Street, mutual funds, asset management</li>
+            <li><strong>Higher Education:</strong> Universities employ tens of thousands, major economic driver</li>
+            <li><strong>Tourism:</strong> Freedom Trail, Cape Cod, Plymouth Rock, fall foliage, historic sites</li>
+            <li><strong>Fishing & Maritime:</strong> Commercial fishing, seafood (lobster, cod, scallops), boat building</li>
+          </ul>
+        </section>
+        <section class="section">
+          <h2>Cultural Heritage & Attractions</h2>
+          <p>Massachusetts offers rich cultural experiences and historic attractions:</p>
+          <div class="grid grid-2 mt-3">
+            <ul style="margin-left: 1.5rem; line-height: 1.8;">
+              <li><strong>Freedom Trail:</strong> 2.5-mile path connecting 16 Revolutionary War sites</li>
+              <li><strong>Plymouth Rock:</strong> Landing site of Pilgrims in 1620</li>
+              <li><strong>Cape Cod:</strong> Popular beach destination with charming towns, National Seashore</li>
+              <li><strong>Museum of Fine Arts:</strong> One of largest art museums in America</li>
+              <li><strong>Boston Symphony Orchestra:</strong> World-renowned orchestra, founded 1881</li>
+              <li><strong>Fenway Park:</strong> Oldest MLB stadium (1912), home of Red Sox</li>
+            </ul>
+            <ul style="margin-left: 1.5rem; line-height: 1.8;">
+              <li><strong>Salem:</strong> Witch trial history, maritime heritage, Halloween destination</li>
+              <li><strong>Berkshires:</strong> Cultural destination with Tanglewood, theater, art museums</li>
+              <li><strong>Martha's Vineyard & Nantucket:</strong> Exclusive island destinations</li>
+              <li><strong>Basketball Hall of Fame:</strong> In Springfield where basketball invented</li>
+              <li><strong>Boston Marathon:</strong> World's oldest annual marathon (since 1897)</li>
+              <li><strong>Walden Pond:</strong> Thoreau's inspiration for transcendentalism</li>
+            </ul>
+          </div>
+        </section>
+        <section class="section">
+          <h2>Interesting Facts</h2>
+          <div class="grid grid-2">
+            <ul style="margin-left: 1.5rem; line-height: 1.8;">
+              <li>First subway system in America opened in Boston (1897)</li>
+              <li>Basketball invented in Springfield by James Naismith (1891)</li>
+              <li>Volleyball invented in Holyoke (1895)</li>
+              <li>Fig Newtons named after Newton, Massachusetts</li>
+              <li>First public school (Boston Latin School, 1635) and first college (Harvard, 1636) in America</li>
+              <li>Boston Common is oldest public park in US (1634)</li>
+              <li>Mayflower Compact signed by Pilgrims (1620) was first governing document</li>
+            </ul>
+            <ul style="margin-left: 1.5rem; line-height: 1.8;">
+              <li>Telephone invented by Alexander Graham Bell in Boston (1876)</li>
+              <li>Cape Cod produces 25% of nation's cranberries</li>
+              <li>State has highest percentage of Irish ancestry in US</li>
+              <li>Boston Tea Party destroyed 342 chests of British tea (1773)</li>
+              <li>Four US presidents born in Massachusetts: John Adams, John Quincy Adams, JFK, George H.W. Bush</li>
+              <li>Universal healthcare first achieved in Massachusetts (2006)</li>
+              <li>Salem witch trials occurred in 1692-1693</li>
+            </ul>
+          </div>
+        </section>
+        <section class="section">
+          <h2>Neighboring States</h2>
+          <div class="flex gap-2" style="flex-wrap: wrap;">
+            <a href="/states/vermont/" class="btn btn-secondary">Vermont (North)</a>
+            <a href="/states/new-hampshire/" class="btn btn-secondary">New Hampshire (North)</a>
+            <a href="/states/rhode-island/" class="btn btn-secondary">Rhode Island (South)</a>
+            <a href="/states/connecticut/" class="btn btn-secondary">Connecticut (South)</a>
+            <a href="/states/new-york/" class="btn btn-secondary">New York (West)</a>
+          </div>
+          <p class="mt-2" style="font-size: 0.875rem; color: var(--gray-600);">Also borders: Atlantic Ocean (East)</p>
+        </section>
+        <section class="section">
+          <div class="card"><h2>Compare Massachusetts</h2><p>See how Massachusetts compares to other states in population, economy, and more.</p><a href="/compare/?states=massachusetts" class="btn btn-primary mt-2">Compare Massachusetts</a></div>
+        </section>
+      </article>
+    </div>
+  </main>
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div><h4>Navigation</h4><ul><li><a href="/">Home</a></li><li><a href="/compare/">Compare</a></li></ul></div>
+        <div><h4>Neighboring States</h4><ul><li><a href="/states/new-hampshire/">New Hampshire</a></li><li><a href="/states/rhode-island/">Rhode Island</a></li><li><a href="/states/connecticut/">Connecticut</a></li></ul></div>
+        <div><h4>Popular States</h4><ul><li><a href="/states/california/">California</a></li><li><a href="/states/texas/">Texas</a></li><li><a href="/states/new-york/">New York</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><p>&copy; 2026 Map United States.</p></div>
+    </div>
+  </footer>
+  <script src="/assets/js/utils.js" defer></script>
+  <script>
+    (function() {
+      var s = document.createElement('script');
+      s.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+      s.async = true;
+      s.onload = function() {
+        var c = document.createElement('script');
+        c.src = '/assets/js/leaflet-config.js';
+        c.onload = function() {
+          var map = initStateMap('ma-map', 'massachusetts');
+          var cities = [
+            {name: 'Boston', coords: [42.3601, -71.0589], isCapital: true, population: '676K'},
+            {name: 'Worcester', coords: [42.2626, -71.8023], population: '207K'},
+            {name: 'Springfield', coords: [42.1015, -72.5898], population: '156K'},
+            {name: 'Cambridge', coords: [42.3736, -71.1097], population: '118K'},
+            {name: 'Lowell', coords: [42.6334, -71.3162], population: '116K'}
+          ];
+          if (map && typeof addCityMarkers === 'function') { addCityMarkers(map, cities); }
+        };
+        document.body.appendChild(c);
+      };
+      document.body.appendChild(s);
+    })();
+  </script>
+</body>
+</html>

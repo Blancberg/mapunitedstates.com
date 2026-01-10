@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>U.S. Interstate Highway System Map - Complete Highway Network Guide | Map United States</title>
+    <meta name="description" content="Explore the complete U.S. Interstate Highway System with our interactive map. Find major routes, interstate numbers, distances, and highway connections across all 50 states.">
+    <meta name="keywords" content="interstate highway map, US highway system, interstate routes, highway numbers, road map, I-95, I-10, Route 66">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://mapunitedstates.com/maps/highways/">
+    <meta property="og:title" content="U.S. Interstate Highway System Map - Complete Highway Network Guide">
+    <meta property="og:description" content="Explore the complete U.S. Interstate Highway System with our interactive map.">
+    <meta property="og:image" content="https://mapunitedstates.com/assets/images/highways-og.png">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://mapunitedstates.com/maps/highways/">
+    <meta property="twitter:title" content="U.S. Interstate Highway System Map - Complete Highway Network Guide">
+    <meta property="twitter:description" content="Explore the complete U.S. Interstate Highway System with our interactive map.">
+    <meta property="twitter:image" content="https://mapunitedstates.com/assets/images/highways-og.png">
+
+    <link rel="canonical" href="https://mapunitedstates.com/maps/highways/">
+
+    <!-- Critical CSS inline -->
+    <style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{font-size:16px;-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;scroll-behavior:smooth}body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;line-height:1.6;color:#1f2937;background:#fff;overflow-x:hidden}.container{max-width:1280px;margin:0 auto;padding:0 1rem}.header{background:#fff;border-bottom:1px solid #e5e7eb;position:sticky;top:0;z-index:100;box-shadow:0 1px 3px rgba(0,0,0,0.05)}.nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 0;gap:2rem}.logo{font-size:1.25rem;font-weight:700;color:#2563eb;text-decoration:none}h1,h2,h3,h4{font-weight:700;line-height:1.2;color:#111827}h1{font-size:2.5rem;margin-bottom:1rem}h2{font-size:2rem;margin-bottom:0.875rem}h3{font-size:1.5rem;margin-bottom:0.75rem}p{margin-bottom:1rem}img{max-width:100%;height:auto;display:block}@media(max-width:768px){h1{font-size:2rem}h2{font-size:1.5rem}h3{font-size:1.25rem}}</style>
+
+    <!-- Preconnect for performance -->
+    <link rel="preconnect" href="https://unpkg.com">
+    <link rel="dns-prefetch" href="https://unpkg.com">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="/assets/css/main.css">
+
+    <!-- Leaflet CSS - loaded with media for async -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="/assets/css/leaflet-custom.css" media="print" onload="this.media='all'">
+
+    <style>
+        .highway-map-container {
+            margin: 2rem 0;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        #highway-map {
+            height: 600px;
+            width: 100%;
+        }
+
+        .highway-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .stat-card h3 {
+            color: #1e40af;
+            margin: 0 0 0.5rem 0;
+            font-size: 1rem;
+        }
+
+        .stat-card .number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #2563eb;
+            margin: 0.5rem 0;
+        }
+
+        .stat-card p {
+            color: #666;
+            margin: 0;
+            font-size: 0.9rem;
+        }
+
+        .content-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin: 2rem 0;
+        }
+
+        .content-section h2 {
+            color: #1e40af;
+            margin-top: 0;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #2563eb;
+        }
+
+        .content-section h3 {
+            color: #1e40af;
+            margin-top: 1.5rem;
+        }
+
+        .highway-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .highway-card {
+            background: #f9fafb;
+            padding: 1rem;
+            border-radius: 6px;
+            border-left: 4px solid #2563eb;
+        }
+
+        .highway-card h4 {
+            color: #1e40af;
+            margin: 0 0 0.5rem 0;
+            font-size: 1.1rem;
+        }
+
+        .highway-card p {
+            color: #666;
+            margin: 0.25rem 0;
+            font-size: 0.9rem;
+        }
+
+        .highlight-box {
+            background: #eff6ff;
+            border-left: 4px solid #2563eb;
+            padding: 1rem 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 4px;
+        }
+
+        .highlight-box strong {
+            color: #1e40af;
+        }
+
+        .route-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            background: white;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .route-table th,
+        .route-table td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .route-table th {
+            background: #f3f4f6;
+            color: #1e40af;
+            font-weight: 600;
+        }
+
+        .route-table tr:hover {
+            background: #f9fafb;
+        }
+
+        @media (max-width: 768px) {
+            #highway-map {
+                height: 400px;
+            }
+
+            .highway-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .route-table {
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "U.S. Interstate Highway System Map",
+        "description": "Interactive map of the complete U.S. Interstate Highway System with route information and distances",
+        "url": "https://mapunitedstates.com/maps/highways/"
+    }
+    </script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9SES92580W"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-9SES92580W');
+</script>
+</head>
+<body>
+    <header class="header">
+        <nav class="nav container" aria-label="Main navigation">
+            <a href="/" class="logo" aria-label="Map United States Home">
+                <span>🗺️ Map United States</span>
+            </a>
+
+            <button class="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <ul class="nav-menu">
+                <li><a href="/">Home</a></li>
+                <li><a href="/maps/time-zones/">Time Zones</a></li>
+                <li><a href="/compare/">Compare</a></li>
+                <li><a href="/quiz/">Quiz</a></li>
+                <li><a href="/download/">Downloads</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main-content">
+      <div class="container">
+        <h1>U.S. Interstate Highway System Map</h1>
+
+        <div class="intro">
+            <p>Explore America's Interstate Highway System, one of the greatest public works projects in history. Spanning over 48,000 miles across all 50 states, these highways connect cities, facilitate commerce, and enable cross-country travel.</p>
+        </div>
+
+        <div class="highway-stats">
+            <div class="stat-card">
+                <h3>Total Miles</h3>
+                <div class="number">48,756</div>
+                <p>Interstate highway miles</p>
+            </div>
+            <div class="stat-card">
+                <h3>Interstate Routes</h3>
+                <div class="number">70+</div>
+                <p>Named interstate highways</p>
+            </div>
+            <div class="stat-card">
+                <h3>Year Established</h3>
+                <div class="number">1956</div>
+                <p>Federal-Aid Highway Act</p>
+            </div>
+            <div class="stat-card">
+                <h3>Cost to Build</h3>
+                <div class="number">$114B</div>
+                <p>Original construction cost</p>
+            </div>
+        </div>
+
+        <div class="highway-map-container">
+            <div id="highway-map"></div>
+        </div>
+
+        <div class="content-section">
+            <h2>Understanding Interstate Numbering</h2>
+
+            <p>The Interstate Highway System uses a logical numbering scheme that helps travelers navigate across the country.</p>
+
+            <h3>East-West Interstate Highways (Even Numbers)</h3>
+            <p>Even-numbered interstates run primarily east-west. Numbers increase from south to north:</p>
+
+            <div class="highway-grid">
+                <div class="highway-card">
+                    <h4>I-10</h4>
+                    <p><strong>Route:</strong> Santa Monica, CA to Jacksonville, FL</p>
+                    <p><strong>Length:</strong> 2,460 miles</p>
+                    <p>Southernmost transcontinental route</p>
+                </div>
+
+                <div class="highway-card">
+                    <h4>I-20</h4>
+                    <p><strong>Route:</strong> Kent, TX to Florence, SC</p>
+                    <p><strong>Length:</strong> 1,539 miles</p>
+                    <p>Major southern corridor</p>
+                </div>
+
+                <div class="highway-card">
+                    <h4>I-40</h4>
+                    <p><strong>Route:</strong> Barstow, CA to Wilmington, NC</p>
+                    <p><strong>Length:</strong> 2,555 miles</p>
+                    <p>Replaced much of Route 66</p>
+                </div>
+
+                <div class="highway-card">
+                    <h4>I-70</h4>
+                    <p><strong>Route:</strong> Cove Fort, UT to Baltimore, MD</p>
+                    <p><strong>Length:</strong> 2,153 miles</p>
+                    <p>Crosses Continental Divide</p>
+                </div>
+
+                <div class="highway-card">
+                    <h4>I-80</h4>
+                    <p><strong>Route:</strong> San Francisco, CA to Teaneck, NJ</p>
+                    <p><strong>Length:</strong> 2,899 miles</p>
+                    <p>Second-longest interstate</p>
+                </div>
+
+                <div class="highway-card">
+                    <h4>I-90</h4>
+                    <p><strong>Route:</strong> Seattle, WA to Boston, MA</p>
+                    <p><strong>Length:</strong> 3,020 miles</p>
+                    <p>Longest interstate highway</p>
+                </div>
+            </div>
+
+            <h3>North-South Interstate Highways (Odd Numbers)</h3>
+            <p>Odd-numbered interstates run primarily north-south. Numbers increase from west to east:</p>
+
+            <div class="highway-grid">
+                <div class="highway-card">
+                    <h4>I-5</h4>
+                    <p><strong>Route:</strong> San Diego, CA to Blaine, WA</p>
+                    <p><strong>Length:</strong> 1,381 miles</p>
+                    <p>West Coast's main artery</p>
+                </div>
+
+                <div class="highway-card">
+                    <h4>I-15</h4>
+                    <p><strong>Route:</strong> San Diego, CA to Sweet Grass, MT</p>
+                    <p><strong>Length:</strong> 1,433 miles</p>
+                    <p>Las Vegas to Canada corridor</p>
+                </div>
+
+                <div class="highway-card">
+                    <h4>I-25</h4>
+                    <p><strong>Route:</strong> Las Cruces, NM to Buffalo, WY</p>
+                    <p><strong>Length:</strong> 1,062 miles</p>
+                    <p>Front Range corridor</p>
+                </div>
+
+                <div class="highway-card">
+                    <h4>I-35</h4>
+                    <p><strong>Route:</strong> Laredo, TX to Duluth, MN</p>
+                    <p><strong>Length:</strong> 1,568 miles</p>
+                    <p>Splits into I-35E and I-35W</p>
+                </div>
+
+                <div class="highway-card">
+                    <h4>I-75</h4>
+                    <p><strong>Route:</strong> Miami, FL to Sault Ste. Marie, MI</p>
+                    <p><strong>Length:</strong> 1,786 miles</p>
+                    <p>Major East Coast route</p>
+                </div>
+
+                <div class="highway-card">
+                    <h4>I-95</h4>
+                    <p><strong>Route:</strong> Miami, FL to Houlton, ME</p>
+                    <p><strong>Length:</strong> 1,908 miles</p>
+                    <p>Most heavily traveled interstate</p>
+                </div>
+            </div>
+
+            <div class="highlight-box">
+                <strong>Numbering Rule:</strong> Interstate numbers divisible by 5 (I-5, I-10, I-15, etc.) typically indicate major cross-country routes connecting multiple regions.
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2>Three-Digit Interstate Highways</h2>
+
+            <p>Three-digit interstates are auxiliary routes that serve metropolitan areas. The numbering follows specific patterns:</p>
+
+            <h3>Even First Digit (Bypasses and Ring Roads)</h3>
+            <p>Routes with an even first digit (200s, 400s, 600s, 800s) connect back to the parent route at both ends:</p>
+            <ul>
+                <li><strong>I-495:</strong> Capital Beltway around Washington, D.C.</li>
+                <li><strong>I-285:</strong> Perimeter around Atlanta, GA</li>
+                <li><strong>I-465:</strong> Loop around Indianapolis, IN</li>
+                <li><strong>I-275:</strong> Loop around Cincinnati, OH</li>
+            </ul>
+
+            <h3>Odd First Digit (Spurs)</h3>
+            <p>Routes with an odd first digit (100s, 300s, 500s, 700s, 900s) connect to the parent route at only one end:</p>
+            <ul>
+                <li><strong>I-110:</strong> Spur from I-10 to downtown Los Angeles</li>
+                <li><strong>I-195:</strong> Spur from I-95 to Miami Beach</li>
+                <li><strong>I-580:</strong> Spur from I-80 in the Bay Area</li>
+                <li><strong>I-705:</strong> Spur from I-5 to downtown Tacoma</li>
+            </ul>
+
+            <h3>Special Routes</h3>
+            <p><strong>Business Routes:</strong> Some interstates have business loops or spurs that pass through downtown areas while the main route bypasses the city.</p>
+        </div>
+
+        <div class="content-section">
+            <h2>Longest Interstate Highways</h2>
+
+            <table class="route-table">
+                <thead>
+                    <tr>
+                        <th>Rank</th>
+                        <th>Interstate</th>
+                        <th>Direction</th>
+                        <th>Length</th>
+                        <th>States Served</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td><strong>I-90</strong></td>
+                        <td>East-West</td>
+                        <td>3,020 miles</td>
+                        <td>13 states</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td><strong>I-80</strong></td>
+                        <td>East-West</td>
+                        <td>2,899 miles</td>
+                        <td>11 states</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td><strong>I-40</strong></td>
+                        <td>East-West</td>
+                        <td>2,555 miles</td>
+                        <td>8 states</td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td><strong>I-10</strong></td>
+                        <td>East-West</td>
+                        <td>2,460 miles</td>
+                        <td>8 states</td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td><strong>I-70</strong></td>
+                        <td>East-West</td>
+                        <td>2,153 miles</td>
+                        <td>10 states</td>
+                    </tr>
+                    <tr>
+                        <td>6</td>
+                        <td><strong>I-95</strong></td>
+                        <td>North-South</td>
+                        <td>1,908 miles</td>
+                        <td>15 states</td>
+                    </tr>
+                    <tr>
+                        <td>7</td>
+                        <td><strong>I-75</strong></td>
+                        <td>North-South</td>
+                        <td>1,786 miles</td>
+                        <td>6 states</td>
+                    </tr>
+                    <tr>
+                        <td>8</td>
+                        <td><strong>I-35</strong></td>
+                        <td>North-South</td>
+                        <td>1,568 miles</td>
+                        <td>6 states</td>
+                    </tr>
+                    <tr>
+                        <td>9</td>
+                        <td><strong>I-94</strong></td>
+                        <td>East-West</td>
+                        <td>1,585 miles</td>
+                        <td>7 states</td>
+                    </tr>
+                    <tr>
+                        <td>10</td>
+                        <td><strong>I-20</strong></td>
+                        <td>East-West</td>
+                        <td>1,539 miles</td>
+                        <td>6 states</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="content-section">
+            <h2>History of the Interstate System</h2>
+
+            <h3>Origins and Development</h3>
+            <p>The Interstate Highway System has its roots in early 20th-century road improvements and military logistics needs.</p>
+
+            <h3>Key Milestones</h3>
+            <ul>
+                <li><strong>1919:</strong> Dwight D. Eisenhower participates in first transcontinental military convoy, highlighting poor road conditions</li>
+                <li><strong>1944:</strong> Federal-Aid Highway Act authorizes interstate highway planning</li>
+                <li><strong>1956:</strong> President Eisenhower signs Federal-Aid Highway Act, creating the Interstate Highway System</li>
+                <li><strong>1974:</strong> Speed limit reduced to 55 mph nationwide during oil crisis</li>
+                <li><strong>1990:</strong> Last segment of interstate system completed (I-70 through Glenwood Canyon, Colorado)</li>
+                <li><strong>1995:</strong> Speed limits return to state control</li>
+            </ul>
+
+            <h3>Impact on America</h3>
+            <p><strong>Economic Growth:</strong> The interstate system facilitated commerce, reduced shipping costs, and enabled the growth of suburbs and industries dependent on efficient transportation.</p>
+
+            <p><strong>Military Defense:</strong> Originally conceived as part of national defense, allowing rapid movement of military equipment and evacuation of cities.</p>
+
+            <p><strong>Social Change:</strong> Enabled greater mobility, vacation travel, and the rise of car culture. However, construction also displaced communities and contributed to urban sprawl.</p>
+
+            <div class="highlight-box">
+                <strong>Original Purpose:</strong> President Eisenhower signed the act creating the "National System of Interstate and Defense Highways," emphasizing both civilian and military applications.
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2>Interstate Highway Standards</h2>
+
+            <h3>Design Requirements</h3>
+            <p>All interstate highways must meet strict federal standards:</p>
+
+            <ul>
+                <li><strong>Controlled Access:</strong> No at-grade crossings, traffic signals, or direct driveway access</li>
+                <li><strong>Minimum Lanes:</strong> At least two lanes in each direction (four total)</li>
+                <li><strong>Lane Width:</strong> Minimum 12-foot lanes</li>
+                <li><strong>Median:</strong> Physical separation between opposing traffic directions</li>
+                <li><strong>Grade:</strong> Maximum 6% grade in mountainous terrain, 4% elsewhere</li>
+                <li><strong>Curves:</strong> Designed for safe travel at designated speeds</li>
+                <li><strong>Shoulders:</strong> Paved shoulders on both sides for emergencies</li>
+            </ul>
+
+            <h3>Signage System</h3>
+            <p>Interstate highways use a standardized color-coded signage system:</p>
+
+            <ul>
+                <li><strong>Red, White, and Blue Shield:</strong> Interstate highway markers</li>
+                <li><strong>Green Signs:</strong> Distance and direction information</li>
+                <li><strong>Blue Signs:</strong> Services (food, gas, lodging)</li>
+                <li><strong>Brown Signs:</strong> Recreation and cultural sites</li>
+                <li><strong>Orange Signs:</strong> Construction and maintenance warnings</li>
+            </ul>
+        </div>
+
+        <div class="content-section">
+            <h2>Notable Interstate Highways</h2>
+
+            <h3>I-95: The East Coast Main Street</h3>
+            <p>The most heavily traveled interstate, I-95 connects major East Coast cities from Miami to Maine. It passes through 15 states and the District of Columbia, serving as the primary artery for the densely populated Northeast Corridor.</p>
+
+            <h3>I-90: America's Longest Interstate</h3>
+            <p>Stretching 3,020 miles from Seattle to Boston, I-90 crosses the northern tier of the United States. It includes the Massachusetts Turnpike, New York Thruway, and passes through major cities like Chicago and Cleveland.</p>
+
+            <h3>I-10: The Southern Transcontinental Route</h3>
+            <p>Running from Los Angeles to Jacksonville, I-10 is the southernmost transcontinental interstate. It traverses diverse landscapes from California deserts to Gulf Coast wetlands.</p>
+
+            <h3>I-5: The West Coast Corridor</h3>
+            <p>Connecting the Mexican border at San Diego to the Canadian border near Seattle, I-5 serves the major West Coast cities of Los Angeles, Sacramento, Portland, and Seattle.</p>
+
+            <h3>I-70: Through the Rockies</h3>
+            <p>One of the most scenic interstates, I-70 crosses the Rocky Mountains through Colorado, reaching elevations over 11,000 feet. The Glenwood Canyon section is considered an engineering marvel.</p>
+        </div>
+
+        <div class="content-section">
+            <h2>Travel Tips and Safety</h2>
+
+            <h3>Planning Your Trip</h3>
+            <ul>
+                <li><strong>Rest Areas:</strong> Located approximately every 50 miles on most interstates</li>
+                <li><strong>Service Plazas:</strong> Offer food, fuel, and restrooms (common on toll roads)</li>
+                <li><strong>Mile Markers:</strong> Posted every mile; increase west to east, south to north</li>
+                <li><strong>Exit Numbers:</strong> Usually correspond to mile markers for easy navigation</li>
+            </ul>
+
+            <h3>Safety Guidelines</h3>
+            <ul>
+                <li>Maintain safe following distance (3-second rule)</li>
+                <li>Use right lane for normal travel; left lane for passing</li>
+                <li>Watch for merge lanes and adjust speed accordingly</li>
+                <li>Stay alert in construction zones (fines often doubled)</li>
+                <li>Take breaks every 2 hours on long trips</li>
+                <li>Check weather conditions, especially in mountain regions</li>
+            </ul>
+
+            <h3>Seasonal Considerations</h3>
+            <p><strong>Winter:</strong> Northern routes (I-90, I-80, I-70) can experience severe weather. Carry emergency supplies and check road conditions.</p>
+
+            <p><strong>Summer:</strong> Southern routes (I-10, I-20) can be extremely hot. Ensure vehicle cooling systems are maintained.</p>
+        </div>
+
+        <div class="content-section">
+            <h2>Frequently Asked Questions</h2>
+
+            <h3>What is the longest interstate highway?</h3>
+            <p>I-90 is the longest interstate at 3,020 miles, running from Seattle, Washington to Boston, Massachusetts. It crosses 13 states and passes through major cities including Chicago, Cleveland, and Buffalo.</p>
+
+            <h3>Why are mile markers important?</h3>
+            <p>Mile markers help identify your location for emergencies, navigation, and planning. Exit numbers typically match mile markers, making it easy to calculate distances between exits.</p>
+
+            <h3>Which interstate is the busiest?</h3>
+            <p>I-95 along the East Coast is generally considered the busiest interstate, particularly through the Northeast Corridor. The Los Angeles area freeways (I-405, I-5, I-10) also experience extremely heavy traffic.</p>
+
+            <h3>Are all interstate highways free?</h3>
+            <p>No. Some interstates are toll roads, particularly in the Northeast (like the New Jersey Turnpike, Pennsylvania Turnpike, and Massachusetts Turnpike). Tolls help fund highway maintenance and improvements.</p>
+
+            <h3>What do three-digit interstate numbers mean?</h3>
+            <p>Three-digit interstates are auxiliary routes. The last two digits indicate the parent route (I-495 connects to I-95). An even first digit indicates a bypass or loop; an odd first digit indicates a spur route.</p>
+
+            <h3>Why doesn't Hawaii have interstate highways?</h3>
+            <p>Despite not connecting to other states, Hawaii has three interstate highways (H-1, H-2, H-3) that are part of the system because they receive federal funding and meet interstate standards.</p>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="/">Home</a></li>
+                        <li><a href="/compare/">Compare States</a></li>
+                        <li><a href="/quiz/">Geography Quiz</a></li>
+                        <li><a href="/download/">Downloads</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4>Specialty Maps</h4>
+                    <ul>
+                        <li><a href="/maps/time-zones/">Time Zones</a></li>
+                        <li><a href="/maps/population-density/">Population</a></li>
+                        <li><a href="/maps/electoral-college/">Electoral College</a></li>
+                        <li><a href="/maps/national-parks/">National Parks</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="/history/">Historical Maps</a></li>
+                        <li><a href="/resources/">Educational Resources</a></li>
+                        <li><a href="/resources/">For Educators</a></li>
+                        <li><a href="/maps/highways/">Highway Map</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4>Popular States</h4>
+                    <ul>
+                        <li><a href="/states/california/">California</a></li>
+                        <li><a href="/states/texas/">Texas</a></li>
+                        <li><a href="/states/florida/">Florida</a></li>
+                        <li><a href="/states/new-york/">New York</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Map United States. All rights reserved. | Free educational resource for US geography and map information.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/assets/js/utils.js" defer></script>
+    <script>
+        (function() {
+            var s = document.createElement('script');
+            s.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+            s.async = true;
+            s.onload = function() {
+                initHighwayMap();
+            };
+            document.body.appendChild(s);
+        })();
+
+        function initHighwayMap() {
+            const map = L.map('highway-map', {
+                attributionControl: false
+            }).setView([39.8, -98.5], 4);
+
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                maxZoom: 19
+            }).addTo(map);
+
+            // Major interstate highways with key waypoints
+            const interstates = [
+                { name: 'I-95', direction: 'N-S', color: '#dc2626', points: [[25.7617, -80.1918], [40.7128, -74.0060], [42.3601, -71.0589], [45.2538, -69.4455]] },
+                { name: 'I-5', direction: 'N-S', color: '#2563eb', points: [[32.7157, -117.1611], [34.0522, -118.2437], [38.5816, -121.4944], [45.5152, -122.6784], [47.6062, -122.3321]] },
+                { name: 'I-10', direction: 'E-W', color: '#16a34a', points: [[34.0522, -118.2437], [33.4484, -112.0740], [31.7619, -106.4850], [29.4241, -98.4936], [29.7604, -95.3698], [30.3322, -81.6557]] },
+                { name: 'I-90', direction: 'E-W', color: '#9333ea', points: [[47.6062, -122.3321], [41.8781, -87.6298], [41.4993, -81.6944], [42.3601, -71.0589]] },
+                { name: 'I-80', direction: 'E-W', color: '#ea580c', points: [[37.7749, -122.4194], [41.2565, -95.9345], [41.8781, -87.6298], [40.7128, -74.0060]] },
+                { name: 'I-40', direction: 'E-W', color: '#0891b2', points: [[34.0522, -118.2437], [35.4676, -97.5164], [35.1495, -90.0490], [36.1627, -86.7816], [35.2271, -80.8431]] },
+                { name: 'I-75', direction: 'N-S', color: '#be123c', points: [[25.7617, -80.1918], [33.7490, -84.3880], [36.1627, -86.7816], [39.9612, -82.9988], [42.3314, -83.0458]] },
+                { name: 'I-35', direction: 'N-S', color: '#7c2d12', points: [[27.5036, -99.5075], [29.4241, -98.4936], [30.2672, -97.7431], [35.4676, -97.5164], [39.0997, -94.5786], [46.8772, -96.7898]] }
+            ];
+
+            interstates.forEach(interstate => {
+                L.polyline(interstate.points, {
+                    color: interstate.color,
+                    weight: 4,
+                    opacity: 0.7
+                }).addTo(map).bindPopup(`<strong>${interstate.name}</strong><br>${interstate.direction === 'N-S' ? 'North-South' : 'East-West'} Route`);
+            });
+
+            // Add legend
+            const legend = L.control({position: 'bottomright'});
+            legend.onAdd = function (map) {
+                const div = L.DomUtil.create('div', 'info legend');
+                div.style.background = 'white';
+                div.style.padding = '10px';
+                div.style.borderRadius = '5px';
+                div.style.boxShadow = '0 0 15px rgba(0,0,0,0.2)';
+
+                div.innerHTML = '<strong>Major Interstates</strong><br>';
+                interstates.forEach(interstate => {
+                    div.innerHTML += `<div style="margin: 5px 0"><span style="display:inline-block;width:20px;height:3px;background:${interstate.color};margin-right:5px"></span> ${interstate.name}</div>`;
+                });
+
+                return div;
+            };
+            legend.addTo(map);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore South Dakota's interactive map featuring Pierre, Mount Rushmore, and Badlands. Discover Great Faces, Great Places with Black Hills, Crazy Horse, and Sioux heritage.">
+  <meta name="keywords" content="south dakota map, pierre, sioux falls, mount rushmore, badlands national park, crazy horse, black hills, great faces great places">
+
+  <meta property="og:title" content="South Dakota Map - Great Faces, Great Places | Mount Rushmore & Badlands">
+  <meta property="og:description" content="Interactive map of South Dakota showing Mount Rushmore and major cities. Explore the Mount Rushmore State and Native American heritage.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mapunitedstates.com/states/south-dakota/">
+
+  <link rel="canonical" href="https://mapunitedstates.com/states/south-dakota/">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32x32.png">
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#2563eb">
+
+  <title>South Dakota Map - Mount Rushmore State, Black Hills & Badlands | Map United States</title>
+
+  <style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{font-size:16px;-webkit-text-size-adjust:100%}body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;line-height:1.6;color:#1f2937;background:#fff}.container{max-width:1280px;margin:0 auto;padding:0 1rem}.header{background:#fff;border-bottom:1px solid #e5e7eb;position:sticky;top:0;z-index:100}.nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 0}.logo{font-size:1.25rem;font-weight:700;color:#2563eb;text-decoration:none}h1,h2,h3{font-weight:700;line-height:1.2;color:#111827}h1{font-size:2.5rem;margin-bottom:1rem}@media(max-width:768px){h1{font-size:2rem}}.leaflet-control-attribution{display:none!important}</style>
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" media="print" onload="this.media='all'">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Place",
+    "name": "South Dakota",
+    "alternateName": "The Mount Rushmore State",
+    "description": "South Dakota is the 47th most populous state, known as the Mount Rushmore State. Home to Mount Rushmore, Badlands National Park, Crazy Horse Memorial, and Black Hills. Famous for Great Faces Great Places, Native American heritage (Sioux Nation), Sturgis Motorcycle Rally, and Deadwood. Agricultural heartland with prairies and mountains.",
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": "44.2998",
+      "longitude": "-99.4388"
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "addressRegion": "SD",
+      "addressCountry": "US"
+    }
+  }
+  </script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9SES92580W"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-9SES92580W');
+</script></head>
+<body>
+  <a href="#main-content" class="skip-to-content">Skip to main content</a>
+
+  <header class="header">
+    <nav class="nav container">
+      <a href="/" class="logo">Map United States</a>
+      <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-menu">
+        <li><a href="/">Home</a></li>
+        <li><a href="/maps/time-zones/">Time Zones</a></li>
+        <li><a href="/compare/">Compare States</a></li>
+        <li><a href="/quiz/">Quiz</a></li>
+        <li><a href="/download/">Downloads</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span class="separator">/</span>
+        <a href="/">States</a>
+        <span class="separator">/</span>
+        <span aria-current="page">South Dakota</span>
+      </nav>
+
+      <article>
+        <header class="page-header">
+          <h1>South Dakota - The Mount Rushmore State</h1>
+          <p class="lead">Great Faces, Great Places: Icons of America and Sioux heritage</p>
+        </header>
+
+        <div class="grid grid-2">
+          <div class="card">
+            <h2>Quick Facts</h2>
+            <table class="info-table">
+              <tr><th>Capital</th><td>Pierre</td></tr>
+              <tr><th>Largest City</th><td>Sioux Falls</td></tr>
+              <tr><th>Population</th><td>909,824 (2023)</td></tr>
+              <tr><th>Area</th><td>77,116 sq mi</td></tr>
+              <tr><th>Statehood</th><td>November 2, 1889 (40th)</td></tr>
+              <tr><th>Nickname</th><td>The Mount Rushmore State</td></tr>
+              <tr><th>Time Zone</th><td>Central/Mountain (CT/MT)</td></tr>
+              <tr><th>State Motto</th><td>"Under God the People Rule"</td></tr>
+            </table>
+          </div>
+
+          <div class="map-container">
+            <div id="sd-map" style="height: 400px; border-radius: 8px; border: 2px solid #e5e7eb;"></div>
+            <p class="map-caption">Interactive map of South Dakota showing major cities</p>
+          </div>
+        </div>
+
+        <section class="section">
+          <h2>About South Dakota</h2>
+          <p>South Dakota, officially the State of South Dakota, is a landlocked state in the north-central United States. With approximately 910,000 residents spread across 77,116 square miles, South Dakota ranks as one of the least densely populated states. Pierre serves as the state capital (and is the second-least populous state capital in the nation), while Sioux Falls is the largest city and economic center.</p>
+
+          <p>South Dakota is divided by the Missouri River into two distinct regions. East River, comprising the eastern portion, consists of fertile prairies and farmland where most of the population lives. West River includes the Black Hills, Badlands, and vast ranch lands with a more rugged, western character. This geographic and cultural division creates two South Dakotas with different landscapes, economies, and identities united in one state. South Dakota's nickname "Great Faces, Great Places" references both Mount Rushmore's presidential faces and the state's diverse natural beauty.</p>
+
+          <div class="info-box mt-3">
+            <h3>Geography & Climate</h3>
+            <p>South Dakota features prairies, badlands, and mountains. The climate is continental with hot summers, cold winters, and low precipitation. Major geographic features include:</p>
+            <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+              <li>Highest point: Black Elk Peak (7,242 ft), highest point east of Rockies</li>
+              <li>Major rivers: Missouri, Cheyenne, James, Big Sioux</li>
+              <li>Black Hills: Ancient mountain range rising from plains, sacred to Lakota Sioux</li>
+              <li>Badlands: 244,000 acres of eroded buttes, pinnacles, and spires</li>
+              <li>Missouri River divides state into East River and West River regions</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>Mount Rushmore National Memorial</h2>
+          <p>Mount Rushmore, one of America's most iconic monuments, features 60-foot tall faces of Presidents George Washington, Thomas Jefferson, Theodore Roosevelt, and Abraham Lincoln carved into the granite face of Mount Rushmore in the Black Hills. Sculptor Gutzon Borglum conceived the monument in 1923 to commemorate American democracy and attract tourism to South Dakota. Work began in 1927 and continued until 1941, just before Borglum's death. Over 400 workers drilled, blasted, and carved the massive presidential portraits using dynamite and detailed hand work.</p>
+
+          <p>The monument attracts approximately 2 million visitors annually from around the world. The site includes the Avenue of Flags, representing all 50 states, territories, and commonwealths, the Sculptor's Studio where Borglum's tools and models are displayed, and the Presidential Trail offering closer views of the carving. Evening lighting ceremonies during summer feature ranger talks and the national anthem, creating patriotic moments that resonate with visitors. Mount Rushmore symbolizes American ideals, though it remains controversial—carved on sacred Lakota land promised to the tribe in treaties but taken after gold discovery.</p>
+
+          <p>The monument's location in the Black Hills, particularly the Six Grandfathers (as the Lakota called the mountain), holds deep spiritual significance for Native Americans. The Black Hills are the center of the Lakota universe, and placing presidential faces on sacred land represents cultural violation to many Native people. The proximity of Crazy Horse Memorial, discussed below, provides a Native American perspective on monumentalizing Black Hills granite.</p>
+        </section>
+
+        <section class="section">
+          <h2>Crazy Horse Memorial</h2>
+          <p>Crazy Horse Memorial, located 17 miles from Mount Rushmore, is a mountain carving in progress honoring Crazy Horse, the Oglala Lakota warrior who fought at the Battle of Little Bighorn and resisted U.S. expansion into Lakota territory. Sculptor Korczak Zio\u0142kowski began carving in 1948 after being invited by Lakota Chief Henry Standing Bear, who wanted a Native American monument to show "the white man that the red man has great heroes too." The memorial, when completed, will be the world's largest mountain carving—641 feet long and 563 feet high, dwarfing Mount Rushmore.</p>
+
+          <p>The monument depicts Crazy Horse on horseback pointing forward, responding to a taunter who asked "Where are your lands now?" with "My lands are where my dead lie buried." Only Crazy Horse's face (87 feet high) has been completed after 75 years of work. The project continues entirely through private funding, refusing federal or state money to maintain independence, relying on visitor admissions and donations. The memorial complex includes the Indian Museum of North America, cultural exhibits, and educational programs.</p>
+
+          <p>Crazy Horse Memorial remains controversial within Native American communities. Some tribal members oppose carving any part of the sacred Black Hills, regardless of subject. Crazy Horse never allowed his photograph to be taken, and some question whether sculpting his image contradicts his values. His descendants have not endorsed the project. Despite controversy, the memorial creates Native American employment, preserves Lakota history, and provides a counternarrative to Mount Rushmore, making it culturally significant though unfinished and debated.</p>
+        </section>
+
+        <section class="section">
+          <h2>Badlands National Park</h2>
+          <p>Badlands National Park preserves 244,000 acres of dramatically eroded buttes, pinnacles, and spires rising from prairie grasslands. The Lakota called this area "mako sica" (bad lands) for the extreme temperatures, lack of water, and rugged terrain that made travel difficult. French trappers called it "les mauvaises terres à traverser" (bad lands to travel across). Despite the inhospitable name, the Badlands contain extraordinary beauty, rich fossil beds, and important paleontological sites.</p>
+
+          <p>The park protects one of the world's richest fossil beds from the Oligocene Epoch (23-35 million years ago), when saber-toothed cats, three-toed horses, and ancient rhinos roamed. The colorful layered formations expose millions of years of deposition, creating striped cliffs of red, tan, and white. Badlands Loop Road (Highway 240) provides spectacular scenic driving with pullouts for photography. The park also protects the largest protected mixed grass prairie in the United States, with 64,000 acres of wilderness.</p>
+
+          <p>The South Unit of the park is co-managed with the Oglala Sioux Tribe and includes part of the Pine Ridge Indian Reservation. The White River Visitor Center, operated by the tribe, tells Lakota history and culture. The Badlands region played a tragic role in Native American history—Wounded Knee, site of the 1890 massacre where U.S. troops killed over 250 Lakota men, women, and children, lies just south of the park on the Pine Ridge Reservation, marking the end of the Indian Wars.</p>
+        </section>
+
+        <section class="section">
+          <h2>Black Hills & Deadwood</h2>
+          <p>The Black Hills, rising abruptly from surrounding plains to elevations over 7,000 feet, appear black from a distance due to dense ponderosa pine forests covering the mountains. This ancient mountain range (1.8 billion years old) is sacred to the Lakota, Cheyenne, and other Plains tribes. The 1868 Treaty of Fort Laramie guaranteed the Black Hills to the Sioux "for as long as the grass shall grow," but when George Armstrong Custer's 1874 expedition discovered gold, fortune seekers flooded in, violating the treaty. The U.S. government took the Black Hills illegally, a grievance unresolved to this day.</p>
+
+          <p>Deadwood, founded during the 1876 gold rush, is one of America's most famous frontier towns. Wild Bill Hickok was shot and killed in Deadwood while playing poker (holding "dead man's hand"—black aces and eights). Calamity Jane, Seth Bullock, and other legendary figures lived in Deadwood during its lawless heyday when gold fever drew thousands. The entire town is a National Historic Landmark, preserving Victorian architecture and frontier character while offering legal gambling, attracting tourists, and serving as a filming location for the HBO series "Deadwood."</p>
+
+          <p>The Black Hills offer year-round outdoor recreation including hiking, mountain biking, skiing, rock climbing, and cave exploration. Custer State Park, South Dakota's first and largest state park, protects 71,000 acres and one of the world's largest publicly owned bison herds (approximately 1,300 animals). Wind Cave National Park and Jewel Cave National Monument preserve extensive cave systems. The Black Hills Needles Highway, with its granite spires and narrow tunnels, is one of America's most scenic drives.</p>
+        </section>
+
+        <section class="section">
+          <h2>Native American Heritage & Reservations</h2>
+          <p>South Dakota has nine Native American reservations, home to Lakota, Dakota, and Nakota peoples (collectively called Sioux). The state has the third-highest Native American population by percentage (approximately 9%), and Native heritage profoundly influences South Dakota's history, culture, and present. The Great Sioux Reservation, established by the 1868 Treaty of Fort Laramie, originally encompassed all of present-day South Dakota west of the Missouri River plus parts of Montana, Wyoming, Nebraska, and North Dakota.</p>
+
+          <p>The U.S. systematically violated treaties, taking land through agreements made under duress or without proper tribal consent. The illegal seizure of the Black Hills after gold discovery remains unresolved. In 1980, the U.S. Supreme Court ruled in *United States v. Sioux Nation of Indians* that the taking violated the Fifth Amendment, awarding $105 million (now over $1 billion with interest). The Sioux tribes have refused the money, maintaining "The Black Hills are not for sale." This stands as the longest-running legal dispute in American history.</p>
+
+          <p>Pine Ridge Indian Reservation, home to the Oglala Lakota, is the eighth-largest reservation in the United States and one of the poorest communities in America, with unemployment over 80% and life expectancy among the lowest in the Western Hemisphere. Poverty, health disparities, and historical trauma affect many South Dakota reservations. However, tribes maintain rich cultural traditions through pow wows, language preservation, arts, and sovereignty exercises. The 1973 Wounded Knee occupation by the American Indian Movement (AIM) drew national attention to treaty rights and federal policy, marking a crucial moment in Native American activism.</p>
+        </section>
+
+        <section class="section">
+          <h2>Sturgis Motorcycle Rally</h2>
+          <p>The Sturgis Motorcycle Rally, held annually in August in the small Black Hills town of Sturgis, is the world's largest motorcycle rally. Founded in 1938 by Clarence "Pappy" Hoel and the Jackpine Gypsies motorcycle club, the rally began with 19 riders racing on a half-mile track. Today, the rally attracts over 500,000 motorcyclists (sometimes up to 750,000) from around the world—transforming Sturgis (normal population 7,000) into a temporary city with massive economic impact.</p>
+
+          <p>The 10-day rally features motorcycle races, stunt shows, concerts, bike shows, vendors, and social gatherings. Participants cruise scenic Black Hills roads, including the Needles Highway and Iron Mountain Road with its pigtail bridges and tunnels framing Mount Rushmore. The rally generates hundreds of millions of dollars for South Dakota's economy, making it a significant tourism event. Motorcyclists display an incredible variety of bikes from Harley-Davidsons to custom choppers, vintage bikes, and high-performance machines.</p>
+
+          <p>The rally epitomizes motorcycle culture—freedom of the open road, camaraderie, and American individualism. It attracts diverse participants from leather-clad bikers to families, celebrities, and professionals who ride for pleasure. The rally's economic importance to South Dakota creates unusual alliances—conservative, rural communities welcoming counter-culture bikers because of tourism dollars. Despite occasional controversies over noise, accidents, and public behavior, the Sturgis Rally remains a cultural institution celebrating motorcycles, the Black Hills, and open roads.</p>
+        </section>
+
+        <section class="section">
+          <h2>Major Cities</h2>
+          <div class="grid grid-3">
+            <div class="card">
+              <h3>Sioux Falls</h3>
+              <p><strong>Population:</strong> 202,078<br>
+              <strong>Metro Area:</strong> 281,063<br>
+              Largest city, financial services, Smithfield Foods, healthcare hub</p>
+            </div>
+            <div class="card">
+              <h3>Rapid City</h3>
+              <p><strong>Population:</strong> 76,541<br>
+              Gateway to Black Hills, tourism center, Ellsworth Air Force Base</p>
+            </div>
+            <div class="card">
+              <h3>Aberdeen</h3>
+              <p><strong>Population:</strong> 28,495<br>
+              Northern hub, agriculture, manufacturing</p>
+            </div>
+            <div class="card">
+              <h3>Brookings</h3>
+              <p><strong>Population:</strong> 24,479<br>
+              South Dakota State University, research, technology</p>
+            </div>
+            <div class="card">
+              <h3>Watertown</h3>
+              <p><strong>Population:</strong> 23,140<br>
+              Lakes region, agriculture, manufacturing</p>
+            </div>
+            <div class="card">
+              <h3>Pierre</h3>
+              <p><strong>Population:</strong> 14,091<br>
+              State capital, government center, Missouri River</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>Counties</h2>
+          <p>South Dakota has 66 counties. Major counties include:</p>
+          <div class="grid grid-4 mt-3">
+            <div class="card"><strong>Minnehaha County</strong><br>Pop: 197,214</div>
+            <div class="card"><strong>Pennington County</strong><br>Pop: 116,058</div>
+            <div class="card"><strong>Lincoln County</strong><br>Pop: 65,391</div>
+            <div class="card"><strong>Brown County</strong><br>Pop: 38,301</div>
+            <div class="card"><strong>Codington County</strong><br>Pop: 28,325</div>
+            <div class="card"><strong>Brookings County</strong><br>Pop: 34,289</div>
+            <div class="card"><strong>Yankton County</strong><br>Pop: 23,297</div>
+            <div class="card"><strong>Meade County</strong><br>Pop: 29,852</div>
+          </div>
+        </section>
+
+        <section class="section" style="background: var(--gray-50); padding: 2rem; border-radius: var(--radius-lg);">
+          <h2>Interesting Facts</h2>
+          <div class="grid grid-2" style="gap: 1rem;">
+            <div class="card">
+              <strong>🗻 Mount Rushmore</strong>
+              <p>60-foot presidential faces carved 1927-1941 by Gutzon Borglum—2 million annual visitors</p>
+            </div>
+            <div class="card">
+              <strong>🏔️ Crazy Horse Memorial</strong>
+              <p>World's largest mountain carving in progress—641 feet long when finished, honoring Lakota warrior</p>
+            </div>
+            <div class="card">
+              <strong>🏜️ Badlands National Park</strong>
+              <p>244,000 acres of eroded formations; world's richest Oligocene epoch fossil beds</p>
+            </div>
+            <div class="card">
+              <strong>⛰️ Black Elk Peak</strong>
+              <p>7,242 feet—highest point east of Rocky Mountains</p>
+            </div>
+            <div class="card">
+              <strong>🏍️ Sturgis Motorcycle Rally</strong>
+              <p>World's largest motorcycle rally—500,000+ bikers descend on town of 7,000 each August</p>
+            </div>
+            <div class="card">
+              <strong>🔫 Deadwood</strong>
+              <p>Wild Bill Hickok killed here holding "dead man's hand"; entire town is National Historic Landmark</p>
+            </div>
+            <div class="card">
+              <strong>⚔️ Wounded Knee</strong>
+              <p>Site of 1890 massacre of 250+ Lakota; 1973 AIM occupation for 71 days</p>
+            </div>
+            <div class="card">
+              <strong>🦬 Custer State Park</strong>
+              <p>1,300 bison—one of world's largest publicly owned herds</p>
+            </div>
+            <div class="card">
+              <strong>🏛️ Black Hills Sacred</strong>
+              <p>Lakota refused $1+ billion for illegally seized Black Hills—"not for sale"</p>
+            </div>
+            <div class="card">
+              <strong>🕳️ Jewel Cave</strong>
+              <p>Third-longest cave system in world—200+ miles explored</p>
+            </div>
+            <div class="card">
+              <strong>🌾 East River vs West River</strong>
+              <p>Missouri River divides state into distinct regions—farmland east, ranches and Black Hills west</p>
+            </div>
+            <div class="card">
+              <strong>🎖️ Ellsworth Air Force Base</strong>
+              <p>Home to B-1B Lancer bomber fleet, major economic driver for Rapid City</p>
+            </div>
+            <div class="card">
+              <strong>📡 Gold Discovery</strong>
+              <p>Custer's 1874 expedition discovered Black Hills gold, violating 1868 Fort Laramie Treaty</p>
+            </div>
+            <div class="card">
+              <strong>💳 Tax-Friendly State</strong>
+              <p>No personal or corporate income tax, low business taxes attract credit card companies</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>Neighboring States</h2>
+          <div class="flex gap-2" style="flex-wrap: wrap;">
+            <a href="/states/north-dakota/" class="btn btn-secondary">North Dakota (North)</a>
+            <a href="/states/minnesota/" class="btn btn-secondary">Minnesota (East)</a>
+            <a href="/states/iowa/" class="btn btn-secondary">Iowa (Southeast)</a>
+            <a href="/states/nebraska/" class="btn btn-secondary">Nebraska (South)</a>
+            <a href="/states/wyoming/" class="btn btn-secondary">Wyoming (West)</a>
+            <a href="/states/montana/" class="btn btn-secondary">Montana (Northwest)</a>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="card">
+            <h2>Compare South Dakota</h2>
+            <p>Compare South Dakota with other states by population, area, economy, and demographics.</p>
+            <a href="/compare/?states=south-dakota" class="btn btn-primary mt-2">Compare with Other States</a>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div>
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/compare/">Compare States</a></li>
+            <li><a href="/quiz/">Quiz</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Neighboring States</h4>
+          <ul>
+            <li><a href="/states/north-dakota/">North Dakota</a></li>
+            <li><a href="/states/minnesota/">Minnesota</a></li>
+            <li><a href="/states/iowa/">Iowa</a></li>
+            <li><a href="/states/nebraska/">Nebraska</a></li>
+            <li><a href="/states/wyoming/">Wyoming</a></li>
+            <li><a href="/states/montana/">Montana</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Popular States</h4>
+          <ul>
+            <li><a href="/states/texas/">Texas</a></li>
+            <li><a href="/states/florida/">Florida</a></li>
+            <li><a href="/states/california/">California</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Map United States. Educational resource for US geography.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/utils.js" defer></script>
+  <script>
+  (function() {
+    var s = document.createElement('script');
+    s.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+    s.async = true;
+    s.onload = function() {
+      var c = document.createElement('script');
+      c.src = '/assets/js/leaflet-config.js';
+      c.onload = function() {
+        var map = initStateMap('sd-map', 'southdakota');
+        var cities = [
+          {name: 'Pierre', coords: [44.3683, -100.3510], isCapital: true, population: '14K'},
+          {name: 'Sioux Falls', coords: [43.5460, -96.7313], population: '202K'},
+          {name: 'Rapid City', coords: [44.0805, -103.2310], population: '77K'},
+          {name: 'Aberdeen', coords: [45.4647, -98.4865], population: '28K'},
+          {name: 'Brookings', coords: [44.3114, -96.7984], population: '24K'},
+          {name: 'Watertown', coords: [44.8997, -97.1151], population: '23K'}
+        ];
+        if (map && typeof addCityMarkers === 'function') {
+          addCityMarkers(map, cities);
+        }
+      };
+      document.body.appendChild(c);
+    };
+    document.body.appendChild(s);
+  })();
+  </script>
+</body>
+</html>

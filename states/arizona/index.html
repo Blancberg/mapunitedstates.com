@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Comprehensive guide to Arizona - The Grand Canyon State. Interactive maps of Phoenix, Tucson, Scottsdale, and more.">
+  <meta name="keywords" content="arizona map, phoenix, tucson, grand canyon, arizona cities, grand canyon state">
+  <meta property="og:title" content="Arizona Map - Complete Guide to the Grand Canyon State">
+  <meta property="og:description" content="Explore Arizona with interactive maps, major cities, and comprehensive state information.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mapunitedstates.com/states/arizona/">
+  <link rel="canonical" href="https://mapunitedstates.com/states/arizona/">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🗺️</text></svg>">
+  <title>Arizona Map - Phoenix, Grand Canyon & Complete Guide</title>
+  <style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{font-size:16px;-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased}body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;line-height:1.6;color:#1f2937;background:#fff}.container{max-width:1280px;margin:0 auto;padding:0 1rem}.header{background:#fff;border-bottom:1px solid #e5e7eb;position:sticky;top:0;z-index:100}.nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 0}.logo{font-size:1.25rem;font-weight:700;color:#2563eb;text-decoration:none}h1,h2,h3{font-weight:700;line-height:1.2;color:#111827}h1{font-size:2.5rem;margin-bottom:1rem}@media(max-width:768px){h1{font-size:2rem}}</style>
+  <link rel="preconnect" href="https://unpkg.com">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="/assets/css/leaflet-custom.css" media="print" onload="this.media='all'">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Place","name":"Arizona","alternateName":"AZ","description":"Arizona, the Grand Canyon State, features stunning desert landscapes, the iconic Grand Canyon, and rapidly growing Phoenix metropolitan area.","geo":{"@type":"GeoCoordinates","latitude":"34.048928","longitude":"-111.093731"},"address":{"@type":"PostalAddress","addressRegion":"AZ","addressCountry":"US"}}
+  </script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9SES92580W"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-9SES92580W');
+</script></head>
+<body>
+  <a href="#main-content" class="skip-to-content">Skip to main content</a>
+  <header class="header">
+    <nav class="nav container">
+      <a href="/" class="logo">🗺️ Map United States</a>
+      <button class="menu-toggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+      <ul class="nav-menu">
+        <li><a href="/">Home</a></li>
+        <li><a href="/maps/time-zones/">Time Zones</a></li>
+        <li><a href="/compare/">Compare</a></li>
+        <li><a href="/quiz/">Quiz</a></li>
+        <li><a href="/download/">Downloads</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main-content">
+    <div class="container">
+      <nav class="breadcrumbs"><a href="/">Home</a><span class="separator">/</span><a href="/">States</a><span class="separator">/</span><span>Arizona</span></nav>
+      <article>
+        <header class="hero" style="background: linear-gradient(135deg, #dbeafe 0%, #eff6ff 100%); padding: 2rem; border-radius: 12px; margin-top: 1rem;">
+          <h1>Arizona - The Grand Canyon State</h1>
+          <p style="font-size: 1.125rem; color: var(--gray-700); margin-top: 0.5rem;"><strong>Capital:</strong> Phoenix | <strong>Abbreviation:</strong> AZ | <strong>Region:</strong> Southwest | <strong>Population:</strong> 7.4 million</p>
+        </header>
+        <div class="grid grid-2 mt-4">
+          <div class="card">
+            <h2>Quick Facts</h2>
+            <table class="data-table">
+              <tbody>
+                <tr><td><strong>Population</strong></td><td>7,359,197</td></tr>
+                <tr><td><strong>Area</strong></td><td>113,990 sq mi (295,234 km²)</td></tr>
+                <tr><td><strong>Population Rank</strong></td><td>14th</td></tr>
+                <tr><td><strong>Area Rank</strong></td><td>6th largest</td></tr>
+                <tr><td><strong>Capital</strong></td><td>Phoenix</td></tr>
+                <tr><td><strong>Largest City</strong></td><td>Phoenix (1.6M)</td></tr>
+                <tr><td><strong>Statehood</strong></td><td>February 14, 1912 (48th state)</td></tr>
+                <tr><td><strong>Time Zone</strong></td><td>Mountain (no DST)</td></tr>
+                <tr><td><strong>Nickname</strong></td><td>The Grand Canyon State</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="map-container">
+            <h2>Interactive Map</h2>
+            <div class="map-wrapper"><div id="az-map" style="width: 100%; height: 400px;"></div></div>
+            <p class="text-center mt-2" style="font-size: 0.875rem; color: var(--gray-500);">🔴 Phoenix (Capital)</p>
+          </div>
+        </div>
+        <section class="section">
+          <h2>About Arizona</h2>
+          <p>Arizona is a southwestern state with a population of 7.4 million, making it the fourteenth-most populous state despite being the sixth-largest by area. The state capital and largest city is Phoenix, with 1.6 million residents and a metropolitan area exceeding 4.9 million people, making it the fifth-largest metro in the nation. Arizona was the last of the contiguous states to be admitted to the Union, becoming the 48th state on February 14, 1912 (Valentine's Day).</p>
+          <p>Arizona is world-famous for the Grand Canyon, one of the Seven Natural Wonders of the World, carved by the Colorado River over millions of years. The canyon stretches 277 miles long, up to 18 miles wide, and over a mile deep, attracting nearly 6 million visitors annually. Beyond the Grand Canyon, Arizona features diverse landscapes including the Sonoran Desert (the most biologically diverse desert in North America), mountain forests, red rock formations of Sedona, and the Painted Desert.</p>
+          <p>Arizona has experienced tremendous population growth, particularly in the Phoenix and Tucson metro areas, making it one of the fastest-growing states. The state has a diverse economy including tourism, copper mining (largest US producer), aerospace and defense, manufacturing, agriculture, and technology. Arizona is unique in that it does not observe Daylight Saving Time (except the Navajo Nation). The state has significant Native American heritage with 22 federally recognized tribes and the largest Native American population of any state.</p>
+          <div class="info-box mt-3">
+            <h3>Geography & Climate</h3>
+            <p>Arizona features remarkable geographic and climate diversity:</p>
+            <ul style="margin-left: 1.5rem; margin-top: 0.5rem; line-height: 1.8;">
+              <li><strong>Sonoran Desert:</strong> Southern region, Phoenix and Tucson, saguaro cacti, hot summers</li>
+              <li><strong>Colorado Plateau:</strong> Northern region, Grand Canyon, high elevation, cooler climate</li>
+              <li><strong>Mountain Ranges:</strong> Mogollon Rim, San Francisco Peaks (Humphreys Peak 12,637 ft), forests, skiing</li>
+              <li><strong>Climate Zones:</strong> From lower Sonoran (hot desert) to alpine (mountain peaks), seven distinct climate zones</li>
+              <li><strong>Unique Feature:</strong> Four Corners - only place in US where four states meet (AZ, UT, CO, NM)</li>
+              <li><strong>Monsoon Season:</strong> Summer thunderstorms bring dramatic weather July-September</li>
+            </ul>
+          </div>
+        </section>
+        <section class="section">
+          <h2>Major Cities</h2>
+          <div class="grid grid-3">
+            <div class="card"><h3>Phoenix</h3><p><strong>Population:</strong> 1,608,139<br><strong>Metro:</strong> 4.9M<br><strong>Known For:</strong> State capital, 5th largest US city, desert metropolis, sunshine, growth</p></div>
+            <div class="card"><h3>Tucson</h3><p><strong>Population:</strong> 542,629<br><strong>Metro:</strong> 1.0M<br><strong>Known For:</strong> University of Arizona, Sonoran Desert, astronomy, Mexican heritage</p></div>
+            <div class="card"><h3>Mesa</h3><p><strong>Population:</strong> 504,258<br><strong>Known For:</strong> Phoenix suburb, 3rd largest city in Arizona, Mormon heritage, aerospace</p></div>
+            <div class="card"><h3>Chandler</h3><p><strong>Population:</strong> 275,987<br><strong>Known For:</strong> Tech hub, Intel manufacturing, rapid growth, master-planned communities</p></div>
+            <div class="card"><h3>Scottsdale</h3><p><strong>Population:</strong> 241,361<br><strong>Known For:</strong> Luxury resorts, golf courses, arts, Old Town, upscale Phoenix suburb</p></div>
+            <div class="card"><h3>Glendale</h3><p><strong>Population:</strong> 248,325<br><strong>Known For:</strong> Sports venues, State Farm Stadium (Super Bowl host), entertainment</p></div>
+          </div>
+        </section>
+        <section class="section" style="background: var(--gray-50); padding: 2rem; border-radius: 12px;">
+          <h2>Natural Wonders & National Parks</h2>
+          <p>Arizona is home to some of America's most spectacular natural landmarks:</p>
+          <ul style="margin-left: 1.5rem; margin-top: 1rem; line-height: 1.8;">
+            <li><strong>Grand Canyon National Park:</strong> One of Seven Natural Wonders, 277 miles long, up to 18 miles wide, 1 mile deep</li>
+            <li><strong>Petrified Forest National Park:</strong> Fossilized trees over 200 million years old, Painted Desert</li>
+            <li><strong>Saguaro National Park:</strong> Protects iconic giant saguaro cacti, symbol of American Southwest</li>
+            <li><strong>Sedona Red Rocks:</strong> Stunning red sandstone formations, hiking, arts community, spiritual destination</li>
+            <li><strong>Monument Valley:</strong> Iconic buttes and mesas, Navajo Nation, featured in countless films</li>
+            <li><strong>Antelope Canyon:</strong> Stunning slot canyon with light beams, photographer's paradise</li>
+            <li><strong>Havasu Falls:</strong> Turquoise waterfalls in Havasupai Reservation, remote paradise</li>
+          </ul>
+        </section>
+        <section class="section">
+          <h2>Economy & Industry</h2>
+          <p>Arizona has a diverse, growing economy with major sectors:</p>
+          <ul style="margin-left: 1.5rem; margin-top: 1rem; line-height: 1.8;">
+            <li><strong>Tourism:</strong> Grand Canyon, national parks, resorts, golf, hiking - major economic driver bringing 45+ million visitors annually</li>
+            <li><strong>Copper Mining:</strong> Largest copper producer in US, historic mining towns, Morenci and other major mines</li>
+            <li><strong>Aerospace & Defense:</strong> Luke Air Force Base, Davis-Monthan AFB, Raytheon, aerospace manufacturing</li>
+            <li><strong>Technology & Manufacturing:</strong> Intel (largest private employer), semiconductor manufacturing, data centers</li>
+            <li><strong>Healthcare:</strong> Mayo Clinic, Banner Health, medical research, retirement community services</li>
+            <li><strong>Agriculture:</strong> Lettuce, cotton, cattle, citrus, dates in Yuma (winter vegetable capital)</li>
+            <li><strong>Real Estate & Construction:</strong> Rapid growth drives construction, development, real estate services</li>
+          </ul>
+        </section>
+        <section class="section">
+          <h2>Native American Heritage</h2>
+          <p>Arizona has the third-largest Native American population and richest indigenous heritage:</p>
+          <div class="grid grid-2 mt-3">
+            <div>
+              <h3 style="font-size: 1.125rem; margin-bottom: 0.75rem;">Tribal Nations</h3>
+              <ul style="margin-left: 1.5rem; line-height: 1.8;">
+                <li>22 federally recognized tribes</li>
+                <li>Navajo Nation (largest in US)</li>
+                <li>Tohono O'odham Nation</li>
+                <li>Apache tribes (White Mountain, San Carlos)</li>
+                <li>Hopi Tribe</li>
+                <li>Over 27% of state is tribal land</li>
+              </ul>
+            </div>
+            <div>
+              <h3 style="font-size: 1.125rem; margin-bottom: 0.75rem;">Cultural Sites</h3>
+              <ul style="margin-left: 1.5rem; line-height: 1.8;">
+                <li>Canyon de Chelly National Monument</li>
+                <li>Montezuma Castle cliff dwellings</li>
+                <li>Pueblo Grande ruins in Phoenix</li>
+                <li>Heard Museum (Phoenix) - Native art</li>
+                <li>Ancient Hohokam irrigation canals</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+        <section class="section">
+          <h2>Interesting Facts</h2>
+          <div class="grid grid-2">
+            <ul style="margin-left: 1.5rem; line-height: 1.8;">
+              <li>Last of 48 contiguous states admitted to Union (February 14, 1912)</li>
+              <li>Does not observe Daylight Saving Time (except Navajo Nation)</li>
+              <li>Largest copper producer in United States</li>
+              <li>London Bridge was purchased and reconstructed in Lake Havasu City</li>
+              <li>Route 66 runs through Arizona including historic sections</li>
+              <li>Tombstone was site of famous Gunfight at the O.K. Corral (1881)</li>
+              <li>Arizona produces 60% of US copper supply</li>
+            </ul>
+            <ul style="margin-left: 1.5rem; line-height: 1.8;">
+              <li>Saguaro cactus can live 200 years and grow 40+ feet tall</li>
+              <li>Four Corners Monument - only place where 4 US states meet</li>
+              <li>Meteor Crater is best-preserved meteorite impact site on Earth</li>
+              <li>Biosphere 2 near Tucson is Earth systems science research facility</li>
+              <li>Phoenix is 5th most populous US city and fastest-growing major city</li>
+              <li>State capital Phoenix has most sunny days of any major US city (300+)</li>
+              <li>Kartchner Caverns features spectacular living cave formations</li>
+            </ul>
+          </div>
+        </section>
+        <section class="section">
+          <h2>Neighboring States & Borders</h2>
+          <div class="flex gap-2" style="flex-wrap: wrap;">
+            <a href="/states/california/" class="btn btn-secondary">California (West)</a>
+            <a href="/states/nevada/" class="btn btn-secondary">Nevada (Northwest)</a>
+            <a href="/states/utah/" class="btn btn-secondary">Utah (North)</a>
+            <a href="/states/new-mexico/" class="btn btn-secondary">New Mexico (East)</a>
+          </div>
+          <p class="mt-2" style="font-size: 0.875rem; color: var(--gray-600);">Also borders: Mexico (Sonora) to the South | Four Corners with Colorado</p>
+        </section>
+        <section class="section">
+          <div class="card"><h2>Compare Arizona</h2><p>See how Arizona compares to other states in population, economy, and more.</p><a href="/compare/?states=arizona" class="btn btn-primary mt-2">Compare Arizona</a></div>
+        </section>
+      </article>
+    </div>
+  </main>
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div><h4>Navigation</h4><ul><li><a href="/">Home</a></li><li><a href="/compare/">Compare</a></li></ul></div>
+        <div><h4>Neighboring States</h4><ul><li><a href="/states/california/">California</a></li><li><a href="/states/nevada/">Nevada</a></li><li><a href="/states/new-mexico/">New Mexico</a></li></ul></div>
+        <div><h4>Popular States</h4><ul><li><a href="/states/california/">California</a></li><li><a href="/states/texas/">Texas</a></li><li><a href="/states/florida/">Florida</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><p>&copy; 2026 Map United States.</p></div>
+    </div>
+  </footer>
+  <script src="/assets/js/utils.js" defer></script>
+  <script>
+    (function() {
+      var s = document.createElement('script');
+      s.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+      s.async = true;
+      s.onload = function() {
+        var c = document.createElement('script');
+        c.src = '/assets/js/leaflet-config.js';
+        c.onload = function() {
+          var map = initStateMap('az-map', 'arizona');
+          var cities = [
+            {name: 'Phoenix', coords: [33.4484, -112.0740], isCapital: true, population: '1.61M'},
+            {name: 'Tucson', coords: [32.2226, -110.9747], population: '543K'},
+            {name: 'Mesa', coords: [33.4152, -111.8315], population: '504K'},
+            {name: 'Chandler', coords: [33.3062, -111.8413], population: '276K'},
+            {name: 'Scottsdale', coords: [33.4942, -111.9261], population: '241K'},
+            {name: 'Glendale', coords: [33.5387, -112.1860], population: '248K'}
+          ];
+          if (map && typeof addCityMarkers === 'function') { addCityMarkers(map, cities); }
+        };
+        document.body.appendChild(c);
+      };
+      document.body.appendChild(s);
+    })();
+  </script>
+</body>
+</html>

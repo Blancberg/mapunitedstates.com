@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compare US states side-by-side by population, area, economy, demographics, and geography. Interactive state comparison tool with detailed statistics.">
+  <meta name="keywords" content="compare states, state comparison, us states statistics, state population, state area, state economy">
+
+  <meta property="og:title" content="Compare US States | Interactive State Comparison Tool">
+  <meta property="og:description" content="Compare any US states side-by-side with detailed statistics on population, area, economy, and demographics.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mapunitedstates.com/compare/">
+
+  <link rel="canonical" href="https://mapunitedstates.com/compare/">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32x32.png">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#2563eb">
+
+  <title>Compare US States - Interactive Comparison Tool | Map United States</title>
+
+  <style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{font-size:16px;-webkit-text-size-adjust:100%;scroll-behavior:smooth}body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;line-height:1.6;color:#1f2937;background:#f9fafb}.container{max-width:1400px;margin:0 auto;padding:0 1rem}.header{background:#fff;border-bottom:1px solid #e5e7eb;position:sticky;top:0;z-index:100;box-shadow:0 1px 3px rgba(0,0,0,0.05)}.nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 0}.logo{font-size:1.25rem;font-weight:700;color:#2563eb;text-decoration:none}h1,h2,h3{font-weight:700;line-height:1.2;color:#111827}h1{font-size:2.5rem;margin-bottom:1rem}h2{font-size:1.875rem;margin-bottom:0.875rem}@media(max-width:768px){h1{font-size:2rem}h2{font-size:1.5rem}}
+  .hero{background:linear-gradient(135deg,#dbeafe 0%,#eff6ff 100%);padding:3rem 1rem;text-align:center;margin-bottom:2rem}.hero h1{color:#111827}.hero-subtitle{font-size:1.125rem;color:#4b5563;margin-top:0.5rem}.selector-section{background:#fff;border-radius:16px;padding:2rem;box-shadow:0 1px 3px rgba(0,0,0,0.1);margin-bottom:2rem}.selector-header{text-align:center;margin-bottom:2rem}.selector-header h2{margin-bottom:0.5rem}.selector-header p{color:#6b7280;font-size:0.9375rem}.state-selectors{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;margin-bottom:1.5rem}.selector-group{display:flex;flex-direction:column;gap:0.75rem}.selector-label{font-size:0.875rem;font-weight:600;color:#374151;text-transform:uppercase;letter-spacing:0.05em;display:flex;align-items:center;gap:0.5rem}.selector-number{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;background:#2563eb;color:#fff;border-radius:50%;font-size:0.875rem;font-weight:700}.state-select{padding:0.875rem 1rem;background:#fff;border:2px solid #cbd5e1;border-radius:8px;color:#111827;font-size:1rem;font-family:inherit;outline:none;transition:all 0.2s ease;cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%234b5563' d='M6 9L1 4h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 1rem center;padding-right:3rem}.state-select:focus{border-color:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,0.1)}.state-select option{padding:0.5rem}.selected-state{display:none;align-items:center;gap:0.75rem;padding:1rem;background:linear-gradient(135deg,#dbeafe 0%,#eff6ff 100%);border-radius:8px;margin-top:0.75rem}.selected-state.active{display:flex}.state-flag{width:48px;height:32px;background:#e5e7eb;border-radius:4px;border:1px solid #cbd5e1;flex-shrink:0}.state-info{flex:1}.state-info-name{font-weight:700;color:#111827;font-size:1.125rem}.state-info-details{font-size:0.875rem;color:#6b7280}.remove-state{background:#ef4444;color:#fff;border:none;border-radius:6px;padding:0.5rem 1rem;font-size:0.875rem;font-weight:600;cursor:pointer;transition:background 0.2s ease}.remove-state:hover{background:#dc2626}.compare-actions{display:flex;gap:1rem;justify-content:center;padding-top:1rem;border-top:1px solid #e5e7eb}.btn-compare{background:#2563eb;color:#fff;border:none;border-radius:8px;padding:1rem 2rem;font-size:1rem;font-weight:600;cursor:pointer;transition:all 0.2s ease;box-shadow:0 4px 12px rgba(37,99,235,0.3)}.btn-compare:hover{background:#1d4ed8;transform:translateY(-2px);box-shadow:0 6px 16px rgba(37,99,235,0.4)}.btn-compare:disabled{background:#9ca3af;cursor:not-allowed;transform:none;box-shadow:none}.btn-reset{background:#fff;color:#6b7280;border:2px solid #e5e7eb;border-radius:8px;padding:1rem 2rem;font-size:1rem;font-weight:600;cursor:pointer;transition:all 0.2s ease}.btn-reset:hover{border-color:#cbd5e1;color:#374151}.comparison-results{display:none}.comparison-results.active{display:block}.results-header{background:#fff;border-radius:16px;padding:2rem;box-shadow:0 1px 3px rgba(0,0,0,0.1);margin-bottom:2rem;text-align:center}.results-header h2{color:#111827;margin-bottom:0.5rem}.results-header p{color:#6b7280}.comparison-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.5rem;margin-bottom:2rem}.state-card{background:#fff;border-radius:16px;padding:2rem;box-shadow:0 1px 3px rgba(0,0,0,0.1);border-top:4px solid var(--state-color,#2563eb)}.state-card-header{text-align:center;margin-bottom:1.5rem;padding-bottom:1.5rem;border-bottom:2px solid #f3f4f6}.state-card-name{font-size:1.75rem;font-weight:700;color:#111827;margin-bottom:0.5rem}.state-card-nickname{font-size:0.9375rem;color:#6b7280;font-style:italic}.state-metrics{display:flex;flex-direction:column;gap:1rem}.metric-row{display:flex;justify-content:space-between;align-items:center;padding:0.75rem;background:#f9fafb;border-radius:8px;transition:background 0.2s ease}.metric-row:hover{background:#f3f4f6}.metric-label{font-size:0.875rem;color:#6b7280;font-weight:500}.metric-value{font-family:ui-monospace,SFMono-Regular,Monaco,monospace;font-size:1rem;font-weight:700;color:#111827}.category-section{background:#fff;border-radius:16px;padding:2rem;box-shadow:0 1px 3px rgba(0,0,0,0.1);margin-bottom:2rem}.category-header{display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:2px solid #f3f4f6}.category-icon{width:48px;height:48px;background:linear-gradient(135deg,#dbeafe,#bfdbfe);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.5rem}.category-title{font-size:1.5rem;font-weight:700;color:#111827}.comparison-table{width:100%;border-collapse:separate;border-spacing:0}.comparison-table th{background:#f9fafb;padding:1rem;text-align:left;font-size:0.875rem;font-weight:600;color:#6b7280;text-transform:uppercase;letter-spacing:0.05em;border-bottom:2px solid #e5e7eb}.comparison-table th:first-child{border-radius:8px 0 0 0}.comparison-table th:last-child{border-radius:0 8px 0 0}.comparison-table td{padding:1rem;border-bottom:1px solid #f3f4f6;color:#111827}.comparison-table td:first-child{font-weight:600;color:#4b5563}.comparison-table tr:last-child td{border-bottom:none}.comparison-table tr:hover td{background:#f9fafb}.highlight-best{color:#10b981;font-weight:700}.highlight-value{font-family:ui-monospace,SFMono-Regular,Monaco,monospace;font-weight:600}.winner-badge{display:inline-flex;align-items:center;gap:0.25rem;padding:0.25rem 0.75rem;background:#10b981;color:#fff;border-radius:100px;font-size:0.75rem;font-weight:600;margin-left:0.5rem}.no-comparison{text-align:center;padding:4rem 2rem;background:#fff;border-radius:16px;box-shadow:0 1px 3px rgba(0,0,0,0.1)}.no-comparison-icon{font-size:4rem;margin-bottom:1rem;opacity:0.3}.no-comparison h3{color:#6b7280;font-size:1.25rem;margin-bottom:0.5rem}.no-comparison p{color:#9ca3af}</style>
+  <link rel="stylesheet" href="/assets/css/main.css">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9SES92580W"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-9SES92580W');
+</script></head>
+<body>
+  <a href="#main-content" class="skip-to-content">Skip to main content</a>
+
+  <header class="header">
+    <nav class="nav container">
+      <a href="/" class="logo">🗺️ Map United States</a>
+      <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-menu">
+        <li><a href="/">Home</a></li>
+        <li><a href="/maps/time-zones/">Time Zones</a></li>
+        <li><a href="/compare/" class="active">Compare States</a></li>
+        <li><a href="/quiz/">Quiz</a></li>
+        <li><a href="/download/">Downloads</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <div class="hero">
+      <div class="container">
+        <h1>Compare US States</h1>
+        <p class="hero-subtitle">Compare any states side-by-side with detailed statistics and data</p>
+      </div>
+    </div>
+
+    <div class="container">
+      <section class="selector-section">
+        <div class="selector-header">
+          <h2>Select States to Compare</h2>
+          <p>Choose 2-4 states to compare their statistics, demographics, and characteristics</p>
+        </div>
+
+        <div class="state-selectors">
+          <div class="selector-group">
+            <label class="selector-label">
+              <span class="selector-number">1</span>
+              First State
+            </label>
+            <select class="state-select" id="state1" data-index="0">
+              <option value="">Choose a state...</option>
+            </select>
+            <div class="selected-state" id="selected1"></div>
+          </div>
+
+          <div class="selector-group">
+            <label class="selector-label">
+              <span class="selector-number">2</span>
+              Second State
+            </label>
+            <select class="state-select" id="state2" data-index="1">
+              <option value="">Choose a state...</option>
+            </select>
+            <div class="selected-state" id="selected2"></div>
+          </div>
+
+          <div class="selector-group">
+            <label class="selector-label">
+              <span class="selector-number">3</span>
+              Third State (Optional)
+            </label>
+            <select class="state-select" id="state3" data-index="2">
+              <option value="">Choose a state...</option>
+            </select>
+            <div class="selected-state" id="selected3"></div>
+          </div>
+
+          <div class="selector-group">
+            <label class="selector-label">
+              <span class="selector-number">4</span>
+              Fourth State (Optional)
+            </label>
+            <select class="state-select" id="state4" data-index="3">
+              <option value="">Choose a state...</option>
+            </select>
+            <div class="selected-state" id="selected4"></div>
+          </div>
+        </div>
+
+        <div class="compare-actions">
+          <button class="btn-compare" id="compareBtn" disabled>Compare States</button>
+          <button class="btn-reset" id="resetBtn">Reset Selection</button>
+        </div>
+      </section>
+
+      <div id="noComparisonMessage" class="no-comparison">
+        <div class="no-comparison-icon">📊</div>
+        <h3>No Comparison Yet</h3>
+        <p>Select at least 2 states above to start comparing</p>
+      </div>
+
+      <section class="comparison-results" id="comparisonResults">
+        <div class="results-header">
+          <h2>State Comparison Results</h2>
+          <p id="comparisonSummary">Comparing selected states</p>
+        </div>
+
+        <div class="comparison-grid" id="stateCards"></div>
+
+        <div class="category-section">
+          <div class="category-header">
+            <div class="category-icon">👥</div>
+            <h3 class="category-title">Population & Demographics</h3>
+          </div>
+          <div style="overflow-x: auto;">
+            <table class="comparison-table">
+              <thead>
+                <tr>
+                  <th>Metric</th>
+                  <th id="popHeader1">State 1</th>
+                  <th id="popHeader2">State 2</th>
+                  <th id="popHeader3" style="display:none">State 3</th>
+                  <th id="popHeader4" style="display:none">State 4</th>
+                </tr>
+              </thead>
+              <tbody id="populationData"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="category-section">
+          <div class="category-header">
+            <div class="category-icon">🗺️</div>
+            <h3 class="category-title">Geography & Area</h3>
+          </div>
+          <div style="overflow-x: auto;">
+            <table class="comparison-table">
+              <thead>
+                <tr>
+                  <th>Metric</th>
+                  <th id="geoHeader1">State 1</th>
+                  <th id="geoHeader2">State 2</th>
+                  <th id="geoHeader3" style="display:none">State 3</th>
+                  <th id="geoHeader4" style="display:none">State 4</th>
+                </tr>
+              </thead>
+              <tbody id="geographyData"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="category-section">
+          <div class="category-header">
+            <div class="category-icon">💼</div>
+            <h3 class="category-title">Economy & Income</h3>
+          </div>
+          <div style="overflow-x: auto;">
+            <table class="comparison-table">
+              <thead>
+                <tr>
+                  <th>Metric</th>
+                  <th id="econHeader1">State 1</th>
+                  <th id="econHeader2">State 2</th>
+                  <th id="econHeader3" style="display:none">State 3</th>
+                  <th id="econHeader4" style="display:none">State 4</th>
+                </tr>
+              </thead>
+              <tbody id="economyData"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="category-section">
+          <div class="category-header">
+            <div class="category-icon">ℹ️</div>
+            <h3 class="category-title">General Information</h3>
+          </div>
+          <div style="overflow-x: auto;">
+            <table class="comparison-table">
+              <thead>
+                <tr>
+                  <th>Metric</th>
+                  <th id="infoHeader1">State 1</th>
+                  <th id="infoHeader2">State 2</th>
+                  <th id="infoHeader3" style="display:none">State 3</th>
+                  <th id="infoHeader4" style="display:none">State 4</th>
+                </tr>
+              </thead>
+              <tbody id="infoData"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div>
+          <h4>Explore Maps</h4>
+          <ul>
+            <li><a href="/">Interactive US Map</a></li>
+            <li><a href="/maps/time-zones/">Time Zones</a></li>
+            <li><a href="/compare/">Compare States</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Tools</h4>
+          <ul>
+            <li><a href="/compare/">State Comparison</a></li>
+            <li><a href="/quiz/">Geography Quiz</a></li>
+            <li><a href="/download/">Download Maps</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Popular States</h4>
+          <ul>
+            <li><a href="/states/california/">California</a></li>
+            <li><a href="/states/texas/">Texas</a></li>
+            <li><a href="/states/florida/">Florida</a></li>
+            <li><a href="/states/new-york/">New York</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Map United States. Educational resource for US geography.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/utils.js" defer></script>
+  <script>
+    const stateData = {
+      "alabama": {name: "Alabama", nickname: "Yellowhammer State", capital: "Montgomery", founded: 1819, population: 5024279, area: 52420, density: 95.8, popRank: 24, areaRank: 30, gdp: 274.6, income: 56929, region: "South", timezone: "Central"},
+      "alaska": {name: "Alaska", nickname: "Last Frontier", capital: "Juneau", founded: 1959, population: 733391, area: 665384, density: 1.1, popRank: 48, areaRank: 1, gdp: 63.6, income: 77845, region: "West", timezone: "Alaska/Hawaii-Aleutian"},
+      "arizona": {name: "Arizona", nickname: "Grand Canyon State", capital: "Phoenix", founded: 1912, population: 7151502, area: 113990, density: 62.7, popRank: 14, areaRank: 6, gdp: 447.6, income: 65913, region: "West", timezone: "Mountain"},
+      "arkansas": {name: "Arkansas", nickname: "Natural State", capital: "Little Rock", founded: 1836, population: 3011524, area: 53179, density: 56.6, popRank: 34, areaRank: 29, gdp: 149.0, income: 52528, region: "South", timezone: "Central"},
+      "california": {name: "California", nickname: "Golden State", capital: "Sacramento", founded: 1850, population: 39538223, area: 163695, density: 241.7, popRank: 1, areaRank: 3, gdp: 3894.2, income: 84907, region: "West", timezone: "Pacific"},
+      "colorado": {name: "Colorado", nickname: "Centennial State", capital: "Denver", founded: 1876, population: 5773714, area: 104094, density: 55.5, popRank: 21, areaRank: 8, gdp: 440.9, income: 82254, region: "West", timezone: "Mountain"},
+      "connecticut": {name: "Connecticut", nickname: "Constitution State", capital: "Hartford", founded: 1788, population: 3605944, area: 5543, density: 650.3, popRank: 29, areaRank: 48, gdp: 313.2, income: 83771, region: "Northeast", timezone: "Eastern"},
+      "delaware": {name: "Delaware", nickname: "First State", capital: "Dover", founded: 1787, population: 989948, area: 2489, density: 397.6, popRank: 45, areaRank: 49, gdp: 82.2, income: 72724, region: "Northeast", timezone: "Eastern"},
+      "florida": {name: "Florida", nickname: "Sunshine State", capital: "Tallahassee", founded: 1845, population: 21538187, area: 65758, density: 327.5, popRank: 3, areaRank: 22, gdp: 1390.8, income: 63062, region: "South", timezone: "Eastern/Central"},
+      "georgia": {name: "Georgia", nickname: "Peach State", capital: "Atlanta", founded: 1788, population: 10711908, area: 59425, density: 180.2, popRank: 8, areaRank: 24, gdp: 712.1, income: 66559, region: "South", timezone: "Eastern"},
+      "hawaii": {name: "Hawaii", nickname: "Aloha State", capital: "Honolulu", founded: 1959, population: 1455271, area: 10932, density: 133.1, popRank: 40, areaRank: 43, gdp: 98.7, income: 88005, region: "West", timezone: "Hawaii-Aleutian"},
+      "idaho": {name: "Idaho", nickname: "Gem State", capital: "Boise", founded: 1890, population: 1839106, area: 83569, density: 22.0, popRank: 38, areaRank: 14, gdp: 99.7, income: 63377, region: "West", timezone: "Mountain/Pacific"},
+      "illinois": {name: "Illinois", nickname: "Prairie State", capital: "Springfield", founded: 1818, population: 12812508, area: 57914, density: 221.2, popRank: 6, areaRank: 25, gdp: 987.6, income: 72205, region: "Midwest", timezone: "Central"},
+      "indiana": {name: "Indiana", nickname: "Hoosier State", capital: "Indianapolis", founded: 1816, population: 6785528, area: 36420, density: 186.3, popRank: 17, areaRank: 38, gdp: 427.4, income: 61785, region: "Midwest", timezone: "Eastern/Central"},
+      "iowa": {name: "Iowa", nickname: "Hawkeye State", capital: "Des Moines", founded: 1846, population: 3190369, area: 56273, density: 56.7, popRank: 31, areaRank: 26, gdp: 218.9, income: 65600, region: "Midwest", timezone: "Central"},
+      "kansas": {name: "Kansas", nickname: "Sunflower State", capital: "Topeka", founded: 1861, population: 2937880, area: 82278, density: 35.7, popRank: 35, areaRank: 15, gdp: 197.0, income: 65425, region: "Midwest", timezone: "Central/Mountain"},
+      "kentucky": {name: "Kentucky", nickname: "Bluegrass State", capital: "Frankfort", founded: 1792, population: 4505836, area: 40408, density: 111.5, popRank: 26, areaRank: 37, gdp: 245.1, income: 56094, region: "South", timezone: "Eastern/Central"},
+      "louisiana": {name: "Louisiana", nickname: "Pelican State", capital: "Baton Rouge", founded: 1812, population: 4657757, area: 52378, density: 88.9, popRank: 25, areaRank: 31, gdp: 278.7, income: 54622, region: "South", timezone: "Central"},
+      "maine": {name: "Maine", nickname: "Pine Tree State", capital: "Augusta", founded: 1820, population: 1362359, area: 35380, density: 38.5, popRank: 42, areaRank: 39, gdp: 73.5, income: 63182, region: "Northeast", timezone: "Eastern"},
+      "maryland": {name: "Maryland", nickname: "Old Line State", capital: "Annapolis", founded: 1788, population: 6177224, area: 12406, density: 497.9, popRank: 19, areaRank: 42, gdp: 451.1, income: 90203, region: "Northeast", timezone: "Eastern"},
+      "massachusetts": {name: "Massachusetts", nickname: "Bay State", capital: "Boston", founded: 1788, population: 7029917, area: 10554, density: 666.0, popRank: 15, areaRank: 44, gdp: 646.6, income: 89026, region: "Northeast", timezone: "Eastern"},
+      "michigan": {name: "Michigan", nickname: "Great Lakes State", capital: "Lansing", founded: 1837, population: 10077331, area: 96714, density: 104.2, popRank: 10, areaRank: 11, gdp: 597.7, income: 64488, region: "Midwest", timezone: "Eastern/Central"},
+      "minnesota": {name: "Minnesota", nickname: "North Star State", capital: "St. Paul", founded: 1858, population: 5706494, area: 86936, density: 65.6, popRank: 22, areaRank: 12, gdp: 424.6, income: 77706, region: "Midwest", timezone: "Central"},
+      "mississippi": {name: "Mississippi", nickname: "Magnolia State", capital: "Jackson", founded: 1817, population: 2961279, area: 48432, density: 61.1, popRank: 34, areaRank: 32, gdp: 124.4, income: 49111, region: "South", timezone: "Central"},
+      "missouri": {name: "Missouri", nickname: "Show Me State", capital: "Jefferson City", founded: 1821, population: 6154913, area: 69707, density: 88.3, popRank: 19, areaRank: 21, gdp: 361.3, income: 61043, region: "Midwest", timezone: "Central"},
+      "montana": {name: "Montana", nickname: "Treasure State", capital: "Helena", founded: 1889, population: 1084225, area: 147040, density: 7.4, popRank: 44, areaRank: 4, gdp: 59.7, income: 60560, region: "West", timezone: "Mountain"},
+      "nebraska": {name: "Nebraska", nickname: "Cornhusker State", capital: "Lincoln", founded: 1867, population: 1961504, area: 77348, density: 25.4, popRank: 37, areaRank: 16, gdp: 139.2, income: 66817, region: "Midwest", timezone: "Central/Mountain"},
+      "nevada": {name: "Nevada", nickname: "Silver State", capital: "Carson City", founded: 1864, population: 3104614, area: 110572, density: 28.1, popRank: 32, areaRank: 7, gdp: 203.5, income: 67276, region: "West", timezone: "Pacific/Mountain"},
+      "new-hampshire": {name: "New Hampshire", nickname: "Granite State", capital: "Concord", founded: 1788, population: 1377529, area: 9349, density: 147.3, popRank: 41, areaRank: 46, gdp: 95.4, income: 83449, region: "Northeast", timezone: "Eastern"},
+      "new-jersey": {name: "New Jersey", nickname: "Garden State", capital: "Trenton", founded: 1787, population: 9288994, area: 8723, density: 1065.0, popRank: 11, areaRank: 47, gdp: 707.7, income: 88559, region: "Northeast", timezone: "Eastern"},
+      "new-mexico": {name: "New Mexico", nickname: "Land of Enchantment", capital: "Santa Fe", founded: 1912, population: 2117522, area: 121590, density: 17.4, popRank: 36, areaRank: 5, gdp: 113.4, income: 53992, region: "West", timezone: "Mountain"},
+      "new-york": {name: "New York", nickname: "Empire State", capital: "Albany", founded: 1788, population: 20201249, area: 54555, density: 370.3, popRank: 4, areaRank: 27, gdp: 2053.2, income: 79557, region: "Northeast", timezone: "Eastern"},
+      "north-carolina": {name: "North Carolina", nickname: "Tar Heel State", capital: "Raleigh", founded: 1789, population: 10439388, area: 53819, density: 194.0, popRank: 9, areaRank: 28, gdp: 671.2, income: 61972, region: "South", timezone: "Eastern"},
+      "north-dakota": {name: "North Dakota", nickname: "Peace Garden State", capital: "Bismarck", founded: 1889, population: 779094, area: 70698, density: 11.0, popRank: 47, areaRank: 19, gdp: 64.9, income: 68882, region: "Midwest", timezone: "Central/Mountain"},
+      "ohio": {name: "Ohio", nickname: "Buckeye State", capital: "Columbus", founded: 1803, population: 11799448, area: 44826, density: 263.3, popRank: 7, areaRank: 34, gdp: 780.4, income: 62262, region: "Midwest", timezone: "Eastern"},
+      "oklahoma": {name: "Oklahoma", nickname: "Sooner State", capital: "Oklahoma City", founded: 1907, population: 3959353, area: 69899, density: 56.6, popRank: 28, areaRank: 20, gdp: 219.6, income: 57826, region: "South", timezone: "Central"},
+      "oregon": {name: "Oregon", nickname: "Beaver State", capital: "Salem", founded: 1859, population: 4237256, area: 98379, density: 43.1, popRank: 27, areaRank: 9, gdp: 278.9, income: 70084, region: "West", timezone: "Pacific/Mountain"},
+      "pennsylvania": {name: "Pennsylvania", nickname: "Keystone State", capital: "Harrisburg", founded: 1787, population: 13002700, area: 46054, density: 282.3, popRank: 5, areaRank: 33, gdp: 861.7, income: 68957, region: "Northeast", timezone: "Eastern"},
+      "rhode-island": {name: "Rhode Island", nickname: "Ocean State", capital: "Providence", founded: 1790, population: 1097379, area: 1545, density: 710.2, popRank: 43, areaRank: 50, gdp: 66.5, income: 74008, region: "Northeast", timezone: "Eastern"},
+      "south-carolina": {name: "South Carolina", nickname: "Palmetto State", capital: "Columbia", founded: 1788, population: 5118425, area: 32020, density: 159.9, popRank: 23, areaRank: 40, gdp: 267.0, income: 59318, region: "South", timezone: "Eastern"},
+      "south-dakota": {name: "South Dakota", nickname: "Mount Rushmore State", capital: "Pierre", founded: 1889, population: 886667, area: 77116, density: 11.5, popRank: 46, areaRank: 17, gdp: 62.5, income: 64090, region: "Midwest", timezone: "Central/Mountain"},
+      "tennessee": {name: "Tennessee", nickname: "Volunteer State", capital: "Nashville", founded: 1796, population: 6910840, area: 42144, density: 164.0, popRank: 16, areaRank: 36, gdp: 432.4, income: 60030, region: "South", timezone: "Eastern/Central"},
+      "texas": {name: "Texas", nickname: "Lone Star State", capital: "Austin", founded: 1845, population: 29145505, area: 268596, density: 108.5, popRank: 2, areaRank: 2, gdp: 2355.9, income: 67404, region: "South", timezone: "Central/Mountain"},
+      "utah": {name: "Utah", nickname: "Beehive State", capital: "Salt Lake City", founded: 1896, population: 3271616, area: 84897, density: 38.5, popRank: 30, areaRank: 13, gdp: 219.0, income: 79133, region: "West", timezone: "Mountain"},
+      "vermont": {name: "Vermont", nickname: "Green Mountain State", capital: "Montpelier", founded: 1791, population: 643077, area: 9616, density: 66.9, popRank: 49, areaRank: 45, gdp: 37.9, income: 67674, region: "Northeast", timezone: "Eastern"},
+      "virginia": {name: "Virginia", nickname: "Old Dominion", capital: "Richmond", founded: 1788, population: 8631393, area: 42775, density: 201.7, popRank: 12, areaRank: 35, gdp: 623.3, income: 80963, region: "South", timezone: "Eastern"},
+      "washington": {name: "Washington", nickname: "Evergreen State", capital: "Olympia", founded: 1889, population: 7705281, area: 71298, density: 108.1, popRank: 13, areaRank: 18, gdp: 690.6, income: 82742, region: "West", timezone: "Pacific"},
+      "west-virginia": {name: "West Virginia", nickname: "Mountain State", capital: "Charleston", founded: 1863, population: 1793716, area: 24230, density: 74.0, popRank: 39, areaRank: 41, gdp: 85.5, income: 51615, region: "South", timezone: "Eastern"},
+      "wisconsin": {name: "Wisconsin", nickname: "Badger State", capital: "Madison", founded: 1848, population: 5893718, area: 65496, density: 90.0, popRank: 20, areaRank: 23, gdp: 371.6, income: 67125, region: "Midwest", timezone: "Central"},
+      "wyoming": {name: "Wyoming", nickname: "Equality State", capital: "Cheyenne", founded: 1890, population: 576851, area: 97813, density: 5.9, popRank: 50, areaRank: 10, gdp: 44.3, income: 68002, region: "West", timezone: "Mountain"}
+    };
+
+    const selectedStates = [];
+    const stateColors = ['#2563eb', '#10b981', '#f59e0b', '#ec4899'];
+
+    // Populate dropdowns
+    window.addEventListener('DOMContentLoaded', function() {
+      const states = Object.entries(stateData).sort((a, b) => a[1].name.localeCompare(b[1].name));
+
+      for (let i = 1; i <= 4; i++) {
+        const select = document.getElementById('state' + i);
+        states.forEach(([slug, data]) => {
+          const option = document.createElement('option');
+          option.value = slug;
+          option.textContent = data.name;
+          select.appendChild(option);
+        });
+
+        select.addEventListener('change', function() {
+          handleStateSelection(this);
+        });
+      }
+
+      document.getElementById('compareBtn').addEventListener('click', compareStates);
+      document.getElementById('resetBtn').addEventListener('click', resetComparison);
+
+      // Check URL parameters
+      const urlParams = new URLSearchParams(window.location.search);
+      const statesParam = urlParams.get('states');
+      if (statesParam) {
+        const states = statesParam.split(',').slice(0, 4);
+        states.forEach((slug, i) => {
+          if (stateData[slug]) {
+            document.getElementById('state' + (i + 1)).value = slug;
+            handleStateSelection(document.getElementById('state' + (i + 1)));
+          }
+        });
+        if (selectedStates.length >= 2) {
+          compareStates();
+        }
+      }
+    });
+
+    function handleStateSelection(select) {
+      const index = parseInt(select.dataset.index);
+      const slug = select.value;
+      const selectedDiv = document.getElementById('selected' + (index + 1));
+
+      if (slug && stateData[slug]) {
+        selectedStates[index] = slug;
+        selectedDiv.innerHTML = `
+          <div class="state-flag" style="background: ${stateColors[index]}"></div>
+          <div class="state-info">
+            <div class="state-info-name">${stateData[slug].name}</div>
+            <div class="state-info-details">${stateData[slug].nickname} • ${stateData[slug].capital}</div>
+          </div>
+        `;
+        selectedDiv.classList.add('active');
+      } else {
+        selectedStates[index] = null;
+        selectedDiv.classList.remove('active');
+        selectedDiv.innerHTML = '';
+      }
+
+      updateCompareButton();
+    }
+
+    function updateCompareButton() {
+      const validSelections = selectedStates.filter(s => s !== null && s !== undefined).length;
+      const compareBtn = document.getElementById('compareBtn');
+      compareBtn.disabled = validSelections < 2;
+      compareBtn.textContent = validSelections >= 2 ? `Compare ${validSelections} States` : 'Select at least 2 states';
+    }
+
+    function resetComparison() {
+      for (let i = 1; i <= 4; i++) {
+        document.getElementById('state' + i).value = '';
+        document.getElementById('selected' + i).classList.remove('active');
+        document.getElementById('selected' + i).innerHTML = '';
+      }
+      selectedStates.length = 0;
+      updateCompareButton();
+      document.getElementById('comparisonResults').classList.remove('active');
+      document.getElementById('noComparisonMessage').style.display = 'block';
+    }
+
+    function compareStates() {
+      const validStates = selectedStates.filter(s => s !== null && s !== undefined);
+      if (validStates.length < 2) return;
+
+      document.getElementById('noComparisonMessage').style.display = 'none';
+      document.getElementById('comparisonResults').classList.add('active');
+
+      const summary = validStates.map(s => stateData[s].name).join(', ');
+      document.getElementById('comparisonSummary').textContent = `Comparing: ${summary}`;
+
+      // Show/hide columns based on selection
+      for (let i = 1; i <= 4; i++) {
+        const show = i <= validStates.length;
+        ['popHeader', 'geoHeader', 'econHeader', 'infoHeader'].forEach(prefix => {
+          const el = document.getElementById(prefix + i);
+          if (el) el.style.display = show ? '' : 'none';
+        });
+      }
+
+      // Update headers
+      validStates.forEach((slug, i) => {
+        const name = stateData[slug].name;
+        ['popHeader', 'geoHeader', 'econHeader', 'infoHeader'].forEach(prefix => {
+          const el = document.getElementById(prefix + (i + 1));
+          if (el) el.textContent = name;
+        });
+      });
+
+      // Generate state cards
+      const cardsHTML = validStates.map((slug, i) => {
+        const state = stateData[slug];
+        return `
+          <div class="state-card" style="--state-color: ${stateColors[i]}">
+            <div class="state-card-header">
+              <div class="state-card-name">${state.name}</div>
+              <div class="state-card-nickname">"${state.nickname}"</div>
+            </div>
+            <div class="state-metrics">
+              <div class="metric-row">
+                <span class="metric-label">Capital</span>
+                <span class="metric-value">${state.capital}</span>
+              </div>
+              <div class="metric-row">
+                <span class="metric-label">Statehood</span>
+                <span class="metric-value">${state.founded}</span>
+              </div>
+              <div class="metric-row">
+                <span class="metric-label">Region</span>
+                <span class="metric-value">${state.region}</span>
+              </div>
+              <div class="metric-row">
+                <span class="metric-label">Time Zone</span>
+                <span class="metric-value">${state.timezone}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+      document.getElementById('stateCards').innerHTML = cardsHTML;
+
+      // Population data
+      generateComparisonRows('populationData', [
+        {label: 'Total Population', key: 'population', format: v => v.toLocaleString(), higher: true},
+        {label: 'Population Rank', key: 'popRank', format: v => '#' + v, lower: true},
+        {label: 'Population Density', key: 'density', format: v => v.toFixed(1) + ' per mi²', higher: true}
+      ], validStates);
+
+      // Geography data
+      generateComparisonRows('geographyData', [
+        {label: 'Total Area', key: 'area', format: v => v.toLocaleString() + ' mi²', higher: true},
+        {label: 'Area Rank', key: 'areaRank', format: v => '#' + v, lower: true}
+      ], validStates);
+
+      // Economy data
+      generateComparisonRows('economyData', [
+        {label: 'GDP (Billions)', key: 'gdp', format: v => '$' + v.toFixed(1) + 'B', higher: true},
+        {label: 'Median Income', key: 'income', format: v => '$' + v.toLocaleString(), higher: true}
+      ], validStates);
+
+      // Info data
+      generateComparisonRows('infoData', [
+        {label: 'Capital City', key: 'capital', format: v => v},
+        {label: 'Statehood Year', key: 'founded', format: v => v},
+        {label: 'Region', key: 'region', format: v => v},
+        {label: 'Time Zone(s)', key: 'timezone', format: v => v}
+      ], validStates);
+
+      // Scroll to results
+      document.getElementById('comparisonResults').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function generateComparisonRows(tableId, metrics, validStates) {
+      const tbody = document.getElementById(tableId);
+      tbody.innerHTML = metrics.map(metric => {
+        const values = validStates.map(slug => stateData[slug][metric.key]);
+        let bestIndex = -1;
+
+        if (metric.higher !== undefined) {
+          const numValues = values.filter(v => typeof v === 'number');
+          if (numValues.length > 0) {
+            const bestValue = metric.higher ? Math.max(...numValues) : Math.min(...numValues);
+            bestIndex = values.findIndex(v => v === bestValue);
+          }
+        }
+
+        const cells = validStates.map((slug, i) => {
+          const value = stateData[slug][metric.key];
+          const formatted = metric.format(value);
+          const isBest = i === bestIndex;
+          const display = i < validStates.length ? '' : 'style="display:none"';
+          return `<td ${display}><span class="highlight-value ${isBest ? 'highlight-best' : ''}">${formatted}</span>${isBest && metric.higher !== undefined ? '<span class="winner-badge">★ Best</span>' : ''}</td>`;
+        }).join('');
+
+        // Fill remaining columns
+        const remaining = 4 - validStates.length;
+        const extraCells = Array(remaining).fill('<td style="display:none"></td>').join('');
+
+        return `<tr><td>${metric.label}</td>${cells}${extraCells}</tr>`;
+      }).join('');
+    }
+  </script>
+</body>
+</html>

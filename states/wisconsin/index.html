@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Comprehensive guide to Wisconsin - America's Dairyland. Interactive maps of Madison, Milwaukee, Green Bay, and more.">
+  <meta name="keywords" content="wisconsin map, madison, milwaukee, green bay, america's dairyland, cheese">
+  <meta property="og:title" content="Wisconsin Map - Complete Guide to America's Dairyland">
+  <meta property="og:url" content="https://mapunitedstates.com/states/wisconsin/">
+  <link rel="canonical" href="https://mapunitedstates.com/states/wisconsin/">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🗺️</text></svg>">
+  <title>Wisconsin Map - Cheese, Packers & Complete Guide</title>
+  <style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{font-size:16px;-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased}body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;line-height:1.6;color:#1f2937;background:#fff}.container{max-width:1280px;margin:0 auto;padding:0 1rem}.header{background:#fff;border-bottom:1px solid #e5e7eb;position:sticky;top:0;z-index:100}.nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 0}.logo{font-size:1.25rem;font-weight:700;color:#2563eb;text-decoration:none}h1,h2,h3{font-weight:700;line-height:1.2;color:#111827}h1{font-size:2.5rem;margin-bottom:1rem}@media(max-width:768px){h1{font-size:2rem}}</style>
+  <link rel="preconnect" href="https://unpkg.com">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="/assets/css/leaflet-custom.css" media="print" onload="this.media='all'">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Place","name":"Wisconsin","alternateName":"WI","description":"Wisconsin, America's Dairyland, is known for cheese, the Green Bay Packers, beautiful lakes, and Midwestern hospitality.","geo":{"@type":"GeoCoordinates","latitude":"43.784440","longitude":"-88.787868"},"address":{"@type":"PostalAddress","addressRegion":"WI","addressCountry":"US"}}
+  </script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9SES92580W"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-9SES92580W');
+</script></head>
+<body>
+  <a href="#main-content" class="skip-to-content">Skip to main content</a>
+  <header class="header">
+    <nav class="nav container">
+      <a href="/" class="logo">🗺️ Map United States</a>
+      <button class="menu-toggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+      <ul class="nav-menu">
+        <li><a href="/">Home</a></li>
+        <li><a href="/maps/time-zones/">Time Zones</a></li>
+        <li><a href="/compare/">Compare</a></li>
+        <li><a href="/quiz/">Quiz</a></li>
+        <li><a href="/download/">Downloads</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main-content">
+    <div class="container">
+      <nav class="breadcrumbs"><a href="/">Home</a><span class="separator">/</span><a href="/">States</a><span class="separator">/</span><span>Wisconsin</span></nav>
+      <article>
+        <header class="hero" style="background: linear-gradient(135deg, #dbeafe 0%, #eff6ff 100%); padding: 2rem; border-radius: 12px; margin-top: 1rem;">
+          <h1>Wisconsin - America's Dairyland</h1>
+          <p style="font-size: 1.125rem; color: var(--gray-700); margin-top: 0.5rem;"><strong>Capital:</strong> Madison | <strong>Abbreviation:</strong> WI | <strong>Region:</strong> Midwest | <strong>Population:</strong> 5.9 million</p>
+        </header>
+        <div class="grid grid-2 mt-4">
+          <div class="card">
+            <h2>Quick Facts</h2>
+            <table class="data-table">
+              <tbody>
+                <tr><td><strong>Population</strong></td><td>5,893,718</td></tr>
+                <tr><td><strong>Area</strong></td><td>65,496 sq mi (169,635 km²)</td></tr>
+                <tr><td><strong>Population Rank</strong></td><td>20th</td></tr>
+                <tr><td><strong>Area Rank</strong></td><td>23rd</td></tr>
+                <tr><td><strong>Capital</strong></td><td>Madison</td></tr>
+                <tr><td><strong>Largest City</strong></td><td>Milwaukee (577K)</td></tr>
+                <tr><td><strong>Statehood</strong></td><td>May 29, 1848 (30th state)</td></tr>
+                <tr><td><strong>Time Zone</strong></td><td>Central (UTC-6 / UTC-5)</td></tr>
+                <tr><td><strong>Nickname</strong></td><td>America's Dairyland</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="map-container">
+            <h2>Interactive Map</h2>
+            <div class="map-wrapper"><div id="wi-map" style="width: 100%; height: 400px;"></div></div>
+            <p class="text-center mt-2" style="font-size: 0.875rem; color: var(--gray-500);">🔴 Madison (Capital)</p>
+          </div>
+        </div>
+        <section class="section">
+          <h2>About Wisconsin</h2>
+          <p>Wisconsin is a Midwestern state with a population of 5.9 million, making it the twentieth-most populous state. The state capital is Madison, home to the University of Wisconsin and known for its isthmus location between two lakes. Milwaukee is the largest city with 577,000 residents and a metropolitan area of 1.6 million. Wisconsin became the 30th state on May 29, 1848. The state's name comes from the Wisconsin River, derived from a Miami Indian word meaning "red stone place."</p>
+          <p>Wisconsin is bordered by two Great Lakes - Lake Superior to the north and Lake Michigan to the east - giving it over 800 miles of Great Lakes shoreline. The state has over 15,000 inland lakes, more than 84,000 miles of rivers and streams, making it a paradise for fishing, boating, and water recreation. Door County peninsula, jutting into Lake Michigan, is known as the "Cape Cod of the Midwest" with charming towns, cherry orchards, and stunning coastline.</p>
+          <p>Wisconsin is famous as "America's Dairyland," producing more cheese than any other state and leading the nation in dairy production. The state is also known for the Green Bay Packers (NFL's only community-owned team), beer brewing heritage (Milwaukee was once home to Pabst, Schlitz, Miller, and Blatz breweries), and harsh winters that produce hearty, friendly residents. Major industries include manufacturing (especially machinery and paper products), agriculture, tourism, and healthcare.</p>
+          <div class="info-box mt-3">
+            <h3>Geography & Climate</h3>
+            <p>Wisconsin features diverse geography with extensive water resources:</p>
+            <ul style="margin-left: 1.5rem; margin-top: 0.5rem; line-height: 1.8;">
+              <li><strong>Lake Superior:</strong> Northern border, largest freshwater lake by surface area</li>
+              <li><strong>Lake Michigan:</strong> Eastern border, 381 miles of shoreline</li>
+              <li><strong>15,000+ Lakes:</strong> Inland lakes for recreation, fishing, tourism</li>
+              <li><strong>Driftless Area:</strong> Southwest region never glaciated, unique topography</li>
+              <li><strong>Northwoods:</strong> Forests, lakes, vacation destinations in north</li>
+              <li><strong>Climate:</strong> Humid continental, cold snowy winters, warm summers, lake effect snow</li>
+            </ul>
+          </div>
+        </section>
+        <section class="section">
+          <h2>Major Cities</h2>
+          <div class="grid grid-3">
+            <div class="card"><h3>Milwaukee</h3><p><strong>Population:</strong> 577,222<br><strong>Metro:</strong> 1.6M<br><strong>Known For:</strong> Brewing heritage, Harley-Davidson, festivals, Lake Michigan, Bucks</p></div>
+            <div class="card"><h3>Madison</h3><p><strong>Population:</strong> 269,840<br><strong>Metro:</strong> 680K<br><strong>Known For:</strong> State capital, UW-Madison, isthmus, progressive politics, quality of life</p></div>
+            <div class="card"><h3>Green Bay</h3><p><strong>Population:</strong> 105,207<br><strong>Metro:</strong> 320K<br><strong>Known For:</strong> Packers, Lambeau Field, paper industry, Lake Michigan port</p></div>
+            <div class="card"><h3>Kenosha</h3><p><strong>Population:</strong> 99,986<br><strong>Known For:</strong> Lake Michigan, industrial heritage, between Milwaukee & Chicago</p></div>
+            <div class="card"><h3>Racine</h3><p><strong>Population:</strong> 77,816<br><strong>Known For:</strong> Lake Michigan port, Danish kringle pastries, SC Johnson headquarters</p></div>
+            <div class="card"><h3>Appleton</h3><p><strong>Population:</strong> 75,644<br><strong>Known For:</strong> Fox Cities, paper industry, Harry Houdini Museum</p></div>
+          </div>
+        </section>
+        <section class="section" style="background: var(--gray-50); padding: 2rem; border-radius: 12px;">
+          <h2>Dairy Industry & Cheese</h2>
+          <p>Wisconsin is America's undisputed cheese capital:</p>
+          <ul style="margin-left: 1.5rem; margin-top: 1rem; line-height: 1.8;">
+            <li><strong>Leading Cheese Producer:</strong> Wisconsin produces over 3.4 billion pounds of cheese annually, more than any state</li>
+            <li><strong>600+ Cheese Varieties:</strong> State produces more cheese varieties than anywhere else in America</li>
+            <li><strong>Cheeseheads:</strong> Packers fans proudly wear foam cheese hats, "Cheesehead" is term of endearment</li>
+            <li><strong>Master Cheesemakers:</strong> Wisconsin is only state with Master Cheesemaker program, rigorous certification</li>
+            <li><strong>Dairy Farms:</strong> Over 6,500 dairy farms, dairy contributes $45+ billion to state economy</li>
+            <li><strong>Cheese Curds:</strong> Fresh cheese curds (squeaky cheese) are Wisconsin delicacy, often deep-fried</li>
+            <li><strong>Dairy Products:</strong> Also leads in butter production and is major milk producer</li>
+          </ul>
+        </section>
+        <section class="section">
+          <h2>Green Bay Packers & Sports</h2>
+          <p>Wisconsin has passionate sports culture, especially football:</p>
+          <div class="grid grid-2 mt-3">
+            <div>
+              <h3 style="font-size: 1.125rem; margin-bottom: 0.75rem;">Green Bay Packers</h3>
+              <p>The Packers are the NFL's only publicly-owned, community-supported team with over 360,000 stockholders. Founded in 1919, they've won 13 league championships including 4 Super Bowls. Lambeau Field (opened 1957) is legendary for freezing playoff games. The "Lambeau Leap" into the stands is iconic. The team creates intense loyalty across Wisconsin.</p>
+            </div>
+            <div>
+              <h3 style="font-size: 1.125rem; margin-bottom: 0.75rem;">Other Sports Teams</h3>
+              <ul style="margin-left: 1.5rem; line-height: 1.8;">
+                <li>Milwaukee Bucks (NBA) - 2021 champions</li>
+                <li>Milwaukee Brewers (MLB) - Miller Park</li>
+                <li>Wisconsin Badgers (Big Ten)</li>
+                <li>Marquette Golden Eagles (Basketball)</li>
+                <li>Milwaukee Admirals (Hockey)</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+        <section class="section">
+          <h2>Economy & Industry</h2>
+          <p>Wisconsin has a diverse manufacturing and agriculture-based economy:</p>
+          <ul style="margin-left: 1.5rem; margin-top: 1rem; line-height: 1.8;">
+            <li><strong>Manufacturing:</strong> Machinery, paper products, food processing, engines - strong industrial tradition</li>
+            <li><strong>Dairy & Agriculture:</strong> Cheese, milk, cranberries, ginseng, corn, soybeans - $104 billion agriculture economy</li>
+            <li><strong>Paper Industry:</strong> Wisconsin Valley major paper production region, tissue, packaging</li>
+            <li><strong>Brewing:</strong> MillerCoors, craft breweries, beer heritage dating to German immigrants</li>
+            <li><strong>Healthcare:</strong> Major health systems, medical research, insurance</li>
+            <li><strong>Tourism:</strong> Lakes, Door County, Wisconsin Dells (waterpark capital), outdoor recreation</li>
+            <li><strong>Technology:</strong> Growing tech sector in Madison and Milwaukee, startups, Epic Systems (healthcare software)</li>
+          </ul>
+        </section>
+        <section class="section">
+          <h2>Cultural Heritage</h2>
+          <p>Wisconsin has rich cultural traditions influenced by immigrant heritage:</p>
+          <div class="grid grid-2 mt-3">
+            <ul style="margin-left: 1.5rem; line-height: 1.8;">
+              <li><strong>German Heritage:</strong> Largest ancestry group, influenced beer, bratwurst, festivals</li>
+              <li><strong>Scandinavian:</strong> Norwegian, Swedish influences in traditions, food</li>
+              <li><strong>Polish:</strong> Strong Polish community, especially in Milwaukee</li>
+              <li><strong>Fish Fry:</strong> Friday night fish fry tradition, especially during Lent</li>
+              <li><strong>Supper Clubs:</strong> Unique Wisconsin dining tradition, Old Fashioned cocktails</li>
+            </ul>
+            <ul style="margin-left: 1.5rem; line-height: 1.8;">
+              <li><strong>Beer & Bratwurst:</strong> Cultural staples from German heritage</li>
+              <li><strong>Polka Music:</strong> Popular traditional music at festivals</li>
+              <li><strong>Wisconsin Dells:</strong> Waterpark capital of the world</li>
+              <li><strong>Harley-Davidson:</strong> Iconic motorcycles manufactured in Milwaukee since 1903</li>
+              <li><strong>Progressive Tradition:</strong> "Wisconsin Idea" of university serving state</li>
+            </ul>
+          </div>
+        </section>
+        <section class="section">
+          <h2>Interesting Facts</h2>
+          <div class="grid grid-2">
+            <ul style="margin-left: 1.5rem; line-height: 1.8;">
+              <li>Produces more cheese than any other state (over 3.4 billion pounds annually)</li>
+              <li>Green Bay Packers are only community-owned NFL team</li>
+              <li>Wisconsin Dells is "Waterpark Capital of the World"</li>
+              <li>State has over 15,000 lakes</li>
+              <li>Harley-Davidson motorcycles made in Milwaukee since 1903</li>
+              <li>First kindergarten in US established in Watertown (1856)</li>
+              <li>Wisconsin produces 95% of America's ginseng</li>
+            </ul>
+            <ul style="margin-left: 1.5rem; line-height: 1.8;">
+              <li>Republican Party founded in Ripon, Wisconsin (1854)</li>
+              <li>Typewriter invented in Milwaukee by Christopher Sholes (1868)</li>
+              <li>State leads nation in cranberry production</li>
+              <li>Circus World Museum in Baraboo - many circuses wintered there</li>
+              <li>Door County has five state parks, more lighthouses than any US county</li>
+              <li>Ice cream sundae allegedly invented in Two Rivers</li>
+              <li>Milwaukee hosts world's largest music festival (Summerfest)</li>
+            </ul>
+          </div>
+        </section>
+        <section class="section">
+          <h2>Neighboring States</h2>
+          <div class="flex gap-2" style="flex-wrap: wrap;">
+            <a href="/states/minnesota/" class="btn btn-secondary">Minnesota (West)</a>
+            <a href="/states/iowa/" class="btn btn-secondary">Iowa (Southwest)</a>
+            <a href="/states/illinois/" class="btn btn-secondary">Illinois (South)</a>
+            <a href="/states/michigan/" class="btn btn-secondary">Michigan (Northeast)</a>
+          </div>
+          <p class="mt-2" style="font-size: 0.875rem; color: var(--gray-600);">Also borders: Lake Superior (North), Lake Michigan (East)</p>
+        </section>
+        <section class="section">
+          <div class="card"><h2>Compare Wisconsin</h2><p>See how Wisconsin compares to other states in population, economy, and more.</p><a href="/compare/?states=wisconsin" class="btn btn-primary mt-2">Compare Wisconsin</a></div>
+        </section>
+      </article>
+    </div>
+  </main>
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div><h4>Navigation</h4><ul><li><a href="/">Home</a></li><li><a href="/compare/">Compare</a></li></ul></div>
+        <div><h4>Neighboring States</h4><ul><li><a href="/states/minnesota/">Minnesota</a></li><li><a href="/states/michigan/">Michigan</a></li><li><a href="/states/illinois/">Illinois</a></li><li><a href="/states/iowa/">Iowa</a></li></ul></div>
+        <div><h4>Popular States</h4><ul><li><a href="/states/california/">California</a></li><li><a href="/states/texas/">Texas</a></li><li><a href="/states/florida/">Florida</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><p>&copy; 2026 Map United States.</p></div>
+    </div>
+  </footer>
+  <script src="/assets/js/utils.js" defer></script>
+  <script>
+    (function() {
+      var s = document.createElement('script');
+      s.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+      s.async = true;
+      s.onload = function() {
+        var c = document.createElement('script');
+        c.src = '/assets/js/leaflet-config.js';
+        c.onload = function() {
+          var map = initStateMap('wi-map', 'wisconsin');
+          var cities = [
+            {name: 'Madison', coords: [43.0731, -89.4012], isCapital: true, population: '270K'},
+            {name: 'Milwaukee', coords: [43.0389, -87.9065], population: '577K'},
+            {name: 'Green Bay', coords: [44.5133, -88.0133], population: '105K'},
+            {name: 'Kenosha', coords: [42.5847, -87.8212], population: '100K'},
+            {name: 'Racine', coords: [42.7261, -87.7829], population: '78K'}
+          ];
+          if (map && typeof addCityMarkers === 'function') { addCityMarkers(map, cities); }
+        };
+        document.body.appendChild(c);
+      };
+      document.body.appendChild(s);
+    })();
+  </script>
+</body>
+</html>

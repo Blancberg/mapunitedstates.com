@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Comprehensive guide to Missouri - The Show Me State. Interactive maps of Jefferson City, Kansas City, St. Louis, and more.">
+  <meta name="keywords" content="missouri map, kansas city, st louis, jefferson city, show me state">
+  <meta property="og:title" content="Missouri Map - Complete Guide to the Show Me State">
+  <meta property="og:url" content="https://mapunitedstates.com/states/missouri/">
+  <link rel="canonical" href="https://mapunitedstates.com/states/missouri/">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🗺️</text></svg>">
+  <title>Missouri Map - Gateway Arch, BBQ & Complete Guide</title>
+  <style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{font-size:16px;-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased}body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;line-height:1.6;color:#1f2937;background:#fff}.container{max-width:1280px;margin:0 auto;padding:0 1rem}.header{background:#fff;border-bottom:1px solid #e5e7eb;position:sticky;top:0;z-index:100}.nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 0}.logo{font-size:1.25rem;font-weight:700;color:#2563eb;text-decoration:none}h1,h2,h3{font-weight:700;line-height:1.2;color:#111827}h1{font-size:2.5rem;margin-bottom:1rem}@media(max-width:768px){h1{font-size:2rem}}</style>
+  <link rel="preconnect" href="https://unpkg.com">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="/assets/css/leaflet-custom.css" media="print" onload="this.media='all'">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Place","name":"Missouri","alternateName":"MO","description":"Missouri, the Show Me State, features the Gateway Arch, Kansas City barbecue, and played a crucial role in westward expansion.","geo":{"@type":"GeoCoordinates","latitude":"37.964253","longitude":"-91.831833"},"address":{"@type":"PostalAddress","addressRegion":"MO","addressCountry":"US"}}
+  </script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9SES92580W"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-9SES92580W');
+</script></head>
+<body>
+  <a href="#main-content" class="skip-to-content">Skip to main content</a>
+  <header class="header">
+    <nav class="nav container">
+      <a href="/" class="logo">🗺️ Map United States</a>
+      <button class="menu-toggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+      <ul class="nav-menu">
+        <li><a href="/">Home</a></li>
+        <li><a href="/maps/time-zones/">Time Zones</a></li>
+        <li><a href="/compare/">Compare</a></li>
+        <li><a href="/quiz/">Quiz</a></li>
+        <li><a href="/download/">Downloads</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main-content">
+    <div class="container">
+      <nav class="breadcrumbs"><a href="/">Home</a><span class="separator">/</span><a href="/">States</a><span class="separator">/</span><span>Missouri</span></nav>
+      <article>
+        <header class="hero" style="background: linear-gradient(135deg, #dbeafe 0%, #eff6ff 100%); padding: 2rem; border-radius: 12px; margin-top: 1rem;">
+          <h1>Missouri - The Show Me State</h1>
+          <p style="font-size: 1.125rem; color: var(--gray-700); margin-top: 0.5rem;"><strong>Capital:</strong> Jefferson City | <strong>Abbreviation:</strong> MO | <strong>Region:</strong> Midwest | <strong>Population:</strong> 6.2 million</p>
+        </header>
+        <div class="grid grid-2 mt-4">
+          <div class="card">
+            <h2>Quick Facts</h2>
+            <table class="data-table">
+              <tbody>
+                <tr><td><strong>Population</strong></td><td>6,177,957</td></tr>
+                <tr><td><strong>Area</strong></td><td>69,707 sq mi (180,540 km²)</td></tr>
+                <tr><td><strong>Population Rank</strong></td><td>18th</td></tr>
+                <tr><td><strong>Area Rank</strong></td><td>21st</td></tr>
+                <tr><td><strong>Capital</strong></td><td>Jefferson City</td></tr>
+                <tr><td><strong>Largest City</strong></td><td>Kansas City (509K)</td></tr>
+                <tr><td><strong>Statehood</strong></td><td>August 10, 1821 (24th state)</td></tr>
+                <tr><td><strong>Time Zone</strong></td><td>Central (UTC-6 / UTC-5)</td></tr>
+                <tr><td><strong>Nickname</strong></td><td>The Show Me State</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="map-container">
+            <h2>Interactive Map</h2>
+            <div class="map-wrapper"><div id="mo-map" style="width: 100%; height: 400px;"></div></div>
+            <p class="text-center mt-2" style="font-size: 0.875rem; color: var(--gray-500);">🔴 Jefferson City (Capital)</p>
+          </div>
+        </div>
+        <section class="section">
+          <h2>About Missouri</h2>
+          <p>Missouri is a Midwestern state with a population of 6.2 million, making it the eighteenth-most populous state. The state capital is Jefferson City, while Kansas City is the largest city with 509,000 residents (metro 2.2 million). St. Louis, with 301,000 residents (metro 2.8 million), is the state's second-largest city and economic powerhouse. Missouri became the 24th state on August 10, 1821, entering as part of the Missouri Compromise which attempted to balance free and slave states.</p>
+          <p>Missouri's location at the confluence of the Missouri and Mississippi Rivers made it the "Gateway to the West" during westward expansion. The iconic Gateway Arch in St. Louis (630 feet tall) commemorates this role and is America's tallest man-made monument. Missouri was the starting point for the Lewis and Clark Expedition, the Oregon Trail, the Santa Fe Trail, and the Pony Express. The state's central location continues to make it a transportation and logistics hub.</p>
+          <p>Missouri has a diverse economy including aerospace (Boeing), agriculture, biotechnology, healthcare, financial services, and manufacturing. The state is famous for Kansas City barbecue, considered among the world's best, and St. Louis-style pizza. Missouri has produced notable figures including Mark Twain, Harry S. Truman (33rd President), Walt Disney, and Chuck Berry. The state is also known for its caves (over 6,000), Branson entertainment destination, and passionate sports fans.</p>
+          <div class="info-box mt-3">
+            <h3>Geography & Climate</h3>
+            <p>Missouri features diverse geography with major rivers and varied terrain:</p>
+            <ul style="margin-left: 1.5rem; margin-top: 0.5rem; line-height: 1.8;">
+              <li><strong>Missouri River:</strong> Longest river in North America, flows across state</li>
+              <li><strong>Mississippi River:</strong> Forms eastern border, major commercial waterway</li>
+              <li><strong>Ozark Plateau:</strong> Southern region with hills, forests, springs, caves</li>
+              <li><strong>Great Plains:</strong> Northern region with rolling prairie, agriculture</li>
+              <li><strong>Boot Heel:</strong> Southeast corner in Mississippi Delta region</li>
+              <li><strong>Climate:</strong> Humid continental, hot humid summers, cold winters, tornadoes in spring</li>
+            </ul>
+          </div>
+        </section>
+        <section class="section">
+          <h2>Major Cities</h2>
+          <div class="grid grid-3">
+            <div class="card"><h3>Kansas City</h3><p><strong>Population:</strong> 508,090<br><strong>Metro:</strong> 2.2M<br><strong>Known For:</strong> BBQ capital, jazz heritage, fountains, Chiefs & Royals, Hallmark</p></div>
+            <div class="card"><h3>St. Louis</h3><p><strong>Population:</strong> 301,578<br><strong>Metro:</strong> 2.8M<br><strong>Known For:</strong> Gateway Arch, Anheuser-Busch, Cardinals, blues music, toasted ravioli</p></div>
+            <div class="card"><h3>Springfield</h3><p><strong>Population:</strong> 169,176<br><strong>Metro:</strong> 475K<br><strong>Known For:</strong> Route 66, Bass Pro Shops headquarters, southwest Missouri hub</p></div>
+            <div class="card"><h3>Columbia</h3><p><strong>Population:</strong> 126,254<br><strong>Known For:</strong> University of Missouri, college town, journalism school, central location</p></div>
+            <div class="card"><h3>Independence</h3><p><strong>Population:</strong> 123,011<br><strong>Known For:</strong> Harry S. Truman home, Oregon Trail, Mormon history, Kansas City suburb</p></div>
+            <div class="card"><h3>Jefferson City</h3><p><strong>Population:</strong> 43,228<br><strong>Known For:</strong> State capital, Missouri River, government, historic architecture</p></div>
+          </div>
+        </section>
+        <section class="section" style="background: var(--gray-50); padding: 2rem; border-radius: 12px;">
+          <h2>Gateway to the West</h2>
+          <p>Missouri played a crucial role in American westward expansion:</p>
+          <ul style="margin-left: 1.5rem; margin-top: 1rem; line-height: 1.8;">
+            <li><strong>Gateway Arch:</strong> 630-foot stainless steel monument in St. Louis, tallest in US, symbol of westward expansion</li>
+            <li><strong>Lewis and Clark Expedition:</strong> Departed from St. Louis area (1804) to explore Louisiana Purchase</li>
+            <li><strong>Oregon Trail:</strong> Started in Independence, Missouri - pioneers headed west to Oregon Territory</li>
+            <li><strong>Santa Fe Trail:</strong> Trade route from Missouri to Santa Fe, New Mexico (1821-1880)</li>
+            <li><strong>Pony Express:</strong> Mail service started in St. Joseph, Missouri (1860-1861)</li>
+            <li><strong>Missouri Compromise (1820):</strong> Admitted Missouri as slave state, Maine as free state, shaped expansion debate</li>
+            <li><strong>Jesse James:</strong> Famous outlaw from Missouri, bank and train robber of Wild West era</li>
+          </ul>
+        </section>
+        <section class="section">
+          <h2>Economy & Industry</h2>
+          <p>Missouri has a diverse, centrally-located economy:</p>
+          <ul style="margin-left: 1.5rem; margin-top: 1rem; line-height: 1.8;">
+            <li><strong>Aerospace:</strong> Boeing (largest private employer), defense contractors, aircraft manufacturing in St. Louis</li>
+            <li><strong>Agriculture:</strong> Soybeans, corn, cattle, hogs - major agricultural producer, Monsanto heritage</li>
+            <li><strong>Transportation & Logistics:</strong> Central US location, major rail hub, trucking, distribution centers</li>
+            <li><strong>Automotive:</strong> Ford and GM plants, auto parts manufacturing</li>
+            <li><strong>Biotechnology:</strong> Plant science, agricultural biotech, medical research</li>
+            <li><strong>Financial Services:</strong> Edward Jones (St. Louis), Commerce Bancshares, financial centers</li>
+            <li><strong>Food & Beverage:</strong> Anheuser-Busch (St. Louis), pasta, snacks, food processing</li>
+          </ul>
+        </section>
+        <section class="section">
+          <h2>Cultural Heritage & Cuisine</h2>
+          <p>Missouri has rich cultural traditions and iconic cuisine:</p>
+          <div class="grid grid-2 mt-3">
+            <div>
+              <h3 style="font-size: 1.125rem; margin-bottom: 0.75rem;">Kansas City BBQ</h3>
+              <p>Kansas City is world-renowned for its barbecue, featuring slow-smoked meats with thick, sweet tomato-based sauce. The city has over 100 barbecue restaurants. KC-style BBQ includes burnt ends (brisket point), ribs, pulled pork, and unique sides. Arthur Bryant's and Gates BBQ are legendary establishments. The American Royal World Series of Barbecue is the world's largest BBQ competition.</p>
+            </div>
+            <div>
+              <h3 style="font-size: 1.125rem; margin-bottom: 0.75rem;">Music & Arts</h3>
+              <ul style="margin-left: 1.5rem; line-height: 1.8;">
+                <li><strong>Jazz:</strong> Kansas City jazz legendary - Count Basie, Charlie Parker</li>
+                <li><strong>Blues:</strong> St. Louis blues heritage, Chuck Berry rock 'n' roll</li>
+                <li><strong>Ragtime:</strong> Scott Joplin's ragtime music from Missouri</li>
+                <li><strong>Mark Twain:</strong> Samuel Clemens from Hannibal, Tom Sawyer & Huck Finn</li>
+                <li><strong>Walt Disney:</strong> Grew up in Marceline, Missouri</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+        <section class="section">
+          <h2>Interesting Facts</h2>
+          <div class="grid grid-2">
+            <ul style="margin-left: 1.5rem; line-height: 1.8;">
+              <li>Gateway Arch is tallest man-made monument in US (630 feet)</li>
+              <li>Ice cream cone invented at 1904 St. Louis World's Fair</li>
+              <li>Kansas City has more fountains than any city except Rome</li>
+              <li>Harry S. Truman (33rd President) from Independence, Missouri</li>
+              <li>State has over 6,000 caves, more than any other state</li>
+              <li>Branson has more theater seats than Broadway</li>
+              <li>First successful parachute jump from airplane (1912, St. Louis)</li>
+            </ul>
+            <ul style="margin-left: 1.5rem; line-height: 1.8;">
+              <li>Pony Express started in St. Joseph, Missouri (1860)</li>
+              <li>Route 66 crosses Missouri, including oldest Route 66 roadbed</li>
+              <li>St. Louis hosted 1904 Summer Olympics and World's Fair</li>
+              <li>Missouri mule is state animal - mules were vital for westward expansion</li>
+              <li>Hallmark Cards founded in Kansas City (1910)</li>
+              <li>First kindergarten west of Mississippi opened in St. Louis (1873)</li>
+              <li>Anheuser-Busch Brewery in St. Louis is one of largest in world</li>
+            </ul>
+          </div>
+        </section>
+        <section class="section">
+          <h2>Neighboring States</h2>
+          <div class="flex gap-2" style="flex-wrap: wrap;">
+            <a href="/states/iowa/" class="btn btn-secondary">Iowa (North)</a>
+            <a href="/states/illinois/" class="btn btn-secondary">Illinois (East)</a>
+            <a href="/states/kentucky/" class="btn btn-secondary">Kentucky (East)</a>
+            <a href="/states/tennessee/" class="btn btn-secondary">Tennessee (Southeast)</a>
+            <a href="/states/arkansas/" class="btn btn-secondary">Arkansas (South)</a>
+            <a href="/states/oklahoma/" class="btn btn-secondary">Oklahoma (Southwest)</a>
+            <a href="/states/kansas/" class="btn btn-secondary">Kansas (West)</a>
+            <a href="/states/nebraska/" class="btn btn-secondary">Nebraska (Northwest)</a>
+          </div>
+          <p class="mt-2" style="font-size: 0.875rem; color: var(--gray-600);">Missouri borders 8 states, tied with Tennessee for most</p>
+        </section>
+        <section class="section">
+          <div class="card"><h2>Compare Missouri</h2><p>See how Missouri compares to other states in population, economy, and more.</p><a href="/compare/?states=missouri" class="btn btn-primary mt-2">Compare Missouri</a></div>
+        </section>
+      </article>
+    </div>
+  </main>
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div><h4>Navigation</h4><ul><li><a href="/">Home</a></li><li><a href="/compare/">Compare</a></li></ul></div>
+        <div><h4>Neighboring States</h4><ul><li><a href="/states/kansas/">Kansas</a></li><li><a href="/states/illinois/">Illinois</a></li><li><a href="/states/arkansas/">Arkansas</a></li><li><a href="/states/tennessee/">Tennessee</a></li></ul></div>
+        <div><h4>Popular States</h4><ul><li><a href="/states/california/">California</a></li><li><a href="/states/texas/">Texas</a></li><li><a href="/states/florida/">Florida</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><p>&copy; 2026 Map United States.</p></div>
+    </div>
+  </footer>
+  <script src="/assets/js/utils.js" defer></script>
+  <script>
+    (function() {
+      var s = document.createElement('script');
+      s.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+      s.async = true;
+      s.onload = function() {
+        var c = document.createElement('script');
+        c.src = '/assets/js/leaflet-config.js';
+        c.onload = function() {
+          var map = initStateMap('mo-map', 'missouri');
+          var cities = [
+            {name: 'Jefferson City', coords: [38.5767, -92.1735], isCapital: true, population: '43K'},
+            {name: 'Kansas City', coords: [39.0997, -94.5786], population: '508K'},
+            {name: 'St. Louis', coords: [38.6270, -90.1994], population: '302K'},
+            {name: 'Springfield', coords: [37.2090, -93.2923], population: '169K'},
+            {name: 'Columbia', coords: [38.9517, -92.3341], population: '126K'}
+          ];
+          if (map && typeof addCityMarkers === 'function') { addCityMarkers(map, cities); }
+        };
+        document.body.appendChild(c);
+      };
+      document.body.appendChild(s);
+    })();
+  </script>
+</body>
+</html>

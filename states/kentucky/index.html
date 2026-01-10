@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore Kentucky's interactive map featuring Louisville, Lexington, and the Bluegrass Region. Discover bourbon distilleries, horse racing, Kentucky Derby, and Mammoth Cave.">
+  <meta name="keywords" content="kentucky map, louisville, lexington, bluegrass state, kentucky derby, bourbon, mammoth cave, horse racing">
+
+  <meta property="og:title" content="Kentucky Map - The Bluegrass State | Bourbon, Horses & Derby">
+  <meta property="og:description" content="Interactive map of Kentucky showing Louisville, Lexington, bourbon trail, and major cities. Explore the heart of horse country and bourbon heritage.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mapunitedstates.com/states/kentucky/">
+
+  <link rel="canonical" href="https://mapunitedstates.com/states/kentucky/">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32x32.png">
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#2563eb">
+
+  <title>Kentucky Map - Bluegrass State, Bourbon & Horse Racing | Map United States</title>
+
+  <style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{font-size:16px;-webkit-text-size-adjust:100%}body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;line-height:1.6;color:#1f2937;background:#fff}.container{max-width:1280px;margin:0 auto;padding:0 1rem}.header{background:#fff;border-bottom:1px solid #e5e7eb;position:sticky;top:0;z-index:100}.nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 0}.logo{font-size:1.25rem;font-weight:700;color:#2563eb;text-decoration:none}h1,h2,h3{font-weight:700;line-height:1.2;color:#111827}h1{font-size:2.5rem;margin-bottom:1rem}@media(max-width:768px){h1{font-size:2rem}}.leaflet-control-attribution{display:none!important}</style>
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" media="print" onload="this.media='all'">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Place",
+    "name": "Kentucky",
+    "alternateName": "The Bluegrass State",
+    "description": "Kentucky is the 25th most populous state, famous for the Kentucky Derby, bourbon whiskey production, bluegrass music, and Thoroughbred horse racing. Home to Louisville, Lexington, and the legendary Bluegrass Region.",
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": "37.8393",
+      "longitude": "-84.2700"
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "addressRegion": "KY",
+      "addressCountry": "US"
+    }
+  }
+  </script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9SES92580W"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-9SES92580W');
+</script></head>
+<body>
+  <a href="#main-content" class="skip-to-content">Skip to main content</a>
+
+  <header class="header">
+    <nav class="nav container">
+      <a href="/" class="logo">Map United States</a>
+      <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-menu">
+        <li><a href="/">Home</a></li>
+        <li><a href="/maps/time-zones/">Time Zones</a></li>
+        <li><a href="/compare/">Compare States</a></li>
+        <li><a href="/quiz/">Quiz</a></li>
+        <li><a href="/download/">Downloads</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span class="separator">/</span>
+        <a href="/">States</a>
+        <span class="separator">/</span>
+        <span aria-current="page">Kentucky</span>
+      </nav>
+
+      <article>
+        <header class="page-header">
+          <h1>Kentucky - The Bluegrass State</h1>
+          <p class="lead">Home of bourbon whiskey, the Kentucky Derby, and Thoroughbred horse racing</p>
+        </header>
+
+        <div class="grid grid-2">
+          <div class="card">
+            <h2>Quick Facts</h2>
+            <table class="info-table">
+              <tr><th>Capital</th><td>Frankfort</td></tr>
+              <tr><th>Largest City</th><td>Louisville</td></tr>
+              <tr><th>Population</th><td>4,512,310 (2023)</td></tr>
+              <tr><th>Area</th><td>40,408 sq mi</td></tr>
+              <tr><th>Statehood</th><td>June 1, 1792 (15th)</td></tr>
+              <tr><th>Nickname</th><td>The Bluegrass State</td></tr>
+              <tr><th>Time Zone</th><td>Eastern (ET) / Central (CT)</td></tr>
+              <tr><th>State Motto</th><td>"United We Stand, Divided We Fall"</td></tr>
+            </table>
+          </div>
+
+          <div class="map-container">
+            <div id="ky-map" style="height: 400px; border-radius: 8px; border: 2px solid #e5e7eb;"></div>
+            <p class="map-caption">Interactive map of Kentucky showing major cities</p>
+          </div>
+        </div>
+
+        <section class="content-section">
+          <h2>About Kentucky</h2>
+          <p>Kentucky, the 25th most populous state in the United States, is internationally renowned as the Bluegrass State, a nickname derived from the bluish-purple buds of the bluegrass (Poa pratensis) that grows abundantly in the fertile central region. With a population of approximately 4.5 million residents, Kentucky occupies a unique position culturally and geographically, straddling the boundary between the Upper South and the Midwest along the Ohio River.</p>
+
+          <p>The state is legendary for three signature industries that have become synonymous with Kentucky identity: Thoroughbred horse racing, bourbon whiskey production, and bluegrass music. Kentucky produces 95% of the world's bourbon whiskey and hosts the most famous horse race in America, the Kentucky Derby, which has run continuously at Churchill Downs in Louisville since 1875. The Bluegrass Region around Lexington is the global epicenter of Thoroughbred breeding, with iconic horse farms featuring white plank fences and magnificent estates stretching across rolling hills.</p>
+
+          <p>Frankfort serves as the state capital, though Louisville is Kentucky's largest city with a metropolitan population exceeding 1.3 million. Louisville gained national prominence as a river port on the Ohio River and remains a major logistics hub, home to the worldwide headquarters of UPS Worldport, the largest automated package handling facility on Earth. Lexington, the state's second-largest city, is known as the "Horse Capital of the World" and anchors the Bluegrass Region's thriving equine industry.</p>
+
+          <p>Kentucky's economy is remarkably diverse, anchored by manufacturing (particularly automotive and aerospace), agriculture, bourbon distillation, horse breeding, coal mining, and healthcare. The state is home to major companies including Humana, Yum! Brands (parent of KFC, Pizza Hut, and Taco Bell), and Lexmark. Kentucky's automotive sector includes major plants operated by Toyota, Ford, and General Motors, making the state one of the nation's leading vehicle producers.</p>
+        </section>
+
+        <section class="content-section">
+          <h2>Geography & Climate</h2>
+          <p>Kentucky's geography is defined by distinct regions, each with unique characteristics. The state is bordered by seven states—more than any other state except Tennessee and Missouri. The Ohio River forms the entire northern border with Ohio, Indiana, and Illinois, while the Mississippi River marks the western boundary with Missouri. To the south lie Tennessee, and to the east are Virginia and West Virginia, separated by the Appalachian Mountains.</p>
+
+          <p>The Bluegrass Region in north-central Kentucky is the state's most famous geographical feature. This region's distinctive bluish-tinted grass grows in calcium-rich limestone soil, which also provides the iron-free water essential for bourbon production and contributes minerals that strengthen horses' bones, making the region ideal for breeding champion Thoroughbreds. The gently rolling hills, lush pastures, and picturesque horse farms create one of America's most beautiful and economically valuable agricultural landscapes.</p>
+
+          <p>Eastern Kentucky is dominated by the Appalachian Mountains and Cumberland Plateau, featuring rugged terrain with steep valleys, forested mountains, and significant coal deposits that fueled the region's economy for over a century. This area includes the state's highest point, Black Mountain, at 4,145 feet. The region is known for its natural beauty, outdoor recreation, and rich cultural heritage of Appalachian music and crafts. Kentucky's portion of the Daniel Boone National Forest protects over 708,000 acres of this mountain wilderness.</p>
+
+          <p>Kentucky experiences a humid subtropical climate with four distinct seasons. Summers are warm and humid with average July temperatures around 88°F, while winters are mild to cool with January averages near 34°F. The state receives approximately 45-50 inches of precipitation annually, distributed fairly evenly throughout the year. Severe weather can include tornadoes in spring and occasional ice storms in winter. The growing season lasts about 190 days in most areas, supporting diverse agricultural production including tobacco, soybeans, corn, and the famous Kentucky bluegrass.</p>
+        </section>
+
+        <section class="content-section">
+          <h2>Major Cities in Kentucky</h2>
+
+          <div class="city-grid">
+            <div class="city-card">
+              <h3>Louisville</h3>
+              <p><strong>Population:</strong> 633,045 (metro: 1.3 million)</p>
+              <p>Kentucky's largest city straddles the Ohio River and is world-famous as the home of the Kentucky Derby, "The Most Exciting Two Minutes in Sports," held annually on the first Saturday in May at Churchill Downs. Louisville is a major economic center with diverse industries including healthcare, logistics, bourbon production, and manufacturing. The city is home to the Louisville Slugger baseball bat factory, Muhammad Ali Center, and the historic Old Louisville neighborhood featuring the largest collection of Victorian homes in the United States. UPS Worldport, the company's global air hub at Louisville Muhammad Ali International Airport, processes over 2 million packages daily.</p>
+            </div>
+
+            <div class="city-card">
+              <h3>Lexington</h3>
+              <p><strong>Population:</strong> 322,570</p>
+              <p>Known as the "Horse Capital of the World," Lexington sits in the heart of the Bluegrass Region and serves as the global center of the Thoroughbred horse industry. The city is surrounded by over 450 horse farms, including legendary operations like Calumet Farm, Claiborne Farm, and Three Chimneys Farm. Lexington is home to the University of Kentucky, Keeneland Race Course (one of the world's most beautiful racetracks), and the Kentucky Horse Park. The economy blends equine industries, education, healthcare, and technology. Downtown features historic architecture, thriving restaurants, and the Distillery District.</p>
+            </div>
+
+            <div class="city-card">
+              <h3>Bowling Green</h3>
+              <p><strong>Population:</strong> 72,294</p>
+              <p>Bowling Green is Kentucky's third-largest city and home to Western Kentucky University. The city gained international recognition as the exclusive manufacturing location for the Chevrolet Corvette since 1981—the National Corvette Museum, located adjacent to the assembly plant, attracts enthusiasts from around the world. Bowling Green's economy also includes automotive suppliers, logistics, and healthcare. Mammoth Cave National Park, the world's longest known cave system with over 400 miles of surveyed passages, is located just 30 minutes north of the city.</p>
+            </div>
+
+            <div class="city-card">
+              <h3>Owensboro</h3>
+              <p><strong>Population:</strong> 60,183</p>
+              <p>Owensboro sits along the Ohio River in western Kentucky and is famous as the "Barbecue Capital of the World," particularly known for its distinctive mutton barbecue tradition dating back to the 19th century. The city hosts the International Bar-B-Q Festival annually, attracting over 60,000 visitors. Owensboro's economy includes bourbon production (home to the Glenmore Distillery), manufacturing, and healthcare. The Bluegrass Music Hall of Fame & Museum is headquartered here, celebrating Kentucky's contribution to this uniquely American musical genre.</p>
+            </div>
+
+            <div class="city-card">
+              <h3>Covington</h3>
+              <p><strong>Population:</strong> 40,181</p>
+              <p>Covington sits directly across the Ohio River from Cincinnati and is connected by several historic suspension bridges, including the John A. Roebling Suspension Bridge (1866), which served as the prototype for the Brooklyn Bridge. The city features well-preserved 19th-century architecture, including the MainStrasse Village historic district with German heritage buildings. Covington has evolved into a vibrant urban center with restaurants, breweries, and cultural attractions. The city is part of the Greater Cincinnati metropolitan area and benefits from economic ties to the larger region.</p>
+            </div>
+
+            <div class="city-card">
+              <h3>Frankfort</h3>
+              <p><strong>Population:</strong> 28,602</p>
+              <p>Frankfort serves as Kentucky's state capital, located along the Kentucky River in the central part of the state. Despite being one of the smallest state capitals by population, Frankfort features the impressive Kentucky State Capitol building (completed 1910), the Old State Capitol, and the Thomas D. Clark Center for Kentucky History. The city's economy revolves around state government, bourbon production (Buffalo Trace Distillery operates within city limits), and tourism. Frankfort's historic downtown includes Victorian architecture and the Kentucky River waterfront, creating a charming small-town atmosphere with significant political importance.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="content-section highlight-section">
+          <h2>Kentucky Bourbon Heritage</h2>
+          <p>Kentucky produces approximately 95% of the world's bourbon whiskey, an industry so significant that there are more barrels of bourbon aging in Kentucky (over 10.8 million) than there are people (4.5 million). Bourbon production is a $9 billion industry in Kentucky, supporting over 20,000 jobs directly and generating substantial tourism revenue through the Kentucky Bourbon Trail and related attractions.</p>
+
+          <p>By U.S. federal law, bourbon must be produced in the United States, made from a grain mixture that is at least 51% corn, aged in new charred oak barrels, distilled to no more than 160 proof, and entered into the barrel at no more than 125 proof. While bourbon can legally be made anywhere in America, Kentucky's unique combination of climate, limestone-filtered water (free of iron that would discolor bourbon), and generations of distilling expertise have made it the undisputed bourbon capital of the world.</p>
+
+          <p>The limestone shelf underlying much of Kentucky, particularly the Bluegrass Region, provides naturally filtered water that is ideal for bourbon production. This same limestone-rich water contributes calcium without iron, giving bourbon its characteristic clarity and contributing to the strong bones of Kentucky's Thoroughbred horses—two industries intrinsically linked to the state's geology and natural resources.</p>
+
+          <p>Major bourbon distilleries in Kentucky include Jim Beam (Clermont), Maker's Mark (Loretto), Wild Turkey (Lawrenceburg), Buffalo Trace (Frankfort), Woodford Reserve (Versailles), and Heaven Hill (Bardstown). The Kentucky Bourbon Trail, established in 1999, connects these and other distilleries, attracting over 2.5 million visitors annually. The trail offers tours showcasing the bourbon-making process, from grain selection through fermentation, distillation, barrel aging, and bottling. Many distilleries occupy historic sites with visitor centers, tasting rooms, and museums documenting bourbon's cultural and economic significance.</p>
+
+          <p>Bardstown, known as the "Bourbon Capital of the World," is home to more distilleries per capita than any other city in America. The annual Kentucky Bourbon Festival, held in Bardstown each September, celebrates bourbon heritage with tastings, barrel races, live music, and educational seminars. The bourbon industry has experienced tremendous growth in recent decades as bourbon has gained international popularity, leading to major expansions of existing distilleries and the opening of numerous craft distilleries throughout the state.</p>
+        </section>
+
+        <section class="content-section">
+          <h2>Economy & Industry</h2>
+          <p>Kentucky's economy is diverse and dynamic, with a gross state product exceeding $230 billion. The state has successfully balanced traditional industries like agriculture and coal mining with modern sectors including automotive manufacturing, aerospace, healthcare, and logistics. Kentucky's central location, transportation infrastructure, and business-friendly policies have attracted major corporate investments and distribution centers.</p>
+
+          <p>Manufacturing represents Kentucky's largest employment sector, with automotive production at its core. Toyota's Georgetown plant is the largest Toyota manufacturing facility in the world, producing over 500,000 vehicles annually including the Camry, Avalon, and Lexus ES. Ford operates two assembly plants in Louisville, while General Motors' Corvette Assembly Plant in Bowling Green exclusively produces America's iconic sports car. These major manufacturers are supported by a vast network of automotive suppliers employing tens of thousands of Kentuckians.</p>
+
+          <p>Agriculture remains economically and culturally vital, with Kentucky ranking among the top states for burley tobacco, soybeans, corn, and beef cattle production. The equine industry generates over $3 billion annually, encompassing Thoroughbred breeding, racing, training, and related services. Kentucky is the leading producer of horses in America, with the Bluegrass Region's horse farms representing some of the most valuable agricultural real estate in the world. The state is also a major poultry producer, ranking eighth nationally in broiler chicken production.</p>
+
+          <p>Healthcare and life sciences have emerged as major economic drivers, anchored by companies like Humana (health insurance), Kindred Healthcare, and Owensboro Health. Louisville's medical district includes several major hospitals and the University of Louisville's medical research facilities. Kentucky has attracted significant pharmaceutical and medical device manufacturing investments due to its central location and skilled workforce. The state's coal industry, while diminished from its peak, still contributes significantly to energy production and employment, particularly in eastern Kentucky where coal mining has been a generational occupation.</p>
+        </section>
+
+        <section class="content-section">
+          <h2>Kentucky Derby & Horse Racing Tradition</h2>
+          <p>The Kentucky Derby, held annually on the first Saturday in May at Churchill Downs in Louisville, is arguably the most famous horse race in the world and has earned the moniker "The Most Exciting Two Minutes in Sports." Established in 1875 by Colonel Meriwether Lewis Clark Jr., the Derby has run continuously for nearly 150 years, making it the longest-running sporting event in American history. The race is the first leg of the Triple Crown and attracts over 150,000 spectators who dress in their finest attire, sip mint juleps (the official Derby cocktail), and participate in a cultural spectacle that transcends horse racing.</p>
+
+          <p>Churchill Downs, the Derby's home, features the iconic Twin Spires that have become synonymous with Kentucky horse racing. The two-week Kentucky Derby Festival preceding race day includes Thunder Over Louisville (America's largest annual fireworks display), the Great Steamboat Race, parades, and numerous events attracting over 1.5 million participants. Derby week generates an estimated $400 million economic impact for Louisville, with the race broadcast to over 16 million television viewers in the United States and distributed internationally to over 150 countries.</p>
+
+          <p>Kentucky's horse racing tradition extends far beyond the Derby. Keeneland Race Course in Lexington, opened in 1936, is renowned as one of the world's most beautiful racetracks, featuring stone architecture inspired by European estates and a focus on preserving racing traditions. Keeneland hosts spring and fall race meets and operates one of the world's premier Thoroughbred auctions, where horses regularly sell for millions of dollars. The September Yearling Sale has seen individual horses sell for over $9 million.</p>
+
+          <p>The Bluegrass Region's horse farms represent the pinnacle of Thoroughbred breeding. Farms like Calumet Farm (home to eight Kentucky Derby winners, including two Triple Crown champions), Claiborne Farm (where legendary sires like Secretariat stood at stud), and Ashford Stud (part of the international Coolmore operation) have shaped the genetics of modern Thoroughbred racing. These farms offer tours showcasing pristine pastures, immaculate barns, and champion horses, providing visitors insight into the meticulous care, breeding science, and massive investments that characterize Kentucky's horse industry. The industry employs over 40,000 people directly and contributes over $3 billion to Kentucky's economy annually.</p>
+        </section>
+
+        <section class="content-section">
+          <h2>Natural Wonders & Outdoor Recreation</h2>
+          <p>Mammoth Cave National Park protects the world's longest known cave system, with over 400 miles of surveyed passages and new sections still being discovered. The cave features enormous chambers, intricate passageways, underground rivers, and unique geological formations created over millions of years. Mammoth Cave was designated a UNESCO World Heritage Site in 1981 and an International Biosphere Reserve, recognizing both its geological significance and the diverse ecosystems it supports. Above ground, the park protects 52,830 acres of Kentucky forest, with hiking trails, camping, and the Green River offering canoeing and kayaking.</p>
+
+          <p>Cumberland Falls State Resort Park features "The Niagara of the South," a 125-foot-wide waterfall that plunges 68 feet into the Cumberland River gorge. The falls is one of only two places in the Western Hemisphere where a "moonbow" (lunar rainbow) is regularly visible during full moons with clear skies. The surrounding area offers hiking trails through old-growth forests, rock shelters used by Native Americans, and the beautiful Cumberland River gorge with Class I-III rapids for whitewater enthusiasts.</p>
+
+          <p>Red River Gorge Geological Area in the Daniel Boone National Forest is a rock climber's paradise, featuring over 100 natural sandstone arches (second only to Utah in concentration), towering cliffs, and challenging routes. The gorge's unique geology creates spectacular cliff lines, arches like the famous Natural Bridge (75 feet long), and rock shelters. The area attracts climbers from around the world to tackle traditional and sport climbing routes ranging from beginner-friendly to extremely difficult. Hiking trails showcase the region's beauty, with views from clifftop overlooks and journeys through cool hemlock gorges.</p>
+
+          <p>Land Between The Lakes National Recreation Area straddles the Kentucky-Tennessee border, creating a 170,000-acre peninsula between Kentucky Lake and Lake Barkley. This area offers exceptional opportunities for fishing, boating, camping, wildlife viewing, and exploring over 200 miles of hiking trails. The region is home to elk herds (reintroduced in the 1990s), bald eagles, wild turkeys, and deer. The area includes the Homeplace 1850s Working Farm, living history demonstrations, and planetarium shows at the Golden Pond Visitor Center.</p>
+        </section>
+
+        <section class="content-section">
+          <h2>History & Culture</h2>
+          <p>Kentucky's recorded history begins with Native American cultures, particularly the Shawnee, Cherokee, and Chickasaw tribes who hunted in the region but maintained few permanent settlements due to inter-tribal conflicts. The area became known as a "Dark and Bloody Ground" among indigenous peoples. European exploration began in the 1670s, with French explorers mapping the Ohio River valley. English-speaking settlers began arriving through the Cumberland Gap in the 1770s, led by pioneering explorers like Daniel Boone, who established the Wilderness Road and founded Boonesborough in 1775.</p>
+
+          <p>Kentucky was originally part of Virginia and played a crucial role during the American Revolutionary War as a frontier region. The area's strategic importance grew with its fertile land and access to the Ohio River. Kentucky achieved statehood on June 1, 1792, becoming the 15th state and the first state west of the Appalachian Mountains. Frankfort was designated the capital in 1792, chosen for its central location and proximity to Lexington, the territory's largest settlement at that time.</p>
+
+          <p>During the 19th century, Kentucky developed as a major agricultural state, with tobacco, hemp, and livestock driving the economy. The state's position on the border between North and South created unique cultural dynamics. During the Civil War, Kentucky officially remained neutral but was claimed by both the Union and Confederacy, with Confederate Kentucky admitted to the Confederate States and a star on the Confederate flag. However, Kentucky remained under Union control throughout the war, and more Kentuckians fought for the Union than the Confederacy. The war divided families and communities, with the famous phrase "brother against brother" particularly applicable to Kentucky.</p>
+
+          <p>The 20th century brought significant changes. Eastern Kentucky's coal industry boomed, bringing employment but also labor conflicts and environmental challenges. The bourbon industry, which had survived Prohibition through medicinal whiskey sales, expanded dramatically after Prohibition's repeal. Kentucky's Thoroughbred industry grew into an international powerhouse. The construction of major dams on the Tennessee and Cumberland rivers created massive recreational lakes. In recent decades, Kentucky has diversified its economy while celebrating its heritage through bourbon tourism, horse country attractions, and preservation of Appalachian culture. Today, Kentucky balances honoring traditions like bourbon, horses, and bluegrass music while embracing modern industries like automotive manufacturing and healthcare.</p>
+        </section>
+
+        <div class="facts-grid">
+          <h2 style="grid-column: 1/-1;">Interesting Facts About Kentucky</h2>
+
+          <div class="fact-card">
+            <h3>Bourbon Capital</h3>
+            <p>Kentucky produces 95% of the world's bourbon, with over 10.8 million barrels aging—outnumbering the state's population</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Kentucky Derby</h3>
+            <p>The Kentucky Derby has run continuously since 1875, making it America's longest-running sporting event</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Longest Cave</h3>
+            <p>Mammoth Cave is the world's longest known cave system with over 400 miles of surveyed passages</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Bluegrass Music</h3>
+            <p>Bluegrass music was invented in Kentucky by Bill Monroe in the 1940s, named after his band the Blue Grass Boys</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Horse Capital</h3>
+            <p>Lexington is the "Horse Capital of the World," surrounded by over 450 Thoroughbred horse farms</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Fort Knox Gold</h3>
+            <p>Fort Knox holds over 147 million ounces of gold bullion (about half of U.S. Treasury's gold reserves)</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Moonbow Location</h3>
+            <p>Cumberland Falls is one of only two places in the Western Hemisphere where moonbows regularly occur</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>KFC Origins</h3>
+            <p>Colonel Harland Sanders developed Kentucky Fried Chicken in Corbin, Kentucky in the 1930s</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Corvette Exclusive</h3>
+            <p>Every Chevrolet Corvette since 1981 has been assembled exclusively in Bowling Green, Kentucky</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Lincoln Birthplace</h3>
+            <p>President Abraham Lincoln was born near Hodgenville, Kentucky in 1809</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Two Time Zones</h3>
+            <p>Kentucky spans two time zones—most of the state is Eastern, but western counties are Central Time</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Baseball Bat Center</h3>
+            <p>Louisville Slugger produces over 1.8 million wooden baseball bats annually in Louisville</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Natural Arches</h3>
+            <p>Red River Gorge contains over 100 natural sandstone arches, second only to Utah</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Post-It Notes</h3>
+            <p>Post-it Notes were invented by 3M scientist Art Fry, a native of Owensboro, Kentucky</p>
+          </div>
+        </div>
+
+        <section class="content-section">
+          <h2>Neighboring States</h2>
+          <div class="neighbors-grid">
+            <a href="/states/indiana/" class="neighbor-card">
+              <h3>Indiana</h3>
+              <p>North (across Ohio River) • Hoosier State</p>
+            </a>
+            <a href="/states/ohio/" class="neighbor-card">
+              <h3>Ohio</h3>
+              <p>Northeast (across Ohio River) • Buckeye State</p>
+            </a>
+            <a href="/states/west-virginia/" class="neighbor-card">
+              <h3>West Virginia</h3>
+              <p>East • Mountain State</p>
+            </a>
+            <a href="/states/virginia/" class="neighbor-card">
+              <h3>Virginia</h3>
+              <p>Southeast • Old Dominion</p>
+            </a>
+            <a href="/states/tennessee/" class="neighbor-card">
+              <h3>Tennessee</h3>
+              <p>South • Volunteer State</p>
+            </a>
+            <a href="/states/missouri/" class="neighbor-card">
+              <h3>Missouri</h3>
+              <p>West (across Mississippi River) • Show-Me State</p>
+            </a>
+            <a href="/states/illinois/" class="neighbor-card">
+              <h3>Illinois</h3>
+              <p>Northwest (across Ohio River) • Prairie State</p>
+            </a>
+          </div>
+        </section>
+
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="footer-section">
+        <h3>Map United States</h3>
+        <p>Explore interactive maps and comprehensive information about all 50 U.S. states.</p>
+      </div>
+      <div class="footer-section">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/maps/time-zones/">Time Zones</a></li>
+          <li><a href="/compare/">Compare States</a></li>
+          <li><a href="/quiz/">Geography Quiz</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Neighboring States</h4>
+        <ul>
+          <li><a href="/states/indiana/">Indiana</a></li>
+          <li><a href="/states/ohio/">Ohio</a></li>
+          <li><a href="/states/tennessee/">Tennessee</a></li>
+          <li><a href="/states/west-virginia/">West Virginia</a></li>
+          <li><a href="/states/virginia/">Virginia</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Popular States</h4>
+        <ul>
+          <li><a href="/states/california/">California</a></li>
+          <li><a href="/states/texas/">Texas</a></li>
+          <li><a href="/states/florida/">Florida</a></li>
+          <li><a href="/states/new-york/">New York</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Map United States. Educational resource for geography enthusiasts.</p>
+    </div>
+  </footer>
+
+  <script src="/assets/js/utils.js" defer></script>
+  <script>
+  (function() {
+    var s = document.createElement('script');
+    s.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+    s.async = true;
+    s.onload = function() {
+      var c = document.createElement('script');
+      c.src = '/assets/js/leaflet-config.js';
+      c.onload = function() {
+        var map = initStateMap('ky-map', 'kentucky');
+        var cities = [
+          {name: 'Frankfort', coords: [38.2009, -84.8733], isCapital: true, population: '29K'},
+          {name: 'Louisville', coords: [38.2527, -85.7585], population: '633K'},
+          {name: 'Lexington', coords: [38.0406, -84.5037], population: '323K'},
+          {name: 'Bowling Green', coords: [36.9685, -86.4808], population: '72K'},
+          {name: 'Owensboro', coords: [37.7719, -87.1112], population: '60K'},
+          {name: 'Covington', coords: [39.0836, -84.5085], population: '40K'}
+        ];
+        if (map && typeof addCityMarkers === 'function') {
+          addCityMarkers(map, cities);
+        }
+      };
+      document.body.appendChild(c);
+    };
+    document.body.appendChild(s);
+  })();
+  </script>
+</body>
+</html>

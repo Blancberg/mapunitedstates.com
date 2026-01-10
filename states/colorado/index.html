@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore Colorado's interactive map featuring Denver, the Rocky Mountains, and 58 fourteeners. Discover the Centennial State's geography, ski resorts, national parks, and mountain culture.">
+  <meta name="keywords" content="colorado map, denver, rocky mountains, colorado springs, ski resorts, fourteeners, centennial state, aspen, vail">
+
+  <meta property="og:title" content="Colorado Map - The Centennial State | Rocky Mountains & Ski Resorts">
+  <meta property="og:description" content="Interactive map of Colorado showing Denver, the Rocky Mountains, ski resorts, and major cities. Explore the highest state in America.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mapunitedstates.com/states/colorado/">
+
+  <link rel="canonical" href="https://mapunitedstates.com/states/colorado/">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32x32.png">
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#2563eb">
+
+  <title>Colorado Map - Rocky Mountains, Denver & Ski Resorts | Map United States</title>
+
+  <style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{font-size:16px;-webkit-text-size-adjust:100%}body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;line-height:1.6;color:#1f2937;background:#fff}.container{max-width:1280px;margin:0 auto;padding:0 1rem}.header{background:#fff;border-bottom:1px solid #e5e7eb;position:sticky;top:0;z-index:100}.nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 0}.logo{font-size:1.25rem;font-weight:700;color:#2563eb;text-decoration:none}h1,h2,h3{font-weight:700;line-height:1.2;color:#111827}h1{font-size:2.5rem;margin-bottom:1rem}@media(max-width:768px){h1{font-size:2rem}}.leaflet-control-attribution{display:none!important}</style>
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" media="print" onload="this.media='all'">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Place",
+    "name": "Colorado",
+    "alternateName": "The Centennial State",
+    "description": "Colorado is the 21st most populous state, known as the Centennial State for gaining statehood in 1876. Home to the Rocky Mountains, 58 fourteeners, world-class ski resorts, and the Mile High City of Denver.",
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": "39.5501",
+      "longitude": "-105.7821"
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "addressRegion": "CO",
+      "addressCountry": "US"
+    }
+  }
+  </script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9SES92580W"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-9SES92580W');
+</script></head>
+<body>
+  <a href="#main-content" class="skip-to-content">Skip to main content</a>
+
+  <header class="header">
+    <nav class="nav container">
+      <a href="/" class="logo">Map United States</a>
+      <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-menu">
+        <li><a href="/">Home</a></li>
+        <li><a href="/maps/time-zones/">Time Zones</a></li>
+        <li><a href="/compare/">Compare States</a></li>
+        <li><a href="/quiz/">Quiz</a></li>
+        <li><a href="/download/">Downloads</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span class="separator">/</span>
+        <a href="/">States</a>
+        <span class="separator">/</span>
+        <span aria-current="page">Colorado</span>
+      </nav>
+
+      <article>
+        <header class="page-header">
+          <h1>Colorado - The Centennial State</h1>
+          <p class="lead">Home to the Rocky Mountains, 58 fourteeners, and the Mile High City</p>
+        </header>
+
+        <div class="grid grid-2">
+          <div class="card">
+            <h2>Quick Facts</h2>
+            <table class="info-table">
+              <tr><th>Capital</th><td>Denver</td></tr>
+              <tr><th>Largest City</th><td>Denver</td></tr>
+              <tr><th>Population</th><td>5,839,926 (2023)</td></tr>
+              <tr><th>Area</th><td>104,094 sq mi</td></tr>
+              <tr><th>Statehood</th><td>August 1, 1876 (38th)</td></tr>
+              <tr><th>Nickname</th><td>The Centennial State</td></tr>
+              <tr><th>Time Zone</th><td>Mountain (MT)</td></tr>
+              <tr><th>State Motto</th><td>"Nil Sine Numine" (Nothing Without Providence)</td></tr>
+            </table>
+          </div>
+
+          <div class="map-container">
+            <div id="co-map" style="height: 400px; border-radius: 8px; border: 2px solid #e5e7eb;"></div>
+            <p class="map-caption">Interactive map of Colorado showing major cities</p>
+          </div>
+        </div>
+
+        <section class="content-section">
+          <h2>About Colorado</h2>
+          <p>Colorado, the 21st most populous state in the United States, is renowned as the Centennial State because it achieved statehood in 1876, exactly 100 years after the signing of the Declaration of Independence. With a population of approximately 5.8 million residents, Colorado is located in the Mountain West region and is famous for having the highest mean elevation of any U.S. state at 6,800 feet above sea level.</p>
+
+          <p>The state's defining geographical feature is the majestic Rocky Mountains, which run north-south through the state's western portion. Colorado is home to 58 mountain peaks exceeding 14,000 feet in elevation, affectionately known as "fourteeners" by mountaineers and outdoor enthusiasts. The highest peak, Mount Elbert, reaches 14,440 feet and stands as the tallest mountain in the entire Rocky Mountain range.</p>
+
+          <p>Denver, the state capital and largest city, sits at exactly one mile (5,280 feet) above sea level, earning it the famous nickname "The Mile High City." The Denver metropolitan area is home to nearly 3 million people and serves as Colorado's economic, cultural, and political hub. The city has evolved into a major tech center, outdoor recreation capital, and one of the fastest-growing metropolitan areas in the nation.</p>
+
+          <p>Colorado's economy is remarkably diverse, spanning aerospace and defense industries, technology and telecommunications, agriculture, tourism, brewing, and natural resource extraction. The state is a global destination for winter sports, boasting world-renowned ski resorts such as Vail, Aspen, Breckenridge, and Keystone. Colorado receives over 86 million visitors annually, making tourism one of the state's largest economic sectors.</p>
+        </section>
+
+        <section class="content-section">
+          <h2>Geography & Climate</h2>
+          <p>Colorado's geography is remarkably diverse, traditionally divided into three distinct regions: the Eastern Plains, the Rocky Mountains, and the Western Slope. The Eastern Plains represent about 40% of the state's land area and consist of high prairie grasslands that gradually rise from 3,350 feet at the Kansas border to over 7,000 feet at the base of the mountains. This region is primarily agricultural, with extensive wheat farming and cattle ranching.</p>
+
+          <p>The Rocky Mountains dominate central Colorado, creating a dramatic spine that runs north to south through the state. This mountainous region includes not just the 58 fourteeners but countless other peaks, alpine lakes, glacial valleys, and pristine wilderness areas. Major mountain ranges within Colorado include the Front Range, Sawatch Range, San Juan Mountains, and Elk Mountains. These mountains are the source of four major American river systems: the Colorado, Arkansas, Rio Grande, and Platte rivers.</p>
+
+          <p>The Western Slope, lying west of the Continental Divide, features a different landscape characterized by high desert plateaus, mesas, canyons, and valleys. This region includes portions of the Colorado Plateau and contains striking geological formations such as the world's largest flat-top mountain, Grand Mesa, which rises over 10,000 feet. The western region is known for its red rock formations, peach orchards, and wine country around Palisade.</p>
+
+          <p>Colorado's climate varies dramatically with elevation and geography. The state enjoys approximately 300 days of sunshine annually, more than San Diego or Miami Beach. Eastern Plains experience semi-arid conditions with hot summers and cold winters. Mountain areas have alpine climates with cool summers and heavy winter snowfall—some resorts receive over 400 inches annually. The Western Slope experiences high desert conditions with low humidity and significant temperature variations between day and night.</p>
+        </section>
+
+        <section class="content-section">
+          <h2>Major Cities in Colorado</h2>
+
+          <div class="city-grid">
+            <div class="city-card">
+              <h3>Denver</h3>
+              <p><strong>Population:</strong> 715,522 (metro: 2.9 million)</p>
+              <p>The Mile High City serves as Colorado's capital and largest metropolitan area. Denver has transformed into a major tech hub, earning the nickname "Silicon Mountain," with companies like Google, Amazon, and numerous startups establishing significant operations. The city is renowned for its 300 days of sunshine, thriving craft beer scene (with over 150 breweries in the metro area), professional sports teams, and proximity to world-class skiing. Denver International Airport is the fifth-busiest airport in the United States and serves as a major hub for United Airlines.</p>
+            </div>
+
+            <div class="city-card">
+              <h3>Colorado Springs</h3>
+              <p><strong>Population:</strong> 478,961</p>
+              <p>Colorado's second-largest city sits at the base of Pikes Peak (14,115 feet), the inspiration for "America the Beautiful." The city is a major military center, home to five military installations including the United States Air Force Academy, Peterson Space Force Base, and NORAD (North American Aerospace Defense Command) headquarters inside Cheyenne Mountain. Tourism drives much of the local economy, with attractions like Garden of the Gods, Cave of the Winds, and the Broadmoor Resort.</p>
+            </div>
+
+            <div class="city-card">
+              <h3>Aurora</h3>
+              <p><strong>Population:</strong> 386,261</p>
+              <p>Aurora is Colorado's third-largest city and one of the most diverse communities in the state, with residents speaking over 120 languages. The city spans three counties (Adams, Arapahoe, and Douglas) and is home to the Anschutz Medical Campus, one of the largest medical campuses in the nation. Aurora hosts Buckley Space Force Base and serves as a residential hub for the Denver metropolitan area with extensive parks and recreation facilities.</p>
+            </div>
+
+            <div class="city-card">
+              <h3>Fort Collins</h3>
+              <p><strong>Population:</strong> 169,810</p>
+              <p>Fort Collins is a vibrant college town home to Colorado State University. Located along the Cache la Poudre River at the base of the foothills, the city is famous for its craft beer industry—New Belgium Brewing and Odell Brewing Company are headquartered here. Fort Collins consistently ranks among the best places to live in America due to its quality of life, outdoor recreation access, thriving downtown, and strong job market in technology and clean energy sectors.</p>
+            </div>
+
+            <div class="city-card">
+              <h3>Lakewood</h3>
+              <p><strong>Population:</strong> 155,984</p>
+              <p>Lakewood is Denver's largest suburb, located immediately west of the city center. The city provides easy access to the mountains while offering urban amenities. Lakewood is home to the Denver Federal Center, one of the largest concentrations of federal employees outside Washington, D.C., and contains portions of Bear Creek Lake Park and Red Rocks Park. The city has a strong retail sector centered around the Belmar shopping district.</p>
+            </div>
+
+            <div class="city-card">
+              <h3>Thornton</h3>
+              <p><strong>Population:</strong> 141,867</p>
+              <p>Thornton is one of the fastest-growing cities in Colorado, located in the northern Denver metro area. Originally an agricultural community, Thornton has evolved into a family-oriented suburb with extensive parks, trails, and recreation facilities. The city is developing a major new downtown area and has attracted significant retail and commercial development along Interstate 25. Thornton provides a more affordable housing option while maintaining easy access to Denver.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="content-section highlight-section">
+          <h2>Colorado's Ski Industry & Winter Sports</h2>
+          <p>Colorado is globally recognized as America's premier skiing and winter sports destination, with an industry that generates over $5 billion annually and attracts millions of visitors from around the world. The state boasts 28 ski resorts, more than any other state, offering over 43,000 skiable acres and some of the best snow conditions in North America due to Colorado's high elevation and dry climate, which produces legendary "champagne powder."</p>
+
+          <p>Vail is the largest ski resort in the United States, with 5,317 acres of skiable terrain spread across seven legendary back bowls and the Blue Sky Basin. Since opening in 1962, Vail has become synonymous with luxury skiing and hosts world-class events including annual World Cup races. The resort town has evolved into a year-round destination with world-class dining, shopping, and summer activities.</p>
+
+          <p>Aspen represents the pinnacle of luxury ski destinations, with four separate mountains: Aspen Mountain, Aspen Highlands, Buttermilk, and Snowmass. Originally a silver mining town in the 1880s, Aspen transformed into a skiing destination in 1946 and now attracts celebrities, executives, and ski enthusiasts from around the globe. The town maintains its historic Victorian architecture while offering five-star restaurants, high-end shopping, and cultural attractions like the Aspen Music Festival.</p>
+
+          <p>Breckenridge, founded during the 1859 gold rush, is North America's most visited ski resort, welcoming over 1.5 million skiers annually. The resort offers 2,908 acres of terrain spread across five peaks, with the highest chairlift in North America reaching 12,998 feet. The historic Main Street maintains its 1880s mining town character with colorful Victorian buildings now housing restaurants, bars, and shops. Breckenridge hosts major events including the annual International Snow Sculpture Championships.</p>
+
+          <p>Other world-class resorts include Keystone (known for night skiing and family-friendly terrain), Copper Mountain (designed specifically for ski-in/ski-out access), Steamboat (famous for "champagne powder" and western hospitality), Winter Park (closest major resort to Denver), and Telluride (featuring the highest ski base elevation in North America at 9,540 feet). The ski industry employs over 45,000 Coloradans and has driven significant real estate development, infrastructure improvements, and economic growth throughout mountain communities.</p>
+        </section>
+
+        <section class="content-section">
+          <h2>Economy & Industry</h2>
+          <p>Colorado's economy is one of the most diverse and dynamic in the Mountain West, with a gross state product exceeding $400 billion. The state has successfully transitioned from a resource-extraction economy to a knowledge-based economy while maintaining strong sectors in agriculture, energy, and tourism. Colorado's business-friendly environment, highly educated workforce, and exceptional quality of life have attracted major corporations and startups alike.</p>
+
+          <p>The technology sector has exploded in Colorado, particularly in the Denver-Boulder corridor, which has earned the nickname "Silicon Mountain." Major tech companies with significant Colorado operations include Google, Amazon, Twitter, Microsoft, Oracle, and IBM. The state has become a major hub for aerospace and satellite technology, with companies like Lockheed Martin, Ball Aerospace, and United Launch Alliance employing thousands. Colorado is second only to California in aerospace employment and hosts over 400 aerospace companies.</p>
+
+          <p>The energy sector remains vital to Colorado's economy, though it has evolved significantly. While Colorado still produces oil and natural gas, particularly in the Wattenberg Field near Greeley and the Piceance Basin on the Western Slope, the state has become a national leader in renewable energy. The National Renewable Energy Laboratory (NREL) in Golden is the nation's primary laboratory for renewable energy research. Colorado ranks among the top 10 states for wind energy production and has significant solar energy development, particularly in the San Luis Valley.</p>
+
+          <p>Agriculture continues as an important economic driver, with Colorado ranking in the top 10 states for cattle and calf production. The Eastern Plains support extensive wheat, corn, and hay production, while the Western Slope is famous for peaches, wine grapes, and specialty crops. Colorado's craft brewing industry has become legendary—the state has over 400 breweries, more per capita than any other state, and hosts the Great American Beer Festival, the largest beer festival in the United States.</p>
+        </section>
+
+        <section class="content-section">
+          <h2>National Parks & Natural Wonders</h2>
+          <p>Colorado is home to four spectacular national parks, each showcasing unique geological features and ecosystems. Rocky Mountain National Park, established in 1915, protects 415 square miles of mountain wilderness just 90 minutes from Denver. The park features 76 peaks over 12,000 feet, including Longs Peak at 14,259 feet, and attracts over 4.6 million visitors annually. Trail Ridge Road, which crosses the park, is the highest continuous paved road in North America, reaching 12,183 feet elevation and remaining open only from late May to mid-October.</p>
+
+          <p>Mesa Verde National Park preserves the remarkable cliff dwellings of the Ancestral Puebloans, who inhabited the region from approximately 550 to 1300 AD. The park protects over 5,000 archaeological sites, including 600 cliff dwellings. Cliff Palace, the largest cliff dwelling in North America, contains 150 rooms and 23 kivas (ceremonial structures). Mesa Verde is the only national park in the United States dedicated primarily to archaeological preservation and was designated a UNESCO World Heritage Site in 1978.</p>
+
+          <p>Great Sand Dunes National Park contains the tallest sand dunes in North America, with Star Dune rising 755 feet from base to crest. These massive dunes formed over thousands of years as sand from the ancient Rio Grande riverbed was blown by prevailing winds against the Sangre de Cristo Mountains. Visitors can hike the dunes, splash in Medano Creek (which flows at the base of the dunes in spring), or explore the surrounding mountains and grasslands. The park offers a surreal landscape where massive sand dunes meet snow-capped 13,000-foot peaks.</p>
+
+          <p>Black Canyon of the Gunnison National Park features some of the steepest cliffs, oldest rock, and craggiest spires in North America. The canyon is only 40 to 1,100 feet wide at the rim but drops nearly 2,000 feet to the Gunnison River below. The extremely narrow width and great depth create shadows so deep that sunlight only reaches parts of the canyon floor for 33 minutes per day. The canyon's name derives from the darkness created by these shadows and the dark Precambrian rock of the canyon walls, which is nearly 2 billion years old.</p>
+        </section>
+
+        <section class="content-section">
+          <h2>History & Culture</h2>
+          <p>Colorado's human history spans over 13,000 years, beginning with Paleo-Indian cultures who hunted now-extinct megafauna. The Ancestral Puebloans created sophisticated cliff dwellings at Mesa Verde and other locations between 600 and 1300 AD before mysteriously abandoning the region. When Spanish explorers arrived in the 1500s, Ute, Arapaho, Cheyenne, Comanche, and other tribes inhabited the region. The Ute people, for whom Utah is named, ranged throughout the Rocky Mountains and were the last tribe to cede their Colorado lands to the U.S. government in 1880.</p>
+
+          <p>The Pike Expedition of 1806, led by Zebulon Pike, was the first official American exploration of the region. Pike attempted but failed to climb the peak that now bears his name, declaring it would never be summited (it was climbed just 14 years later). The territory remained sparsely populated by Americans until the Pike's Peak Gold Rush of 1858-1859, when the discovery of gold brought an estimated 100,000 prospectors flooding into the region. The famous slogan "Pike's Peak or Bust!" became synonymous with the gold rush, though most of the gold was actually found in the mountains west of Denver.</p>
+
+          <p>Denver was founded in 1858 as a mining camp at the confluence of the South Platte River and Cherry Creek. The city grew rapidly as a supply center for mountain mining camps. The arrival of the railroad in 1870 solidified Denver's position as the regional hub. Colorado achieved statehood on August 1, 1876, becoming the 38th state and earning the nickname "Centennial State." The silver boom of the 1880s brought enormous wealth, funding the construction of Victorian mansions in Denver, ornate opera houses in Leadville, and the Tabor Grand Opera House.</p>
+
+          <p>The 20th century brought significant changes to Colorado's economy and culture. The establishment of military installations during World War II, including what became Peterson Air Force Base and the Rocky Mountain Arsenal, brought federal investment. The construction of the interstate highway system in the 1950s and 1960s improved access to mountain areas, spurring the development of ski resorts and tourism. The energy boom of the 1970s brought rapid growth, followed by the tech boom of the 1990s and 2000s, which transformed Colorado into a hub for telecommunications, software, and aerospace industries. Today, Colorado is known for its outdoor lifestyle, environmental consciousness, and rapidly growing population attracted by quality of life and economic opportunity.</p>
+        </section>
+
+        <div class="facts-grid">
+          <h2 style="grid-column: 1/-1;">Interesting Facts About Colorado</h2>
+
+          <div class="fact-card">
+            <h3>Highest State</h3>
+            <p>Colorado has the highest mean elevation of any U.S. state at 6,800 feet above sea level</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>58 Fourteeners</h3>
+            <p>Colorado has 58 mountain peaks exceeding 14,000 feet—more than any other state</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Mile High City</h3>
+            <p>The 13th step of the State Capitol building in Denver is exactly 5,280 feet (one mile) above sea level</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Centennial State</h3>
+            <p>Colorado achieved statehood in 1876, exactly 100 years after the Declaration of Independence</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Four Corners</h3>
+            <p>Colorado is one of only four states that meet at a single point (with Utah, Arizona, and New Mexico)</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Craft Beer Capital</h3>
+            <p>Colorado has over 400 breweries, more per capita than any other state in America</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Highest Road</h3>
+            <p>Trail Ridge Road in Rocky Mountain National Park reaches 12,183 feet—highest continuous paved road in North America</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Tallest Dunes</h3>
+            <p>Great Sand Dunes National Park contains the tallest sand dunes in North America at 755 feet high</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>300 Days of Sun</h3>
+            <p>Colorado enjoys approximately 300 days of sunshine annually, more than San Diego or Miami</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Cliff Dwellings</h3>
+            <p>Mesa Verde contains over 600 cliff dwellings built by Ancestral Puebloans 700-800 years ago</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Source of Four Rivers</h3>
+            <p>Colorado's mountains are the source of the Colorado, Arkansas, Rio Grande, and Platte river systems</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Largest Ski Resort</h3>
+            <p>Vail is the largest single ski resort in the United States with 5,317 skiable acres</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>NORAD Headquarters</h3>
+            <p>The North American Aerospace Defense Command operates from inside Cheyenne Mountain near Colorado Springs</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>First in Women's Rights</h3>
+            <p>Colorado granted women the right to vote in 1893—27 years before the 19th Amendment</p>
+          </div>
+        </div>
+
+        <section class="content-section">
+          <h2>Neighboring States</h2>
+          <div class="neighbors-grid">
+            <a href="/states/wyoming/" class="neighbor-card">
+              <h3>Wyoming</h3>
+              <p>North • Cowboy State</p>
+            </a>
+            <a href="/states/nebraska/" class="neighbor-card">
+              <h3>Nebraska</h3>
+              <p>Northeast • Cornhusker State</p>
+            </a>
+            <a href="/states/kansas/" class="neighbor-card">
+              <h3>Kansas</h3>
+              <p>East • Sunflower State</p>
+            </a>
+            <a href="/states/oklahoma/" class="neighbor-card">
+              <h3>Oklahoma</h3>
+              <p>Southeast • Sooner State</p>
+            </a>
+            <a href="/states/new-mexico/" class="neighbor-card">
+              <h3>New Mexico</h3>
+              <p>South • Land of Enchantment</p>
+            </a>
+            <a href="/states/arizona/" class="neighbor-card">
+              <h3>Arizona</h3>
+              <p>Southwest (Four Corners) • Grand Canyon State</p>
+            </a>
+            <a href="/states/utah/" class="neighbor-card">
+              <h3>Utah</h3>
+              <p>West • Beehive State</p>
+            </a>
+          </div>
+        </section>
+
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="footer-section">
+        <h3>Map United States</h3>
+        <p>Explore interactive maps and comprehensive information about all 50 U.S. states.</p>
+      </div>
+      <div class="footer-section">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/maps/time-zones/">Time Zones</a></li>
+          <li><a href="/compare/">Compare States</a></li>
+          <li><a href="/quiz/">Geography Quiz</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Neighboring States</h4>
+        <ul>
+          <li><a href="/states/wyoming/">Wyoming</a></li>
+          <li><a href="/states/nebraska/">Nebraska</a></li>
+          <li><a href="/states/kansas/">Kansas</a></li>
+          <li><a href="/states/new-mexico/">New Mexico</a></li>
+          <li><a href="/states/utah/">Utah</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Popular States</h4>
+        <ul>
+          <li><a href="/states/california/">California</a></li>
+          <li><a href="/states/texas/">Texas</a></li>
+          <li><a href="/states/florida/">Florida</a></li>
+          <li><a href="/states/new-york/">New York</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Map United States. Educational resource for geography enthusiasts.</p>
+    </div>
+  </footer>
+
+  <script src="/assets/js/utils.js" defer></script>
+  <script>
+  (function() {
+    var s = document.createElement('script');
+    s.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+    s.async = true;
+    s.onload = function() {
+      var c = document.createElement('script');
+      c.src = '/assets/js/leaflet-config.js';
+      c.onload = function() {
+        var map = initStateMap('co-map', 'colorado');
+        var cities = [
+          {name: 'Denver', coords: [39.7392, -104.9903], isCapital: true, population: '716K'},
+          {name: 'Colorado Springs', coords: [38.8339, -104.8214], population: '479K'},
+          {name: 'Aurora', coords: [39.7294, -104.8319], population: '386K'},
+          {name: 'Fort Collins', coords: [40.5853, -105.0844], population: '170K'},
+          {name: 'Lakewood', coords: [39.7047, -105.0814], population: '156K'},
+          {name: 'Thornton', coords: [39.8681, -104.9719], population: '142K'}
+        ];
+        if (map && typeof addCityMarkers === 'function') {
+          addCityMarkers(map, cities);
+        }
+      };
+      document.body.appendChild(c);
+    };
+    document.body.appendChild(s);
+  })();
+  </script>
+</body>
+</html>

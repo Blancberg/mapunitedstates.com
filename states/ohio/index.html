@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Comprehensive guide to Ohio - The Buckeye State's cities, history, and landmarks. Interactive maps of Columbus, Cleveland, Cincinnati, and more.">
+  <meta name="keywords" content="ohio map, columbus, cleveland, cincinnati, buckeye state, ohio history, ohio cities">
+  <meta property="og:title" content="Ohio Map - Complete Guide to the Buckeye State">
+  <meta property="og:description" content="Explore Ohio with interactive maps, major cities, and comprehensive state information.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mapunitedstates.com/states/ohio/">
+  <link rel="canonical" href="https://mapunitedstates.com/states/ohio/">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🗺️</text></svg>">
+  <title>Ohio Map - Columbus, Cleveland, Cincinnati & State Guide</title>
+  <style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{font-size:16px;-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased}body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;line-height:1.6;color:#1f2937;background:#fff}.container{max-width:1280px;margin:0 auto;padding:0 1rem}.header{background:#fff;border-bottom:1px solid #e5e7eb;position:sticky;top:0;z-index:100}.nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 0}.logo{font-size:1.25rem;font-weight:700;color:#2563eb;text-decoration:none}h1,h2,h3{font-weight:700;line-height:1.2;color:#111827}h1{font-size:2.5rem;margin-bottom:1rem}@media(max-width:768px){h1{font-size:2rem}}</style>
+  <link rel="preconnect" href="https://unpkg.com">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="/assets/css/leaflet-custom.css" media="print" onload="this.media='all'">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Place","name":"Ohio","alternateName":"OH","description":"Ohio, the Buckeye State, is located in the Midwest and Great Lakes region, known for its diverse economy, aviation history, and role as a political bellwether.","geo":{"@type":"GeoCoordinates","latitude":"40.388783","longitude":"-82.764915"},"address":{"@type":"PostalAddress","addressRegion":"OH","addressCountry":"US"}}
+  </script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9SES92580W"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-9SES92580W');
+</script></head>
+<body>
+  <a href="#main-content" class="skip-to-content">Skip to main content</a>
+  <header class="header">
+    <nav class="nav container">
+      <a href="/" class="logo">🗺️ Map United States</a>
+      <button class="menu-toggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+      <ul class="nav-menu">
+        <li><a href="/">Home</a></li>
+        <li><a href="/maps/time-zones/">Time Zones</a></li>
+        <li><a href="/compare/">Compare</a></li>
+        <li><a href="/quiz/">Quiz</a></li>
+        <li><a href="/download/">Downloads</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main-content">
+    <div class="container">
+      <nav class="breadcrumbs"><a href="/">Home</a><span class="separator">/</span><a href="/">States</a><span class="separator">/</span><span>Ohio</span></nav>
+      <article>
+        <header class="hero" style="background: linear-gradient(135deg, #dbeafe 0%, #eff6ff 100%); padding: 2rem; border-radius: 12px; margin-top: 1rem;">
+          <h1>Ohio - The Buckeye State</h1>
+          <p style="font-size: 1.125rem; color: var(--gray-700); margin-top: 0.5rem;"><strong>Capital:</strong> Columbus | <strong>Abbreviation:</strong> OH | <strong>Region:</strong> Midwest | <strong>Population:</strong> 11.8 million</p>
+        </header>
+        <div class="grid grid-2 mt-4">
+          <div class="card">
+            <h2>Quick Facts</h2>
+            <table class="data-table">
+              <tbody>
+                <tr><td><strong>Population</strong></td><td>11,799,448</td></tr>
+                <tr><td><strong>Area</strong></td><td>44,826 sq mi (116,098 km²)</td></tr>
+                <tr><td><strong>Population Rank</strong></td><td>7th</td></tr>
+                <tr><td><strong>Area Rank</strong></td><td>34th</td></tr>
+                <tr><td><strong>Capital</strong></td><td>Columbus</td></tr>
+                <tr><td><strong>Largest City</strong></td><td>Columbus (905K)</td></tr>
+                <tr><td><strong>Statehood</strong></td><td>March 1, 1803 (17th state)</td></tr>
+                <tr><td><strong>Time Zone</strong></td><td>Eastern (UTC-5 / UTC-4)</td></tr>
+                <tr><td><strong>Nickname</strong></td><td>The Buckeye State</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="map-container">
+            <h2>Interactive Map</h2>
+            <div class="map-wrapper"><div id="oh-map" style="width: 100%; height: 400px;"></div></div>
+            <p class="text-center mt-2" style="font-size: 0.875rem; color: var(--gray-500);">🔴 Columbus (Capital)</p>
+          </div>
+        </div>
+        <section class="section">
+          <h2>About Ohio</h2>
+          <p>Ohio is a Midwestern state located in the Great Lakes region with a population of nearly 12 million, making it the seventh-most populous state. The state capital and largest city is Columbus, with a population exceeding 905,000 and a metropolitan area of 2.1 million. Ohio's name comes from the Iroquois word "ohi-yo," meaning "great river," referring to the Ohio River that forms the state's southern border.</p>
+          <p>Ohio has played a crucial role in American history and development. Known as the "Mother of Presidents," Ohio is the birthplace of eight US presidents, more than any other state except Virginia. The state was also pivotal in the abolition movement, serving as a key route on the Underground Railroad. Ohio's central location and access to waterways made it an early industrial powerhouse, particularly in manufacturing, steel production, and rubber products.</p>
+          <p>Today, Ohio has a diverse economy ranking 7th nationally in GDP. Major industries include advanced manufacturing, healthcare, finance, aerospace, and logistics. The state is home to 20 Fortune 500 companies including Procter & Gamble, Kroger, Cardinal Health, and Goodyear. Ohio is also famous for being a political bellwether state, often predicting presidential election outcomes. The state's rich aviation history includes the Wright Brothers, who invented and built the world's first successful airplane in Ohio.</p>
+          <div class="info-box mt-3">
+            <h3>Geography & Climate</h3>
+            <p>Ohio features diverse geography across its 44,800 square miles:</p>
+            <ul style="margin-left: 1.5rem; margin-top: 0.5rem; line-height: 1.8;">
+              <li><strong>Lake Erie:</strong> 312 miles of coastline along southern shore of Great Lake</li>
+              <li><strong>Ohio River:</strong> 451-mile southern border, major commercial waterway</li>
+              <li><strong>Till Plains:</strong> Western region with flat, fertile agricultural land</li>
+              <li><strong>Appalachian Plateau:</strong> Eastern hilly region with forests and coal deposits</li>
+              <li><strong>Glaciated Allegheny Plateau:</strong> Northeast region with varied terrain</li>
+              <li><strong>Climate:</strong> Humid continental with four distinct seasons, cold winters, warm summers</li>
+            </ul>
+          </div>
+        </section>
+        <section class="section">
+          <h2>Major Cities</h2>
+          <div class="grid grid-3">
+            <div class="card"><h3>Columbus</h3><p><strong>Population:</strong> 905,748<br><strong>Metro:</strong> 2.1M<br><strong>Known For:</strong> State capital, Ohio State University, diverse economy, research hub, fastest-growing major city in Midwest</p></div>
+            <div class="card"><h3>Cleveland</h3><p><strong>Population:</strong> 372,624<br><strong>Metro:</strong> 2.2M<br><strong>Known For:</strong> Rock & Roll Hall of Fame, healthcare (Cleveland Clinic), Lake Erie port, manufacturing heritage</p></div>
+            <div class="card"><h3>Cincinnati</h3><p><strong>Population:</strong> 309,317<br><strong>Metro:</strong> 2.3M<br><strong>Known For:</strong> Procter & Gamble headquarters, riverfront, chili culture, professional sports teams</p></div>
+            <div class="card"><h3>Toledo</h3><p><strong>Population:</strong> 270,871<br><strong>Known For:</strong> Glass industry, Lake Erie port, Jeep manufacturing, Museum of Art</p></div>
+            <div class="card"><h3>Akron</h3><p><strong>Population:</strong> 190,469<br><strong>Known For:</strong> Rubber capital (Goodyear), polymer research, birthplace of LeBron James</p></div>
+            <div class="card"><h3>Dayton</h3><p><strong>Population:</strong> 137,644<br><strong>Known For:</strong> Aviation history, Wright Brothers, aerospace research, National Museum of the US Air Force</p></div>
+          </div>
+        </section>
+        <section class="section" style="background: var(--gray-50); padding: 2rem; border-radius: 12px;">
+          <h2>Aviation & Innovation Legacy</h2>
+          <p>Ohio has an extraordinary history of innovation and aviation:</p>
+          <ul style="margin-left: 1.5rem; margin-top: 1rem; line-height: 1.8;">
+            <li><strong>Wright Brothers:</strong> Orville and Wilbur Wright invented, built, and flew the world's first successful airplane in Dayton, Ohio (1903)</li>
+            <li><strong>John Glenn:</strong> First American to orbit Earth, Ohio native and US Senator from Ohio</li>
+            <li><strong>Neil Armstrong:</strong> First person to walk on the moon, born in Wapakoneta, Ohio</li>
+            <li><strong>National Museum of the US Air Force:</strong> World's largest military aviation museum located in Dayton</li>
+            <li><strong>Aerospace Industry:</strong> Major aerospace research and manufacturing hub with NASA Glenn Research Center in Cleveland</li>
+            <li><strong>Inventions:</strong> Traffic lights, cash registers, pop-top can tabs, and many other innovations originated in Ohio</li>
+          </ul>
+        </section>
+        <section class="section">
+          <h2>Economy & Industry</h2>
+          <p>Ohio has a strong, diversified economy with key sectors:</p>
+          <ul style="margin-left: 1.5rem; margin-top: 1rem; line-height: 1.8;">
+            <li><strong>Manufacturing:</strong> Advanced manufacturing, automotive, aerospace, machinery - Ohio ranks 3rd nationally in manufacturing output</li>
+            <li><strong>Healthcare:</strong> Cleveland Clinic, major hospitals, biomedical research, health insurance</li>
+            <li><strong>Finance & Insurance:</strong> Major banking centers in Columbus and Cincinnati, insurance companies</li>
+            <li><strong>Agriculture:</strong> Corn, soybeans, dairy, greenhouse/nursery products - Ohio ranks in top 10 agricultural states</li>
+            <li><strong>Logistics:</strong> Central location makes Ohio a distribution hub, with extensive highway and rail networks</li>
+            <li><strong>Energy:</strong> Coal, natural gas, nuclear power, growing renewable energy sector</li>
+            <li><strong>Technology:</strong> Growing tech sector in Columbus, Cincinnati, Cleveland with startups and research institutions</li>
+          </ul>
+        </section>
+        <section class="section">
+          <h2>Presidential History</h2>
+          <p>Ohio is known as the "Mother of Presidents" with eight US presidents born in the state:</p>
+          <div class="grid grid-2 mt-3">
+            <div>
+              <ul style="margin-left: 1.5rem; line-height: 1.8;">
+                <li><strong>Ulysses S. Grant</strong> (18th President, 1869-1877) - Point Pleasant</li>
+                <li><strong>Rutherford B. Hayes</strong> (19th President, 1877-1881) - Delaware</li>
+                <li><strong>James A. Garfield</strong> (20th President, 1881) - Moreland Hills</li>
+                <li><strong>Benjamin Harrison</strong> (23rd President, 1889-1893) - North Bend</li>
+              </ul>
+            </div>
+            <div>
+              <ul style="margin-left: 1.5rem; line-height: 1.8;">
+                <li><strong>William McKinley</strong> (25th President, 1897-1901) - Niles</li>
+                <li><strong>William Howard Taft</strong> (27th President, 1909-1913) - Cincinnati</li>
+                <li><strong>Warren G. Harding</strong> (29th President, 1921-1923) - Blooming Grove</li>
+                <li><strong>Note:</strong> William Henry Harrison (9th President) lived most of his life in Ohio though born in Virginia</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+        <section class="section">
+          <h2>Interesting Facts</h2>
+          <div class="grid grid-2">
+            <ul style="margin-left: 1.5rem; line-height: 1.8;">
+              <li>Ohio's official state motto is "With God, all things are possible"</li>
+              <li>The state nickname comes from the buckeye tree, native to Ohio</li>
+              <li>Cedar Point in Sandusky is known as the "Roller Coaster Capital of the World"</li>
+              <li>Pro Football Hall of Fame located in Canton, Ohio</li>
+              <li>Rock and Roll Hall of Fame in Cleveland honors music legends</li>
+              <li>Ohio State University is one of the largest universities in the US</li>
+              <li>Cincinnati-style chili is a unique regional cuisine</li>
+            </ul>
+            <ul style="margin-left: 1.5rem; line-height: 1.8;">
+              <li>Cuyahoga Valley National Park protects natural areas near Cleveland</li>
+              <li>Ohio has over 70 state parks and 130 nature preserves</li>
+              <li>Longaberger Basket Building is world's largest basket-shaped structure</li>
+              <li>Ohio's license plate slogan: "Birthplace of Aviation"</li>
+              <li>First professional baseball team (Cincinnati Red Stockings) founded in Ohio</li>
+              <li>Serpent Mound, ancient Native American earthwork, is largest effigy mound in world</li>
+              <li>Ohio River was major route for westward expansion and Underground Railroad</li>
+            </ul>
+          </div>
+        </section>
+        <section class="section">
+          <h2>Neighboring States</h2>
+          <div class="flex gap-2" style="flex-wrap: wrap;">
+            <a href="/states/michigan/" class="btn btn-secondary">Michigan (North)</a>
+            <a href="/states/pennsylvania/" class="btn btn-secondary">Pennsylvania (East)</a>
+            <a href="/states/west-virginia/" class="btn btn-secondary">West Virginia (Southeast)</a>
+            <a href="/states/kentucky/" class="btn btn-secondary">Kentucky (South)</a>
+            <a href="/states/indiana/" class="btn btn-secondary">Indiana (West)</a>
+          </div>
+          <p class="mt-2" style="font-size: 0.875rem; color: var(--gray-600);">Also borders: Lake Erie (North)</p>
+        </section>
+        <section class="section">
+          <div class="card"><h2>Compare Ohio</h2><p>See how Ohio compares to other states in population, economy, and more.</p><a href="/compare/?states=ohio" class="btn btn-primary mt-2">Compare Ohio</a></div>
+        </section>
+      </article>
+    </div>
+  </main>
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div><h4>Navigation</h4><ul><li><a href="/">Home</a></li><li><a href="/compare/">Compare</a></li></ul></div>
+        <div><h4>Neighboring States</h4><ul><li><a href="/states/michigan/">Michigan</a></li><li><a href="/states/pennsylvania/">Pennsylvania</a></li><li><a href="/states/indiana/">Indiana</a></li></ul></div>
+        <div><h4>Popular States</h4><ul><li><a href="/states/california/">California</a></li><li><a href="/states/texas/">Texas</a></li><li><a href="/states/florida/">Florida</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><p>&copy; 2026 Map United States.</p></div>
+    </div>
+  </footer>
+  <script src="/assets/js/utils.js" defer></script>
+  <script>
+    (function() {
+      var s = document.createElement('script');
+      s.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+      s.async = true;
+      s.onload = function() {
+        var c = document.createElement('script');
+        c.src = '/assets/js/leaflet-config.js';
+        c.onload = function() {
+          var map = initStateMap('oh-map', 'ohio');
+          var cities = [
+            {name: 'Columbus', coords: [39.9612, -82.9988], isCapital: true, population: '906K'},
+            {name: 'Cleveland', coords: [41.4993, -81.6944], population: '373K'},
+            {name: 'Cincinnati', coords: [39.1031, -84.5120], population: '309K'},
+            {name: 'Toledo', coords: [41.6528, -83.5379], population: '271K'},
+            {name: 'Akron', coords: [41.0814, -81.5190], population: '190K'},
+            {name: 'Dayton', coords: [39.7589, -84.1916], population: '138K'}
+          ];
+          if (map && typeof addCityMarkers === 'function') { addCityMarkers(map, cities); }
+        };
+        document.body.appendChild(c);
+      };
+      document.body.appendChild(s);
+    })();
+  </script>
+</body>
+</html>

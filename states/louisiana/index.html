@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore Louisiana's interactive map featuring Baton Rouge, New Orleans, and bayous. Discover jazz, Cajun culture, Mardi Gras, and Mississippi River Delta.">
+  <meta name="keywords" content="louisiana map, baton rouge, new orleans, bayou state, mardi gras, french quarter, jazz, cajun, creole, mississippi delta">
+
+  <meta property="og:title" content="Louisiana Map - Pelican State | Jazz, Mardi Gras & Bayous">
+  <meta property="og:description" content="Interactive map of Louisiana showing New Orleans and bayou country. Explore unique Cajun and Creole culture.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mapunitedstates.com/states/louisiana/">
+
+  <link rel="canonical" href="https://mapunitedstates.com/states/louisiana/">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32x32.png">
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#2563eb">
+
+  <title>Louisiana Map - Pelican State, New Orleans Jazz & Cajun Culture | Map United States</title>
+
+  <style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{font-size:16px;-webkit-text-size-adjust:100%}body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;line-height:1.6;color:#1f2937;background:#fff}.container{max-width:1280px;margin:0 auto;padding:0 1rem}.header{background:#fff;border-bottom:1px solid #e5e7eb;position:sticky;top:0;z-index:100}.nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 0}.logo{font-size:1.25rem;font-weight:700;color:#2563eb;text-decoration:none}h1,h2,h3{font-weight:700;line-height:1.2;color:#111827}h1{font-size:2.5rem;margin-bottom:1rem}@media(max-width:768px){h1{font-size:2rem}}.leaflet-control-attribution{display:none!important}</style>
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" media="print" onload="this.media='all'">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Place",
+    "name": "Louisiana",
+    "alternateName": "The Pelican State",
+    "description": "Louisiana is the 25th most populous state, known as the Pelican State. Home to Baton Rouge, New Orleans, and Mississippi River Delta. Famous for jazz birthplace, Mardi Gras, French Quarter, Cajun and Creole cuisine, hurricanes (Katrina), oil and gas, swamps and bayous, and unique cultural blend of French, Spanish, African, and Caribbean influences.",
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": "31.1695",
+      "longitude": "-91.8678"
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "addressRegion": "LA",
+      "addressCountry": "US"
+    }
+  }
+  </script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9SES92580W"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-9SES92580W');
+</script></head>
+<body>
+  <a href="#main-content" class="skip-to-content">Skip to main content</a>
+
+  <header class="header">
+    <nav class="nav container">
+      <a href="/" class="logo">Map United States</a>
+      <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-menu">
+        <li><a href="/">Home</a></li>
+        <li><a href="/maps/time-zones/">Time Zones</a></li>
+        <li><a href="/compare/">Compare States</a></li>
+        <li><a href="/quiz/">Quiz</a></li>
+        <li><a href="/download/">Downloads</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span class="separator">/</span>
+        <a href="/">States</a>
+        <span class="separator">/</span>
+        <span aria-current="page">Louisiana</span>
+      </nav>
+
+      <article>
+        <header class="page-header">
+          <h1>Louisiana - The Pelican State</h1>
+          <p class="lead">Jazz, Mardi Gras, and cultural melting pot on the Mississippi Delta</p>
+        </header>
+
+        <div class="grid grid-2">
+          <div class="card">
+            <h2>Quick Facts</h2>
+            <table class="info-table">
+              <tr><th>Capital</th><td>Baton Rouge</td></tr>
+              <tr><th>Largest City</th><td>New Orleans</td></tr>
+              <tr><th>Population</th><td>4,590,241 (2023)</td></tr>
+              <tr><th>Area</th><td>52,378 sq mi</td></tr>
+              <tr><th>Statehood</th><td>April 30, 1812 (18th)</td></tr>
+              <tr><th>Nickname</th><td>The Pelican State, Bayou State</td></tr>
+              <tr><th>Time Zone</th><td>Central (CT)</td></tr>
+              <tr><th>State Motto</th><td>"Union, Justice, Confidence"</td></tr>
+            </table>
+          </div>
+
+          <div class="map-container">
+            <div id="la-map" style="height: 400px; border-radius: 8px; border: 2px solid #e5e7eb;"></div>
+            <p class="map-caption">Interactive map of Louisiana showing major cities</p>
+          </div>
+        </div>
+
+        <section class="section">
+          <h2>About Louisiana</h2>
+          <p>Louisiana, officially the State of Louisiana, is located in the Deep South on the Gulf of Mexico. With over 4.5 million residents, Louisiana is culturally unique among American states due to its French and Spanish colonial heritage, Cajun and Creole cultures, and influences from African, Caribbean, and Native American traditions. Baton Rouge serves as the state capital, while New Orleans is the largest city and cultural heart.</p>
+
+          <p>Louisiana's geography is dominated by the Mississippi River Delta, bayous, swamps, and coastal wetlands. The state contains 40% of U.S. coastal wetlands, though losing land to erosion and subsidence at alarming rates. Louisiana's economy relies on oil and gas production (major Gulf offshore operations), petrochemicals, shipping through the Mississippi River and Port of South Louisiana (America's largest by tonnage), agriculture, fishing, and tourism. The state faces ongoing challenges from hurricanes, coastal erosion, and environmental degradation.</p>
+
+          <div class="info-box mt-3">
+            <h3>Geography & Climate</h3>
+            <p>Louisiana features low-lying coastal plains, swamps, and Mississippi Delta. Climate is humid subtropical with hot, humid summers. Major features include:</p>
+            <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+              <li>Highest point: Driskill Mountain (535 ft), lowest state high point except Florida and Delaware</li>
+              <li>Mississippi River: Flows through state to Gulf of Mexico creating massive delta</li>
+              <li>Bayous and swamps: Atchafalaya Basin largest wetland/swamp in U.S.</li>
+              <li>Losing land: Louisiana loses football field of land every 100 minutes to coastal erosion</li>
+              <li>Hurricane vulnerability: Much of coast below sea level, protected by levees</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>New Orleans & Jazz</h2>
+          <p>New Orleans is the birthplace of jazz, America's greatest cultural export. In the early 1900s, African American musicians in New Orleans blended African rhythms, blues, ragtime, brass band marches, and European harmony to create jazz—an improvisational, syncopated music that revolutionized global culture. Pioneers including Buddy Bolden, Jelly Roll Morton, Louis Armstrong, and Sidney Bechet developed jazz in New Orleans' vibrant neighborhoods, particularly Storyville and the Treme.</p>
+
+          <p>Louis Armstrong, born in New Orleans in 1901, became jazz's first international superstar and one of the 20th century's most influential musicians. Armstrong's innovative trumpet playing, scat singing, and charismatic personality spread jazz worldwide. New Orleans continued producing jazz legends including Wynton and Branford Marsalis. Today, jazz permeates New Orleans through Preservation Hall, Jazz Fest (New Orleans Jazz & Heritage Festival attracting 400,000+ annually), street performers, and clubs on Frenchmen Street keeping the tradition alive.</p>
+
+          <p>Beyond jazz, New Orleans developed rich musical traditions including rhythm and blues (Fats Domino, Professor Longhair), funk (The Meters, Dr. John), and brass band music (Rebirth Brass Band, Hot 8 Brass Band). Second line parades—jazz funerals and social aid and pleasure club parades featuring brass bands followed by crowds dancing through streets—remain vibrant cultural traditions expressing New Orleans' African American heritage and celebratory spirit through music, dance, and community.</p>
+        </section>
+
+        <section class="section">
+          <h2>Mardi Gras & Cultural Traditions</h2>
+          <p>Mardi Gras ("Fat Tuesday" in French), the day before Lent begins, is Louisiana's most famous celebration. New Orleans' Mardi Gras features elaborate parades with spectacular floats, costumed riders throwing beads and trinkets, marching bands, and massive crowds celebrating in the French Quarter and along parade routes. Krewes (social organizations) organize parades, balls, and festivities—some dating to the 1800s like Rex and Comus. Mobile, Alabama actually held America's first Mardi Gras, but New Orleans made it world-famous.</p>
+
+          <p>Mardi Gras extends beyond New Orleans across Louisiana's Cajun Country. Courir de Mardi Gras (Mardi Gras Run) in towns like Mamou and Eunice features costumed revelers on horseback riding countryside begging chickens and ingredients for communal gumbo, reflecting medieval French traditions. Lafayette hosts large Mardi Gras celebrations. Mardi Gras generates hundreds of millions in tourism revenue but also creates challenges including crowd management, sanitation, and balancing party atmosphere with family-friendly events.</p>
+
+          <p>Louisiana's cultural calendar includes other major festivals: Jazz Fest showcasing music, food, and crafts; French Quarter Festival; Essence Festival (celebrating African American culture); Voodoo Music + Arts Experience; and countless local festivals celebrating crawfish, boudin, gumbo, and regional culture. These festivals preserve cultural heritage, boost tourism, and demonstrate Louisiana's "laissez les bons temps rouler" (let the good times roll) philosophy celebrating life through food, music, and community.</p>
+        </section>
+
+        <section class="section">
+          <h2>Cajun & Creole Culture</h2>
+          <p>Louisiana's unique culture stems from Cajun and Creole heritage. Cajuns descended from French Acadians expelled from Nova Scotia by British in 1755 (the Grand Dérangement). Acadians settled in Louisiana's bayou country, developing distinctive French dialect, music (accordion-based with fiddles), cuisine (gumbo, jambalaya, boudin, crawfish étouffée), and close-knit communities. Cajun culture centered in Lafayette and surrounding parishes, though historically suppressed—French was banned in schools until 1968.</p>
+
+          <p>Creole has multiple meanings in Louisiana. Historically, it referred to people of French or Spanish descent born in Louisiana colonies. It evolved to include mixed-race descendants of French/Spanish colonists, enslaved Africans, and free people of color, particularly in New Orleans. Creole cuisine blends French, Spanish, West African, and Caribbean influences—gumbo (from African okra), red beans and rice, po'boys, beignets, and pralines. Creole seasoning, the "holy trinity" (onions, celery, bell peppers), and dishes like étouffée and jambalaya define Louisiana cooking worldwide.</p>
+
+          <p>Both cultures celebrate music and food as community expressions. Zydeco music, developed by Creole musicians, blends Cajun accordion music with R&B, blues, and Caribbean influences, featuring accordion and washboard (frottoir). Lafayette's Zydeco breakfast clubs offer dancing and music Sunday mornings. The cultural revival since the 1970s, including CODOFIL (Council for the Development of French in Louisiana) promoting French language education, has strengthened Cajun and Creole identities while navigating questions of authenticity, commercialization, and cultural appropriation.</p>
+        </section>
+
+        <section class="section">
+          <h2>Hurricane Katrina & Coastal Crisis</h2>
+          <p>Hurricane Katrina, striking Louisiana on August 29, 2005, was one of America's worst natural disasters. The Category 3 storm surge overwhelmed New Orleans' levee system, flooding 80% of the city. Over 1,800 people died (mostly in Louisiana), hundreds of thousands displaced, and economic damages exceeded $125 billion. Katrina exposed failures in disaster preparedness, infrastructure maintenance, and government response. Images of New Orleans residents stranded on rooftops, the Superdome as crisis shelter, and flooded neighborhoods shocked the world.</p>
+
+          <p>Katrina's devastation fell disproportionately on poor and African American communities living in low-lying areas with inadequate infrastructure. The Lower Ninth Ward, a historically Black neighborhood, was nearly destroyed when levees failed. Recovery has been uneven—some neighborhoods rebuilt stronger while others struggled with population loss, inadequate services, and gentrification pressures. The disaster prompted $14.5 billion in levee improvements, though questions persist about long-term safety as sea levels rise and land subsides.</p>
+
+          <p>Louisiana faces an ongoing coastal crisis losing land to erosion, subsidence (land sinking), and sea level rise at alarming rates—a football field every 100 minutes. Mississippi River levees prevent sediment deposition that historically built delta, while oil and gas canals accelerated erosion. Coastal wetlands protect inland areas from storm surge; their loss increases hurricane vulnerability. Louisiana's $50 billion Coastal Master Plan proposes restoration projects including sediment diversions, marsh creation, and barrier island restoration, though implementation faces funding and technical challenges. Climate change accelerates these threats, placing Louisiana's coastal communities and ecosystems at existential risk.</p>
+        </section>
+
+        <section class="section">
+          <h2>Oil, Gas & Energy Economy</h2>
+          <p>Louisiana is a major energy producer, particularly oil and natural gas from Gulf of Mexico offshore platforms and onshore fields. The state ranks third in oil production and fifth in natural gas. Louisiana's energy sector employs tens of thousands in extraction, refining, and petrochemicals. The state has 19 refineries processing over 3 million barrels daily—nearly 20% of U.S. refining capacity. Petrochemical plants along the Mississippi River between Baton Rouge and New Orleans (known as "Cancer Alley" due to environmental health concerns) produce plastics, chemicals, and fertilizers.</p>
+
+          <p>The Port of South Louisiana, spanning 54 miles along the Mississippi, is America's largest port by tonnage, handling grain, petrochemicals, steel, and other bulk commodities. Louisiana's location at the Mississippi River's mouth creates transportation advantages—commodities from America's heartland flow down river to Gulf ports for export. This geographic position made New Orleans historically important and continues driving Louisiana's economy despite competition from other ports.</p>
+
+          <p>Louisiana's energy dependence creates economic volatility and environmental conflicts. Oil and gas revenue funds state government and provides high-paying jobs but exposes Louisiana to boom-bust cycles when prices fluctuate. Environmental concerns include offshore drilling risks (Deepwater Horizon 2010 oil spill devastated Gulf coast), petrochemical pollution, and energy industry's role in coastal erosion through canals and subsidence. Louisiana must balance economic reliance on energy with environmental protection and economic diversification—a challenge complicated by political polarization and corporate influence.</p>
+        </section>
+
+        <section class="section">
+          <h2>Major Cities</h2>
+          <div class="grid grid-3">
+            <div class="card">
+              <h3>New Orleans</h3>
+              <p><strong>Population:</strong> 383,997<br>
+              <strong>Metro Area:</strong> 1,271,845<br>
+              Largest city, jazz birthplace, French Quarter, Mardi Gras, unique culture</p>
+            </div>
+            <div class="card">
+              <h3>Baton Rouge</h3>
+              <p><strong>Population:</strong> 227,470<br>
+              <strong>Metro Area:</strong> 870,569<br>
+              State capital, LSU, petrochemical industry, Mississippi River port</p>
+            </div>
+            <div class="card">
+              <h3>Shreveport</h3>
+              <p><strong>Population:</strong> 187,593<br>
+              <strong>Metro Area:</strong> 393,406<br>
+              Northwest Louisiana, oil industry, gaming, Red River</p>
+            </div>
+            <div class="card">
+              <h3>Lafayette</h3>
+              <p><strong>Population:</strong> 121,374<br>
+              <strong>Metro Area:</strong> 489,207<br>
+              Heart of Cajun Country, oil and gas, cultural hub, University of Louisiana</p>
+            </div>
+            <div class="card">
+              <h3>Lake Charles</h3>
+              <p><strong>Population:</strong> 84,872<br>
+              Southwest Louisiana, petrochemical plants, gaming, hurricane recovery</p>
+            </div>
+            <div class="card">
+              <h3>Kenner</h3>
+              <p><strong>Population:</strong> 66,448<br>
+              New Orleans suburb, Louis Armstrong Airport, residential</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>Parishes</h2>
+          <p>Louisiana has 64 parishes (counties). Major parishes include:</p>
+          <div class="grid grid-4 mt-3">
+            <div class="card"><strong>East Baton Rouge Parish</strong><br>Pop: 456,781</div>
+            <div class="card"><strong>Jefferson Parish</strong><br>Pop: 440,781</div>
+            <div class="card"><strong>Orleans Parish</strong><br>Pop: 383,997</div>
+            <div class="card"><strong>Caddo Parish</strong><br>Pop: 237,848</div>
+            <div class="card"><strong>Lafayette Parish</strong><br>Pop: 241,753</div>
+            <div class="card"><strong>St. Tammany Parish</strong><br>Pop: 264,570</div>
+            <div class="card"><strong>Calcasieu Parish</strong><br>Pop: 216,785</div>
+            <div class="card"><strong>Bossier Parish</strong><br>Pop: 128,746</div>
+          </div>
+        </section>
+
+        <section class="section" style="background: var(--gray-50); padding: 2rem; border-radius: var(--radius-lg);">
+          <h2>Interesting Facts</h2>
+          <div class="grid grid-2" style="gap: 1rem;">
+            <div class="card"><strong>🎺 Jazz Birthplace</strong><p>New Orleans created jazz early 1900s—America's greatest cultural contribution</p></div>
+            <div class="card"><strong>🎭 Mardi Gras</strong><p>World-famous Fat Tuesday celebration with parades, beads, king cake, krewes</p></div>
+            <div class="card"><strong>🌊 Hurricane Katrina</strong><p>2005 disaster killed 1,800+, flooded 80% of New Orleans, $125 billion damages</p></div>
+            <div class="card"><strong>🏝️ Losing Land</strong><p>Louisiana loses football field of coastal land every 100 minutes to erosion</p></div>
+            <div class="card"><strong>🛢️ Energy Giant</strong><p>3rd in oil, 5th in natural gas; 19 refineries process 20% of U.S. capacity</p></div>
+            <div class="card"><strong>🚢 Largest Port</strong><p>Port of South Louisiana handles most tonnage of any U.S. port</p></div>
+            <div class="card"><strong>🍤 Cajun & Creole</strong><p>Unique cultures with French Acadian heritage, distinctive cuisine, zydeco music</p></div>
+            <div class="card"><strong>🦐 Seafood Capital</strong><p>Leads nation in crawfish, oysters, shrimp, blue crab production</p></div>
+            <div class="card"><strong>📜 Parishes Not Counties</strong><p>Louisiana uses "parishes" from Catholic Church administrative divisions</p></div>
+            <div class="card"><strong>⚜️ French Quarter</strong><p>Historic New Orleans neighborhood with Spanish colonial architecture, Bourbon Street</p></div>
+            <div class="card"><strong>🎷 Louis Armstrong</strong><p>Jazz legend born in New Orleans (1901), transformed American music</p></div>
+            <div class="card"><strong>🌴 Atchafalaya Basin</strong><p>Largest wetland/swamp in United States—river basin swamp</p></div>
+            <div class="card"><strong>🏈 LSU Tigers</strong><p>Louisiana State University powerhouse football, Death Valley stadium, passionate fans</p></div>
+            <div class="card"><strong>🎪 Second Lines</strong><p>Jazz funeral parades with brass bands, dancing crowds—unique cultural tradition</p></div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>Neighboring States</h2>
+          <div class="flex gap-2" style="flex-wrap: wrap;">
+            <a href="/states/texas/" class="btn btn-secondary">Texas (West)</a>
+            <a href="/states/arkansas/" class="btn btn-secondary">Arkansas (North)</a>
+            <a href="/states/mississippi/" class="btn btn-secondary">Mississippi (East)</a>
+          </div>
+          <p class="mt-2" style="font-size: 0.9rem; color: var(--gray-600);">Louisiana's southern border is the Gulf of Mexico.</p>
+        </section>
+
+        <section class="section">
+          <div class="card">
+            <h2>Compare Louisiana</h2>
+            <p>Compare Louisiana with other states by population, area, economy, and demographics.</p>
+            <a href="/compare/?states=louisiana" class="btn btn-primary mt-2">Compare with Other States</a>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div>
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/compare/">Compare States</a></li>
+            <li><a href="/quiz/">Quiz</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Neighboring States</h4>
+          <ul>
+            <li><a href="/states/texas/">Texas</a></li>
+            <li><a href="/states/arkansas/">Arkansas</a></li>
+            <li><a href="/states/mississippi/">Mississippi</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Popular States</h4>
+          <ul>
+            <li><a href="/states/texas/">Texas</a></li>
+            <li><a href="/states/florida/">Florida</a></li>
+            <li><a href="/states/california/">California</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Map United States. Educational resource for US geography.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/utils.js" defer></script>
+  <script>
+  (function() {
+    var s = document.createElement('script');
+    s.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+    s.async = true;
+    s.onload = function() {
+      var c = document.createElement('script');
+      c.src = '/assets/js/leaflet-config.js';
+      c.onload = function() {
+        var map = initStateMap('la-map', 'louisiana');
+        var cities = [
+          {name: 'Baton Rouge', coords: [30.4515, -91.1871], isCapital: true, population: '227K'},
+          {name: 'New Orleans', coords: [29.9511, -90.0715], population: '384K'},
+          {name: 'Shreveport', coords: [32.5252, -93.7502], population: '188K'},
+          {name: 'Lafayette', coords: [30.2241, -92.0198], population: '121K'},
+          {name: 'Lake Charles', coords: [30.2266, -93.2174], population: '85K'},
+          {name: 'Kenner', coords: [29.9941, -90.2417], population: '66K'}
+        ];
+        if (map && typeof addCityMarkers === 'function') {
+          addCityMarkers(map, cities);
+        }
+      };
+      document.body.appendChild(c);
+    };
+    document.body.appendChild(s);
+  })();
+  </script>
+</body>
+</html>

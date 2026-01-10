@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Interactive US time zones map with live clocks and time converter. Explore Eastern, Central, Mountain, Pacific, Alaska, and Hawaii time zones.">
+  <meta name="keywords" content="us time zones, time zone map, time converter, EST, CST, MST, PST, live time">
+
+  <meta property="og:title" content="US Time Zones Map | Interactive Map & Live Clocks">
+  <meta property="og:description" content="Explore US time zones with interactive maps, live clocks, and easy time conversion tools.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mapunitedstates.com/maps/time-zones/">
+
+  <link rel="canonical" href="https://mapunitedstates.com/maps/time-zones/">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32x32.png">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#2563eb">
+
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" media="print" onload="this.media='all'">
+
+  <title>US Time Zones Map - Live Clocks & Interactive Map | Map United States</title>
+
+  <style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{font-size:16px;-webkit-text-size-adjust:100%;scroll-behavior:smooth}body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;line-height:1.6;color:#1f2937;background:#fff}.container{max-width:1280px;margin:0 auto;padding:0 1rem}.header{background:#fff;border-bottom:1px solid #e5e7eb;position:sticky;top:0;z-index:100;box-shadow:0 1px 3px rgba(0,0,0,0.05)}.nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 0}.logo{font-size:1.25rem;font-weight:700;color:#2563eb;text-decoration:none}h1,h2,h3{font-weight:700;line-height:1.2;color:#111827}h1{font-size:2.5rem;margin-bottom:1rem}h2{font-size:1.875rem;margin-bottom:0.875rem}@media(max-width:768px){h1{font-size:2rem}h2{font-size:1.5rem}}.leaflet-control-attribution{display:none!important}
+  .hero{background:linear-gradient(135deg,#dbeafe 0%,#eff6ff 100%);padding:3rem 1rem;text-align:center;margin-bottom:3rem}.hero h1{color:#111827;margin-bottom:0.5rem}.hero-subtitle{font-size:1.125rem;color:#4b5563;margin-bottom:1.5rem}.live-badge{display:inline-flex;align-items:center;gap:0.5rem;padding:0.5rem 1rem;background:#10b981;color:#fff;border-radius:100px;font-size:0.875rem;font-weight:600;margin-bottom:1rem}.live-badge::before{content:'';width:8px;height:8px;background:#fff;border-radius:50%;animation:pulse-dot 1.5s ease-in-out infinite}@keyframes pulse-dot{0%,100%{opacity:1}50%{opacity:0.3}}.section{margin-bottom:4rem}.section-header{margin-bottom:2rem;text-align:center}.clocks-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.5rem;margin-bottom:3rem}.clock-card{background:#fff;border:2px solid #e5e7eb;border-radius:16px;padding:2rem;text-align:center;transition:all 0.3s ease;position:relative;overflow:hidden}.clock-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--zone-color);border-radius:16px 16px 0 0}.clock-card:hover{transform:translateY(-4px);box-shadow:0 10px 25px rgba(0,0,0,0.1);border-color:var(--zone-color)}.clock-card[data-zone="eastern"]{--zone-color:#ef4444}.clock-card[data-zone="central"]{--zone-color:#3b82f6}.clock-card[data-zone="mountain"]{--zone-color:#f59e0b}.clock-card[data-zone="pacific"]{--zone-color:#10b981}.clock-card[data-zone="alaska"]{--zone-color:#8b5cf6}.clock-card[data-zone="hawaii"]{--zone-color:#ec4899}.zone-name{font-size:0.875rem;font-weight:600;color:#6b7280;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:1rem}.clock-time{font-family:ui-monospace,SFMono-Regular,Monaco,monospace;font-size:2rem;font-weight:700;color:#111827;margin-bottom:0.5rem}.clock-date{font-size:0.875rem;color:#9ca3af;margin-bottom:0.75rem}.clock-utc{display:inline-block;padding:0.25rem 0.75rem;background:#f3f4f6;border-radius:100px;font-size:0.75rem;color:#6b7280;font-weight:500}#tz-map{height:550px;width:100%;border-radius:12px;border:2px solid #e5e7eb;margin-bottom:1.5rem}.map-legend{background:#fff;border:2px solid #e5e7eb;border-radius:12px;padding:1.5rem;margin-top:1.5rem}.legend-title{font-weight:700;color:#111827;margin-bottom:1rem}.legend-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:0.75rem}.legend-item{display:flex;align-items:center;gap:0.5rem;font-size:0.875rem}.legend-color{width:20px;height:20px;border-radius:4px;flex-shrink:0}.converter-card{background:linear-gradient(135deg,#f0f9ff 0%,#e0f2fe 100%);border:2px solid #bae6fd;border-radius:16px;padding:2.5rem;max-width:900px;margin:0 auto}.converter-title{text-align:center;margin-bottom:2rem}.converter-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:1.5rem;align-items:end;margin-bottom:1.5rem}@media(max-width:768px){.converter-grid{grid-template-columns:1fr}}.input-group{display:flex;flex-direction:column;gap:0.5rem}.input-group label{font-size:0.875rem;font-weight:600;color:#4b5563;text-transform:uppercase;letter-spacing:0.05em}.input-group select,.input-group input{padding:0.875rem 1rem;background:#fff;border:2px solid #cbd5e1;border-radius:8px;color:#111827;font-size:1rem;font-family:inherit;outline:none;transition:all 0.2s ease}.input-group select:focus,.input-group input:focus{border-color:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,0.1)}.converter-arrow{width:48px;height:48px;background:#2563eb;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.5rem;margin-bottom:0.5rem;box-shadow:0 4px 12px rgba(37,99,235,0.3)}@media(max-width:768px){.converter-arrow{transform:rotate(90deg);margin:1rem auto}}.result-box{background:#fff;border:2px solid #2563eb;border-radius:12px;padding:1.5rem;text-align:center}.result-label{font-size:0.875rem;font-weight:600;color:#6b7280;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:0.5rem}.result-time{font-family:ui-monospace,SFMono-Regular,Monaco,monospace;font-size:2.5rem;font-weight:700;color:#2563eb}.zone-info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem}.zone-info-card{background:#fff;border:2px solid #e5e7eb;border-radius:12px;padding:1.5rem;transition:all 0.3s ease;border-left:4px solid var(--zone-color)}.zone-info-card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,0.08)}.zone-info-card h3{color:#111827;margin-bottom:0.75rem;font-size:1.25rem}.zone-info-card p{color:#6b7280;font-size:0.9375rem;line-height:1.6;margin-bottom:1rem}.zone-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;padding-top:1rem;border-top:1px solid #e5e7eb}.zone-stat{text-align:center}.zone-stat-value{font-family:ui-monospace,SFMono-Regular,Monaco,monospace;font-size:1.125rem;font-weight:700;color:var(--zone-color)}.zone-stat-label{font-size:0.75rem;color:#9ca3af;text-transform:uppercase;letter-spacing:0.05em;margin-top:0.25rem}.faq-section{background:#f9fafb;padding:3rem 1rem;border-radius:16px;margin-top:3rem}.faq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.25rem;max-width:1100px;margin:2rem auto 0}.faq-item{background:#fff;border:2px solid #e5e7eb;border-radius:12px;padding:1.5rem;cursor:pointer;transition:all 0.3s ease}.faq-item:hover{border-color:#cbd5e1;box-shadow:0 4px 12px rgba(0,0,0,0.05)}.faq-question{font-weight:600;display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;color:#111827}.faq-question::after{content:'+';font-size:1.75rem;color:#2563eb;transition:transform 0.3s ease;flex-shrink:0;line-height:1}.faq-item.open .faq-question::after{transform:rotate(45deg)}.faq-answer{max-height:0;overflow:hidden;transition:max-height 0.3s ease;color:#4b5563;font-size:0.9375rem;line-height:1.7}.faq-item.open .faq-answer{max-height:300px;margin-top:1rem;padding-top:1rem;border-top:1px solid #e5e7eb}</style>
+  <link rel="stylesheet" href="/assets/css/main.css">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9SES92580W"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-9SES92580W');
+</script></head>
+<body>
+  <a href="#main-content" class="skip-to-content">Skip to main content</a>
+
+  <header class="header">
+    <nav class="nav container">
+      <a href="/" class="logo">🗺️ Map United States</a>
+      <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-menu">
+        <li><a href="/">Home</a></li>
+        <li><a href="/maps/time-zones/" class="active">Time Zones</a></li>
+        <li><a href="/compare/">Compare States</a></li>
+        <li><a href="/quiz/">Quiz</a></li>
+        <li><a href="/download/">Downloads</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <div class="hero">
+      <div class="container">
+        <div class="live-badge">● Live Updates</div>
+        <h1>United States Time Zones</h1>
+        <p class="hero-subtitle">Interactive maps, live clocks, and instant time conversion across all six US time zones</p>
+      </div>
+    </div>
+
+    <div class="container">
+      <section class="section">
+        <div class="section-header">
+          <h2>Live Time Across All Zones</h2>
+          <p style="color: #6b7280; font-size: 0.9375rem;">Updated every second</p>
+        </div>
+        <div class="clocks-grid">
+          <div class="clock-card" data-zone="eastern">
+            <div class="zone-name">Eastern Time</div>
+            <div class="clock-time" id="et-time">--:--:--</div>
+            <div class="clock-date" id="et-date">Loading...</div>
+            <div class="clock-utc">UTC-5 / UTC-4 DST</div>
+          </div>
+          <div class="clock-card" data-zone="central">
+            <div class="zone-name">Central Time</div>
+            <div class="clock-time" id="ct-time">--:--:--</div>
+            <div class="clock-date" id="ct-date">Loading...</div>
+            <div class="clock-utc">UTC-6 / UTC-5 DST</div>
+          </div>
+          <div class="clock-card" data-zone="mountain">
+            <div class="zone-name">Mountain Time</div>
+            <div class="clock-time" id="mt-time">--:--:--</div>
+            <div class="clock-date" id="mt-date">Loading...</div>
+            <div class="clock-utc">UTC-7 / UTC-6 DST</div>
+          </div>
+          <div class="clock-card" data-zone="pacific">
+            <div class="zone-name">Pacific Time</div>
+            <div class="clock-time" id="pt-time">--:--:--</div>
+            <div class="clock-date" id="pt-date">Loading...</div>
+            <div class="clock-utc">UTC-8 / UTC-7 DST</div>
+          </div>
+          <div class="clock-card" data-zone="alaska">
+            <div class="zone-name">Alaska Time</div>
+            <div class="clock-time" id="akt-time">--:--:--</div>
+            <div class="clock-date" id="akt-date">Loading...</div>
+            <div class="clock-utc">UTC-9 / UTC-8 DST</div>
+          </div>
+          <div class="clock-card" data-zone="hawaii">
+            <div class="zone-name">Hawaii Time</div>
+            <div class="clock-time" id="hst-time">--:--:--</div>
+            <div class="clock-date" id="hst-date">Loading...</div>
+            <div class="clock-utc">UTC-10 (No DST)</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-header">
+          <h2>Interactive Time Zone Map</h2>
+          <p style="color: #6b7280; font-size: 0.9375rem;">Click on zones and cities to see current local time</p>
+        </div>
+        <div id="tz-map"></div>
+        <div class="map-legend">
+          <div class="legend-title">US Time Zones</div>
+          <div class="legend-grid">
+            <div class="legend-item">
+              <div class="legend-color" style="background: #ef4444;"></div>
+              <span>Eastern (ET)</span>
+            </div>
+            <div class="legend-item">
+              <div class="legend-color" style="background: #3b82f6;"></div>
+              <span>Central (CT)</span>
+            </div>
+            <div class="legend-item">
+              <div class="legend-color" style="background: #f59e0b;"></div>
+              <span>Mountain (MT)</span>
+            </div>
+            <div class="legend-item">
+              <div class="legend-color" style="background: #10b981;"></div>
+              <span>Pacific (PT)</span>
+            </div>
+            <div class="legend-item">
+              <div class="legend-color" style="background: #8b5cf6;"></div>
+              <span>Alaska (AKT)</span>
+            </div>
+            <div class="legend-item">
+              <div class="legend-color" style="background: #ec4899;"></div>
+              <span>Hawaii (HST)</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-header">
+          <h2>Time Zone Converter</h2>
+          <p style="color: #6b7280; font-size: 0.9375rem;">Convert time instantly between any US time zones</p>
+        </div>
+        <div class="converter-card">
+          <div class="converter-grid">
+            <div class="input-group">
+              <label for="from-zone">From Zone</label>
+              <select id="from-zone">
+                <option value="America/New_York">Eastern Time (ET)</option>
+                <option value="America/Chicago">Central Time (CT)</option>
+                <option value="America/Denver">Mountain Time (MT)</option>
+                <option value="America/Los_Angeles">Pacific Time (PT)</option>
+                <option value="America/Anchorage">Alaska Time (AKT)</option>
+                <option value="Pacific/Honolulu">Hawaii Time (HST)</option>
+              </select>
+              <label for="from-time">Select Time</label>
+              <input type="time" id="from-time" value="12:00">
+            </div>
+            <div class="converter-arrow">→</div>
+            <div class="input-group">
+              <label for="to-zone">To Zone</label>
+              <select id="to-zone">
+                <option value="America/New_York">Eastern Time (ET)</option>
+                <option value="America/Chicago">Central Time (CT)</option>
+                <option value="America/Denver">Mountain Time (MT)</option>
+                <option value="America/Los_Angeles" selected>Pacific Time (PT)</option>
+                <option value="America/Anchorage">Alaska Time (AKT)</option>
+                <option value="Pacific/Honolulu">Hawaii Time (HST)</option>
+              </select>
+            </div>
+          </div>
+          <div class="result-box">
+            <div class="result-label">Converted Time</div>
+            <div class="result-time" id="result-time">9:00 AM</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-header">
+          <h2>Time Zone Information</h2>
+        </div>
+        <div class="zone-info-grid">
+          <div class="zone-info-card" style="--zone-color: #ef4444;">
+            <h3>🗽 Eastern Time Zone (ET)</h3>
+            <p>The Eastern Time Zone is the most populous in the United States, covering major cities like New York, Miami, Boston, Atlanta, Philadelphia, and Washington D.C. It spans from Maine to Florida along the Atlantic coast and extends westward through parts of the Midwest.</p>
+            <div class="zone-stats">
+              <div class="zone-stat">
+                <div class="zone-stat-value">17</div>
+                <div class="zone-stat-label">States</div>
+              </div>
+              <div class="zone-stat">
+                <div class="zone-stat-value">~47%</div>
+                <div class="zone-stat-label">Population</div>
+              </div>
+              <div class="zone-stat">
+                <div class="zone-stat-value">UTC-5</div>
+                <div class="zone-stat-label">Standard</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="zone-info-card" style="--zone-color: #3b82f6;">
+            <h3>🌾 Central Time Zone (CT)</h3>
+            <p>The Central Time Zone covers the heartland of America, including Chicago, Houston, Dallas, New Orleans, and much of the Midwest and Great Plains. It's one hour behind Eastern Time and encompasses both major urban centers and vast agricultural regions.</p>
+            <div class="zone-stats">
+              <div class="zone-stat">
+                <div class="zone-stat-value">9</div>
+                <div class="zone-stat-label">States</div>
+              </div>
+              <div class="zone-stat">
+                <div class="zone-stat-value">~29%</div>
+                <div class="zone-stat-label">Population</div>
+              </div>
+              <div class="zone-stat">
+                <div class="zone-stat-value">UTC-6</div>
+                <div class="zone-stat-label">Standard</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="zone-info-card" style="--zone-color: #f59e0b;">
+            <h3>🏔️ Mountain Time Zone (MT)</h3>
+            <p>The Mountain Time Zone covers the Rocky Mountain region including Denver, Phoenix, Salt Lake City, Albuquerque, and Boise. Arizona notably does not observe Daylight Saving Time (except the Navajo Nation), staying on Mountain Standard Time year-round.</p>
+            <div class="zone-stats">
+              <div class="zone-stat">
+                <div class="zone-stat-value">6</div>
+                <div class="zone-stat-label">States</div>
+              </div>
+              <div class="zone-stat">
+                <div class="zone-stat-value">~7%</div>
+                <div class="zone-stat-label">Population</div>
+              </div>
+              <div class="zone-stat">
+                <div class="zone-stat-value">UTC-7</div>
+                <div class="zone-stat-label">Standard</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="zone-info-card" style="--zone-color: #10b981;">
+            <h3>🌊 Pacific Time Zone (PT)</h3>
+            <p>The Pacific Time Zone includes the West Coast states with major cities like Los Angeles, San Francisco, Seattle, San Diego, Las Vegas, and Portland. Home to Hollywood, Silicon Valley, and major seaports, it's 3 hours behind Eastern Time.</p>
+            <div class="zone-stats">
+              <div class="zone-stat">
+                <div class="zone-stat-value">5</div>
+                <div class="zone-stat-label">States</div>
+              </div>
+              <div class="zone-stat">
+                <div class="zone-stat-value">~17%</div>
+                <div class="zone-stat-label">Population</div>
+              </div>
+              <div class="zone-stat">
+                <div class="zone-stat-value">UTC-8</div>
+                <div class="zone-stat-label">Standard</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="zone-info-card" style="--zone-color: #8b5cf6;">
+            <h3>🐻 Alaska Time Zone (AKT)</h3>
+            <p>The Alaska Time Zone covers most of Alaska including Anchorage, Fairbanks, and Juneau. It's 1 hour behind Pacific Time and 4 hours behind Eastern Time. The westernmost Aleutian Islands use Hawaii-Aleutian Time instead.</p>
+            <div class="zone-stats">
+              <div class="zone-stat">
+                <div class="zone-stat-value">1</div>
+                <div class="zone-stat-label">State</div>
+              </div>
+              <div class="zone-stat">
+                <div class="zone-stat-value">~0.2%</div>
+                <div class="zone-stat-label">Population</div>
+              </div>
+              <div class="zone-stat">
+                <div class="zone-stat-value">UTC-9</div>
+                <div class="zone-stat-label">Standard</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="zone-info-card" style="--zone-color: #ec4899;">
+            <h3>🌺 Hawaii-Aleutian Time (HST)</h3>
+            <p>Hawaii-Aleutian Time covers Hawaii and Alaska's western Aleutian Islands. Hawaii does not observe Daylight Saving Time, staying on HST year-round. It's the westernmost time zone in the United States, 5 hours behind Eastern Time.</p>
+            <div class="zone-stats">
+              <div class="zone-stat">
+                <div class="zone-stat-value">1</div>
+                <div class="zone-stat-label">State</div>
+              </div>
+              <div class="zone-stat">
+                <div class="zone-stat-value">~0.4%</div>
+                <div class="zone-stat-label">Population</div>
+              </div>
+              <div class="zone-stat">
+                <div class="zone-stat-value">UTC-10</div>
+                <div class="zone-stat-label">Standard</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="faq-section">
+        <div class="section-header">
+          <h2>Frequently Asked Questions</h2>
+        </div>
+        <div class="faq-grid">
+          <div class="faq-item">
+            <div class="faq-question">How many time zones are in the United States?</div>
+            <div class="faq-answer">The continental US has four time zones (Eastern, Central, Mountain, Pacific). Including Alaska and Hawaii, there are six standard time zones. With US territories, there are nine total time zones under US jurisdiction.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question">When does Daylight Saving Time start and end?</div>
+            <div class="faq-answer">DST begins on the second Sunday in March at 2:00 AM (clocks spring forward one hour) and ends on the first Sunday in November at 2:00 AM (clocks fall back). Arizona and Hawaii do not observe DST.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question">What's the time difference between coasts?</div>
+            <div class="faq-answer">The East Coast (Eastern Time) is always 3 hours ahead of the West Coast (Pacific Time). When it's noon in New York, it's 9:00 AM in Los Angeles, regardless of whether DST is in effect.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question">Why doesn't Arizona observe Daylight Saving Time?</div>
+            <div class="faq-answer">Arizona opted out of DST in 1968 because the extra evening sunlight during hot summer months increased energy usage for air conditioning. The Navajo Nation within Arizona does observe DST to match surrounding Navajo lands.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question">Which states have multiple time zones?</div>
+            <div class="faq-answer">Thirteen states span multiple zones: Florida, Indiana, Kentucky, Michigan, Tennessee (Eastern/Central); Kansas, Nebraska, North Dakota, South Dakota, Texas (Central/Mountain); Idaho, Oregon (Mountain/Pacific); and Alaska (Alaska/Hawaii-Aleutian).</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question">What does UTC stand for and how does it relate?</div>
+            <div class="faq-answer">UTC stands for Coordinated Universal Time, the world's time standard. US time zones are expressed as UTC offsets: Eastern is UTC-5 (standard) or UTC-4 (daylight), Central is UTC-6/-5, Mountain is UTC-7/-6, Pacific is UTC-8/-7, Alaska is UTC-9/-8, and Hawaii is UTC-10.</div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div>
+          <h4>Explore Maps</h4>
+          <ul>
+            <li><a href="/">Interactive US Map</a></li>
+            <li><a href="/maps/time-zones/">Time Zones</a></li>
+            <li><a href="/maps/population-density/">Population Density</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Tools</h4>
+          <ul>
+            <li><a href="/compare/">Compare States</a></li>
+            <li><a href="/quiz/">Geography Quiz</a></li>
+            <li><a href="/download/">Download Maps</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Browse States</h4>
+          <ul>
+            <li><a href="/states/california/">California</a></li>
+            <li><a href="/states/texas/">Texas</a></li>
+            <li><a href="/states/florida/">Florida</a></li>
+            <li><a href="/states/new-york/">New York</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Map United States. Educational resource for US geography.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/utils.js" defer></script>
+  <script>
+    (function() {
+      var s = document.createElement('script');
+      s.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+      s.async = true;
+      s.onload = function() {
+        initializeTimeZones();
+      };
+      document.body.appendChild(s);
+    })();
+
+    function initializeTimeZones() {
+      // Update live clocks
+      const zones = {
+        et: 'America/New_York',
+        ct: 'America/Chicago',
+        mt: 'America/Denver',
+        pt: 'America/Los_Angeles',
+        akt: 'America/Anchorage',
+        hst: 'Pacific/Honolulu'
+      };
+
+      function updateClocks() {
+        Object.entries(zones).forEach(([key, tz]) => {
+          const now = new Date();
+          const time = now.toLocaleTimeString('en-US', {
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+            hour12: true,
+            timeZone: tz
+          });
+          const date = now.toLocaleDateString('en-US', {
+            weekday: 'short',
+            month: 'short',
+            day: 'numeric',
+            timeZone: tz
+          });
+          document.getElementById(key + '-time').textContent = time;
+          document.getElementById(key + '-date').textContent = date;
+        });
+      }
+
+      updateClocks();
+      setInterval(updateClocks, 1000);
+
+      // Time converter
+      function convertTime() {
+        const fromZone = document.getElementById('from-zone').value;
+        const toZone = document.getElementById('to-zone').value;
+        const timeInput = document.getElementById('from-time').value;
+
+        if (!timeInput) return;
+
+        const [hours, minutes] = timeInput.split(':');
+        const date = new Date();
+        date.setHours(parseInt(hours), parseInt(minutes), 0);
+
+        const fromDate = new Date(date.toLocaleString('en-US', { timeZone: fromZone }));
+        const toDate = new Date(date.toLocaleString('en-US', { timeZone: toZone }));
+        const diff = fromDate.getTime() - toDate.getTime();
+        const result = new Date(date.getTime() + diff);
+
+        const resultStr = result.toLocaleTimeString('en-US', {
+          hour: 'numeric',
+          minute: '2-digit',
+          hour12: true,
+          timeZone: toZone
+        });
+
+        document.getElementById('result-time').textContent = resultStr;
+      }
+
+      document.getElementById('from-zone').addEventListener('change', convertTime);
+      document.getElementById('to-zone').addEventListener('change', convertTime);
+      document.getElementById('from-time').addEventListener('input', convertTime);
+      convertTime();
+
+      // Initialize map
+      const map = L.map('tz-map', {
+        center: [39.5, -98.35],
+        zoom: 4,
+        zoomControl: true,
+        attributionControl: false
+      });
+
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19
+      }).addTo(map);
+
+      // Time zone polygons (simplified boundaries)
+      const zoneData = [
+        {
+          name: 'Eastern',
+          color: '#ef4444',
+          tz: 'America/New_York',
+          coords: [[47,-67],[45,-70],[43,-74],[41,-74],[39,-75],[35,-75.5],[30,-80],[25,-80],[25,-81],[30,-85],[35,-85],[36,-84],[42,-83],[46,-84],[47,-88],[49,-85],[49,-67],[47,-67]]
+        },
+        {
+          name: 'Central',
+          color: '#3b82f6',
+          tz: 'America/Chicago',
+          coords: [[49,-85],[48,-88],[46,-84],[42,-83],[36,-84],[35,-85],[30,-85],[29,-90],[29,-94],[26,-97],[29,-103],[32,-103],[35,-103],[37,-102],[41,-102],[43,-104],[49,-104],[49,-85]]
+        },
+        {
+          name: 'Mountain',
+          color: '#f59e0b',
+          tz: 'America/Denver',
+          coords: [[49,-104],[43,-104],[41,-102],[37,-102],[35,-103],[32,-103],[32,-107],[31,-108],[31,-111],[32,-114],[37,-114],[42,-117],[49,-117],[49,-104]]
+        },
+        {
+          name: 'Pacific',
+          color: '#10b981',
+          tz: 'America/Los_Angeles',
+          coords: [[49,-117],[42,-117],[37,-114],[32,-114],[32,-117],[34,-121],[40,-124],[42,-124],[48,-123],[49,-123],[49,-117]]
+        },
+        {
+          name: 'Alaska',
+          color: '#8b5cf6',
+          tz: 'America/Anchorage',
+          coords: [[71,-141],[60,-141],[59,-136],[55,-130],[54,-130],[54,-164],[65,-168],[71,-157],[71,-141]]
+        },
+        {
+          name: 'Hawaii',
+          color: '#ec4899',
+          tz: 'Pacific/Honolulu',
+          coords: [[22.5,-161],[22.5,-154],[18.5,-154],[18.5,-161],[22.5,-161]]
+        }
+      ];
+
+      zoneData.forEach(zone => {
+        const poly = L.polygon(zone.coords, {
+          color: zone.color,
+          fillColor: zone.color,
+          fillOpacity: 0.15,
+          weight: 2
+        }).addTo(map);
+
+        poly.bindPopup(`<div style="text-align:center;padding:0.5rem"><strong>${zone.name} Time</strong><br><span style="font-family:monospace;font-size:1.25rem;color:${zone.color}">${new Date().toLocaleTimeString('en-US', {hour:'numeric',minute:'2-digit',hour12:true,timeZone:zone.tz})}</span></div>`);
+
+        poly.on('mouseover', function() { this.setStyle({fillOpacity: 0.3}); });
+        poly.on('mouseout', function() { this.setStyle({fillOpacity: 0.15}); });
+      });
+
+      // Major cities
+      const cities = [
+        {name:'New York',coords:[40.71,-74.01],tz:'America/New_York',color:'#ef4444'},
+        {name:'Chicago',coords:[41.88,-87.63],tz:'America/Chicago',color:'#3b82f6'},
+        {name:'Denver',coords:[39.74,-104.99],tz:'America/Denver',color:'#f59e0b'},
+        {name:'Los Angeles',coords:[34.05,-118.24],tz:'America/Los_Angeles',color:'#10b981'},
+        {name:'Anchorage',coords:[61.22,-149.90],tz:'America/Anchorage',color:'#8b5cf6'},
+        {name:'Honolulu',coords:[21.31,-157.86],tz:'Pacific/Honolulu',color:'#ec4899'}
+      ];
+
+      cities.forEach(city => {
+        L.circleMarker(city.coords, {
+          radius: 7,
+          fillColor: city.color,
+          color: '#fff',
+          weight: 2,
+          fillOpacity: 0.9
+        }).addTo(map).bindPopup(`<div style="text-align:center;padding:0.5rem"><strong>${city.name}</strong><br><span style="font-family:monospace;font-size:1.1rem;color:${city.color}">${new Date().toLocaleTimeString('en-US', {hour:'numeric',minute:'2-digit',hour12:true,timeZone:city.tz})}</span></div>`);
+      });
+
+      // FAQ toggles
+      document.querySelectorAll('.faq-item').forEach(item => {
+        item.addEventListener('click', () => item.classList.toggle('open'));
+      });
+    }
+  </script>
+</body>
+</html>

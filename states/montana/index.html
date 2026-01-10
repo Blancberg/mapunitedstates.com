@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore Montana's interactive map featuring Helena, Glacier National Park, and the Rocky Mountains. Discover Big Sky Country's wilderness, ranching heritage, and western landscapes.">
+  <meta name="keywords" content="montana map, helena, billings, big sky country, glacier national park, yellowstone, rocky mountains, montana ranching, little bighorn">
+
+  <meta property="og:title" content="Montana Map - Big Sky Country | Glacier Park & Rocky Mountains">
+  <meta property="og:description" content="Interactive map of Montana showing major cities and wilderness areas. Explore America's fourth-largest state and western heritage.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mapunitedstates.com/states/montana/">
+
+  <link rel="canonical" href="https://mapunitedstates.com/states/montana/">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32x32.png">
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#2563eb">
+
+  <title>Montana Map - Big Sky Country, Glacier Park & Western Heritage | Map United States</title>
+
+  <style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{font-size:16px;-webkit-text-size-adjust:100%}body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;line-height:1.6;color:#1f2937;background:#fff}.container{max-width:1280px;margin:0 auto;padding:0 1rem}.header{background:#fff;border-bottom:1px solid #e5e7eb;position:sticky;top:0;z-index:100}.nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 0}.logo{font-size:1.25rem;font-weight:700;color:#2563eb;text-decoration:none}h1,h2,h3{font-weight:700;line-height:1.2;color:#111827}h1{font-size:2.5rem;margin-bottom:1rem}@media(max-width:768px){h1{font-size:2rem}}.leaflet-control-attribution{display:none!important}</style>
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" media="print" onload="this.media='all'">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Place",
+    "name": "Montana",
+    "alternateName": "Big Sky Country",
+    "description": "Montana is the 44th most populous state, known as Big Sky Country. Home to Helena, Billings, Glacier National Park, and part of Yellowstone. Famous for Rocky Mountains, ranching heritage, Little Bighorn battlefield, wilderness areas, and western culture. Fourth-largest state by area.",
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": "46.8797",
+      "longitude": "-110.3626"
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "addressRegion": "MT",
+      "addressCountry": "US"
+    }
+  }
+  </script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9SES92580W"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-9SES92580W');
+</script></head>
+<body>
+  <a href="#main-content" class="skip-to-content">Skip to main content</a>
+
+  <header class="header">
+    <nav class="nav container">
+      <a href="/" class="logo">Map United States</a>
+      <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-menu">
+        <li><a href="/">Home</a></li>
+        <li><a href="/maps/time-zones/">Time Zones</a></li>
+        <li><a href="/compare/">Compare States</a></li>
+        <li><a href="/quiz/">Quiz</a></li>
+        <li><a href="/download/">Downloads</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span class="separator">/</span>
+        <a href="/">States</a>
+        <span class="separator">/</span>
+        <span aria-current="page">Montana</span>
+      </nav>
+
+      <article>
+        <header class="page-header">
+          <h1>Montana - Big Sky Country</h1>
+          <p class="lead">Vast wilderness, Rocky Mountain grandeur, and western heritage</p>
+        </header>
+
+        <div class="grid grid-2">
+          <div class="card">
+            <h2>Quick Facts</h2>
+            <table class="info-table">
+              <tr><th>Capital</th><td>Helena</td></tr>
+              <tr><th>Largest City</th><td>Billings</td></tr>
+              <tr><th>Population</th><td>1,122,867 (2023)</td></tr>
+              <tr><th>Area</th><td>147,040 sq mi</td></tr>
+              <tr><th>Statehood</th><td>November 8, 1889 (41st)</td></tr>
+              <tr><th>Nickname</th><td>Big Sky Country, The Treasure State</td></tr>
+              <tr><th>Time Zone</th><td>Mountain (MT)</td></tr>
+              <tr><th>State Motto</th><td>"Oro y Plata" (Gold and Silver)</td></tr>
+            </table>
+          </div>
+
+          <div class="map-container">
+            <div id="mt-map" style="height: 400px; border-radius: 8px; border: 2px solid #e5e7eb;"></div>
+            <p class="map-caption">Interactive map of Montana showing major cities</p>
+          </div>
+        </div>
+
+        <section class="section">
+          <h2>About Montana</h2>
+          <p>Montana, officially the State of Montana, is a landlocked state in the Mountain West region of the United States. With just over 1.1 million residents spread across 147,040 square miles, Montana is the fourth-largest state by area but fourth-least populous, giving it vast open spaces and some of America's lowest population density. Helena serves as the state capital, while Billings is the largest city and commercial center.</p>
+
+          <p>Montana's name comes from the Spanish word for "mountain," and the Rocky Mountains dominate the western third of the state with dramatic peaks, deep valleys, and alpine lakes. The eastern two-thirds consist of the Great Plains, featuring rolling prairies, wheat fields, and ranch lands under enormous skies that inspired the nickname "Big Sky Country." This geographic diversity creates two distinct cultural and economic regions—the mountainous west with tourism, forestry, and outdoor recreation, and the plains east focused on agriculture, ranching, and energy production.</p>
+
+          <div class="info-box mt-3">
+            <h3>Geography & Climate</h3>
+            <p>Montana features dramatic contrasts from Rocky Mountain peaks to Great Plains grasslands. The climate is continental with cold winters and warm summers. Major geographic features include:</p>
+            <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+              <li>Highest point: Granite Peak (12,807 ft) in Beartooth Range</li>
+              <li>Major rivers: Missouri, Yellowstone, Clark Fork, Flathead</li>
+              <li>Continental Divide runs through state; Triple Divide Peak sends water to Atlantic, Pacific, and Hudson Bay</li>
+              <li>Glacier National Park with over 25 glaciers (though shrinking)</li>
+              <li>Over 100 named mountain ranges, 3,000+ named lakes and reservoirs</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>Glacier National Park</h2>
+          <p>Glacier National Park, established in 1910, encompasses over one million acres of pristine wilderness in northwest Montana. The park preserves dramatic mountain scenery sculpted by glaciers, with over 200 lakes, 175 mountains over 8,000 feet, and remnant glaciers that give the park its name. The Going-to-the-Sun Road, a 50-mile engineering marvel completed in 1932, crosses the Continental Divide at Logan Pass (6,646 ft) and is one of America's most spectacular drives, offering breathtaking views of peaks, valleys, and wildlife.</p>
+
+          <p>The park's ecosystems range from prairie grasslands to alpine tundra, supporting incredible biodiversity. Glacier is home to all native large mammals including grizzly bears, black bears, mountain lions, wolverines, gray wolves, lynx, and mountain goats. The park sits within the Northern Continental Divide Ecosystem, one of the most intact temperate ecosystems on Earth. Hiking trails range from easy lakeside strolls to challenging backcountry routes, with over 700 miles of maintained trails accessing remote valleys, hanging gardens, and alpine basins.</p>
+
+          <p>Glacier National Park forms the U.S. portion of the Waterton-Glacier International Peace Park, the world's first international peace park, established in 1932 with Canada's Waterton Lakes National Park. Climate change is dramatically affecting the park—in 1850, there were approximately 150 glaciers; by 2015, only 26 named glaciers remained, and scientists project most will disappear by 2030. This makes Glacier a poignant symbol of environmental change while remaining one of America's most spectacular national parks, attracting over 3 million visitors annually.</p>
+        </section>
+
+        <section class="section">
+          <h2>Yellowstone & Natural Wonders</h2>
+          <p>Montana shares Yellowstone National Park with Wyoming and Idaho, with Yellowstone's northern entrance at Gardiner, Montana, and significant portions of the park in Montana. Yellowstone, established in 1872 as the world's first national park, preserves geothermal wonders including Old Faithful geyser, colorful hot springs, mud pots, and the Grand Prismatic Spring. The park sits atop a supervolcano that last erupted 640,000 years ago and remains geologically active, creating the world's largest collection of geothermal features.</p>
+
+          <p>Beyond Yellowstone, Montana boasts remarkable natural features. The Beartooth Highway, called "the most beautiful drive in America" by CBS correspondent Charles Kuralt, climbs to nearly 11,000 feet crossing the Beartooth Plateau between Red Lodge, Montana, and Yellowstone's northeast entrance. The Bob Marshall Wilderness Complex, encompassing over 1.5 million acres, is one of the largest wilderness areas in the Lower 48, protecting pristine forests, rivers, and wildlife habitat with no roads or development.</p>
+
+          <p>Montana's rivers are legendary for fly-fishing, particularly the Madison, Yellowstone, Bighorn, and Missouri Rivers, which attract anglers from worldwide pursuing trophy trout. Norman Maclean's novella "A River Runs Through It," later filmed in Montana starring Brad Pitt, captured the spiritual connection between Montana, fly-fishing, and the human experience. The state's abundant wildlife, pristine waters, and wilderness make it an outdoor recreation paradise for hunting, fishing, hiking, skiing, and wildlife watching.</p>
+        </section>
+
+        <section class="section">
+          <h2>Little Bighorn & Native American Heritage</h2>
+          <p>The Battle of the Little Bighorn, fought on June 25-26, 1876, is one of American history's most famous conflicts. Lieutenant Colonel George Armstrong Custer and five companies of the 7th Cavalry attacked a large encampment of Lakota Sioux, Northern Cheyenne, and Arapaho warriors led by Sitting Bull and Crazy Horse. The Native American forces, vastly outnumbering Custer's immediate command and fighting to defend their families and way of life, annihilated Custer's battalion, killing 268 soldiers including Custer himself in what became known as "Custer's Last Stand."</p>
+
+          <p>The battle represented Native Americans' last major military victory before being forced onto reservations. Within a year, most tribes involved had surrendered due to military pressure, dwindling buffalo herds, and harsh winters. Little Bighorn Battlefield National Monument preserves the battlefield and tells the story from multiple perspectives, honoring both the 7th Cavalry and the tribal warriors who fought to preserve their freedom and protect their people. The site includes Last Stand Hill where Custer and his men died, and the Indian Memorial, dedicated in 2003, which honors the Native Americans who fought to defend their way of life.</p>
+
+          <p>Montana is home to seven Indian reservations, including the Crow, Northern Cheyenne, Fort Peck (Assiniboine and Sioux), Flathead (Confederated Salish and Kootenai), Blackfeet, Fort Belknap (Gros Ventre and Assiniboine), and Rocky Boy's (Chippewa Cree). Native American heritage remains vital to Montana's culture and history. The state's name appears in the Salish and Kootenai languages as well as English on highway signs, and pow wows, cultural centers, and museums preserve and share tribal traditions.</p>
+        </section>
+
+        <section class="section">
+          <h2>Ranching & Agriculture</h2>
+          <p>Ranching is synonymous with Montana, where cattle outnumber people and the cowboy culture thrives. Montana has approximately 28,000 ranches and farms covering 58 million acres—about 63% of the state's land area. Cattle ranching dominates, with over 2.5 million beef cattle. The state's vast grasslands, mountain meadows, and ample water make it ideal for livestock. Montana produces significant wheat, barley, hay, and pulse crops including lentils and chickpeas.</p>
+
+          <p>Montana's ranch heritage extends back to the open range era of the 1870s-1880s when enormous cattle drives moved herds north from Texas to Montana's grasslands. The harsh winter of 1886-87, which killed thousands of cattle, ended the open range era and led to more sustainable ranching practices including winter feeding, fencing, and smaller herds. Today, Montana ranches vary from family operations spanning generations to large corporate ranches, but the culture of hard work, connection to land, and cowboy traditions remains strong.</p>
+
+          <p>Agriculture faces challenges in Montana including unpredictable weather, drought, low commodity prices, and the economic pressures making it difficult for families to maintain ranches. Many ranches supplement income through hunting leases, guest ranches, and conservation easements that preserve open space while providing financial relief. The Montana Land Reliance and similar organizations work to keep ranches intact and productive, recognizing that working ranches preserve wildlife habitat, open space, and cultural heritage.</p>
+        </section>
+
+        <section class="section">
+          <h2>Mining Heritage & Butte</h2>
+          <p>Montana's motto "Oro y Plata" (Gold and Silver) reflects its mining heritage. Gold discoveries in the 1860s at Bannack and Alder Gulch sparked Montana's first population boom. Virginia City, founded during the Alder Gulch rush, became territorial capital and preserves its gold rush heritage as a National Historic Landmark and tourist destination. These mining camps were lawless until vigilante justice, though brutal, established order.</p>
+
+          <p>Butte, "The Richest Hill on Earth," became one of the world's greatest mining centers, producing billions of dollars worth of copper, silver, gold, lead, and zinc. At its peak in the early 1900s, Butte was Montana's largest city with over 100,000 residents from dozens of ethnic groups attracted by mining jobs. The Anaconda Copper Mining Company dominated Montana's economy and politics for decades. Butte's mining heritage is visible in historic uptown buildings, headframes marking mine shafts, and the Berkeley Pit, a massive open-pit copper mine filled with acidic water now being remediated.</p>
+
+          <p>Mining declined after the 1980s, leaving economic challenges and environmental legacies. The Berkeley Pit and surrounding areas are a Superfund site undergoing cleanup. Despite this, Butte maintains pride in its heritage, preserving history at the World Museum of Mining and celebrating Irish heritage at the annual An Ri Ra festival. Montana still produces significant metals including palladium, platinum, and molybdenum, though mining employs far fewer people than historically.</p>
+        </section>
+
+        <section class="section">
+          <h2>Major Cities</h2>
+          <div class="grid grid-3">
+            <div class="card">
+              <h3>Billings</h3>
+              <p><strong>Population:</strong> 117,116<br>
+              Largest city, commercial center, oil refining, agriculture hub</p>
+            </div>
+            <div class="card">
+              <h3>Missoula</h3>
+              <p><strong>Population:</strong> 77,757<br>
+              University of Montana, cultural center, outdoor recreation</p>
+            </div>
+            <div class="card">
+              <h3>Great Falls</h3>
+              <p><strong>Population:</strong> 60,442<br>
+              Missouri River, Malmstrom Air Force Base, Lewis & Clark heritage</p>
+            </div>
+            <div class="card">
+              <h3>Bozeman</h3>
+              <p><strong>Population:</strong> 53,293<br>
+              Montana State University, fast-growing, tech and tourism</p>
+            </div>
+            <div class="card">
+              <h3>Butte</h3>
+              <p><strong>Population:</strong> 35,494<br>
+              Historic mining city, "Richest Hill on Earth," Montana Tech</p>
+            </div>
+            <div class="card">
+              <h3>Helena</h3>
+              <p><strong>Population:</strong> 33,124<br>
+              State capital, gold rush origins, government center</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>Counties</h2>
+          <p>Montana has 56 counties. Major counties include:</p>
+          <div class="grid grid-4 mt-3">
+            <div class="card"><strong>Yellowstone County</strong><br>Pop: 164,731</div>
+            <div class="card"><strong>Missoula County</strong><br>Pop: 119,600</div>
+            <div class="card"><strong>Gallatin County</strong><br>Pop: 118,960</div>
+            <div class="card"><strong>Flathead County</strong><br>Pop: 104,357</div>
+            <div class="card"><strong>Cascade County</strong><br>Pop: 84,414</div>
+            <div class="card"><strong>Lewis and Clark County</strong><br>Pop: 70,973</div>
+            <div class="card"><strong>Silver Bow County</strong><br>Pop: 35,684</div>
+            <div class="card"><strong>Ravalli County</strong><br>Pop: 44,174</div>
+          </div>
+        </section>
+
+        <section class="section" style="background: var(--gray-50); padding: 2rem; border-radius: var(--radius-lg);">
+          <h2>Interesting Facts</h2>
+          <div class="grid grid-2" style="gap: 1rem;">
+            <div class="card">
+              <strong>🏔️ Fourth Largest State</strong>
+              <p>147,040 square miles—larger than Germany, fourth biggest U.S. state</p>
+            </div>
+            <div class="card">
+              <strong>🦬 Yellowstone Connection</strong>
+              <p>Shares world's first national park (1872); northern entrance at Gardiner, Montana</p>
+            </div>
+            <div class="card">
+              <strong>⚔️ Little Bighorn</strong>
+              <p>Site of Custer's Last Stand (1876)—Native Americans' last major military victory</p>
+            </div>
+            <div class="card">
+              <strong>🌄 Going-to-the-Sun Road</strong>
+              <p>50-mile engineering marvel crosses Continental Divide in Glacier National Park</p>
+            </div>
+            <div class="card">
+              <strong>🐻 Grizzly Bear Habitat</strong>
+              <p>One of few states with significant wild grizzly populations in Lower 48</p>
+            </div>
+            <div class="card">
+              <strong>🎣 "A River Runs Through It"</strong>
+              <p>Norman Maclean's novella and Brad Pitt film captured Montana fly-fishing culture</p>
+            </div>
+            <div class="card">
+              <strong>💎 Oro y Plata</strong>
+              <p>State motto means "Gold and Silver"—reflecting mining heritage</p>
+            </div>
+            <div class="card">
+              <strong>⛏️ Richest Hill on Earth</strong>
+              <p>Butte produced billions in copper, silver, gold—one of greatest mining centers</p>
+            </div>
+            <div class="card">
+              <strong>🌊 Triple Divide Peak</strong>
+              <p>Water flows to Atlantic, Pacific, and Hudson Bay—unique geographic point</p>
+            </div>
+            <div class="card">
+              <strong>🦅 Bob Marshall Wilderness</strong>
+              <p>1.5 million acres—one of largest wilderness areas in Lower 48 states</p>
+            </div>
+            <div class="card">
+              <strong>🐄 More Cows Than People</strong>
+              <p>2.5 million cattle vs. 1.1 million people—strong ranching culture</p>
+            </div>
+            <div class="card">
+              <strong>❄️ Coldest Temperature</strong>
+              <p>-70°F recorded at Rogers Pass (1954)—coldest ever in Lower 48 states</p>
+            </div>
+            <div class="card">
+              <strong>🏛️ Jeannette Rankin</strong>
+              <p>First woman elected to U.S. Congress (1916), from Montana</p>
+            </div>
+            <div class="card">
+              <strong>🌲 State Tree</strong>
+              <p>Ponderosa Pine; Montana forests cover 25 million acres—quarter of state</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>Neighboring States</h2>
+          <div class="flex gap-2" style="flex-wrap: wrap;">
+            <a href="/states/north-dakota/" class="btn btn-secondary">North Dakota (East)</a>
+            <a href="/states/south-dakota/" class="btn btn-secondary">South Dakota (Southeast)</a>
+            <a href="/states/wyoming/" class="btn btn-secondary">Wyoming (South)</a>
+            <a href="/states/idaho/" class="btn btn-secondary">Idaho (Southwest & West)</a>
+          </div>
+          <p class="mt-2" style="font-size: 0.9rem; color: var(--gray-600);">Montana shares its northern border with Canadian provinces British Columbia, Alberta, and Saskatchewan.</p>
+        </section>
+
+        <section class="section">
+          <div class="card">
+            <h2>Compare Montana</h2>
+            <p>Compare Montana with other states by population, area, economy, and demographics.</p>
+            <a href="/compare/?states=montana" class="btn btn-primary mt-2">Compare with Other States</a>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div>
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/compare/">Compare States</a></li>
+            <li><a href="/quiz/">Quiz</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Neighboring States</h4>
+          <ul>
+            <li><a href="/states/north-dakota/">North Dakota</a></li>
+            <li><a href="/states/south-dakota/">South Dakota</a></li>
+            <li><a href="/states/wyoming/">Wyoming</a></li>
+            <li><a href="/states/idaho/">Idaho</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Popular States</h4>
+          <ul>
+            <li><a href="/states/texas/">Texas</a></li>
+            <li><a href="/states/florida/">Florida</a></li>
+            <li><a href="/states/california/">California</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Map United States. Educational resource for US geography.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/utils.js" defer></script>
+  <script>
+  (function() {
+    var s = document.createElement('script');
+    s.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+    s.async = true;
+    s.onload = function() {
+      var c = document.createElement('script');
+      c.src = '/assets/js/leaflet-config.js';
+      c.onload = function() {
+        var map = initStateMap('mt-map', 'montana');
+        var cities = [
+          {name: 'Helena', coords: [46.5891, -112.0391], isCapital: true, population: '33K'},
+          {name: 'Billings', coords: [45.7833, -108.5007], population: '117K'},
+          {name: 'Missoula', coords: [46.8721, -113.9940], population: '78K'},
+          {name: 'Great Falls', coords: [47.5053, -111.3008], population: '60K'},
+          {name: 'Bozeman', coords: [45.6770, -111.0429], population: '53K'},
+          {name: 'Butte', coords: [46.0038, -112.5348], population: '35K'}
+        ];
+        if (map && typeof addCityMarkers === 'function') {
+          addCityMarkers(map, cities);
+        }
+      };
+      document.body.appendChild(c);
+    };
+    document.body.appendChild(s);
+  })();
+  </script>
+</body>
+</html>

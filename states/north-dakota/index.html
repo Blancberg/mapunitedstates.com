@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore North Dakota's interactive map featuring Bismarck, Fargo, and Theodore Roosevelt National Park. Discover the Peace Garden State's oil boom, agriculture, and badlands.">
+  <meta name="keywords" content="north dakota map, bismarck, fargo, peace garden state, theodore roosevelt national park, bakken oil, red river valley, rough rider state">
+
+  <meta property="og:title" content="North Dakota Map - Peace Garden State | Oil Boom & Badlands">
+  <meta property="og:description" content="Interactive map of North Dakota showing major cities and badlands. Explore the northern plains and energy industry.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mapunitedstates.com/states/north-dakota/">
+
+  <link rel="canonical" href="https://mapunitedstates.com/states/north-dakota/">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32x32.png">
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#2563eb">
+
+  <title>North Dakota Map - Peace Garden State, Bakken Oil & Agriculture | Map United States</title>
+
+  <style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{font-size:16px;-webkit-text-size-adjust:100%}body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;line-height:1.6;color:#1f2937;background:#fff}.container{max-width:1280px;margin:0 auto;padding:0 1rem}.header{background:#fff;border-bottom:1px solid #e5e7eb;position:sticky;top:0;z-index:100}.nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 0}.logo{font-size:1.25rem;font-weight:700;color:#2563eb;text-decoration:none}h1,h2,h3{font-weight:700;line-height:1.2;color:#111827}h1{font-size:2.5rem;margin-bottom:1rem}@media(max-width:768px){h1{font-size:2rem}}.leaflet-control-attribution{display:none!important}</style>
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" media="print" onload="this.media='all'">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Place",
+    "name": "North Dakota",
+    "alternateName": "The Peace Garden State",
+    "description": "North Dakota is the 48th most populous state, known as the Peace Garden State. Home to Bismarck, Fargo, and Theodore Roosevelt National Park. Famous for Bakken oil boom, agriculture (wheat and soybeans), Red River Valley, Lewis & Clark expedition, and harsh winters. Fourth least populous state with strong Scandinavian heritage.",
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": "47.5289",
+      "longitude": "-99.7840"
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "addressRegion": "ND",
+      "addressCountry": "US"
+    }
+  }
+  </script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9SES92580W"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-9SES92580W');
+</script></head>
+<body>
+  <a href="#main-content" class="skip-to-content">Skip to main content</a>
+
+  <header class="header">
+    <nav class="nav container">
+      <a href="/" class="logo">Map United States</a>
+      <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-menu">
+        <li><a href="/">Home</a></li>
+        <li><a href="/maps/time-zones/">Time Zones</a></li>
+        <li><a href="/compare/">Compare States</a></li>
+        <li><a href="/quiz/">Quiz</a></li>
+        <li><a href="/download/">Downloads</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span class="separator">/</span>
+        <a href="/">States</a>
+        <span class="separator">/</span>
+        <span aria-current="page">North Dakota</span>
+      </nav>
+
+      <article>
+        <header class="page-header">
+          <h1>North Dakota - The Peace Garden State</h1>
+          <p class="lead">Oil boom, agriculture, and northern plains heritage</p>
+        </header>
+
+        <div class="grid grid-2">
+          <div class="card">
+            <h2>Quick Facts</h2>
+            <table class="info-table">
+              <tr><th>Capital</th><td>Bismarck</td></tr>
+              <tr><th>Largest City</th><td>Fargo</td></tr>
+              <tr><th>Population</th><td>779,261 (2023)</td></tr>
+              <tr><th>Area</th><td>70,698 sq mi</td></tr>
+              <tr><th>Statehood</th><td>November 2, 1889 (39th)</td></tr>
+              <tr><th>Nickname</th><td>The Peace Garden State, Rough Rider State</td></tr>
+              <tr><th>Time Zone</th><td>Central/Mountain (CT/MT)</td></tr>
+              <tr><th>State Motto</th><td>"Liberty and Union, Now and Forever, One and Inseparable"</td></tr>
+            </table>
+          </div>
+
+          <div class="map-container">
+            <div id="nd-map" style="height: 400px; border-radius: 8px; border: 2px solid #e5e7eb;"></div>
+            <p class="map-caption">Interactive map of North Dakota showing major cities</p>
+          </div>
+        </div>
+
+        <section class="section">
+          <h2>About North Dakota</h2>
+          <p>North Dakota, officially the State of North Dakota, is the northernmost state in the Great Plains region. With approximately 779,000 residents across 70,698 square miles, North Dakota ranks as the fourth-least populous and fourth-most sparsely populated state. Bismarck serves as the state capital, while Fargo is the largest city and cultural center.</p>
+
+          <p>North Dakota transformed dramatically in the 21st century due to the Bakken oil boom, which brought rapid economic growth, population increases, and infrastructure challenges to the western part of the state. The eastern Red River Valley remains one of America's most productive agricultural regions, growing wheat, soybeans, corn, and other crops. North Dakota's economy balances energy production, agriculture, and traditional industries, creating a unique mix of boom-town energy development and farming heritage.</p>
+
+          <div class="info-box mt-3">
+            <h3>Geography & Climate</h3>
+            <p>North Dakota features prairies, badlands, and river valleys. The climate is continental with very cold winters and warm summers. Major geographic features include:</p>
+            <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+              <li>Highest point: White Butte (3,506 ft)</li>
+              <li>Major rivers: Missouri, Red River of the North, James, Sheyenne</li>
+              <li>Red River Valley: Extremely flat, fertile agricultural region</li>
+              <li>Badlands: Rugged terrain in western North Dakota</li>
+              <li>International Peace Garden: Shared park with Manitoba, Canada</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>Bakken Oil Boom</h2>
+          <p>The Bakken Formation, a massive shale oil deposit beneath western North Dakota, eastern Montana, and parts of Canada, triggered one of America's most dramatic oil booms beginning in the mid-2000s. Advances in hydraulic fracturing (fracking) and horizontal drilling made extracting Bakken oil economically viable, transforming North Dakota from modest oil producer to the nation's second-largest oil-producing state (after Texas), producing over 1 million barrels per day at peak.</p>
+
+          <p>The boom brought unprecedented economic growth, with North Dakota experiencing the nation's lowest unemployment rate and rapid wage increases. Towns like Williston saw population explosions—Williston grew from 12,000 to over 30,000 residents as workers flooded in for high-paying oil jobs. However, rapid growth created challenges: housing shortages, infrastructure strain, increased crime, traffic accidents, and social disruption. Oil workers lived in "man camps" (temporary housing), RVs, and cars due to insufficient housing.</p>
+
+          <p>Oil prices dramatically affect North Dakota's economy. When prices crashed in 2014-2016, the boom cooled, production slowed, and workers left. The state learned the volatility of resource-dependent economies. Environmental concerns include flaring (burning excess natural gas), wastewater disposal, potential groundwater contamination, and greenhouse gas emissions. Despite challenges, oil revenue funded state budget surpluses, infrastructure improvements, and the nation's only state-owned bank (Bank of North Dakota) helped manage boom-and-bust cycles.</p>
+        </section>
+
+        <section class="section">
+          <h2>Agriculture & Red River Valley</h2>
+          <p>North Dakota is an agricultural powerhouse, leading the nation in production of spring wheat, durum wheat, dry edible beans, honey, flaxseed, and canola. The state ranks in the top three for barley, sunflowers, and soybeans. The Red River Valley, running along the North Dakota-Minnesota border, is one of the world's most fertile agricultural regions due to rich glacial lake sediments left when ancient Lake Agassiz drained thousands of years ago.</p>
+
+          <p>The valley's incredibly flat terrain and rich soil create ideal conditions for large-scale mechanized farming. North Dakota farms average over 1,800 acres—much larger than national averages—reflecting the economies of scale necessary for Great Plains agriculture. Family farms remain common, though corporate farming and consolidation have increased. Farmers face challenges including harsh weather, commodity price volatility, trade disputes affecting export markets, and increasing input costs.</p>
+
+          <p>North Dakota's agriculture extends beyond crops to livestock including cattle ranching in western regions. The state's agricultural production feeds America and the world, with much of the wheat grown here exported internationally. Farmers adopt precision agriculture technologies, GPS-guided equipment, and data analytics to maximize productivity while managing resources efficiently in a challenging climate with short growing seasons and unpredictable weather.</p>
+        </section>
+
+        <section class="section">
+          <h2>Theodore Roosevelt National Park</h2>
+          <p>Theodore Roosevelt National Park preserves 70,000 acres of colorful badlands in western North Dakota where Theodore Roosevelt ranched in the 1880s. Roosevelt came to Dakota Territory in 1883 seeking adventure and invested in cattle ranching. The harsh winter of 1886-87 devastated his herds, but Roosevelt credited his Dakota experiences with shaping his conservation philosophy and strengthening his character. He said, "I never would have been President if it had not been for my experiences in North Dakota."</p>
+
+          <p>The park features spectacular badlands scenery with eroded buttes, canyons, and multicolored rock layers. Wildlife includes bison, wild horses, elk, prairie dogs, and bighorn sheep. The 36-mile scenic drive through the South Unit offers stunning vistas and access to hiking trails. The Painted Canyon overlook provides breathtaking views of layered badlands formations. The more remote North Unit preserves wilderness character with fewer visitors but equally beautiful landscapes.</p>
+
+          <p>Roosevelt's conservation legacy profoundly influenced American environmental policy. As President (1901-1909), he established the U.S. Forest Service, created 5 national parks, 18 national monuments, and 150 national forests, protecting approximately 230 million acres. The park bearing his name honors his conservation ethic and preserves the landscapes that inspired him. Visitors experience the rugged beauty and solitude that shaped one of America's most consequential presidents.</p>
+        </section>
+
+        <section class="section">
+          <h2>Harsh Winters & Resilient Culture</h2>
+          <p>North Dakota endures some of America's coldest winters with temperatures regularly plunging below zero Fahrenheit (reaching -60°F in extreme cases) and frequent blizzards paralyzing the state. The continental climate brings temperature extremes—winter cold and summer heat with limited moderating influences. Wind chill makes winters especially brutal, and whiteout conditions from blowing snow create dangerous travel. Schools close, businesses shut down, and residents hunker down during severe winter storms.</p>
+
+          <p>Despite harsh conditions, North Dakotans developed a culture of resilience, self-reliance, and mutual assistance. Neighbors help each other through storms, farmers prepare extensively for winter, and communities maintain strong social bonds. The state's Scandinavian heritage (Norwegian, Swedish, German-Russian immigrants settled heavily here) contributed to cultural values emphasizing hard work, frugality, and perseverance—traits necessary for frontier life on the northern plains.</p>
+
+          <p>Long winters shape North Dakota culture through indoor activities, community gatherings, and winter sports. Ice fishing is popular on frozen lakes. The State Capitol in Bismarck, completed during the Great Depression, features art deco "skyscraper" design—North Dakota's tallest building and one of few state capitols built as a high-rise. The state's motto "Liberty and Union, Now and Forever, One and Inseparable" (from Daniel Webster's 1830 reply to Robert Hayne) reflects commitment to national unity forged through shared hardship.</p>
+        </section>
+
+        <section class="section">
+          <h2>Lewis & Clark Expedition</h2>
+          <p>The Lewis and Clark Expedition spent more time in present-day North Dakota than any other state during their epic journey to the Pacific. The Corps of Discovery built Fort Mandan near present-day Washburn for winter 1804-1805, staying from November to April. Here they met Sacagawea, the Shoshone woman who would become crucial to the expedition's success, along with her French-Canadian husband Toussaint Charbonneau, both hired as interpreters.</p>
+
+          <p>At Fort Mandan, the expedition encountered Mandan and Hidatsa villages—sophisticated agricultural societies living in earth lodges along the Missouri River. These tribes welcomed the expedition, provided vital information about western geography, and supplied food including corn and squash that helped the explorers survive winter. The Mandan villages were major trading centers where Plains tribes exchanged goods with Europeans, creating vibrant multicultural communities.</p>
+
+          <p>Lewis and Clark returned through North Dakota in 1806 on their return journey. Today, several sites commemorate the expedition including the reconstructed Fort Mandan, Knife River Indian Villages National Historic Site (preserving Hidatsa earthlodge village sites), and numerous interpretive centers. The expedition's detailed journals documented Great Plains ecology, Native American cultures, and geography, providing invaluable historical records. North Dakota proudly claims its role in this defining American exploration story.</p>
+        </section>
+
+        <section class="section">
+          <h2>Major Cities</h2>
+          <div class="grid grid-3">
+            <div class="card">
+              <h3>Fargo</h3>
+              <p><strong>Population:</strong> 125,990<br>
+              <strong>Metro Area:</strong> 248,591<br>
+              Largest city, North Dakota State University, cultural center, Coen Brothers film</p>
+            </div>
+            <div class="card">
+              <h3>Bismarck</h3>
+              <p><strong>Population:</strong> 73,622<br>
+              <strong>Metro Area:</strong> 133,626<br>
+              State capital, government center, Missouri River</p>
+            </div>
+            <div class="card">
+              <h3>Grand Forks</h3>
+              <p><strong>Population:</strong> 59,166<br>
+              University of North Dakota, Red River Valley, 1997 flood recovery</p>
+            </div>
+            <div class="card">
+              <h3>Minot</h3>
+              <p><strong>Population:</strong> 48,377<br>
+              Minot Air Force Base, "Magic City," northern hub</p>
+            </div>
+            <div class="card">
+              <h3>West Fargo</h3>
+              <p><strong>Population:</strong> 38,626<br>
+              Fast-growing Fargo suburb, residential and commercial</p>
+            </div>
+            <div class="card">
+              <h3>Williston</h3>
+              <p><strong>Population:</strong> 29,160<br>
+              Bakken oil boom epicenter, rapid growth from 12,000 in 2000s</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>Counties</h2>
+          <p>North Dakota has 53 counties. Major counties include:</p>
+          <div class="grid grid-4 mt-3">
+            <div class="card"><strong>Cass County</strong><br>Pop: 184,525</div>
+            <div class="card"><strong>Burleigh County</strong><br>Pop: 98,458</div>
+            <div class="card"><strong>Grand Forks County</strong><br>Pop: 73,170</div>
+            <div class="card"><strong>Ward County</strong><br>Pop: 69,919</div>
+            <div class="card"><strong>Williams County</strong><br>Pop: 40,950</div>
+            <div class="card"><strong>Stark County</strong><br>Pop: 33,646</div>
+            <div class="card"><strong>Morton County</strong><br>Pop: 33,291</div>
+            <div class="card"><strong>Richland County</strong><br>Pop: 16,529</div>
+          </div>
+        </section>
+
+        <section class="section" style="background: var(--gray-50); padding: 2rem; border-radius: var(--radius-lg);">
+          <h2>Interesting Facts</h2>
+          <div class="grid grid-2" style="gap: 1rem;">
+            <div class="card">
+              <strong>🛢️ Bakken Oil Boom</strong>
+              <p>Second-largest oil producer after Texas—over 1 million barrels/day at peak from fracking</p>
+            </div>
+            <div class="card">
+              <strong>🌾 Agricultural Leader</strong>
+              <p>Leads nation in spring wheat, durum wheat, dry beans, honey, flaxseed, canola</p>
+            </div>
+            <div class="card">
+              <strong>❄️ Coldest State</strong>
+              <p>Extreme winter temperatures reach -60°F; frequent blizzards and brutal wind chills</p>
+            </div>
+            <div class="card">
+              <strong>🏞️ Theodore Roosevelt</strong>
+              <p>"I never would have been President if not for North Dakota"—ranched here 1880s</p>
+            </div>
+            <div class="card">
+              <strong>🗺️ Lewis & Clark</strong>
+              <p>Expedition spent more time here than any state; Fort Mandan winter 1804-1805</p>
+            </div>
+            <div class="card">
+              <strong>🌾 Red River Valley</strong>
+              <p>One of world's most fertile regions—ancient Lake Agassiz glacial lakebed</p>
+            </div>
+            <div class="card">
+              <strong>👥 Fourth Least Populous</strong>
+              <p>Only 779,000 residents in 70,698 square miles—very low density</p>
+            </div>
+            <div class="card">
+              <strong>🏦 State-Owned Bank</strong>
+              <p>Bank of North Dakota—only state-owned bank in U.S., helps manage boom-bust cycles</p>
+            </div>
+            <div class="card">
+              <strong>🌐 Geographic Center</strong>
+              <p>Rugby, ND marks geographic center of North American continent</p>
+            </div>
+            <div class="card">
+              <strong>🇳🇴 Scandinavian Heritage</strong>
+              <p>Strong Norwegian, Swedish, German-Russian immigrant influence on culture</p>
+            </div>
+            <div class="card">
+              <strong>🌍 International Peace Garden</strong>
+              <p>2,300-acre park straddling U.S.-Canada border symbolizes peaceful relations</p>
+            </div>
+            <div class="card">
+              <strong>🎬 Fargo Film</strong>
+              <p>Coen Brothers' 1996 film "Fargo" iconic—though mostly filmed in Minnesota</p>
+            </div>
+            <div class="card">
+              <strong>🌊 1997 Red River Flood</strong>
+              <p>Catastrophic flooding devastated Grand Forks; entire city evacuated</p>
+            </div>
+            <div class="card">
+              <strong>🦬 Fort Union Trading Post</strong>
+              <p>Most important fur trading post on upper Missouri River 1828-1867</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>Neighboring States</h2>
+          <div class="flex gap-2" style="flex-wrap: wrap;">
+            <a href="/states/minnesota/" class="btn btn-secondary">Minnesota (East)</a>
+            <a href="/states/south-dakota/" class="btn btn-secondary">South Dakota (South)</a>
+            <a href="/states/montana/" class="btn btn-secondary">Montana (West)</a>
+          </div>
+          <p class="mt-2" style="font-size: 0.9rem; color: var(--gray-600);">North Dakota shares its northern border with Canadian provinces Saskatchewan and Manitoba.</p>
+        </section>
+
+        <section class="section">
+          <div class="card">
+            <h2>Compare North Dakota</h2>
+            <p>Compare North Dakota with other states by population, area, economy, and demographics.</p>
+            <a href="/compare/?states=north-dakota" class="btn btn-primary mt-2">Compare with Other States</a>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div>
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/compare/">Compare States</a></li>
+            <li><a href="/quiz/">Quiz</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Neighboring States</h4>
+          <ul>
+            <li><a href="/states/minnesota/">Minnesota</a></li>
+            <li><a href="/states/south-dakota/">South Dakota</a></li>
+            <li><a href="/states/montana/">Montana</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Popular States</h4>
+          <ul>
+            <li><a href="/states/texas/">Texas</a></li>
+            <li><a href="/states/florida/">Florida</a></li>
+            <li><a href="/states/california/">California</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Map United States. Educational resource for US geography.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/utils.js" defer></script>
+  <script>
+  (function() {
+    var s = document.createElement('script');
+    s.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+    s.async = true;
+    s.onload = function() {
+      var c = document.createElement('script');
+      c.src = '/assets/js/leaflet-config.js';
+      c.onload = function() {
+        var map = initStateMap('nd-map', 'northdakota');
+        var cities = [
+          {name: 'Bismarck', coords: [46.8083, -100.7837], isCapital: true, population: '74K'},
+          {name: 'Fargo', coords: [46.8772, -96.7898], population: '126K'},
+          {name: 'Grand Forks', coords: [47.9253, -97.0329], population: '59K'},
+          {name: 'Minot', coords: [48.2330, -101.2963], population: '48K'},
+          {name: 'West Fargo', coords: [46.8750, -96.9003], population: '39K'},
+          {name: 'Williston', coords: [48.1470, -103.6180], population: '29K'}
+        ];
+        if (map && typeof addCityMarkers === 'function') {
+          addCityMarkers(map, cities);
+        }
+      };
+      document.body.appendChild(c);
+    };
+    document.body.appendChild(s);
+  })();
+  </script>
+</body>
+</html>

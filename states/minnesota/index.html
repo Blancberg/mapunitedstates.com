@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Comprehensive guide to Minnesota - Land of 10,000 Lakes. Interactive maps of St. Paul, Minneapolis, and more.">
+  <meta name="keywords" content="minnesota map, minneapolis, st paul, land of 10000 lakes, twin cities">
+  <meta property="og:title" content="Minnesota Map - Complete Guide to Land of 10,000 Lakes">
+  <meta property="og:url" content="https://mapunitedstates.com/states/minnesota/">
+  <link rel="canonical" href="https://mapunitedstates.com/states/minnesota/">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🗺️</text></svg>">
+  <title>Minnesota Map - Twin Cities, Lakes & Complete Guide</title>
+  <style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{font-size:16px;-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased}body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;line-height:1.6;color:#1f2937;background:#fff}.container{max-width:1280px;margin:0 auto;padding:0 1rem}.header{background:#fff;border-bottom:1px solid #e5e7eb;position:sticky;top:0;z-index:100}.nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 0}.logo{font-size:1.25rem;font-weight:700;color:#2563eb;text-decoration:none}h1,h2,h3{font-weight:700;line-height:1.2;color:#111827}h1{font-size:2.5rem;margin-bottom:1rem}@media(max-width:768px){h1{font-size:2rem}}</style>
+  <link rel="preconnect" href="https://unpkg.com">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="/assets/css/leaflet-custom.css" media="print" onload="this.media='all'">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Place","name":"Minnesota","alternateName":"MN","description":"Minnesota, Land of 10,000 Lakes, features the Twin Cities, natural beauty, and a strong economy centered on healthcare and technology.","geo":{"@type":"GeoCoordinates","latitude":"46.729553","longitude":"-94.6859"},"address":{"@type":"PostalAddress","addressRegion":"MN","addressCountry":"US"}}
+  </script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9SES92580W"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-9SES92580W');
+</script></head>
+<body>
+  <a href="#main-content" class="skip-to-content">Skip to main content</a>
+  <header class="header">
+    <nav class="nav container">
+      <a href="/" class="logo">🗺️ Map United States</a>
+      <button class="menu-toggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+      <ul class="nav-menu">
+        <li><a href="/">Home</a></li>
+        <li><a href="/maps/time-zones/">Time Zones</a></li>
+        <li><a href="/compare/">Compare</a></li>
+        <li><a href="/quiz/">Quiz</a></li>
+        <li><a href="/download/">Downloads</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main-content">
+    <div class="container">
+      <nav class="breadcrumbs"><a href="/">Home</a><span class="separator">/</span><a href="/">States</a><span class="separator">/</span><span>Minnesota</span></nav>
+      <article>
+        <header class="hero" style="background: linear-gradient(135deg, #dbeafe 0%, #eff6ff 100%); padding: 2rem; border-radius: 12px; margin-top: 1rem;">
+          <h1>Minnesota - Land of 10,000 Lakes</h1>
+          <p style="font-size: 1.125rem; color: var(--gray-700); margin-top: 0.5rem;"><strong>Capital:</strong> St. Paul | <strong>Abbreviation:</strong> MN | <strong>Region:</strong> Midwest | <strong>Population:</strong> 5.7 million</p>
+        </header>
+        <div class="grid grid-2 mt-4">
+          <div class="card">
+            <h2>Quick Facts</h2>
+            <table class="data-table">
+              <tbody>
+                <tr><td><strong>Population</strong></td><td>5,706,494</td></tr>
+                <tr><td><strong>Area</strong></td><td>86,936 sq mi (225,163 km²)</td></tr>
+                <tr><td><strong>Population Rank</strong></td><td>22nd</td></tr>
+                <tr><td><strong>Area Rank</strong></td><td>12th</td></tr>
+                <tr><td><strong>Capital</strong></td><td>St. Paul</td></tr>
+                <tr><td><strong>Largest City</strong></td><td>Minneapolis (430K)</td></tr>
+                <tr><td><strong>Statehood</strong></td><td>May 11, 1858 (32nd state)</td></tr>
+                <tr><td><strong>Time Zone</strong></td><td>Central (UTC-6 / UTC-5)</td></tr>
+                <tr><td><strong>Nickname</strong></td><td>Land of 10,000 Lakes</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="map-container">
+            <h2>Interactive Map</h2>
+            <div class="map-wrapper"><div id="mn-map" style="width: 100%; height: 400px;"></div></div>
+            <p class="text-center mt-2" style="font-size: 0.875rem; color: var(--gray-500);">🔴 St. Paul (Capital)</p>
+          </div>
+        </div>
+        <section class="section">
+          <h2>About Minnesota</h2>
+          <p>Minnesota is a Midwestern state with a population of 5.7 million, making it the twenty-second most populous state. The state capital is St. Paul, which forms the "Twin Cities" with Minneapolis across the Mississippi River. Minneapolis is the largest city with 430,000 residents, while the Twin Cities metropolitan area has 3.7 million people. Minnesota became the 32nd state on May 11, 1858. The state's name comes from the Dakota word "mni sota," meaning "sky-tinted water."</p>
+          <p>Minnesota is famous as the "Land of 10,000 Lakes," though it actually has 11,842 lakes larger than 10 acres. Lake Superior forms Minnesota's northeastern border, making it the only state that borders one of the Great Lakes from the north. The state contains the headwaters of the Mississippi River at Lake Itasca. Minnesota's northern location means harsh, long winters with heavy snowfall, while summers are pleasant and warm. The state extends farther north than any other contiguous state (Northwest Angle).</p>
+          <p>Minnesota has a diverse, prosperous economy with major Fortune 500 companies including Target, Best Buy, 3M, General Mills, Medtronic, and UnitedHealth Group. The Twin Cities are a major cultural center with world-class theaters, museums, professional sports teams, and thriving arts scene. The state has Scandinavian and German heritage, progressive politics, high-quality education and healthcare, and residents known for "Minnesota Nice" friendliness. The Mall of America in Bloomington is the largest shopping mall in the United States.</p>
+          <div class="info-box mt-3">
+            <h3>Geography & Climate</h3>
+            <p>Minnesota features abundant water resources and northern forests:</p>
+            <ul style="margin-left: 1.5rem; margin-top: 0.5rem; line-height: 1.8;">
+              <li><strong>11,842 Lakes:</strong> More than the "10,000 Lakes" nickname, fishing, boating paradise</li>
+              <li><strong>Lake Superior:</strong> Northeast border, largest freshwater lake by surface area</li>
+              <li><strong>Mississippi River:</strong> Headwaters at Lake Itasca, flows through Twin Cities</li>
+              <li><strong>Boundary Waters:</strong> Million-acre wilderness, canoeing, pristine lakes</li>
+              <li><strong>Northwoods:</strong> Dense forests in northern Minnesota</li>
+              <li><strong>Climate:</strong> Continental, very cold winters (-40°F possible), warm summers, four distinct seasons</li>
+            </ul>
+          </div>
+        </section>
+        <section class="section">
+          <h2>Major Cities</h2>
+          <div class="grid grid-3">
+            <div class="card"><h3>Minneapolis</h3><p><strong>Population:</strong> 429,954<br><strong>Metro:</strong> 3.7M (Twin Cities)<br><strong>Known For:</strong> Lakes, skyways, Fortune 500s, arts, progressive, Prince</p></div>
+            <div class="card"><h3>St. Paul</h3><p><strong>Population:</strong> 311,527<br><strong>Metro:</strong> 3.7M (Twin Cities)<br><strong>Known For:</strong> State capital, historic architecture, Minnesota State Fair, Hmong community</p></div>
+            <div class="card"><h3>Rochester</h3><p><strong>Population:</strong> 121,395<br><strong>Metro:</strong> 226K<br><strong>Known For:</strong> Mayo Clinic, medical research, healthcare destination</p></div>
+            <div class="card"><h3>Bloomington</h3><p><strong>Population:</strong> 89,987<br><strong>Known For:</strong> Mall of America, Minneapolis-St. Paul Airport, hotels</p></div>
+            <div class="card"><h3>Duluth</h3><p><strong>Population:</strong> 86,697<br><strong>Known For:</strong> Lake Superior port, shipping, scenic location, Aerial Lift Bridge</p></div>
+            <div class="card"><h3>Brooklyn Park</h3><p><strong>Population:</strong> 86,478<br><strong>Known For:</strong> Twin Cities suburb, diverse community, residential</p></div>
+          </div>
+        </section>
+        <section class="section" style="background: var(--gray-50); padding: 2rem; border-radius: 12px;">
+          <h2>Twin Cities - Minneapolis & St. Paul</h2>
+          <p>The Twin Cities metropolitan area is Minnesota's economic and cultural heart:</p>
+          <ul style="margin-left: 1.5rem; margin-top: 1rem; line-height: 1.8;">
+            <li><strong>Fortune 500 Headquarters:</strong> 16 Fortune 500 companies headquartered in Twin Cities - Target, Best Buy, 3M, General Mills, UnitedHealth</li>
+            <li><strong>Skyway System:</strong> Minneapolis has 9.5 miles of enclosed skyways connecting downtown buildings, world's largest continuous system</li>
+            <li><strong>Theater & Arts:</strong> More theater seats per capita than anywhere except NYC, Guthrie Theater, Walker Art Center</li>
+            <li><strong>Chain of Lakes:</strong> Minneapolis has beautiful urban lakes - Calhoun, Harriet, Isles - for recreation</li>
+            <li><strong>Music Heritage:</strong> Prince from Minneapolis, Bob Dylan from Hibbing, influential music scene</li>
+            <li><strong>Professional Sports:</strong> Vikings (NFL), Twins (MLB), Timberwolves (NBA), Wild (NHL), Lynx (WNBA)</li>
+            <li><strong>Education:</strong> University of Minnesota (Twin Cities) major research university</li>
+          </ul>
+        </section>
+        <section class="section">
+          <h2>Economy & Industry</h2>
+          <p>Minnesota has a prosperous, diverse economy:</p>
+          <ul style="margin-left: 1.5rem; margin-top: 1rem; line-height: 1.8;">
+            <li><strong>Healthcare:</strong> Mayo Clinic (Rochester), UnitedHealth Group, Medtronic, medical devices, health insurance</li>
+            <li><strong>Retail:</strong> Target headquarters (Minneapolis), Best Buy, major retail innovation</li>
+            <li><strong>Manufacturing:</strong> 3M, machinery, food processing, medical devices, electronics</li>
+            <li><strong>Food Processing:</strong> General Mills, Hormel, Land O'Lakes, Cargill - major food companies</li>
+            <li><strong>Technology:</strong> Growing tech sector, software, cybersecurity, health tech</li>
+            <li><strong>Agriculture:</strong> Corn, soybeans, sugar beets, turkeys - top agricultural producer</li>
+            <li><strong>Mining:</strong> Iron Range in north, taconite mining, historic iron ore production</li>
+          </ul>
+        </section>
+        <section class="section">
+          <h2>Outdoor Recreation & Natural Beauty</h2>
+          <p>Minnesota offers exceptional outdoor recreation and wilderness:</p>
+          <div class="grid grid-2 mt-3">
+            <div>
+              <h3 style="font-size: 1.125rem; margin-bottom: 0.75rem;">Boundary Waters Canoe Area</h3>
+              <p>Over 1 million acres of pristine wilderness in northern Minnesota along Canadian border. More than 1,000 lakes and streams accessible only by canoe. No motors allowed. Camping, fishing, canoeing in one of America's most pristine wilderness areas. Voted #1 canoeing destination in North America.</p>
+            </div>
+            <div>
+              <h3 style="font-size: 1.125rem; margin-bottom: 0.75rem;">North Shore & Lake Superior</h3>
+              <ul style="margin-left: 1.5rem; line-height: 1.8;">
+                <li>Scenic Highway 61 along Lake Superior</li>
+                <li>Split Rock Lighthouse iconic landmark</li>
+                <li>Gooseberry Falls and other waterfalls</li>
+                <li>Superior National Forest</li>
+                <li>Duluth - vibrant port city with Aerial Lift Bridge</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+        <section class="section">
+          <h2>Interesting Facts</h2>
+          <div class="grid grid-2">
+            <ul style="margin-left: 1.5rem; line-height: 1.8;">
+              <li>Actually has 11,842 lakes (over 10 acres), not just 10,000</li>
+              <li>Mall of America is largest shopping mall in United States</li>
+              <li>Minneapolis skyway system is world's largest continuous system (9.5 miles)</li>
+              <li>Source of Mississippi River is Lake Itasca in northern Minnesota</li>
+              <li>Northwest Angle is northernmost point in contiguous 48 states</li>
+              <li>State has more shoreline than California, Florida, Hawaii combined</li>
+              <li>Minnesota State Fair is one of largest and best-attended state fairs (2 million visitors)</li>
+            </ul>
+            <ul style="margin-left: 1.5rem; line-height: 1.8;">
+              <li>Mayo Clinic in Rochester is world-renowned medical center</li>
+              <li>Spam (canned meat) produced in Austin, Minnesota by Hormel</li>
+              <li>Honeycrisp apple developed at University of Minnesota (1960)</li>
+              <li>Tonka Trucks, waterskiing, Scotch tape invented in Minnesota</li>
+              <li>Bob Dylan from Hibbing, Prince from Minneapolis</li>
+              <li>F. Scott Fitzgerald born in St. Paul</li>
+              <li>State produces more turkeys than any other state</li>
+            </ul>
+          </div>
+        </section>
+        <section class="section">
+          <h2>Neighboring States & Borders</h2>
+          <div class="flex gap-2" style="flex-wrap: wrap;">
+            <a href="/states/wisconsin/" class="btn btn-secondary">Wisconsin (East)</a>
+            <a href="/states/iowa/" class="btn btn-secondary">Iowa (South)</a>
+            <a href="/states/south-dakota/" class="btn btn-secondary">South Dakota (West)</a>
+            <a href="/states/north-dakota/" class="btn btn-secondary">North Dakota (Northwest)</a>
+          </div>
+          <p class="mt-2" style="font-size: 0.875rem; color: var(--gray-600);">Also borders: Canada (Manitoba & Ontario) to the North | Lake Superior (Northeast)</p>
+        </section>
+        <section class="section">
+          <div class="card"><h2>Compare Minnesota</h2><p>See how Minnesota compares to other states in population, economy, and more.</p><a href="/compare/?states=minnesota" class="btn btn-primary mt-2">Compare Minnesota</a></div>
+        </section>
+      </article>
+    </div>
+  </main>
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div><h4>Navigation</h4><ul><li><a href="/">Home</a></li><li><a href="/compare/">Compare</a></li></ul></div>
+        <div><h4>Neighboring States</h4><ul><li><a href="/states/wisconsin/">Wisconsin</a></li><li><a href="/states/iowa/">Iowa</a></li><li><a href="/states/north-dakota/">North Dakota</a></li><li><a href="/states/south-dakota/">South Dakota</a></li></ul></div>
+        <div><h4>Popular States</h4><ul><li><a href="/states/california/">California</a></li><li><a href="/states/texas/">Texas</a></li><li><a href="/states/florida/">Florida</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><p>&copy; 2026 Map United States.</p></div>
+    </div>
+  </footer>
+  <script src="/assets/js/utils.js" defer></script>
+  <script>
+    (function() {
+      var s = document.createElement('script');
+      s.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+      s.async = true;
+      s.onload = function() {
+        var c = document.createElement('script');
+        c.src = '/assets/js/leaflet-config.js';
+        c.onload = function() {
+          var map = initStateMap('mn-map', 'minnesota');
+          var cities = [
+            {name: 'St. Paul', coords: [44.9537, -93.0900], isCapital: true, population: '312K'},
+            {name: 'Minneapolis', coords: [44.9778, -93.2650], population: '430K'},
+            {name: 'Rochester', coords: [44.0121, -92.4802], population: '121K'},
+            {name: 'Duluth', coords: [46.7867, -92.1005], population: '87K'},
+            {name: 'Bloomington', coords: [44.8408, -93.2983], population: '90K'}
+          ];
+          if (map && typeof addCityMarkers === 'function') { addCityMarkers(map, cities); }
+        };
+        document.body.appendChild(c);
+      };
+      document.body.appendChild(s);
+    })();
+  </script>
+</body>
+</html>

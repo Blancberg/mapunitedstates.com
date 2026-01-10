@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Comprehensive guide to Virginia - The Old Dominion. Interactive maps of Richmond, Virginia Beach, Norfolk, and more.">
+  <meta name="keywords" content="virginia map, richmond, virginia beach, norfolk, old dominion, virginia history">
+  <meta property="og:title" content="Virginia Map - Complete Guide to the Old Dominion">
+  <meta property="og:description" content="Explore Virginia with interactive maps, major cities, and comprehensive state information.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mapunitedstates.com/states/virginia/">
+  <link rel="canonical" href="https://mapunitedstates.com/states/virginia/">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🗺️</text></svg>">
+  <title>Virginia Map - Richmond, Virginia Beach & State Guide</title>
+  <style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{font-size:16px;-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased}body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;line-height:1.6;color:#1f2937;background:#fff}.container{max-width:1280px;margin:0 auto;padding:0 1rem}.header{background:#fff;border-bottom:1px solid #e5e7eb;position:sticky;top:0;z-index:100}.nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 0}.logo{font-size:1.25rem;font-weight:700;color:#2563eb;text-decoration:none}h1,h2,h3{font-weight:700;line-height:1.2;color:#111827}h1{font-size:2.5rem;margin-bottom:1rem}@media(max-width:768px){h1{font-size:2rem}}</style>
+  <link rel="preconnect" href="https://unpkg.com">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="/assets/css/leaflet-custom.css" media="print" onload="this.media='all'">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Place","name":"Virginia","alternateName":"VA","description":"Virginia, the Old Dominion, played a central role in American history from Jamestown to the Civil War, home to eight US presidents.","geo":{"@type":"GeoCoordinates","latitude":"37.431573","longitude":"-78.656894"},"address":{"@type":"PostalAddress","addressRegion":"VA","addressCountry":"US"}}
+  </script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9SES92580W"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-9SES92580W');
+</script></head>
+<body>
+  <a href="#main-content" class="skip-to-content">Skip to main content</a>
+  <header class="header">
+    <nav class="nav container">
+      <a href="/" class="logo">🗺️ Map United States</a>
+      <button class="menu-toggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+      <ul class="nav-menu">
+        <li><a href="/">Home</a></li>
+        <li><a href="/maps/time-zones/">Time Zones</a></li>
+        <li><a href="/compare/">Compare</a></li>
+        <li><a href="/quiz/">Quiz</a></li>
+        <li><a href="/download/">Downloads</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main-content">
+    <div class="container">
+      <nav class="breadcrumbs"><a href="/">Home</a><span class="separator">/</span><a href="/">States</a><span class="separator">/</span><span>Virginia</span></nav>
+      <article>
+        <header class="hero" style="background: linear-gradient(135deg, #dbeafe 0%, #eff6ff 100%); padding: 2rem; border-radius: 12px; margin-top: 1rem;">
+          <h1>Virginia - The Old Dominion</h1>
+          <p style="font-size: 1.125rem; color: var(--gray-700); margin-top: 0.5rem;"><strong>Capital:</strong> Richmond | <strong>Abbreviation:</strong> VA | <strong>Region:</strong> Southeast | <strong>Population:</strong> 8.7 million</p>
+        </header>
+        <div class="grid grid-2 mt-4">
+          <div class="card">
+            <h2>Quick Facts</h2>
+            <table class="data-table">
+              <tbody>
+                <tr><td><strong>Population</strong></td><td>8,683,619</td></tr>
+                <tr><td><strong>Area</strong></td><td>42,775 sq mi (110,787 km²)</td></tr>
+                <tr><td><strong>Population Rank</strong></td><td>12th</td></tr>
+                <tr><td><strong>Area Rank</strong></td><td>35th</td></tr>
+                <tr><td><strong>Capital</strong></td><td>Richmond</td></tr>
+                <tr><td><strong>Largest City</strong></td><td>Virginia Beach (459K)</td></tr>
+                <tr><td><strong>Statehood</strong></td><td>June 25, 1788 (10th state)</td></tr>
+                <tr><td><strong>Time Zone</strong></td><td>Eastern (UTC-5 / UTC-4)</td></tr>
+                <tr><td><strong>Nickname</strong></td><td>The Old Dominion</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="map-container">
+            <h2>Interactive Map</h2>
+            <div class="map-wrapper"><div id="va-map" style="width: 100%; height: 400px;"></div></div>
+            <p class="text-center mt-2" style="font-size: 0.875rem; color: var(--gray-500);">🔴 Richmond (Capital)</p>
+          </div>
+        </div>
+        <section class="section">
+          <h2>About Virginia</h2>
+          <p>Virginia is a southeastern state with a population of 8.7 million, making it the twelfth-most populous state. The state capital is Richmond, while Virginia Beach is the largest city with 459,000 residents. Virginia was one of the original Thirteen Colonies and the tenth state to ratify the US Constitution. The state's nickname "Old Dominion" dates back to the colonial period when it was England's first colonial possession in North America.</p>
+          <p>Virginia holds an unparalleled place in American history. Jamestown (1607) was the first permanent English settlement in North America. Virginia was the birthplace of eight US presidents - more than any other state - including George Washington, Thomas Jefferson, James Madison, and James Monroe. The state played a central role in the American Revolution and later became the heart of the Confederacy during the Civil War, with Richmond serving as the Confederate capital. More Civil War battles were fought in Virginia than in any other state.</p>
+          <p>Today, Virginia has a diverse, robust economy ranking 13th nationally in GDP. Northern Virginia (Arlington, Fairfax, Loudoun counties) is part of the Washington DC metropolitan area and hosts numerous federal agencies, defense contractors, and technology companies. The Hampton Roads region is home to the largest naval base in the world (Naval Station Norfolk) and a major port. Virginia's economy includes technology, defense, agriculture (tobacco, poultry, dairy), tourism, and government services. The state is also home to numerous Fortune 500 companies including Capital One, Northrop Grumman, and Dollar Tree.</p>
+          <div class="info-box mt-3">
+            <h3>Geography & Climate</h3>
+            <p>Virginia features five distinct geographic regions from mountains to coast:</p>
+            <ul style="margin-left: 1.5rem; margin-top: 0.5rem; line-height: 1.8;">
+              <li><strong>Tidewater:</strong> Coastal plain with Chesapeake Bay, beaches, wetlands</li>
+              <li><strong>Piedmont:</strong> Rolling hills, most populous region including Richmond</li>
+              <li><strong>Blue Ridge Mountains:</strong> Part of Appalachian range, Shenandoah National Park</li>
+              <li><strong>Ridge and Valley:</strong> Shenandoah Valley, agricultural region</li>
+              <li><strong>Appalachian Plateau:</strong> Far southwest, coal mining heritage</li>
+              <li><strong>Climate:</strong> Humid subtropical, humid continental in mountains, four seasons</li>
+            </ul>
+          </div>
+        </section>
+        <section class="section">
+          <h2>Major Cities</h2>
+          <div class="grid grid-3">
+            <div class="card"><h3>Virginia Beach</h3><p><strong>Population:</strong> 459,470<br><strong>Metro:</strong> Part of Hampton Roads<br><strong>Known For:</strong> Beaches, oceanfront boardwalk, resort city, tourism, military presence</p></div>
+            <div class="card"><h3>Chesapeake</h3><p><strong>Population:</strong> 252,634<br><strong>Known For:</strong> Great Dismal Swamp, suburban community, diverse economy</p></div>
+            <div class="card"><h3>Arlington</h3><p><strong>Population:</strong> 238,643<br><strong>Known For:</strong> Arlington National Cemetery, Pentagon, DC suburbs, urban county</p></div>
+            <div class="card"><h3>Norfolk</h3><p><strong>Population:</strong> 238,005<br><strong>Known For:</strong> Naval Station Norfolk (world's largest naval base), port, shipbuilding</p></div>
+            <div class="card"><h3>Richmond</h3><p><strong>Population:</strong> 226,610<br><strong>Metro:</strong> 1.3M<br><strong>Known For:</strong> State capital, former Confederate capital, history, Monument Avenue</p></div>
+            <div class="card"><h3>Newport News</h3><p><strong>Population:</strong> 186,247<br><strong>Known For:</strong> Newport News Shipbuilding, military, aerospace, maritime industry</p></div>
+          </div>
+        </section>
+        <section class="section" style="background: var(--gray-50); padding: 2rem; border-radius: 12px;">
+          <h2>Presidential Birthplace</h2>
+          <p>Virginia is the birthplace of eight US presidents, earning the title "Mother of Presidents":</p>
+          <div class="grid grid-2 mt-3">
+            <ul style="margin-left: 1.5rem; line-height: 1.8;">
+              <li><strong>George Washington</strong> (1st President) - Westmoreland County, "Father of the Country"</li>
+              <li><strong>Thomas Jefferson</strong> (3rd President) - Shadwell, author of Declaration of Independence</li>
+              <li><strong>James Madison</strong> (4th President) - Port Conway, "Father of the Constitution"</li>
+              <li><strong>James Monroe</strong> (5th President) - Westmoreland County, Monroe Doctrine</li>
+            </ul>
+            <ul style="margin-left: 1.5rem; line-height: 1.8;">
+              <li><strong>William Henry Harrison</strong> (9th President) - Charles City County</li>
+              <li><strong>John Tyler</strong> (10th President) - Charles City County</li>
+              <li><strong>Zachary Taylor</strong> (12th President) - Barboursville</li>
+              <li><strong>Woodrow Wilson</strong> (28th President) - Staunton, led US in WWI</li>
+            </ul>
+          </div>
+        </section>
+        <section class="section">
+          <h2>Economy & Industry</h2>
+          <p>Virginia has a strong, diversified economy with major sectors:</p>
+          <ul style="margin-left: 1.5rem; margin-top: 1rem; line-height: 1.8;">
+            <li><strong>Federal Government & Defense:</strong> Pentagon, CIA headquarters, military bases, defense contractors (Northrop Grumman, General Dynamics)</li>
+            <li><strong>Technology:</strong> Northern Virginia tech corridor, data centers, cybersecurity, Amazon HQ2 in Arlington</li>
+            <li><strong>Military & Shipbuilding:</strong> Naval Station Norfolk, Newport News Shipbuilding, largest concentration of military personnel in US</li>
+            <li><strong>Agriculture:</strong> Tobacco, poultry, cattle, soybeans, wine production (over 300 wineries)</li>
+            <li><strong>Port Operations:</strong> Port of Virginia is major East Coast port handling containerized cargo</li>
+            <li><strong>Tourism:</strong> Colonial Williamsburg, Monticello, Mount Vernon, Civil War battlefields, Shenandoah</li>
+            <li><strong>Finance:</strong> Capital One headquarters in McLean, banking, insurance</li>
+          </ul>
+        </section>
+        <section class="section">
+          <h2>Colonial & Revolutionary History</h2>
+          <p>Virginia was at the center of early American colonial and revolutionary history:</p>
+          <ul style="margin-left: 1.5rem; margin-top: 1rem; line-height: 1.8;">
+            <li><strong>Jamestown (1607):</strong> First permanent English settlement in North America, founded by Virginia Company</li>
+            <li><strong>Pocahontas:</strong> Daughter of Chief Powhatan, helped early colonists, married John Rolfe</li>
+            <li><strong>House of Burgesses (1619):</strong> First representative legislative assembly in British North America</li>
+            <li><strong>Colonial Capital:</strong> Williamsburg served as colonial capital 1699-1780, now living history museum</li>
+            <li><strong>Declaration of Independence:</strong> Thomas Jefferson authored the document at age 33</li>
+            <li><strong>Yorktown (1781):</strong> British surrender at Yorktown effectively ended Revolutionary War</li>
+            <li><strong>US Constitution:</strong> James Madison is "Father of the Constitution," George Mason authored Virginia Declaration of Rights</li>
+          </ul>
+        </section>
+        <section class="section">
+          <h2>Interesting Facts</h2>
+          <div class="grid grid-2">
+            <ul style="margin-left: 1.5rem; line-height: 1.8;">
+              <li>Eight US presidents born in Virginia, more than any other state</li>
+              <li>Pentagon is world's largest office building by floor area</li>
+              <li>Virginia is for Lovers is official tourism slogan since 1969</li>
+              <li>Shenandoah National Park features 105-mile Skyline Drive</li>
+              <li>Smithfield is "Ham Capital of the World"</li>
+              <li>Colonial Williamsburg is largest living history museum in US</li>
+              <li>Mount Vernon was George Washington's plantation home</li>
+            </ul>
+            <ul style="margin-left: 1.5rem; line-height: 1.8;">
+              <li>Monticello was Thomas Jefferson's architectural masterpiece home</li>
+              <li>Arlington National Cemetery honors fallen military members</li>
+              <li>Over 300 wineries make Virginia major wine-producing state</li>
+              <li>Chincoteague ponies are famous wild horses on barrier island</li>
+              <li>Virginia has more county names than any other state (95 counties)</li>
+              <li>Natural Bridge is 215-foot natural limestone arch</li>
+              <li>First Thanksgiving in America celebrated at Berkeley Plantation (1619)</li>
+            </ul>
+          </div>
+        </section>
+        <section class="section">
+          <h2>Neighboring States</h2>
+          <div class="flex gap-2" style="flex-wrap: wrap;">
+            <a href="/states/maryland/" class="btn btn-secondary">Maryland (North)</a>
+            <a href="/states/west-virginia/" class="btn btn-secondary">West Virginia (Northwest)</a>
+            <a href="/states/kentucky/" class="btn btn-secondary">Kentucky (West)</a>
+            <a href="/states/tennessee/" class="btn btn-secondary">Tennessee (Southwest)</a>
+            <a href="/states/north-carolina/" class="btn btn-secondary">North Carolina (South)</a>
+          </div>
+          <p class="mt-2" style="font-size: 0.875rem; color: var(--gray-600);">Also borders: Atlantic Ocean & Chesapeake Bay (East), Washington DC (North)</p>
+        </section>
+        <section class="section">
+          <div class="card"><h2>Compare Virginia</h2><p>See how Virginia compares to other states in population, economy, and more.</p><a href="/compare/?states=virginia" class="btn btn-primary mt-2">Compare Virginia</a></div>
+        </section>
+      </article>
+    </div>
+  </main>
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div><h4>Navigation</h4><ul><li><a href="/">Home</a></li><li><a href="/compare/">Compare</a></li></ul></div>
+        <div><h4>Neighboring States</h4><ul><li><a href="/states/maryland/">Maryland</a></li><li><a href="/states/north-carolina/">North Carolina</a></li><li><a href="/states/west-virginia/">West Virginia</a></li></ul></div>
+        <div><h4>Popular States</h4><ul><li><a href="/states/california/">California</a></li><li><a href="/states/texas/">Texas</a></li><li><a href="/states/florida/">Florida</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><p>&copy; 2026 Map United States.</p></div>
+    </div>
+  </footer>
+  <script src="/assets/js/utils.js" defer></script>
+  <script>
+    (function() {
+      var s = document.createElement('script');
+      s.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+      s.async = true;
+      s.onload = function() {
+        var c = document.createElement('script');
+        c.src = '/assets/js/leaflet-config.js';
+        c.onload = function() {
+          var map = initStateMap('va-map', 'virginia');
+          var cities = [
+            {name: 'Richmond', coords: [37.5407, -77.4360], isCapital: true, population: '227K'},
+            {name: 'Virginia Beach', coords: [36.8529, -75.9780], population: '459K'},
+            {name: 'Norfolk', coords: [36.8508, -76.2859], population: '238K'},
+            {name: 'Chesapeake', coords: [36.7682, -76.2875], population: '253K'},
+            {name: 'Arlington', coords: [38.8816, -77.0910], population: '239K'},
+            {name: 'Newport News', coords: [37.0871, -76.4730], population: '186K'}
+          ];
+          if (map && typeof addCityMarkers === 'function') { addCityMarkers(map, cities); }
+        };
+        document.body.appendChild(c);
+      };
+      document.body.appendChild(s);
+    })();
+  </script>
+</body>
+</html>

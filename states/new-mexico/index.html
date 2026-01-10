@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore New Mexico's interactive map featuring Santa Fe, Albuquerque, and desert landscapes. Discover the Land of Enchantment's Native culture, art, and Southwestern heritage.">
+  <meta name="keywords" content="new mexico map, santa fe, albuquerque, land of enchantment, desert, native american, white sands, carlsbad caverns">
+
+  <meta property="og:title" content="New Mexico Map - Land of Enchantment | Desert Beauty & Native Culture">
+  <meta property="og:description" content="Interactive map of New Mexico showing Santa Fe, Albuquerque, and major cities. Explore Southwestern culture and stunning landscapes.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mapunitedstates.com/states/new-mexico/">
+
+  <link rel="canonical" href="https://mapunitedstates.com/states/new-mexico/">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32x32.png">
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#2563eb">
+
+  <title>New Mexico Map - Land of Enchantment, Santa Fe & White Sands | Map United States</title>
+
+  <style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{font-size:16px;-webkit-text-size-adjust:100%}body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;line-height:1.6;color:#1f2937;background:#fff}.container{max-width:1280px;margin:0 auto;padding:0 1rem}.header{background:#fff;border-bottom:1px solid #e5e7eb;position:sticky;top:0;z-index:100}.nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 0}.logo{font-size:1.25rem;font-weight:700;color:#2563eb;text-decoration:none}h1,h2,h3{font-weight:700;line-height:1.2;color:#111827}h1{font-size:2.5rem;margin-bottom:1rem}@media(max-width:768px){h1{font-size:2rem}}.leaflet-control-attribution{display:none!important}</style>
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" media="print" onload="this.media='all'">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Place",
+    "name": "New Mexico",
+    "alternateName": "Land of Enchantment",
+    "description": "New Mexico is the 36th most populous state, known as the Land of Enchantment. Famous for Native American culture, Spanish colonial heritage, art colonies, White Sands, and Carlsbad Caverns. Home to Santa Fe and Albuquerque.",
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": "34.5199",
+      "longitude": "-105.8701"
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "addressRegion": "NM",
+      "addressCountry": "US"
+    }
+  }
+  </script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9SES92580W"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-9SES92580W');
+</script></head>
+<body>
+  <a href="#main-content" class="skip-to-content">Skip to main content</a>
+
+  <header class="header">
+    <nav class="nav container">
+      <a href="/" class="logo">Map United States</a>
+      <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-menu">
+        <li><a href="/">Home</a></li>
+        <li><a href="/maps/time-zones/">Time Zones</a></li>
+        <li><a href="/compare/">Compare States</a></li>
+        <li><a href="/quiz/">Quiz</a></li>
+        <li><a href="/download/">Downloads</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span class="separator">/</span>
+        <a href="/">States</a>
+        <span class="separator">/</span>
+        <span aria-current="page">New Mexico</span>
+      </nav>
+
+      <article>
+        <header class="page-header">
+          <h1>New Mexico - Land of Enchantment</h1>
+          <p class="lead">Ancient cultures, stunning deserts, and artistic traditions</p>
+        </header>
+
+        <div class="grid grid-2">
+          <div class="card">
+            <h2>Quick Facts</h2>
+            <table class="info-table">
+              <tr><th>Capital</th><td>Santa Fe</td></tr>
+              <tr><th>Largest City</th><td>Albuquerque</td></tr>
+              <tr><th>Population</th><td>2,114,371 (2023)</td></tr>
+              <tr><th>Area</th><td>121,590 sq mi</td></tr>
+              <tr><th>Statehood</th><td>January 6, 1912 (47th)</td></tr>
+              <tr><th>Nickname</th><td>Land of Enchantment</td></tr>
+              <tr><th>Time Zone</th><td>Mountain (MT)</td></tr>
+              <tr><th>State Motto</th><td>"Crescit Eundo" (It Grows As It Goes)</td></tr>
+            </table>
+          </div>
+
+          <div class="map-container">
+            <div id="nm-map" style="height: 400px; border-radius: 8px; border: 2px solid #e5e7eb;"></div>
+            <p class="map-caption">Interactive map of New Mexico showing major cities</p>
+          </div>
+        </div>
+
+        <section class="content-section">
+          <h2>About New Mexico</h2>
+          <p>New Mexico, the 36th most populous state with approximately 2.1 million residents, earned its nickname "Land of Enchantment" for the stunning desert landscapes, rich cultural heritage blending Native American, Hispanic, and Anglo traditions, and distinctive artistic communities that make it unlike any other state. New Mexico was the second-to-last state to join the Union (1912), and its history stretches back over 12,000 years through indigenous cultures, Spanish colonization (beginning 1598), Mexican rule, and finally American territorial status after the Mexican-American War.</p>
+
+          <p>Albuquerque, New Mexico's largest city with over 560,000 residents (metro population exceeding 900,000), sits along the Rio Grande and serves as the state's economic hub. The city hosts the annual Albuquerque International Balloon Fiesta, the world's largest hot air balloon festival attracting over 500 balloons and nearly 900,000 spectators. Santa Fe, the state capital and oldest capital city in the United States (founded 1610), features distinctive Pueblo Revival architecture, world-class art galleries and museums, high-end restaurants, and luxury tourism. At 7,199 feet elevation, Santa Fe is also America's highest state capital.</p>
+
+          <p>New Mexico's cultural diversity is extraordinary. Native Americans comprise about 11% of the population, with 23 pueblos, three Apache tribes, two Navajo Nation chapters, and the Ute Mountain Ute Tribe maintaining sovereign nations within state borders. Hispanic New Mexicans, many descended from Spanish colonists predating the Pilgrims, represent about 50% of the population and maintain distinct traditions, dialects, and foodways. This tricultural heritage creates unique cultural landscape expressed through architecture, cuisine, arts, and festivals found nowhere else in America.</p>
+
+          <p>New Mexico's economy includes federal government installations (particularly Los Alamos National Laboratory, Sandia National Laboratories, and numerous military bases), oil and natural gas production (the state ranks among top 10 producers), tourism, film production, and renewable energy development. The state features stunning natural wonders including White Sands National Park (the world's largest gypsum dune field), Carlsbad Caverns (one of America's deepest limestone caves), and diverse landscapes from high desert to alpine mountains exceeding 13,000 feet elevation.</p>
+        </section>
+
+        <section class="content-section">
+          <h2>Major Cities in New Mexico</h2>
+
+          <div class="city-grid">
+            <div class="city-card">
+              <h3>Albuquerque</h3>
+              <p><strong>Population:</strong> 564,559 (metro: 916,528)</p>
+              <p>New Mexico's largest city sits in the Rio Grande Valley at the base of the Sandia Mountains. The city is famous for the Albuquerque International Balloon Fiesta, held each October, which fills the sky with over 500 hot air balloons creating spectacular mass ascensions. Albuquerque's economy includes federal laboratories (Sandia and Kirtland Air Force Base), healthcare, education (University of New Mexico), and technology. Old Town preserves Spanish colonial and Territorial architecture around a central plaza. The city served as the primary filming location for "Breaking Bad," attracting fans worldwide to visit iconic locations.</p>
+            </div>
+
+            <div class="city-card">
+              <h3>Las Cruces</h3>
+              <p><strong>Population:</strong> 111,385</p>
+              <p>Las Cruces sits in the Mesilla Valley along the Rio Grande in southern New Mexico near the Mexican border. The city is home to New Mexico State University, a land-grant research university with over 14,000 students. Las Cruces serves as a regional center for agriculture (particularly chile peppers and pecans), education, and healthcare. White Sands Missile Range and White Sands National Park are located nearby. The city's location provides access to outdoor recreation in the Organ Mountains and proximity to El Paso, Texas. Las Cruces has grown rapidly, attracting retirees and families with affordable cost of living and year-round sunshine.</p>
+            </div>
+
+            <div class="city-card">
+              <h3>Rio Rancho</h3>
+              <p><strong>Population:</strong> 104,046</p>
+              <p>Rio Rancho is Albuquerque's largest suburb and New Mexico's fastest-growing city. Originally a real estate development in the 1960s selling small plots to out-of-state buyers, Rio Rancho has evolved into a major city with diverse economy. Intel operates a massive semiconductor manufacturing facility employing thousands. The city offers newer housing, good schools, and proximity to Albuquerque employment while maintaining lower density and more affordable housing. Rio Rancho has attracted families and retirees seeking Southwestern lifestyle with modern amenities and stunning views of the Sandia Mountains.</p>
+            </div>
+
+            <div class="city-card">
+              <h3>Santa Fe</h3>
+              <p><strong>Population:</strong> 87,505</p>
+              <p>Santa Fe, America's oldest state capital (founded 1610), sits at 7,199 feet elevation in the Sangre de Cristo foothills. The city is renowned as an international art center with over 250 galleries, the Georgia O'Keeffe Museum, and numerous world-class museums. Canyon Road features dozens of galleries in historic adobe buildings. Santa Fe's architecture follows strict Pueblo Revival and Territorial styles, creating distinctive visual character. The city's high-end tourism, art market, cuisine, and luxury accommodations attract wealthy visitors and residents. Santa Fe balances preservation of Spanish colonial and Native heritage with contemporary art scene and gourmet dining.</p>
+            </div>
+
+            <div class="city-card">
+              <h3>Roswell</h3>
+              <p><strong>Population:</strong> 47,635</p>
+              <p>Roswell gained worldwide fame for the alleged 1947 UFO crash and has embraced extraterrestrial tourism with the International UFO Museum and Research Center, alien-themed businesses, and annual UFO Festival. Beyond UFO tourism, Roswell's economy includes agriculture (dairy, pecans), oil and gas, and the New Mexico Military Institute, a state-supported military college. The city sits in the Pecos River valley in southeastern New Mexico and serves as a regional center. Roswell balances serious agricultural economy with tongue-in-cheek alien tourism creating quirky charm.</p>
+            </div>
+
+            <div class="city-card">
+              <h3>Farmington</h3>
+              <p><strong>Population:</strong> 44,372</p>
+              <p>Farmington sits in the Four Corners region where New Mexico, Arizona, Colorado, and Utah meet. The city serves as a regional center for the Navajo Nation and sits near significant Native American archaeological sites including Chaco Culture National Historical Park and Aztec Ruins National Monument. Farmington's economy traditionally centered on oil and gas extraction plus coal mining, though these have declined. The city offers access to outdoor recreation on the San Juan River and surrounding mesas. Farmington features multicultural population with significant Native American and Hispanic communities.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="content-section highlight-section">
+          <h2>Native American Heritage & Pueblos</h2>
+          <p>New Mexico contains the highest concentration of Native American cultures and longest continuously inhabited communities in the United States. The 19 Pueblos in New Mexico have been occupied for centuries, with some like Acoma Pueblo (Sky City) and Taos Pueblo dating back over 1,000 years. These communities maintain traditional governance, languages, ceremonies, and ways of life while adapting to modern America. Pueblo architecture, featuring multi-story adobe structures, inspired New Mexico's distinctive architectural styles.</p>
+
+          <p>Taos Pueblo, designated both a UNESCO World Heritage Site and National Historic Landmark, is the most visited pueblo and has been continuously inhabited for over 1,000 years. The multi-story adobe structures, made from earth mixed with water and straw, have been rebuilt and maintained using traditional methods. About 150 people live year-round in the ancient pueblo without electricity or running water, maintaining traditional lifestyle. The pueblo is open to respectful visitors who can learn about Pueblo culture, purchase authentic pottery and crafts directly from artisans, and attend ceremonial dances on designated feast days.</p>
+
+          <p>The Navajo Nation, America's largest Native American tribe with over 300,000 enrolled members, extends into northwestern New Mexico from Arizona and Utah. The Navajo Nation in New Mexico includes Shiprock, a spectacular 1,583-foot volcanic rock formation sacred to the Navajo people, and portions of the Checkerboard area where Navajo land intermingles with other ownership. The tribe maintains sovereignty with its own government, laws, and president. Navajo culture, language (one of the most widely spoken indigenous languages in North America), and traditions remain vibrant.</p>
+
+          <p>Apache tribes including the Mescalero Apache and Jicarilla Apache maintain reservations in southern and northern New Mexico respectively. The Mescalero Apache operate the Inn of the Mountain Gods resort and casino near Ruidoso, while also managing forest resources and cultural preservation. These tribes, historically nomadic and known for fierce resistance to Spanish and American conquest, now balance economic development with cultural preservation. Throughout New Mexico, 23 sovereign tribal nations contribute over $4 billion to the state economy through gaming, tourism, arts and crafts, and natural resource management while preserving irreplaceable cultural heritage predating European contact by millennia.</p>
+        </section>
+
+        <section class="content-section">
+          <h2>Natural Wonders & National Parks</h2>
+          <p>White Sands National Park protects 275 square miles of brilliant white gypsum sand dunes—the world's largest gypsum dune field. These stunning dunes, formed from gypsum crystals deposited by an ancient sea and blown by prevailing winds, create otherworldly landscape of pure white rolling dunes reaching 60 feet high. Visitors can hike dune trails, sled down sandy slopes on specially designed sleds, and photograph surreal landscapes. The dunes are surrounded by White Sands Missile Range, the U.S. military testing facility where the first atomic bomb was detonated at Trinity Site in 1945.</p>
+
+          <p>Carlsbad Caverns National Park preserves over 119 limestone caves including the Big Room, one of the largest underground chambers in North America measuring 4,000 feet long, 625 feet wide, and 255 feet high. The caverns feature spectacular formations including massive stalagmites, delicate soda straws, flowstone draperies, and popcorn formations created over millions of years. Each evening from May through October, hundreds of thousands of Mexican free-tailed bats emerge from the cave in spectacular spiraling flights to forage for insects. Self-guided tours allow visitors to descend 750 feet underground to experience this remarkable natural wonder.</p>
+
+          <p>Bandelier National Monument protects over 33,000 acres of dramatic canyons, mesas, and ancestral Pueblo dwellings. The monument preserves homes carved into volcanic tuff cliffs by Ancestral Pueblo people 800-1,000 years ago. Visitors can climb ladders into cliff dwellings, walk through ancient villages in Frijoles Canyon, and see extensive petroglyphs. The monument showcases how indigenous peoples thrived in this landscape for centuries before drought and other factors caused abandonment around 1550 AD. Descendants of these people live in modern Rio Grande pueblos.</p>
+
+          <p>The Sandia Mountains rise dramatically east of Albuquerque, reaching 10,678 feet at Sandia Crest. The Sandia Peak Tramway, one of the world's longest aerial tramways, ascends 2.7 miles from Albuquerque's foothills to near the summit, providing spectacular views of the Rio Grande Valley and surrounding mountains. The mountains offer hiking, skiing at Sandia Peak Ski Area, mountain biking, and rock climbing. The Valles Caldera National Preserve protects a massive volcanic caldera in the Jemez Mountains, offering pristine meadows, elk herds, and hiking. New Mexico's geographic diversity creates recreational opportunities from desert hiking to alpine skiing within short drives.</p>
+        </section>
+
+        <section class="content-section">
+          <h2>Science & Nuclear Legacy</h2>
+          <p>Los Alamos National Laboratory, birthplace of the atomic bomb through the Manhattan Project during World War II, remains one of the world's premier research facilities. Established secretly in 1943, Los Alamos brought together brilliant scientists including J. Robert Oppenheimer, Enrico Fermi, and Richard Feynman to develop nuclear weapons. The first atomic bomb was successfully tested at Trinity Site in southern New Mexico on July 16, 1945, forever changing human history. Today Los Alamos continues nuclear weapons research while also conducting cutting-edge science in supercomputing, materials science, renewable energy, and national security.</p>
+
+          <p>Sandia National Laboratories in Albuquerque is another major Department of Energy research facility employing over 12,000 people. Sandia focuses on nuclear weapons engineering, national security technology, energy research, and advanced computing. Together, Los Alamos and Sandia employ tens of thousands of highly educated scientists, engineers, and support staff, creating significant economic impact and establishing New Mexico as a global science and technology center despite its rural character and small population.</p>
+
+          <p>The Very Large Array (VLA), located on the Plains of San Agustin near Socorro, consists of 27 massive radio telescope dishes arranged in Y-shaped pattern extending 22 miles. The VLA is one of the world's premier astronomical radio observatories, producing groundbreaking discoveries about galaxies, black holes, and the universe's structure. The facility appeared in the movie "Contact" and offers visitor center and self-guided tours. New Mexico's high altitude, dry climate, and dark skies make it ideal for astronomical research, with additional observatories throughout the state.</p>
+
+          <p>Spaceport America, the world's first purpose-built commercial spaceport, is located in southern New Mexico near Truth or Consequences. Virgin Galactic operates from Spaceport America, conducting suborbital space tourism flights. The futuristic spaceport terminal building, designed by Foster + Partners, sits in remote desert surrounded by dramatic landscapes. New Mexico's aerospace heritage includes rocket testing at White Sands Missile Range and astronaut training. This combination of military research, national laboratories, observatories, and commercial space ventures positions New Mexico at the forefront of space exploration and scientific discovery despite being one of America's poorest states economically.</p>
+        </section>
+
+        <div class="facts-grid">
+          <h2 style="grid-column: 1/-1;">Interesting Facts About New Mexico</h2>
+
+          <div class="fact-card">
+            <h3>Oldest Capital</h3>
+            <p>Santa Fe is America's oldest state capital, founded in 1610—a decade before the Pilgrims landed</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Highest Capital</h3>
+            <p>Santa Fe sits at 7,199 feet elevation, making it America's highest state capital</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Atomic Bomb Birthplace</h3>
+            <p>The first atomic bomb was developed at Los Alamos and tested at Trinity Site in 1945</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>White Sands</h3>
+            <p>White Sands contains the world's largest gypsum dune field—275 square miles of brilliant white dunes</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Roswell UFO</h3>
+            <p>The alleged 1947 UFO crash near Roswell made the city synonymous with extraterrestrial speculation</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Balloon Fiesta</h3>
+            <p>Albuquerque's International Balloon Fiesta is the world's largest hot air balloon festival with 500+ balloons</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Four Corners</h3>
+            <p>New Mexico is one of the Four Corners states—the only place where four states meet at one point</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Taos Pueblo</h3>
+            <p>Taos Pueblo has been continuously inhabited for over 1,000 years—a UNESCO World Heritage Site</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Chile Capital</h3>
+            <p>New Mexico produces more chile peppers than any other state—the official state question is "Red or Green?"</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Carlsbad Caverns</h3>
+            <p>The Big Room in Carlsbad Caverns is one of the largest underground chambers in North America</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Smokey Bear</h3>
+            <p>Smokey Bear was a real black bear cub rescued from a forest fire in New Mexico's Capitan Mountains in 1950</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>First Spaceport</h3>
+            <p>Spaceport America is the world's first purpose-built commercial spaceport for space tourism</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Breaking Bad</h3>
+            <p>The hit TV series "Breaking Bad" was filmed entirely in Albuquerque and surrounding areas</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Bilingual State</h3>
+            <p>New Mexico is effectively bilingual with Spanish and English widely spoken—about 50% Hispanic population</p>
+          </div>
+        </div>
+
+        <section class="content-section">
+          <h2>Neighboring States</h2>
+          <div class="neighbors-grid">
+            <a href="/states/colorado/" class="neighbor-card">
+              <h3>Colorado</h3>
+              <p>North • Centennial State</p>
+            </a>
+            <a href="/states/oklahoma/" class="neighbor-card">
+              <h3>Oklahoma</h3>
+              <p>Northeast • Sooner State</p>
+            </a>
+            <a href="/states/texas/" class="neighbor-card">
+              <h3>Texas</h3>
+              <p>East & South • Lone Star State</p>
+            </a>
+            <a href="/states/arizona/" class="neighbor-card">
+              <h3>Arizona</h3>
+              <p>West • Grand Canyon State</p>
+            </a>
+            <a href="/states/utah/" class="neighbor-card">
+              <h3>Utah</h3>
+              <p>Northwest (Four Corners) • Beehive State</p>
+            </a>
+          </div>
+        </section>
+
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="footer-section">
+        <h3>Map United States</h3>
+        <p>Explore interactive maps and comprehensive information about all 50 U.S. states.</p>
+      </div>
+      <div class="footer-section">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/maps/time-zones/">Time Zones</a></li>
+          <li><a href="/compare/">Compare States</a></li>
+          <li><a href="/quiz/">Geography Quiz</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Neighboring States</h4>
+        <ul>
+          <li><a href="/states/colorado/">Colorado</a></li>
+          <li><a href="/states/arizona/">Arizona</a></li>
+          <li><a href="/states/texas/">Texas</a></li>
+          <li><a href="/states/oklahoma/">Oklahoma</a></li>
+          <li><a href="/states/utah/">Utah</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Popular States</h4>
+        <ul>
+          <li><a href="/states/california/">California</a></li>
+          <li><a href="/states/texas/">Texas</a></li>
+          <li><a href="/states/florida/">Florida</a></li>
+          <li><a href="/states/new-york/">New York</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Map United States. Educational resource for geography enthusiasts.</p>
+    </div>
+  </footer>
+
+  <script src="/assets/js/utils.js" defer></script>
+  <script>
+  (function() {
+    var s = document.createElement('script');
+    s.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+    s.async = true;
+    s.onload = function() {
+      var c = document.createElement('script');
+      c.src = '/assets/js/leaflet-config.js';
+      c.onload = function() {
+        var map = initStateMap('nm-map', 'newmexico');
+        var cities = [
+          {name: 'Santa Fe', coords: [35.6870, -105.9378], isCapital: true, population: '88K'},
+          {name: 'Albuquerque', coords: [35.0844, -106.6504], population: '565K'},
+          {name: 'Las Cruces', coords: [32.3199, -106.7637], population: '111K'},
+          {name: 'Rio Rancho', coords: [35.2334, -106.6630], population: '104K'},
+          {name: 'Roswell', coords: [33.3943, -104.5230], population: '48K'},
+          {name: 'Farmington', coords: [36.7281, -108.2187], population: '44K'}
+        ];
+        if (map && typeof addCityMarkers === 'function') {
+          addCityMarkers(map, cities);
+        }
+      };
+      document.body.appendChild(c);
+    };
+    document.body.appendChild(s);
+  })();
+  </script>
+</body>
+</html>

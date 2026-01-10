@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Browse all 50 U.S. states with detailed maps, capitals, population data, geography, and interesting facts. Comprehensive state-by-state guide with interactive features.">
+  <meta name="keywords" content="US states, state maps, state capitals, state information, american states, state facts, geography">
+
+  <meta property="og:title" content="All 50 U.S. States - Complete State Guide | Map United States">
+  <meta property="og:description" content="Explore detailed information, maps, and facts about all 50 United States. Interactive state directory with capitals, population, and geography.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mapunitedstates.com/states/">
+  <meta property="og:image" content="https://mapunitedstates.com/assets/images/og-states.jpg">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="All 50 U.S. States - Complete State Guide">
+
+  <link rel="canonical" href="https://mapunitedstates.com/states/">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🗺️</text></svg>">
+  <meta name="theme-color" content="#2563eb">
+
+  <title>All 50 U.S. States - Complete Guide with Maps & Facts | Map United States</title>
+
+  <!-- Critical CSS inline -->
+  <style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{font-size:16px;-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;scroll-behavior:smooth}body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;line-height:1.6;color:#1f2937;background:#fff;overflow-x:hidden}.container{max-width:1280px;margin:0 auto;padding:0 1rem}.header{background:#fff;border-bottom:1px solid #e5e7eb;position:sticky;top:0;z-index:100;box-shadow:0 1px 3px rgba(0,0,0,0.05)}.nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 0;gap:2rem}.logo{font-size:1.25rem;font-weight:700;color:#2563eb;text-decoration:none}h1,h2,h3,h4{font-weight:700;line-height:1.2;color:#111827}h1{font-size:2.5rem;margin-bottom:1rem}h2{font-size:2rem;margin-bottom:0.875rem}h3{font-size:1.5rem;margin-bottom:0.75rem}p{margin-bottom:1rem}img{max-width:100%;height:auto;display:block}@media(max-width:768px){h1{font-size:2rem}h2{font-size:1.5rem}h3{font-size:1.25rem}}</style>
+
+  <!-- Preconnect for performance -->
+  <link rel="preconnect" href="https://unpkg.com">
+  <link rel="dns-prefetch" href="https://unpkg.com">
+
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="/assets/css/main.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "All 50 U.S. States",
+    "description": "Complete directory of all 50 United States with detailed information, maps, and facts",
+    "url": "https://mapunitedstates.com/states/"
+  }
+  </script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9SES92580W"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-9SES92580W');
+</script>
+</head>
+<body>
+  <a href="#main-content" class="skip-to-content">Skip to main content</a>
+
+  <header class="header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a href="/" class="logo" aria-label="Map United States Home">
+        <span>🗺️ Map United States</span>
+      </a>
+
+      <button class="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <ul class="nav-menu">
+        <li><a href="/">Home</a></li>
+        <li><a href="/maps/time-zones/">Time Zones</a></li>
+        <li><a href="/compare/">Compare</a></li>
+        <li><a href="/quiz/">Quiz</a></li>
+        <li><a href="/download/">Downloads</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="hero">
+      <div class="container">
+        <h1>All 50 United States</h1>
+        <p>Explore comprehensive information about all 50 states including detailed maps, state capitals, major cities, population data, geography, climate, economy, and fascinating historical facts. Click any state below to learn more.</p>
+
+        <div class="search-box" style="margin: 2rem auto; max-width: 500px;">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input
+            type="search"
+            id="state-search"
+            class="search-input"
+            placeholder="Search for a state..."
+            aria-label="Search states"
+            autocomplete="off"
+          >
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2 class="text-center mb-4">Browse States by Region</h2>
+
+        <div style="max-width: 900px; margin: 0 auto 3rem auto;">
+          <div class="region-filters" style="display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; margin-bottom: 2rem;">
+            <button class="filter-btn active" data-region="all" style="padding: 0.5rem 1.25rem; background: #2563eb; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: 500; transition: all 0.2s;">All States</button>
+            <button class="filter-btn" data-region="Northeast" style="padding: 0.5rem 1.25rem; background: #f3f4f6; color: #1f2937; border: none; border-radius: 6px; cursor: pointer; font-weight: 500; transition: all 0.2s;">Northeast</button>
+            <button class="filter-btn" data-region="Southeast" style="padding: 0.5rem 1.25rem; background: #f3f4f6; color: #1f2937; border: none; border-radius: 6px; cursor: pointer; font-weight: 500; transition: all 0.2s;">Southeast</button>
+            <button class="filter-btn" data-region="Midwest" style="padding: 0.5rem 1.25rem; background: #f3f4f6; color: #1f2937; border: none; border-radius: 6px; cursor: pointer; font-weight: 500; transition: all 0.2s;">Midwest</button>
+            <button class="filter-btn" data-region="Southwest" style="padding: 0.5rem 1.25rem; background: #f3f4f6; color: #1f2937; border: none; border-radius: 6px; cursor: pointer; font-weight: 500; transition: all 0.2s;">Southwest</button>
+            <button class="filter-btn" data-region="West" style="padding: 0.5rem 1.25rem; background: #f3f4f6; color: #1f2937; border: none; border-radius: 6px; cursor: pointer; font-weight: 500; transition: all 0.2s;">West</button>
+            <button class="filter-btn" data-region="South" style="padding: 0.5rem 1.25rem; background: #f3f4f6; color: #1f2937; border: none; border-radius: 6px; cursor: pointer; font-weight: 500; transition: all 0.2s;">South</button>
+          </div>
+        </div>
+
+        <div class="grid grid-4" id="states-grid">
+          <a href="/states/alabama/" class="card state-card" data-region="Southeast" data-name="alabama">
+            <div class="state-name">Alabama</div>
+            <div class="state-capital">Capital: Montgomery</div>
+            <div class="state-stats">
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">5.07M</span></div>
+              <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">52,420 sq mi</span></div>
+              <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">Southeast</span></div>
+            </div>
+          </a>
+
+          <a href="/states/alaska/" class="card state-card" data-region="West" data-name="alaska">
+            <div class="state-name">Alaska</div>
+            <div class="state-capital">Capital: Juneau</div>
+            <div class="state-stats">
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">733K</span></div>
+              <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">665,384 sq mi</span></div>
+              <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">West</span></div>
+            </div>
+          </a>
+
+          <a href="/states/arizona/" class="card state-card" data-region="Southwest" data-name="arizona">
+            <div class="state-name">Arizona</div>
+            <div class="state-capital">Capital: Phoenix</div>
+            <div class="state-stats">
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">7.36M</span></div>
+              <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">113,990 sq mi</span></div>
+              <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">Southwest</span></div>
+            </div>
+          </a>
+
+          <a href="/states/arkansas/" class="card state-card" data-region="South" data-name="arkansas">
+            <div class="state-name">Arkansas</div>
+            <div class="state-capital">Capital: Little Rock</div>
+            <div class="state-stats">
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">3.05M</span></div>
+              <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">53,179 sq mi</span></div>
+              <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">South</span></div>
+            </div>
+          </a>
+
+          <a href="/states/california/" class="card state-card" data-region="West" data-name="california">
+            <div class="state-name">California</div>
+            <div class="state-capital">Capital: Sacramento</div>
+            <div class="state-stats">
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">39.0M</span></div>
+              <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">163,696 sq mi</span></div>
+              <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">West</span></div>
+            </div>
+          </a>
+
+          <a href="/states/colorado/" class="card state-card" data-region="West" data-name="colorado">
+            <div class="state-name">Colorado</div>
+            <div class="state-capital">Capital: Denver</div>
+            <div class="state-stats">
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">5.84M</span></div>
+              <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">104,094 sq mi</span></div>
+              <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">West</span></div>
+            </div>
+          </a>
+
+          <a href="/states/connecticut/" class="card state-card" data-region="Northeast" data-name="connecticut">
+            <div class="state-name">Connecticut</div>
+            <div class="state-capital">Capital: Hartford</div>
+            <div class="state-stats">
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">3.63M</span></div>
+              <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">5,543 sq mi</span></div>
+              <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">Northeast</span></div>
+            </div>
+          </a>
+
+          <a href="/states/delaware/" class="card state-card" data-region="Northeast" data-name="delaware">
+            <div class="state-name">Delaware</div>
+            <div class="state-capital">Capital: Dover</div>
+            <div class="state-stats">
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">1.02M</span></div>
+              <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">2,489 sq mi</span></div>
+              <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">Northeast</span></div>
+            </div>
+          </a>
+
+          <a href="/states/florida/" class="card state-card" data-region="Southeast" data-name="florida">
+            <div class="state-name">Florida</div>
+            <div class="state-capital">Capital: Tallahassee</div>
+            <div class="state-stats">
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">22.2M</span></div>
+              <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">65,758 sq mi</span></div>
+              <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">Southeast</span></div>
+            </div>
+          </a>
+
+          <a href="/states/georgia/" class="card state-card" data-region="Southeast" data-name="georgia">
+            <div class="state-name">Georgia</div>
+            <div class="state-capital">Capital: Atlanta</div>
+            <div class="state-stats">
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">10.9M</span></div>
+              <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">59,425 sq mi</span></div>
+              <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">Southeast</span></div>
+            </div>
+          </a>
+
+          <a href="/states/hawaii/" class="card state-card" data-region="West" data-name="hawaii">
+            <div class="state-name">Hawaii</div>
+            <div class="state-capital">Capital: Honolulu</div>
+            <div class="state-stats">
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">1.44M</span></div>
+              <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">10,932 sq mi</span></div>
+              <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">West</span></div>
+            </div>
+          </a>
+
+          <a href="/states/idaho/" class="card state-card" data-region="West" data-name="idaho">
+            <div class="state-name">Idaho</div>
+            <div class="state-capital">Capital: Boise</div>
+            <div class="state-stats">
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">1.94M</span></div>
+              <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">83,569 sq mi</span></div>
+              <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">West</span></div>
+            </div>
+          </a>
+
+          <a href="/states/illinois/" class="card state-card" data-region="Midwest" data-name="illinois">
+            <div class="state-name">Illinois</div>
+            <div class="state-capital">Capital: Springfield</div>
+            <div class="state-stats">
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">12.6M</span></div>
+              <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">57,914 sq mi</span></div>
+              <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">Midwest</span></div>
+            </div>
+          </a>
+
+          <a href="/states/indiana/" class="card state-card" data-region="Midwest" data-name="indiana">
+            <div class="state-name">Indiana</div>
+            <div class="state-capital">Capital: Indianapolis</div>
+            <div class="state-stats">
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">6.83M</span></div>
+              <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">36,420 sq mi</span></div>
+              <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">Midwest</span></div>
+            </div>
+          </a>
+
+          <a href="/states/iowa/" class="card state-card" data-region="Midwest" data-name="iowa">
+            <div class="state-name">Iowa</div>
+            <div class="state-capital">Capital: Des Moines</div>
+            <div class="state-stats">
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">3.20M</span></div>
+              <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">56,273 sq mi</span></div>
+              <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">Midwest</span></div>
+            </div>
+          </a>
+
+          <a href="/states/kansas/" class="card state-card" data-region="Midwest" data-name="kansas">
+            <div class="state-name">Kansas</div>
+            <div class="state-capital">Capital: Topeka</div>
+            <div class="state-stats">
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">2.94M</span></div>
+              <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">82,278 sq mi</span></div>
+              <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">Midwest</span></div>
+            </div>
+          </a>
+
+          <a href="/states/kentucky/" class="card state-card" data-region="South" data-name="kentucky">
+            <div class="state-name">Kentucky</div>
+            <div class="state-capital">Capital: Frankfort</div>
+            <div class="state-stats">
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">4.51M</span></div>
+              <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">40,408 sq mi</span></div>
+              <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">South</span></div>
+            </div>
+          </a>
+
+          <a href="/states/louisiana/" class="card state-card" data-region="South" data-name="louisiana">
+            <div class="state-name">Louisiana</div>
+            <div class="state-capital">Capital: Baton Rouge</div>
+            <div class="state-stats">
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">4.59M</span></div>
+              <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">52,378 sq mi</span></div>
+              <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">South</span></div>
+            </div>
+          </a>
+
+          <a href="/states/maine/" class="card state-card" data-region="Northeast" data-name="maine">
+            <div class="state-name">Maine</div>
+            <div class="state-capital">Capital: Augusta</div>
+            <div class="state-stats">
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">1.39M</span></div>
+              <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">35,380 sq mi</span></div>
+              <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">Northeast</span></div>
+            </div>
+          </a>
+
+          <a href="/states/maryland/" class="card state-card" data-region="Northeast" data-name="maryland">
+            <div class="state-name">Maryland</div>
+            <div class="state-capital">Capital: Annapolis</div>
+            <div class="state-stats">
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">6.16M</span></div>
+              <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">12,406 sq mi</span></div>
+              <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">Northeast</span></div>
+            </div>
+          </a>
+
+          <a href="/states/massachusetts/" class="card state-card" data-region="Northeast" data-name="massachusetts">
+            <div class="state-name">Massachusetts</div>
+            <div class="state-capital">Capital: Boston</div>
+            <div class="state-stats">
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">6.98M</span></div>
+              <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">10,554 sq mi</span></div>
+              <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">Northeast</span></div>
+            </div>
+          </a>
+
+          <a href="/states/michigan/" class="card state-card" data-region="Midwest" data-name="michigan">
+            <div class="state-name">Michigan</div>
+            <div class="state-capital">Capital: Lansing</div>
+            <div class="state-stats">
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">10.0M</span></div>
+              <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">96,714 sq mi</span></div>
+              <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">Midwest</span></div>
+            </div>
+          </a>
+
+          <a href="/states/minnesota/" class="card state-card" data-region="Midwest" data-name="minnesota">
+            <div class="state-name">Minnesota</div>
+            <div class="state-capital">Capital: St. Paul</div>
+            <div class="state-stats">
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">5.72M</span></div>
+              <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">86,936 sq mi</span></div>
+              <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">Midwest</span></div>
+            </div>
+          </a>
+
+          <a href="/states/mississippi/" class="card state-card" data-region="South" data-name="mississippi">
+            <div class="state-name">Mississippi</div>
+            <div class="state-capital">Capital: Jackson</div>
+            <div class="state-stats">
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">2.94M</span></div>
+              <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">48,432 sq mi</span></div>
+              <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">South</span></div>
+            </div>
+          </a>
+
+          <a href="/states/missouri/" class="card state-card" data-region="Midwest" data-name="missouri">
+            <div class="state-name">Missouri</div>
+            <div class="state-capital">Capital: Jefferson City</div>
+            <div class="state-stats">
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">6.18M</span></div>
+              <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">69,707 sq mi</span></div>
+              <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">Midwest</span></div>
+            </div>
+          </a>
+
+          <a href="/states/montana/" class="card state-card" data-region="West" data-name="montana">
+            <div class="state-name">Montana</div>
+            <div class="state-capital">Capital: Helena</div>
+            <div class="state-stats">
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">1.12M</span></div>
+              <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">147,040 sq mi</span></div>
+              <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">West</span></div>
+            </div>
+          </a>
+
+          <a href="/states/nebraska/" class="card state-card" data-region="Midwest" data-name="nebraska">
+            <div class="state-name">Nebraska</div>
+            <div class="state-capital">Capital: Lincoln</div>
+            <div class="state-stats">
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">1.97M</span></div>
+              <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">77,348 sq mi</span></div>
+              <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">Midwest</span></div>
+            </div>
+          </a>
+
+          <a href="/states/nevada/" class="card state-card" data-region="West" data-name="nevada">
+            <div class="state-name">Nevada</div>
+            <div class="state-capital">Capital: Carson City</div>
+            <div class="state-stats">
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">3.18M</span></div>
+              <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">110,572 sq mi</span></div>
+              <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">West</span></div>
+            </div>
+          </a>
+
+          <a href="/states/new-hampshire/" class="card state-card" data-region="Northeast" data-name="new hampshire">
+            <div class="state-name">New Hampshire</div>
+            <div class="state-capital">Capital: Concord</div>
+            <div class="state-stats">
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">1.40M</span></div>
+              <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">9,349 sq mi</span></div>
+              <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">Northeast</span></div>
+            </div>
+          </a>
+
+          <a href="/states/new-jersey/" class="card state-card" data-region="Northeast" data-name="new jersey">
+            <div class="state-name">New Jersey</div>
+            <div class="state-capital">Capital: Trenton</div>
+            <div class="state-stats">
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">9.29M</span></div>
+              <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">8,723 sq mi</span></div>
+              <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">Northeast</span></div>
+            </div>
+          </a>
+
+          <a href="/states/new-mexico/" class="card state-card" data-region="Southwest" data-name="new mexico">
+            <div class="state-name">New Mexico</div>
+            <div class="state-capital">Capital: Santa Fe</div>
+            <div class="state-stats">
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">2.11M</span></div>
+              <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">121,590 sq mi</span></div>
+              <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">Southwest</span></div>
+            </div>
+          </a>
+
+          <a href="/states/new-york/" class="card state-card" data-region="Northeast" data-name="new york">
+            <div class="state-name">New York</div>
+            <div class="state-capital">Capital: Albany</div>
+            <div class="state-stats">
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">19.7M</span></div>
+              <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">54,555 sq mi</span></div>
+              <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">Northeast</span></div>
+            </div>
+          </a>
+
+          <a href="/states/north-carolina/" class="card state-card" data-region="Southeast" data-name="north carolina">
+            <div class="state-name">North Carolina</div>
+            <div class="state-capital">Capital: Raleigh</div>
+            <div class="state-stats">
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">10.7M</span></div>
+              <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">53,819 sq mi</span></div>
+              <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">Southeast</span></div>
+            </div>
+          </a>
+
+          <a href="/states/north-dakota/" class="card state-card" data-region="Midwest" data-name="north dakota">
+            <div class="state-name">North Dakota</div>
+            <div class="state-capital">Capital: Bismarck</div>
+            <div class="state-stats">
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">779K</span></div>
+              <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">70,698 sq mi</span></div>
+              <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">Midwest</span></div>
+            </div>
+          </a>
+
+          <a href="/states/ohio/" class="card state-card" data-region="Midwest" data-name="ohio">
+            <div class="state-name">Ohio</div>
+            <div class="state-capital">Capital: Columbus</div>
+            <div class="state-stats">
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">11.8M</span></div>
+              <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">44,826 sq mi</span></div>
+              <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">Midwest</span></div>
+            </div>
+          </a>
+
+          <a href="/states/oklahoma/" class="card state-card" data-region="South" data-name="oklahoma">
+            <div class="state-name">Oklahoma</div>
+            <div class="state-capital">Capital: Oklahoma City</div>
+            <div class="state-stats">
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">4.02M</span></div>
+              <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">69,899 sq mi</span></div>
+              <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">South</span></div>
+            </div>
+          </a>
+
+          <a href="/states/oregon/" class="card state-card" data-region="West" data-name="oregon">
+            <div class="state-name">Oregon</div>
+            <div class="state-capital">Capital: Salem</div>
+            <div class="state-stats">
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">4.24M</span></div>
+              <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">98,379 sq mi</span></div>
+              <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">West</span></div>
+            </div>
+          </a>
+
+          <a href="/states/pennsylvania/" class="card state-card" data-region="Northeast" data-name="pennsylvania">
+            <div class="state-name">Pennsylvania</div>
+            <div class="state-capital">Capital: Harrisburg</div>
+            <div class="state-stats">
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">13.0M</span></div>
+              <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">46,054 sq mi</span></div>
+              <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">Northeast</span></div>
+            </div>
+          </a>
+
+          <a href="/states/rhode-island/" class="card state-card" data-region="Northeast" data-name="rhode island">
+            <div class="state-name">Rhode Island</div>
+            <div class="state-capital">Capital: Providence</div>
+            <div class="state-stats">
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">1.09M</span></div>
+              <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">1,545 sq mi</span></div>
+              <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">Northeast</span></div>
+            </div>
+          </a>
+
+          <a href="/states/south-carolina/" class="card state-card" data-region="Southeast" data-name="south carolina">
+            <div class="state-name">South Carolina</div>
+            <div class="state-capital">Capital: Columbia</div>
+            <div class="state-stats">
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">5.28M</span></div>
+              <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">32,020 sq mi</span></div>
+              <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">Southeast</span></div>
+            </div>
+          </a>
+
+          <a href="/states/south-dakota/" class="card state-card" data-region="Midwest" data-name="south dakota">
+            <div class="state-name">South Dakota</div>
+            <div class="state-capital">Capital: Pierre</div>
+            <div class="state-stats">
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">910K</span></div>
+              <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">77,116 sq mi</span></div>
+              <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">Midwest</span></div>
+            </div>
+          </a>
+
+          <a href="/states/tennessee/" class="card state-card" data-region="South" data-name="tennessee">
+            <div class="state-name">Tennessee</div>
+            <div class="state-capital">Capital: Nashville</div>
+            <div class="state-stats">
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">7.05M</span></div>
+              <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">42,144 sq mi</span></div>
+              <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">South</span></div>
+            </div>
+          </a>
+
+          <a href="/states/texas/" class="card state-card" data-region="South" data-name="texas">
+            <div class="state-name">Texas</div>
+            <div class="state-capital">Capital: Austin</div>
+            <div class="state-stats">
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">30.0M</span></div>
+              <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">268,596 sq mi</span></div>
+              <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">South</span></div>
+            </div>
+          </a>
+
+          <a href="/states/utah/" class="card state-card" data-region="West" data-name="utah">
+            <div class="state-name">Utah</div>
+            <div class="state-capital">Capital: Salt Lake City</div>
+            <div class="state-stats">
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">3.38M</span></div>
+              <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">84,897 sq mi</span></div>
+              <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">West</span></div>
+            </div>
+          </a>
+
+          <a href="/states/vermont/" class="card state-card" data-region="Northeast" data-name="vermont">
+            <div class="state-name">Vermont</div>
+            <div class="state-capital">Capital: Montpelier</div>
+            <div class="state-stats">
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">647K</span></div>
+              <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">9,616 sq mi</span></div>
+              <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">Northeast</span></div>
+            </div>
+          </a>
+
+          <a href="/states/virginia/" class="card state-card" data-region="Southeast" data-name="virginia">
+            <div class="state-name">Virginia</div>
+            <div class="state-capital">Capital: Richmond</div>
+            <div class="state-stats">
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">8.68M</span></div>
+              <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">42,775 sq mi</span></div>
+              <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">Southeast</span></div>
+            </div>
+          </a>
+
+          <a href="/states/washington/" class="card state-card" data-region="West" data-name="washington">
+            <div class="state-name">Washington</div>
+            <div class="state-capital">Capital: Olympia</div>
+            <div class="state-stats">
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">7.79M</span></div>
+              <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">71,298 sq mi</span></div>
+              <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">West</span></div>
+            </div>
+          </a>
+
+          <a href="/states/west-virginia/" class="card state-card" data-region="South" data-name="west virginia">
+            <div class="state-name">West Virginia</div>
+            <div class="state-capital">Capital: Charleston</div>
+            <div class="state-stats">
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">1.78M</span></div>
+              <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">24,230 sq mi</span></div>
+              <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">South</span></div>
+            </div>
+          </a>
+
+          <a href="/states/wisconsin/" class="card state-card" data-region="Midwest" data-name="wisconsin">
+            <div class="state-name">Wisconsin</div>
+            <div class="state-capital">Capital: Madison</div>
+            <div class="state-stats">
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">5.89M</span></div>
+              <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">65,496 sq mi</span></div>
+              <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">Midwest</span></div>
+            </div>
+          </a>
+
+          <a href="/states/wyoming/" class="card state-card" data-region="West" data-name="wyoming">
+            <div class="state-name">Wyoming</div>
+            <div class="state-capital">Capital: Cheyenne</div>
+            <div class="state-stats">
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">577K</span></div>
+              <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">97,813 sq mi</span></div>
+              <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">West</span></div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div>
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/compare/">Compare States</a></li>
+            <li><a href="/quiz/">Geography Quiz</a></li>
+            <li><a href="/download/">Downloads</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Specialty Maps</h4>
+          <ul>
+            <li><a href="/maps/time-zones/">Time Zones</a></li>
+            <li><a href="/maps/population-density/">Population</a></li>
+            <li><a href="/maps/electoral-college/">Electoral College</a></li>
+            <li><a href="/maps/national-parks/">National Parks</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="/history/">Historical Maps</a></li>
+            <li><a href="/resources/">Educational Resources</a></li>
+            <li><a href="/resources/">For Educators</a></li>
+            <li><a href="/maps/highways/">Highway Map</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Popular States</h4>
+          <ul>
+            <li><a href="/states/california/">California</a></li>
+            <li><a href="/states/texas/">Texas</a></li>
+            <li><a href="/states/florida/">Florida</a></li>
+            <li><a href="/states/new-york/">New York</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Map United States. All rights reserved. | Free educational resource for US geography and map information.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/utils.js" defer></script>
+  <script>
+    // Search functionality
+    const searchInput = document.getElementById('state-search');
+    const stateCards = document.querySelectorAll('.state-card');
+
+    searchInput.addEventListener('input', function(e) {
+      const searchTerm = e.target.value.toLowerCase();
+
+      stateCards.forEach(card => {
+        const stateName = card.getAttribute('data-name');
+        if (stateName.includes(searchTerm)) {
+          card.style.display = '';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    });
+
+    // Region filter functionality
+    const filterBtns = document.querySelectorAll('.filter-btn');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', function() {
+        const region = this.getAttribute('data-region');
+
+        // Update active state
+        filterBtns.forEach(b => {
+          b.classList.remove('active');
+          b.style.background = '#f3f4f6';
+          b.style.color = '#1f2937';
+        });
+        this.classList.add('active');
+        this.style.background = '#2563eb';
+        this.style.color = 'white';
+
+        // Filter states
+        stateCards.forEach(card => {
+          if (region === 'all' || card.getAttribute('data-region') === region) {
+            card.style.display = '';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+
+        // Clear search
+        searchInput.value = '';
+      });
+    });
+  </script>
+</body>
+</html>

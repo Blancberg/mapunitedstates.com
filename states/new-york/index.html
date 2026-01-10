@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Comprehensive guide to New York - The Empire State's cities, landmarks, geography, and culture. Interactive maps of NYC, Albany, Buffalo, and more.">
+  <meta name="keywords" content="new york map, new york city, albany, buffalo, empire state, nyc, new york geography">
+  <meta property="og:title" content="New York Map - Complete Guide to the Empire State">
+  <meta property="og:url" content="https://mapunitedstates.com/states/new-york/">
+  <link rel="canonical" href="https://mapunitedstates.com/states/new-york/">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🗺️</text></svg>">
+  <title>New York Map - NYC, Albany & Complete State Guide</title>
+  <style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{font-size:16px;-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased}body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;line-height:1.6;color:#1f2937;background:#fff}.container{max-width:1280px;margin:0 auto;padding:0 1rem}.header{background:#fff;border-bottom:1px solid #e5e7eb;position:sticky;top:0;z-index:100}.nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 0}.logo{font-size:1.25rem;font-weight:700;color:#2563eb;text-decoration:none}h1,h2,h3{font-weight:700;line-height:1.2;color:#111827}h1{font-size:2.5rem;margin-bottom:1rem}@media(max-width:768px){h1{font-size:2rem}}</style>
+  <link rel="preconnect" href="https://unpkg.com">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="/assets/css/leaflet-custom.css" media="print" onload="this.media='all'">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Place","name":"New York","alternateName":"NY","description":"New York, the Empire State, is home to New York City, Niagara Falls, the Adirondacks, and serves as a global center of finance, culture, and commerce.","geo":{"@type":"GeoCoordinates","latitude":"42.165726","longitude":"-74.948051"},"address":{"@type":"PostalAddress","addressRegion":"NY","addressCountry":"US"}}
+  </script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9SES92580W"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-9SES92580W');
+</script></head>
+<body>
+  <a href="#main-content" class="skip-to-content">Skip to main content</a>
+  <header class="header">
+    <nav class="nav container">
+      <a href="/" class="logo">🗺️ Map United States</a>
+      <button class="menu-toggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+      <ul class="nav-menu">
+        <li><a href="/">Home</a></li>
+        <li><a href="/maps/time-zones/">Time Zones</a></li>
+        <li><a href="/compare/">Compare</a></li>
+        <li><a href="/quiz/">Quiz</a></li>
+        <li><a href="/download/">Downloads</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main-content">
+    <div class="container">
+      <nav class="breadcrumbs"><a href="/">Home</a><span class="separator">/</span><a href="/">States</a><span class="separator">/</span><span>New York</span></nav>
+      <article>
+        <header class="hero" style="background: linear-gradient(135deg, #dbeafe 0%, #eff6ff 100%); padding: 2rem; border-radius: 12px; margin-top: 1rem;">
+          <h1>New York - The Empire State</h1>
+          <p style="font-size: 1.125rem; color: var(--gray-700); margin-top: 0.5rem;"><strong>Capital:</strong> Albany | <strong>Abbreviation:</strong> NY | <strong>Region:</strong> Northeast | <strong>Population:</strong> 19.7 million</p>
+        </header>
+        <div class="grid grid-2 mt-4">
+          <div class="card">
+            <h2>Quick Facts</h2>
+            <table class="data-table">
+              <tbody>
+                <tr><td><strong>Population</strong></td><td>19,677,151</td></tr>
+                <tr><td><strong>Area</strong></td><td>54,555 sq mi (141,297 km²)</td></tr>
+                <tr><td><strong>Population Rank</strong></td><td>4th</td></tr>
+                <tr><td><strong>Area Rank</strong></td><td>27th</td></tr>
+                <tr><td><strong>Capital</strong></td><td>Albany</td></tr>
+                <tr><td><strong>Largest City</strong></td><td>New York City (8.3M)</td></tr>
+                <tr><td><strong>Statehood</strong></td><td>July 26, 1788 (11th state)</td></tr>
+                <tr><td><strong>Time Zone</strong></td><td>Eastern (UTC-5 / UTC-4)</td></tr>
+                <tr><td><strong>Nickname</strong></td><td>The Empire State</td></tr>
+                <tr><td><strong>GDP</strong></td><td>$2.0 trillion (3rd)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="map-container">
+            <h2>Interactive Map</h2>
+            <div class="map-wrapper"><div id="ny-map" style="width: 100%; height: 400px;"></div></div>
+            <p class="text-center mt-2" style="font-size: 0.875rem; color: var(--gray-500);">🔴 Albany (Capital) | NYC and major cities</p>
+          </div>
+        </div>
+        <section class="section">
+          <h2>About New York</h2>
+          <p>New York is located in the northeastern United States and is the nation's fourth-most populous state with nearly 20 million residents. The state is anchored by New York City, the most populous city in the United States with over 8.3 million people and a metropolitan area exceeding 20 million. The state capital is Albany, situated in the Hudson Valley. New York has been called "The Empire State" since the 1800s, reflecting its economic and cultural dominance.</p>
+          <p>New York's economy is the third-largest in the United States with a GDP of approximately $2 trillion. New York City is the world's premier financial center, home to Wall Street, the New York Stock Exchange, and NASDAQ. The state is also a global leader in media, entertainment, fashion, technology, healthcare, and education. Major Fortune 500 companies headquartered in New York include JPMorgan Chase, Verizon, Pfizer, and Citigroup.</p>
+          <p>The state features remarkably diverse geography, from the Atlantic coastline and beaches of Long Island, to the Adirondack and Catskill mountains, to the Great Lakes shoreline and Niagara Falls in the west, to the fertile farmlands of the Hudson and Mohawk valleys. New York shares borders with six US states and two Canadian provinces, making it a crucial international gateway.</p>
+          <div class="info-box mt-3">
+            <h3>Geography & Climate</h3>
+            <p>New York's geography includes multiple distinct regions:</p>
+            <ul style="margin-left: 1.5rem; margin-top: 0.5rem; line-height: 1.8;">
+              <li><strong>New York City:</strong> Five boroughs on harbor islands and mainland</li>
+              <li><strong>Long Island:</strong> 118-mile island with beaches and suburbs</li>
+              <li><strong>Hudson Valley:</strong> Historic river valley north of NYC</li>
+              <li><strong>Adirondack Mountains:</strong> 6 million acre park, largest in contiguous US</li>
+              <li><strong>Catskill Mountains:</strong> Peaks reaching over 4,000 feet</li>
+              <li><strong>Finger Lakes:</strong> 11 long, narrow glacial lakes in central region</li>
+              <li><strong>Niagara Falls:</strong> World-famous waterfalls on Canadian border</li>
+              <li><strong>Great Lakes:</strong> 370 miles of shoreline on Lake Erie and Lake Ontario</li>
+            </ul>
+          </div>
+        </section>
+        <section class="section">
+          <h2>Major Cities</h2>
+          <p class="mb-3">New York is home to the nation's largest city and numerous other significant urban centers.</p>
+          <div class="grid grid-3">
+            <div class="card"><h3>New York City</h3><p><strong>Population:</strong> 8,336,817<br><strong>Metro:</strong> 20.1M<br><strong>Known For:</strong> Financial capital, Broadway, museums, Statue of Liberty, Times Square, Central Park, global culture hub</p></div>
+            <div class="card"><h3>Buffalo</h3><p><strong>Population:</strong> 278,349<br><strong>Metro:</strong> 1.1M<br><strong>Known For:</strong> Near Niagara Falls, Great Lakes port, wings, architecture, revitalization</p></div>
+            <div class="card"><h3>Rochester</h3><p><strong>Population:</strong> 211,328<br><strong>Metro:</strong> 1.1M<br><strong>Known For:</strong> Kodak, Xerox, universities, Lake Ontario port, technology</p></div>
+            <div class="card"><h3>Yonkers</h3><p><strong>Population:</strong> 211,569<br><strong>Known For:</strong> NYC suburb, Hudson River waterfront, diverse community</p></div>
+            <div class="card"><h3>Syracuse</h3><p><strong>Population:</strong> 148,620<br><strong>Metro:</strong> 662K<br><strong>Known For:</strong> Central location, university, snowfall, salt production history</p></div>
+            <div class="card"><h3>Albany</h3><p><strong>Population:</strong> 99,224<br><strong>Metro:</strong> 1.2M<br><strong>Known For:</strong> State capital, government, Hudson River, colonial history</p></div>
+          </div>
+        </section>
+        <section class="section" style="background: var(--gray-50); padding: 2rem; border-radius: 12px;">
+          <h2>New York City - The Heart of the State</h2>
+          <p>New York City is not just the largest city in New York State, but the most populous city in the entire United States and one of the world's most important cities. The five boroughs are:</p>
+          <ul style="margin-left: 1.5rem; margin-top: 1rem; line-height: 1.8;">
+            <li><strong>Manhattan:</strong> Financial district (Wall Street), Midtown, Times Square, Central Park, world-class museums, skyscrapers</li>
+            <li><strong>Brooklyn:</strong> Most populous borough (2.7M), cultural diversity, Brooklyn Bridge, Coney Island, vibrant neighborhoods</li>
+            <li><strong>Queens:</strong> Most diverse county in America, two major airports (JFK, LaGuardia), Flushing Meadows, ethnic cuisine</li>
+            <li><strong>The Bronx:</strong> Yankee Stadium, Bronx Zoo, botanical garden, birthplace of hip-hop</li>
+            <li><strong>Staten Island:</strong> Staten Island Ferry, suburban feel, beaches, parks</li>
+          </ul>
+          <p class="mt-3">NYC is home to the United Nations headquarters, serves as the world's financial capital through Wall Street, dominates global media and entertainment, and attracts over 60 million tourists annually.</p>
+        </section>
+        <section class="section">
+          <h2>Economy & Industry</h2>
+          <p>New York has an extraordinarily diversified economy:</p>
+          <div class="grid grid-2 mt-3">
+            <div><h3 style="font-size: 1.125rem; margin-bottom: 0.75rem;">Finance & Banking</h3><p>Wall Street in Manhattan is the world's financial capital. The New York Stock Exchange and NASDAQ are the world's largest stock exchanges. Major banks, investment firms, and financial services dominate the economy.</p></div>
+            <div><h3 style="font-size: 1.125rem; margin-bottom: 0.75rem;">Media & Entertainment</h3><p>NYC is the center of American television, publishing, advertising, and fashion industries. Broadway theater, major film and TV production, music industry headquarters, and global media companies.</p></div>
+            <div><h3 style="font-size: 1.125rem; margin-bottom: 0.75rem;">Technology</h3><p>Silicon Alley in NYC has become a major tech hub. Rochester and Buffalo also have significant tech sectors. Cornell Tech campus attracts innovation and startups.</p></div>
+            <div><h3 style="font-size: 1.125rem; margin-bottom: 0.75rem;">Tourism & Hospitality</h3><p>Over 60 million tourists visit New York annually. Major attractions include Statue of Liberty, Empire State Building, Niagara Falls, museums, Broadway, Central Park, and more.</p></div>
+          </div>
+        </section>
+        <section class="section">
+          <h2>History & Culture</h2>
+          <p>New York has played a pivotal role in American history. Originally inhabited by Native American tribes including the Iroquois Confederacy, the region was colonized by the Dutch as New Amsterdam in 1624. The British took control in 1664, renaming it New York. The state was crucial during the American Revolution, with major battles fought on New York soil.</p>
+          <p>New York City served as the first capital of the United States from 1785-1790, where George Washington was inaugurated. The Erie Canal, completed in 1825, transformed New York into an economic powerhouse by connecting the Great Lakes to the Atlantic Ocean. The mid-1800s through early 1900s saw massive immigration through Ellis Island, with millions entering America through New York Harbor.</p>
+          <p>The 20th century saw New York cement its position as a global center of finance, culture, and commerce. The United Nations established its headquarters in NYC in 1952. Today, New York is one of the world's most culturally diverse places, with over 800 languages spoken and residents from every nation on Earth.</p>
+        </section>
+        <section class="section">
+          <h2>Interesting Facts</h2>
+          <div class="grid grid-2">
+            <ul style="margin-left: 1.5rem; line-height: 1.8;">
+              <li>Statue of Liberty was gift from France, dedicated 1886</li>
+              <li>Times Square is called "The Crossroads of the World"</li>
+              <li>Central Park is 843 acres in heart of Manhattan</li>
+              <li>Niagara Falls produces massive hydroelectric power</li>
+              <li>Erie Canal revolutionized American commerce in 1825</li>
+              <li>Brooklyn Bridge was world's longest suspension bridge when built (1883)</li>
+              <li>Ellis Island processed 12 million immigrants (1892-1954)</li>
+            </ul>
+            <ul style="margin-left: 1.5rem; line-height: 1.8;">
+              <li>Adirondack Park is larger than Yellowstone, Glacier, Grand Canyon, and Great Smokies combined</li>
+              <li>New York City has more than 13,000 taxis</li>
+              <li>State is #1 in wine production in eastern US</li>
+              <li>Finger Lakes region produces world-class wines</li>
+              <li>Albany is one of oldest continuously chartered cities in US (1686)</li>
+              <li>Saratoga Springs was major Revolutionary War battle site</li>
+              <li>Corning Glass Works invented fiber optics</li>
+            </ul>
+          </div>
+        </section>
+        <section class="section">
+          <h2>Neighboring States & Borders</h2>
+          <p class="mb-3">New York borders six US states and shares international borders with two Canadian provinces.</p>
+          <div class="flex gap-2" style="flex-wrap: wrap;">
+            <a href="/states/vermont/" class="btn btn-secondary">Vermont (East)</a>
+            <a href="/states/massachusetts/" class="btn btn-secondary">Massachusetts (East)</a>
+            <a href="/states/connecticut/" class="btn btn-secondary">Connecticut (Southeast)</a>
+            <a href="/states/new-jersey/" class="btn btn-secondary">New Jersey (South)</a>
+            <a href="/states/pennsylvania/" class="btn btn-secondary">Pennsylvania (South)</a>
+          </div>
+          <p class="mt-2" style="font-size: 0.875rem; color: var(--gray-600);">Also borders: Ontario, Canada (North & West) | Quebec, Canada (North) | Atlantic Ocean (Southeast)</p>
+        </section>
+        <section class="section">
+          <div class="card"><h2>Compare New York</h2><p>See how New York compares to other states.</p><a href="/compare/?states=new-york" class="btn btn-primary mt-2">Compare New York</a></div>
+        </section>
+      </article>
+    </div>
+  </main>
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div><h4>Navigation</h4><ul><li><a href="/">Home</a></li><li><a href="/compare/">Compare</a></li></ul></div>
+        <div><h4>Neighboring States</h4><ul><li><a href="/states/vermont/">Vermont</a></li><li><a href="/states/massachusetts/">Massachusetts</a></li><li><a href="/states/connecticut/">Connecticut</a></li><li><a href="/states/new-jersey/">New Jersey</a></li><li><a href="/states/pennsylvania/">Pennsylvania</a></li></ul></div>
+        <div><h4>Popular States</h4><ul><li><a href="/states/california/">California</a></li><li><a href="/states/texas/">Texas</a></li><li><a href="/states/florida/">Florida</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><p>&copy; 2026 Map United States.</p></div>
+    </div>
+  </footer>
+  <script src="/assets/js/utils.js" defer></script>
+  <script>
+    (function() {
+      var s = document.createElement('script');
+      s.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+      s.async = true;
+      s.onload = function() {
+        var c = document.createElement('script');
+        c.src = '/assets/js/leaflet-config.js';
+        c.onload = function() {
+          var map = initStateMap('ny-map', 'new-york');
+          var cities = [
+            {name: 'Albany', coords: [42.6526, -73.7562], isCapital: true, population: '99K'},
+            {name: 'New York City', coords: [40.7128, -74.0060], population: '8.34M'},
+            {name: 'Buffalo', coords: [42.8864, -78.8784], population: '278K'},
+            {name: 'Rochester', coords: [43.1566, -77.6088], population: '211K'},
+            {name: 'Syracuse', coords: [43.0481, -76.1474], population: '149K'}
+          ];
+          if (map && typeof addCityMarkers === 'function') { addCityMarkers(map, cities); }
+        };
+        document.body.appendChild(c);
+      };
+      document.body.appendChild(s);
+    })();
+  </script>
+</body>
+</html>

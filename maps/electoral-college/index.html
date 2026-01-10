@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electoral College Map - Interactive 2024 Presidential Election Map | Map United States</title>
+    <meta name="description" content="Explore the U.S. Electoral College map with interactive state-by-state electoral votes. Understand how the 538 electoral votes are distributed and how presidential elections work.">
+    <meta name="keywords" content="electoral college map, electoral votes, presidential election map, 538 electoral votes, swing states, battleground states">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://mapunitedstates.com/maps/electoral-college/">
+    <meta property="og:title" content="Electoral College Map - Interactive 2024 Presidential Election Map">
+    <meta property="og:description" content="Explore the U.S. Electoral College map with interactive state-by-state electoral votes. Understand how the 538 electoral votes are distributed.">
+    <meta property="og:image" content="https://mapunitedstates.com/assets/images/electoral-college-og.png">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://mapunitedstates.com/maps/electoral-college/">
+    <meta property="twitter:title" content="Electoral College Map - Interactive 2024 Presidential Election Map">
+    <meta property="twitter:description" content="Explore the U.S. Electoral College map with interactive state-by-state electoral votes.">
+    <meta property="twitter:image" content="https://mapunitedstates.com/assets/images/electoral-college-og.png">
+
+    <link rel="canonical" href="https://mapunitedstates.com/maps/electoral-college/">
+
+    <!-- Critical CSS inline -->
+    <style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{font-size:16px;-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;scroll-behavior:smooth}body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;line-height:1.6;color:#1f2937;background:#fff;overflow-x:hidden}.container{max-width:1280px;margin:0 auto;padding:0 1rem}.header{background:#fff;border-bottom:1px solid #e5e7eb;position:sticky;top:0;z-index:100;box-shadow:0 1px 3px rgba(0,0,0,0.05)}.nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 0;gap:2rem}.logo{font-size:1.25rem;font-weight:700;color:#2563eb;text-decoration:none}h1,h2,h3,h4{font-weight:700;line-height:1.2;color:#111827}h1{font-size:2.5rem;margin-bottom:1rem}h2{font-size:2rem;margin-bottom:0.875rem}h3{font-size:1.5rem;margin-bottom:0.75rem}p{margin-bottom:1rem}img{max-width:100%;height:auto;display:block}@media(max-width:768px){h1{font-size:2rem}h2{font-size:1.5rem}h3{font-size:1.25rem}}</style>
+
+    <!-- Preconnect for performance -->
+    <link rel="preconnect" href="https://unpkg.com">
+    <link rel="dns-prefetch" href="https://unpkg.com">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="/assets/css/main.css">
+
+    <!-- Leaflet CSS - loaded with media for async -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="/assets/css/leaflet-custom.css" media="print" onload="this.media='all'">
+
+    <style>
+        .electoral-map-container {
+            margin: 2rem 0;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        #electoral-map {
+            height: 600px;
+            width: 100%;
+        }
+
+        .info {
+            padding: 6px 8px;
+            font: 14px/16px Arial, Helvetica, sans-serif;
+            background: white;
+            background: rgba(255,255,255,0.8);
+            box-shadow: 0 0 15px rgba(0,0,0,0.2);
+            border-radius: 5px;
+        }
+
+        .info h4 {
+            margin: 0 0 5px;
+            color: #777;
+        }
+
+        .legend {
+            line-height: 18px;
+            color: #555;
+        }
+
+        .legend i {
+            width: 18px;
+            height: 18px;
+            float: left;
+            margin-right: 8px;
+            opacity: 0.7;
+        }
+
+        .electoral-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .electoral-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .electoral-card h3 {
+            color: #1e40af;
+            margin: 0 0 0.5rem 0;
+            font-size: 1.1rem;
+        }
+
+        .electoral-card .number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #2563eb;
+            margin: 0.5rem 0;
+        }
+
+        .electoral-card p {
+            color: #666;
+            margin: 0;
+            font-size: 0.9rem;
+        }
+
+        .content-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin: 2rem 0;
+        }
+
+        .content-section h2 {
+            color: #1e40af;
+            margin-top: 0;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #2563eb;
+        }
+
+        .content-section h3 {
+            color: #1e40af;
+            margin-top: 1.5rem;
+        }
+
+        .state-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .state-list li {
+            background: #f3f4f6;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            list-style: none;
+        }
+
+        .state-list ul {
+            padding: 0;
+            margin: 0;
+        }
+
+        .highlight-box {
+            background: #eff6ff;
+            border-left: 4px solid #2563eb;
+            padding: 1rem 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 4px;
+        }
+
+        .highlight-box strong {
+            color: #1e40af;
+        }
+
+        @media (max-width: 768px) {
+            #electoral-map {
+                height: 400px;
+            }
+
+            .electoral-summary {
+                grid-template-columns: 1fr;
+            }
+
+            .state-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "Electoral College Map",
+        "description": "Interactive U.S. Electoral College map showing state-by-state electoral votes and how the presidential election works",
+        "url": "https://mapunitedstates.com/maps/electoral-college/"
+    }
+    </script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9SES92580W"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-9SES92580W');
+</script></head>
+<body>
+    <header class="header">
+        <nav class="nav container" aria-label="Main navigation">
+            <a href="/" class="logo" aria-label="Map United States Home">
+                <span>🗺️ Map United States</span>
+            </a>
+
+            <button class="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <ul class="nav-menu">
+                <li><a href="/">Home</a></li>
+                <li><a href="/maps/time-zones/">Time Zones</a></li>
+                <li><a href="/compare/">Compare</a></li>
+                <li><a href="/quiz/">Quiz</a></li>
+                <li><a href="/download/">Downloads</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main-content">
+      <div class="container">
+        <h1>Electoral College Map</h1>
+
+        <div class="intro">
+            <p>Explore the United States Electoral College system with our interactive map. Discover how the 538 electoral votes are distributed among the 50 states and Washington D.C., and understand the path to the 270 votes needed to win the presidency.</p>
+        </div>
+
+        <div class="electoral-summary">
+            <div class="electoral-card">
+                <h3>Total Electoral Votes</h3>
+                <div class="number">538</div>
+                <p>Combined votes from all states and D.C.</p>
+            </div>
+            <div class="electoral-card">
+                <h3>Votes to Win</h3>
+                <div class="number">270</div>
+                <p>Majority needed to become President</p>
+            </div>
+            <div class="electoral-card">
+                <h3>States + D.C.</h3>
+                <div class="number">51</div>
+                <p>All participating jurisdictions</p>
+            </div>
+        </div>
+
+        <div class="electoral-map-container">
+            <div id="electoral-map"></div>
+        </div>
+
+        <div class="content-section">
+            <h2>Understanding the Electoral College</h2>
+
+            <p>The Electoral College is the unique American system for electing the President and Vice President. Rather than a direct popular vote, the President is elected by 538 electors who cast votes on behalf of their states. This system was established by the U.S. Constitution in Article II, Section 1.</p>
+
+            <h3>How Electoral Votes Are Allocated</h3>
+            <p>Each state receives electoral votes equal to its total number of representatives in Congress:</p>
+            <ul>
+                <li><strong>House Representatives:</strong> Based on population (changes every 10 years after the census)</li>
+                <li><strong>Senate Seats:</strong> Two per state (constant)</li>
+                <li><strong>Washington D.C.:</strong> Three electoral votes (23rd Amendment, ratified 1961)</li>
+            </ul>
+
+            <div class="highlight-box">
+                <strong>Key Fact:</strong> Every state gets at least 3 electoral votes (2 senators + minimum 1 representative), ensuring even the smallest states have a voice in presidential elections.
+            </div>
+
+            <h3>States with the Most Electoral Votes (2024)</h3>
+            <ul class="state-list">
+                <li><strong>California:</strong> 54 votes</li>
+                <li><strong>Texas:</strong> 40 votes</li>
+                <li><strong>Florida:</strong> 30 votes</li>
+                <li><strong>New York:</strong> 28 votes</li>
+                <li><strong>Pennsylvania:</strong> 19 votes</li>
+                <li><strong>Illinois:</strong> 19 votes</li>
+                <li><strong>Ohio:</strong> 17 votes</li>
+                <li><strong>Georgia:</strong> 16 votes</li>
+                <li><strong>North Carolina:</strong> 16 votes</li>
+                <li><strong>Michigan:</strong> 15 votes</li>
+            </ul>
+
+            <h3>States with the Fewest Electoral Votes</h3>
+            <p>Seven states and D.C. have the constitutional minimum of 3 electoral votes:</p>
+            <ul class="state-list">
+                <li>Alaska</li>
+                <li>Delaware</li>
+                <li>Montana</li>
+                <li>North Dakota</li>
+                <li>South Dakota</li>
+                <li>Vermont</li>
+                <li>Wyoming</li>
+                <li>Washington D.C.</li>
+            </ul>
+        </div>
+
+        <div class="content-section">
+            <h2>Winner-Take-All vs. Proportional Systems</h2>
+
+            <p>Most states use a <strong>winner-take-all</strong> system where the candidate who wins the popular vote in that state receives all of its electoral votes. However, two states use different methods:</p>
+
+            <h3>Maine and Nebraska: The Exception</h3>
+            <p>These states use the <strong>congressional district method</strong>:</p>
+            <ul>
+                <li>Two electoral votes go to the statewide popular vote winner</li>
+                <li>One electoral vote for the winner of each congressional district</li>
+                <li>This allows for split electoral votes within a single state</li>
+            </ul>
+
+            <div class="highlight-box">
+                <strong>Historical Note:</strong> Nebraska split its electoral votes in 2008 and 2020. Maine split its votes in 2016 and 2020. This is relatively rare but demonstrates the unique nature of these states' systems.
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2>Swing States and Battleground States</h2>
+
+            <p>While every state matters, certain "swing states" or "battleground states" often determine the outcome of presidential elections. These states don't consistently vote for one party and can swing either way.</p>
+
+            <h3>Key Swing States (2020-2024)</h3>
+            <ul class="state-list">
+                <li><strong>Pennsylvania:</strong> 19 votes</li>
+                <li><strong>Georgia:</strong> 16 votes</li>
+                <li><strong>North Carolina:</strong> 16 votes</li>
+                <li><strong>Michigan:</strong> 15 votes</li>
+                <li><strong>Arizona:</strong> 11 votes</li>
+                <li><strong>Wisconsin:</strong> 10 votes</li>
+                <li><strong>Nevada:</strong> 6 votes</li>
+            </ul>
+
+            <p>These states receive disproportionate attention during campaigns because they could decide the election. Candidates often focus their resources, advertising, and campaign stops on these competitive states.</p>
+
+            <h3>The "Blue Wall"</h3>
+            <p>The term "Blue Wall" refers to states that reliably voted Democratic in presidential elections from 1992 to 2012:</p>
+            <ul>
+                <li>Pennsylvania, Michigan, and Wisconsin were part of this wall</li>
+                <li>In 2016, all three flipped Republican, breaking the "Blue Wall"</li>
+                <li>In 2020, they returned to Democratic, rebuilding the wall</li>
+                <li>These states remain crucial battlegrounds in modern elections</li>
+            </ul>
+        </div>
+
+        <div class="content-section">
+            <h2>Path to 270 Electoral Votes</h2>
+
+            <p>To win the presidency, a candidate must secure at least 270 of the 538 electoral votes. Campaign strategists create various "paths to 270" by combining different states.</p>
+
+            <h3>Common Electoral Strategies</h3>
+
+            <p><strong>The Sunbelt Strategy:</strong> Focus on growing states in the South and Southwest (Florida, Texas, Arizona, Georgia, North Carolina). These states have been gaining population and electoral votes.</p>
+
+            <p><strong>The Rust Belt Strategy:</strong> Win the traditional industrial states of Pennsylvania, Michigan, Ohio, and Wisconsin. These states were decisive in recent elections.</p>
+
+            <p><strong>The Coastal Strategy:</strong> Secure large coastal states like California, New York, and maintain support in New England and the Pacific Northwest.</p>
+
+            <div class="highlight-box">
+                <strong>Mathematics of Victory:</strong> A candidate could theoretically win the presidency with just the 11 most populous states (California, Texas, Florida, New York, Pennsylvania, Illinois, Ohio, Georgia, North Carolina, Michigan, and New Jersey), which together have 270+ electoral votes. However, this has never happened due to political diversity among these states.
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2>The Electoral College Timeline</h2>
+
+            <h3>How the Process Works</h3>
+            <ol>
+                <li><strong>Election Day</strong> (First Tuesday after the first Monday in November): Voters cast ballots for President</li>
+                <li><strong>Meeting of Electors</strong> (First Monday after the second Wednesday in December): Electors meet in their state capitals to cast official votes</li>
+                <li><strong>Counting of Electoral Votes</strong> (January 6): Congress meets in joint session to count electoral votes</li>
+                <li><strong>Inauguration Day</strong> (January 20): The President-elect takes the oath of office</li>
+            </ol>
+
+            <h3>Faithless Electors</h3>
+            <p>A "faithless elector" is one who does not vote for the candidate they pledged to support. While rare, it has happened:</p>
+            <ul>
+                <li>Many states have laws requiring electors to vote as pledged</li>
+                <li>The Supreme Court upheld these laws in 2020</li>
+                <li>No faithless elector has ever changed the outcome of an election</li>
+            </ul>
+        </div>
+
+        <div class="content-section">
+            <h2>Criticism and Reform Proposals</h2>
+
+            <h3>Arguments Against the Electoral College</h3>
+            <ul>
+                <li><strong>Popular Vote Discrepancy:</strong> Five times in U.S. history, the Electoral College winner lost the popular vote (1824, 1876, 1888, 2000, 2016)</li>
+                <li><strong>Swing State Focus:</strong> Candidates concentrate on a handful of competitive states, potentially ignoring others</li>
+                <li><strong>Unequal Voting Power:</strong> Residents of smaller states have proportionally more electoral power than those in larger states</li>
+            </ul>
+
+            <h3>Arguments For the Electoral College</h3>
+            <ul>
+                <li><strong>Federalism:</strong> Preserves the role of states in the federal system</li>
+                <li><strong>Geographic Diversity:</strong> Ensures candidates must appeal to different regions, not just population centers</li>
+                <li><strong>Political Stability:</strong> Winner-take-all system tends to produce clear majorities</li>
+                <li><strong>Minority Interests:</strong> Gives smaller states a voice they might not have in a pure popular vote</li>
+            </ul>
+
+            <h3>The National Popular Vote Interstate Compact</h3>
+            <p>One reform proposal gaining traction is the National Popular Vote Interstate Compact:</p>
+            <ul>
+                <li>States agree to award their electoral votes to the national popular vote winner</li>
+                <li>Only takes effect when states with 270+ electoral votes join</li>
+                <li>As of 2024, states with 209 electoral votes have joined</li>
+                <li>Would effectively create a national popular vote without a constitutional amendment</li>
+            </ul>
+        </div>
+
+        <div class="content-section">
+            <h2>Electoral Vote Changes Over Time</h2>
+
+            <p>Electoral votes shift every 10 years following the U.S. Census as population changes lead to reapportionment of House seats.</p>
+
+            <h3>Changes After 2020 Census</h3>
+            <p><strong>States Gaining Electoral Votes:</strong></p>
+            <ul class="state-list">
+                <li>Texas: +2 votes (38 → 40)</li>
+                <li>Florida: +1 vote (29 → 30)</li>
+                <li>Colorado: +1 vote (9 → 10)</li>
+                <li>Montana: +1 vote (3 → 4)</li>
+                <li>North Carolina: +1 vote (15 → 16)</li>
+                <li>Oregon: +1 vote (7 → 8)</li>
+            </ul>
+
+            <p><strong>States Losing Electoral Votes:</strong></p>
+            <ul class="state-list">
+                <li>California: -1 vote (55 → 54)</li>
+                <li>Illinois: -1 vote (20 → 19)</li>
+                <li>Michigan: -1 vote (16 → 15)</li>
+                <li>New York: -1 vote (29 → 28)</li>
+                <li>Ohio: -1 vote (18 → 17)</li>
+                <li>Pennsylvania: -1 vote (20 → 19)</li>
+                <li>West Virginia: -1 vote (5 → 4)</li>
+            </ul>
+
+            <div class="highlight-box">
+                <strong>Population Trends:</strong> These changes reflect ongoing population shifts from the Northeast and Midwest to the South and West, a trend that has continued for decades.
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2>Frequently Asked Questions</h2>
+
+            <h3>What happens if no candidate reaches 270 electoral votes?</h3>
+            <p>If no candidate receives a majority of electoral votes, the election goes to Congress in what's called a "contingent election":</p>
+            <ul>
+                <li>The House of Representatives elects the President, with each state delegation getting one vote</li>
+                <li>The Senate elects the Vice President, with each senator getting one vote</li>
+                <li>This has happened only twice: 1800 and 1824</li>
+            </ul>
+
+            <h3>Can electors vote for anyone they want?</h3>
+            <p>Technically, electors are expected to vote for their party's candidate, but "faithless electors" have occurred. As of 2020, the Supreme Court ruled that states can require electors to vote as pledged and can punish or replace those who don't.</p>
+
+            <h3>Why does the Electoral College exist?</h3>
+            <p>The Founders created the Electoral College as a compromise between election by Congress and election by popular vote. They wanted to balance the influence of large and small states and believed electors would be informed leaders who could make reasoned choices.</p>
+
+            <h3>Has the Electoral College always had 538 votes?</h3>
+            <p>No. The number has changed as states were added and as the House of Representatives was expanded. It reached 538 in 1964 when Washington D.C. received 3 votes (23rd Amendment) and the House was set at 435 members.</p>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="/">Home</a></li>
+                        <li><a href="/compare/">Compare States</a></li>
+                        <li><a href="/quiz/">Geography Quiz</a></li>
+                        <li><a href="/download/">Downloads</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4>Specialty Maps</h4>
+                    <ul>
+                        <li><a href="/maps/time-zones/">Time Zones</a></li>
+                        <li><a href="/maps/population-density/">Population</a></li>
+                        <li><a href="/maps/electoral-college/">Electoral College</a></li>
+                        <li><a href="/maps/national-parks/">National Parks</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="/history/">Historical Maps</a></li>
+                        <li><a href="/resources/">Educational Resources</a></li>
+                        <li><a href="/resources/">For Educators</a></li>
+                        <li><a href="/maps/highways/">Highway Map</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4>Popular States</h4>
+                    <ul>
+                        <li><a href="/states/california/">California</a></li>
+                        <li><a href="/states/texas/">Texas</a></li>
+                        <li><a href="/states/florida/">Florida</a></li>
+                        <li><a href="/states/new-york/">New York</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Map United States. All rights reserved. | Free educational resource for US geography and map information.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/assets/js/utils.js" defer></script>
+    <script>
+        (function() {
+            var s = document.createElement('script');
+            s.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+            s.async = true;
+            s.onload = function() {
+                initElectoralMap();
+            };
+            document.body.appendChild(s);
+        })();
+
+        function initElectoralMap() {
+            const map = L.map('electoral-map', {
+                attributionControl: false
+            }).setView([37.8, -96], 4);
+
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                maxZoom: 19
+            }).addTo(map);
+
+            // Electoral votes data for 2024 (post-2020 census)
+            const electoralData = {
+                'Alabama': 9, 'Alaska': 3, 'Arizona': 11, 'Arkansas': 6, 'California': 54,
+                'Colorado': 10, 'Connecticut': 7, 'Delaware': 3, 'Florida': 30, 'Georgia': 16,
+                'Hawaii': 4, 'Idaho': 4, 'Illinois': 19, 'Indiana': 11, 'Iowa': 6,
+                'Kansas': 6, 'Kentucky': 8, 'Louisiana': 8, 'Maine': 4, 'Maryland': 10,
+                'Massachusetts': 11, 'Michigan': 15, 'Minnesota': 10, 'Mississippi': 6, 'Missouri': 10,
+                'Montana': 4, 'Nebraska': 5, 'Nevada': 6, 'New Hampshire': 4, 'New Jersey': 14,
+                'New Mexico': 5, 'New York': 28, 'North Carolina': 16, 'North Dakota': 3, 'Ohio': 17,
+                'Oklahoma': 7, 'Oregon': 8, 'Pennsylvania': 19, 'Rhode Island': 4, 'South Carolina': 9,
+                'South Dakota': 3, 'Tennessee': 11, 'Texas': 40, 'Utah': 6, 'Vermont': 3,
+                'Virginia': 13, 'Washington': 12, 'West Virginia': 4, 'Wisconsin': 10, 'Wyoming': 3
+            };
+
+            const info = L.control();
+
+            info.onAdd = function (map) {
+                this._div = L.DomUtil.create('div', 'info');
+                this.update();
+                return this._div;
+            };
+
+            info.update = function (props) {
+                const contents = props ?
+                    `<b>${props.name}</b><br />${props.electoral} electoral vote${props.electoral !== 1 ? 's' : ''}` :
+                    'Hover over a state';
+                this._div.innerHTML = `<h4>Electoral College 2024</h4>${contents}`;
+            };
+
+            info.addTo(map);
+
+            function getColor(votes) {
+                return votes >= 30 ? '#1e3a8a' :
+                       votes >= 20 ? '#1e40af' :
+                       votes >= 15 ? '#2563eb' :
+                       votes >= 10 ? '#3b82f6' :
+                       votes >= 6  ? '#60a5fa' :
+                       votes >= 4  ? '#93c5fd' : '#bfdbfe';
+            }
+
+            // Load US states GeoJSON and add electoral data
+            fetch('https://raw.githubusercontent.com/PublicaMundi/MappingAPI/master/data/geojson/us-states.json')
+                .then(response => response.json())
+                .then(data => {
+                    // Add electoral votes to each state feature
+                    data.features.forEach(feature => {
+                        const stateName = feature.properties.name;
+                        feature.properties.electoral = electoralData[stateName] || 0;
+                    });
+
+                    function style(feature) {
+                        return {
+                            weight: 2,
+                            opacity: 1,
+                            color: 'white',
+                            dashArray: '3',
+                            fillOpacity: 0.7,
+                            fillColor: getColor(feature.properties.electoral)
+                        };
+                    }
+
+                    function highlightFeature(e) {
+                        const layer = e.target;
+
+                        layer.setStyle({
+                            weight: 5,
+                            color: '#666',
+                            dashArray: '',
+                            fillOpacity: 0.7
+                        });
+
+                        layer.bringToFront();
+                        info.update(layer.feature.properties);
+                    }
+
+                    function resetHighlight(e) {
+                        geojson.resetStyle(e.target);
+                        info.update();
+                    }
+
+                    function zoomToFeature(e) {
+                        map.fitBounds(e.target.getBounds());
+                    }
+
+                    function onEachFeature(feature, layer) {
+                        layer.on({
+                            mouseover: highlightFeature,
+                            mouseout: resetHighlight,
+                            click: zoomToFeature
+                        });
+                    }
+
+                    const geojson = L.geoJson(data, {
+                        style: style,
+                        onEachFeature: onEachFeature
+                    }).addTo(map);
+
+                    const legend = L.control({position: 'bottomright'});
+
+                    legend.onAdd = function (map) {
+                        const div = L.DomUtil.create('div', 'info legend');
+                        const grades = [0, 4, 6, 10, 15, 20, 30];
+                        const labels = [];
+
+                        for (let i = 0; i < grades.length; i++) {
+                            const from = grades[i];
+                            const to = grades[i + 1];
+
+                            labels.push(
+                                `<i style="background:${getColor(from + 1)}"></i> ` +
+                                from + (to ? `&ndash;${to}` : '+'));
+                        }
+
+                        div.innerHTML = labels.join('<br>');
+                        return div;
+                    };
+
+                    legend.addTo(map);
+                })
+                .catch(error => {
+                    console.error('Error loading electoral map data:', error);
+                });
+        }
+    </script>
+</body>
+</html>

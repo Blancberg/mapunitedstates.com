@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore Iowa's interactive map featuring Des Moines, Cedar Rapids, and America's heartland. Discover the Hawkeye State's agriculture, caucuses, and Midwest charm.">
+  <meta name="keywords" content="iowa map, des moines, iowa caucuses, corn belt, hawkeye state, american heartland, cedar rapids">
+
+  <meta property="og:title" content="Iowa Map - The Hawkeye State | America's Heartland">
+  <meta property="og:description" content="Interactive map of Iowa showing Des Moines, agricultural landscapes, and major cities. Explore the heart of America's corn belt.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mapunitedstates.com/states/iowa/">
+
+  <link rel="canonical" href="https://mapunitedstates.com/states/iowa/">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32x32.png">
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#2563eb">
+
+  <title>Iowa Map - Hawkeye State, Corn Belt & First Caucuses | Map United States</title>
+
+  <style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{font-size:16px;-webkit-text-size-adjust:100%}body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;line-height:1.6;color:#1f2937;background:#fff}.container{max-width:1280px;margin:0 auto;padding:0 1rem}.header{background:#fff;border-bottom:1px solid #e5e7eb;position:sticky;top:0;z-index:100}.nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 0}.logo{font-size:1.25rem;font-weight:700;color:#2563eb;text-decoration:none}h1,h2,h3{font-weight:700;line-height:1.2;color:#111827}h1{font-size:2.5rem;margin-bottom:1rem}@media(max-width:768px){h1{font-size:2rem}}.leaflet-control-attribution{display:none!important}</style>
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" media="print" onload="this.media='all'">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Place",
+    "name": "Iowa",
+    "alternateName": "The Hawkeye State",
+    "description": "Iowa is the 31st most populous state, known as the Hawkeye State and America's heartland. Famous for agriculture, the Iowa Caucuses, and Midwest values. Home to Des Moines and the Corn Belt.",
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": "41.8780",
+      "longitude": "-93.0977"
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "addressRegion": "IA",
+      "addressCountry": "US"
+    }
+  }
+  </script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9SES92580W"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-9SES92580W');
+</script></head>
+<body>
+  <a href="#main-content" class="skip-to-content">Skip to main content</a>
+
+  <header class="header">
+    <nav class="nav container">
+      <a href="/" class="logo">Map United States</a>
+      <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-menu">
+        <li><a href="/">Home</a></li>
+        <li><a href="/maps/time-zones/">Time Zones</a></li>
+        <li><a href="/compare/">Compare States</a></li>
+        <li><a href="/quiz/">Quiz</a></li>
+        <li><a href="/download/">Downloads</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span class="separator">/</span>
+        <a href="/">States</a>
+        <span class="separator">/</span>
+        <span aria-current="page">Iowa</span>
+      </nav>
+
+      <article>
+        <header class="page-header">
+          <h1>Iowa - The Hawkeye State</h1>
+          <p class="lead">America's heartland and first-in-the-nation caucus state</p>
+        </header>
+
+        <div class="grid grid-2">
+          <div class="card">
+            <h2>Quick Facts</h2>
+            <table class="info-table">
+              <tr><th>Capital</th><td>Des Moines</td></tr>
+              <tr><th>Largest City</th><td>Des Moines</td></tr>
+              <tr><th>Population</th><td>3,207,004 (2023)</td></tr>
+              <tr><th>Area</th><td>56,273 sq mi</td></tr>
+              <tr><th>Statehood</th><td>December 28, 1846 (29th)</td></tr>
+              <tr><th>Nickname</th><td>The Hawkeye State</td></tr>
+              <tr><th>Time Zone</th><td>Central (CT)</td></tr>
+              <tr><th>State Motto</th><td>"Our Liberties We Prize and Our Rights We Will Maintain"</td></tr>
+            </table>
+          </div>
+
+          <div class="map-container">
+            <div id="ia-map" style="height: 400px; border-radius: 8px; border: 2px solid #e5e7eb;"></div>
+            <p class="map-caption">Interactive map of Iowa showing major cities</p>
+          </div>
+        </div>
+
+        <section class="content-section">
+          <h2>About Iowa</h2>
+          <p>Iowa, the 31st most populous state with approximately 3.2 million residents, occupies a central position in America's heartland and plays an outsized role in national politics as home to the first-in-the-nation presidential caucuses. Known as the Hawkeye State (honoring Chief Black Hawk of the Sauk Nation), Iowa epitomizes Midwest values of hard work, community, and agricultural heritage while evolving into a diversified economy encompassing manufacturing, renewable energy, finance, and biotechnology.</p>
+
+          <p>Des Moines, the state capital and largest city with a metropolitan population exceeding 700,000, serves as Iowa's economic, political, and cultural center. The city has emerged as a major insurance and financial services hub, earning it the nickname "Hartford of the West." Principal Financial Group, Nationwide Insurance, and Wells Fargo are major employers, while the city's affordable cost of living, growing arts scene, and quality of life attract young professionals and families.</p>
+
+          <p>Iowa's landscape is dominated by gently rolling prairies, fertile farmland, and rivers including the Mississippi (forming the entire eastern border) and Missouri (forming the western border). The state's deep, rich soil—among the most productive in the world—has made Iowa America's agricultural powerhouse. Iowa ranks first nationally in corn production, soybean production, pork production, and egg production. The state's 85,000 farms cover 86% of Iowa's land area, creating the iconic landscape of cornfields, soybean fields, red barns, and small towns that define rural America.</p>
+
+          <p>Iowa's economy generates over $200 billion in gross state product, with remarkable diversity beyond agriculture. The state is a national leader in renewable energy, with wind turbines generating over 57% of Iowa's electricity—the highest percentage of any state. Manufacturing contributes significantly, particularly agricultural equipment (John Deere's largest operations), food processing, and machinery. Cedar Rapids hosts major facilities for Rockwell Collins (aerospace), while Dubuque has successfully diversified from industrial decline into healthcare, education, and technology, earning recognition as one of America's best small cities.</p>
+        </section>
+
+        <section class="content-section">
+          <h2>Major Cities in Iowa</h2>
+
+          <div class="city-grid">
+            <div class="city-card">
+              <h3>Des Moines</h3>
+              <p><strong>Population:</strong> 214,133 (metro: 707,915)</p>
+              <p>Iowa's capital and largest city has evolved from an agricultural center into a thriving financial services hub. The city hosts over 60 insurance companies and financial institutions, making it one of America's top three insurance centers. Downtown Des Moines features modern architecture, a revitalized riverfront, and the Iowa State Capitol with its distinctive gold dome. The city's cultural attractions include the Des Moines Art Center (designed by three renowned architects), vibrant farmers markets, and a growing restaurant scene. The Iowa State Fair, held annually in Des Moines, attracts over one million visitors.</p>
+            </div>
+
+            <div class="city-card">
+              <h3>Cedar Rapids</h3>
+              <p><strong>Population:</strong> 137,710</p>
+              <p>Cedar Rapids is Iowa's second-largest city and a major manufacturing center. The city recovered remarkably from devastating 2008 floods that inundated much of downtown. Major employers include Collins Aerospace (formerly Rockwell Collins), General Mills, Quaker Oats, and Archer Daniels Midland. The city's Czech and Slovak heritage is celebrated in the Czech Village neighborhood, which features authentic restaurants, bakeries, and the National Czech & Slovak Museum. Cedar Rapids has invested heavily in flood protection and downtown revitalization, creating a vibrant arts and entertainment district.</p>
+            </div>
+
+            <div class="city-card">
+              <h3>Davenport</h3>
+              <p><strong>Population:</strong> 101,724</p>
+              <p>Davenport anchors the Quad Cities metropolitan area (sharing borders with Bettendorf, Iowa and Rock Island and Moline, Illinois). Located along the Mississippi River, Davenport features a scenic riverfront with parks, bike trails, and the historic Figge Art Museum. The city's economy includes manufacturing, healthcare, and education (St. Ambrose University and Palmer College of Chiropractic). Davenport hosts the annual Bix 7 road race honoring jazz legend Bix Beiderbecke, a Davenport native. The city's location on the Mississippi provides recreational opportunities and scenic beauty.</p>
+            </div>
+
+            <div class="city-card">
+              <h3>Sioux City</h3>
+              <p><strong>Population:</strong> 85,797</p>
+              <p>Sioux City sits at the convergence of Iowa, Nebraska, and South Dakota, where the Big Sioux and Missouri Rivers meet. The city's economy centers on agriculture, food processing, and healthcare. Tyson Fresh Meats operates a major beef processing plant, while MercyOne Siouxland Medical Center serves as a regional healthcare hub. The Sioux City Art Center and Sergeant Floyd River Museum preserve local history and culture. The city's location on the Missouri River and proximity to three states creates unique commercial opportunities and cultural diversity.</p>
+            </div>
+
+            <div class="city-card">
+              <h3>Iowa City</h3>
+              <p><strong>Population:</strong> 74,828</p>
+              <p>Iowa City is home to the University of Iowa, a major research university and the state's flagship institution. The university and its medical center dominate the economy, employing over 20,000 people. Iowa City became the United States' third UNESCO City of Literature in 2008, recognizing its literary heritage including the Iowa Writers' Workshop, which has produced more Pulitzer Prize winners than any other creative writing program. The city maintains a vibrant cultural scene with numerous bookstores, music venues, restaurants, and the historic Pentacrest. The university's hospital and medical college are internationally recognized for healthcare and research.</p>
+            </div>
+
+            <div class="city-card">
+              <h3>Waterloo</h3>
+              <p><strong>Population:</strong> 67,314</p>
+              <p>Waterloo, paired with neighboring Cedar Falls, forms a regional center in northeast Iowa. John Deere operates a major tractor assembly facility employing thousands. The city has a rich African American heritage, with significant migration during World War II to work in manufacturing. The Grout Museum District preserves regional history, science, and culture. Waterloo has worked to diversify its economy beyond manufacturing into healthcare and services. The Cedar River flows through downtown, with parks and trails providing recreation. The city's cost of living and community atmosphere attract families and retirees.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="content-section highlight-section">
+          <h2>Iowa Caucuses & Political Importance</h2>
+          <p>Iowa holds unique political significance as the first state to vote in presidential nomination contests through its caucus system. Since 1972, Iowa caucuses have launched presidential campaigns, ended others, and provided early indicators of candidate viability. The caucuses bring intense national media attention to Iowa every four years, with candidates spending months campaigning in small towns, diners, and living rooms across the state—a retail politics experience unmatched elsewhere.</p>
+
+          <p>The Iowa caucuses differ fundamentally from primaries. Rather than casting secret ballots, caucus-goers gather in schools, community centers, and homes to publicly support candidates, engage in persuasion, and sometimes realign if their preferred candidate doesn't meet viability thresholds. This grassroots democratic process emphasizes face-to-face discussion and community participation. Critics argue Iowa's demographic makeup (predominantly white, more rural than the nation) makes it unrepresentative, while defenders emphasize the thorough vetting candidates receive through extensive retail politics.</p>
+
+          <p>Iowa's caucus status has profoundly impacted the state's relationship with national politics and policy issues. Presidential candidates regularly visit Iowa for years before caucuses, meeting voters in intimate settings from coffee shops to farm equipment dealers. This access allows everyday Iowans to question candidates about issues affecting them—agriculture policy, rural healthcare, renewable energy, and education. The caucuses have become economically significant, generating millions in tourism and media spending during caucus season.</p>
+
+          <p>Notable Iowa caucus moments include Jimmy Carter's surprise 1976 showing launching his presidential campaign, Barack Obama's 2008 victory demonstrating his broad appeal, and various candidates seeing their campaigns falter after poor Iowa performances. The caucuses force candidates to address rural and agricultural concerns often overlooked in national campaigns. Ethanol subsidies, farm policy, and rural broadband access receive attention partly due to Iowa's first-in-the-nation status. While reforms and challenges to Iowa's position have emerged, the caucuses remain a distinctive feature of American democracy and Iowa identity.</p>
+        </section>
+
+        <section class="content-section">
+          <h2>Agriculture & Economy</h2>
+          <p>Iowa's agricultural dominance is staggering—the state produces more corn than most countries, accounting for about one-fifth of U.S. corn production with approximately 13 billion bushels in high-yield years. Iowa also leads the nation in soybean production, growing over 500 million bushels annually. This agricultural output generates over $12 billion annually in crop revenue alone, with the total agriculture and food processing sector contributing over $100 billion to Iowa's economy when multiplier effects are included.</p>
+
+          <p>Livestock production is equally impressive. Iowa produces the most pork of any state, with over 23 million hogs at any given time—more than seven hogs for every person. The state also leads in egg production, with over 60 million laying hens producing approximately 16 billion eggs annually. Cattle, dairy, and poultry operations contribute billions more. This concentration of livestock has created both economic prosperity and environmental challenges, with debates over water quality, manure management, and odor impacting rural communities.</p>
+
+          <p>Iowa has become a national leader in renewable energy, particularly wind power. The state ranks first in wind energy capacity as a percentage of total electricity generation, with wind providing over 57% of Iowa's electricity. Thousands of wind turbines dot the landscape, providing lease income to farmers and property tax revenue to rural communities. The renewable fuels industry, particularly ethanol and biodiesel production, represents a major economic sector with over 40 ethanol plants converting corn into fuel, producing over 4 billion gallons annually.</p>
+
+          <p>Beyond agriculture, Iowa's economy includes significant manufacturing, particularly agricultural equipment and food processing. John Deere operates multiple facilities including its largest tractor assembly plant in Waterloo. Food processing companies including Tyson Foods, Hormel, and numerous others process Iowa's agricultural products. The financial services sector concentrated in Des Moines employs tens of thousands in high-wage jobs. Biotechnology and advanced manufacturing are growing sectors, with companies attracted by Iowa's educated workforce, affordable costs, and quality of life.</p>
+        </section>
+
+        <section class="content-section">
+          <h2>History & Culture</h2>
+          <p>Iowa's indigenous history includes the Ioway, Sauk, Meskwaki (Fox), Sioux, and other tribes who inhabited the region for thousands of years. The French explored and claimed the area in the 1670s-1680s as part of Louisiana. The United States acquired eastern Iowa through the Louisiana Purchase (1803) and western Iowa through treaties with Native Americans. Black Hawk, a Sauk leader, resisted forced removal in the 1832 Black Hawk War, ultimately unsuccessful but remembered in Iowa's nickname, the Hawkeye State.</p>
+
+          <p>American settlement accelerated after the 1832 Black Hawk Purchase opened lands for settlement. Iowa Territory was created in 1838, and Iowa achieved statehood on December 28, 1846, becoming the 29th state. The state's capital moved from Iowa City to Des Moines in 1857. During the Civil War, Iowa provided over 76,000 soldiers to the Union Army—remarkable for a state with only about 675,000 total population. No Civil War battles occurred in Iowa, but the state's agricultural production helped feed Union forces.</p>
+
+          <p>The late 19th and early 20th centuries brought agricultural expansion, railroad development, and immigration. Czech, Dutch, German, and Scandinavian immigrants settled Iowa, establishing communities preserving ethnic traditions visible today in festivals, churches, and cuisine. Pella celebrates its Dutch heritage with tulip festivals and windmills. Czech Village in Cedar Rapids maintains Czech and Slovak cultural traditions. These immigrant communities transformed Iowa's prairies into productive farmland through backbreaking labor and community cooperation.</p>
+
+          <p>The 20th century brought mechanization revolutionizing agriculture, rural depopulation as farms consolidated, and economic diversification. The Farm Crisis of the 1980s devastated rural Iowa when land values plummeted and many farmers lost their property. Iowa rebounded through economic diversification, though rural population decline continued. Today, Iowa balances agricultural heritage with modern economy, maintaining small-town values while Des Moines and other cities offer urban amenities. Iowa consistently ranks high for quality of life, low unemployment, good schools, and affordability, attracting businesses and residents seeking Midwest values with economic opportunity.</p>
+        </section>
+
+        <div class="facts-grid">
+          <h2 style="grid-column: 1/-1;">Interesting Facts About Iowa</h2>
+
+          <div class="fact-card">
+            <h3>First Caucuses</h3>
+            <p>Iowa holds the first presidential caucuses every four years, giving it unique political importance since 1972</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Corn Production Leader</h3>
+            <p>Iowa produces about 20% of U.S. corn—over 13 billion bushels in high-yield years</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Pork Capital</h3>
+            <p>Iowa raises over 23 million hogs—more than 7 hogs for every person and one-third of U.S. production</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Wind Energy Leader</h3>
+            <p>Over 57% of Iowa's electricity comes from wind power—the highest percentage of any state</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Iowa State Fair</h3>
+            <p>The Iowa State Fair attracts over 1 million visitors annually and inspired the novel and movie "State Fair"</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Bridges of Madison County</h3>
+            <p>Madison County's covered bridges inspired the bestselling novel and Clint Eastwood film</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Highest Literacy Rate</h3>
+            <p>Iowa consistently ranks first or second nationally in literacy rate and educational achievement</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Star Trek Captain</h3>
+            <p>Captain James T. Kirk will be born in Riverside, Iowa in 2228 according to Star Trek canon—town celebrates</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Sliced Bread Invention</h3>
+            <p>Pre-sliced bread was first sold in Chillicothe, Iowa in 1928—"the greatest thing since sliced bread"</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Largest Popcorn Producer</h3>
+            <p>Iowa produces more popcorn than any other state—about one-quarter of U.S. production</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Egg Production</h3>
+            <p>Iowa leads the nation in egg production with over 16 billion eggs annually from 60 million hens</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Field of Dreams</h3>
+            <p>The Field of Dreams movie site near Dyersville attracts baseball fans from around the world</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Grant Wood</h3>
+            <p>Artist Grant Wood painted "American Gothic" featuring a farmer and daughter, Iowa's most iconic artwork</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Shortest & Steepest Railroad</h3>
+            <p>The Fenelon Place Elevator in Dubuque is the world's shortest, steepest scenic railway at 296 feet</p>
+          </div>
+        </div>
+
+        <section class="content-section">
+          <h2>Neighboring States</h2>
+          <div class="neighbors-grid">
+            <a href="/states/minnesota/" class="neighbor-card">
+              <h3>Minnesota</h3>
+              <p>North • North Star State</p>
+            </a>
+            <a href="/states/wisconsin/" class="neighbor-card">
+              <h3>Wisconsin</h3>
+              <p>Northeast (across Mississippi River) • Badger State</p>
+            </a>
+            <a href="/states/illinois/" class="neighbor-card">
+              <h3>Illinois</h3>
+              <p>East (across Mississippi River) • Prairie State</p>
+            </a>
+            <a href="/states/missouri/" class="neighbor-card">
+              <h3>Missouri</h3>
+              <p>South • Show-Me State</p>
+            </a>
+            <a href="/states/nebraska/" class="neighbor-card">
+              <h3>Nebraska</h3>
+              <p>West • Cornhusker State</p>
+            </a>
+            <a href="/states/south-dakota/" class="neighbor-card">
+              <h3>South Dakota</h3>
+              <p>Northwest • Mount Rushmore State</p>
+            </a>
+          </div>
+        </section>
+
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="footer-section">
+        <h3>Map United States</h3>
+        <p>Explore interactive maps and comprehensive information about all 50 U.S. states.</p>
+      </div>
+      <div class="footer-section">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/maps/time-zones/">Time Zones</a></li>
+          <li><a href="/compare/">Compare States</a></li>
+          <li><a href="/quiz/">Geography Quiz</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Neighboring States</h4>
+        <ul>
+          <li><a href="/states/minnesota/">Minnesota</a></li>
+          <li><a href="/states/wisconsin/">Wisconsin</a></li>
+          <li><a href="/states/illinois/">Illinois</a></li>
+          <li><a href="/states/missouri/">Missouri</a></li>
+          <li><a href="/states/nebraska/">Nebraska</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Popular States</h4>
+        <ul>
+          <li><a href="/states/california/">California</a></li>
+          <li><a href="/states/texas/">Texas</a></li>
+          <li><a href="/states/florida/">Florida</a></li>
+          <li><a href="/states/new-york/">New York</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Map United States. Educational resource for geography enthusiasts.</p>
+    </div>
+  </footer>
+
+  <script src="/assets/js/utils.js" defer></script>
+  <script>
+  (function() {
+    var s = document.createElement('script');
+    s.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+    s.async = true;
+    s.onload = function() {
+      var c = document.createElement('script');
+      c.src = '/assets/js/leaflet-config.js';
+      c.onload = function() {
+        var map = initStateMap('ia-map', 'iowa');
+        var cities = [
+          {name: 'Des Moines', coords: [41.6005, -93.6091], isCapital: true, population: '214K'},
+          {name: 'Cedar Rapids', coords: [41.9779, -91.6656], population: '138K'},
+          {name: 'Davenport', coords: [41.5236, -90.5776], population: '102K'},
+          {name: 'Sioux City', coords: [42.4960, -96.4003], population: '86K'},
+          {name: 'Iowa City', coords: [41.6611, -91.5302], population: '75K'},
+          {name: 'Waterloo', coords: [42.4928, -92.3426], population: '67K'}
+        ];
+        if (map && typeof addCityMarkers === 'function') {
+          addCityMarkers(map, cities);
+        }
+      };
+      document.body.appendChild(c);
+    };
+    document.body.appendChild(s);
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore Vermont's interactive map featuring Montpelier, Burlington, and Green Mountains. Discover maple syrup, fall foliage, Ben & Jerry's, and rural New England charm.">
+  <meta name="keywords" content="vermont map, montpelier, burlington, green mountain state, maple syrup, fall foliage, skiing, ben and jerry's, covered bridges">
+
+  <meta property="og:title" content="Vermont Map - Green Mountain State | Maple Syrup & Fall Foliage">
+  <meta property="og:description" content="Interactive map of Vermont showing Green Mountains and charming towns. Explore New England's rural beauty and maple traditions.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mapunitedstates.com/states/vermont/">
+
+  <link rel="canonical" href="https://mapunitedstates.com/states/vermont/">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32x32.png">
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#2563eb">
+
+  <title>Vermont Map - Green Mountain State, Maple Syrup & Fall Foliage | Map United States</title>
+
+  <style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{font-size:16px;-webkit-text-size-adjust:100%}body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;line-height:1.6;color:#1f2937;background:#fff}.container{max-width:1280px;margin:0 auto;padding:0 1rem}.header{background:#fff;border-bottom:1px solid #e5e7eb;position:sticky;top:0;z-index:100}.nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 0}.logo{font-size:1.25rem;font-weight:700;color:#2563eb;text-decoration:none}h1,h2,h3{font-weight:700;line-height:1.2;color:#111827}h1{font-size:2.5rem;margin-bottom:1rem}@media(max-width:768px){h1{font-size:2rem}}.leaflet-control-attribution{display:none!important}</style>
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" media="print" onload="this.media='all'">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Place",
+    "name": "Vermont",
+    "alternateName": "The Green Mountain State",
+    "description": "Vermont is the 50th most populous state (second-least), known as the Green Mountain State. Home to Montpelier, Burlington, and Green Mountains. Famous for maple syrup (largest U.S. producer), fall foliage, skiing, Ben & Jerry's ice cream, covered bridges, Bernie Sanders, and independent spirit. Second-least populous state with strong progressive values.",
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": "44.0459",
+      "longitude": "-72.7107"
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "addressRegion": "VT",
+      "addressCountry": "US"
+    }
+  }
+  </script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9SES92580W"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-9SES92580W');
+</script></head>
+<body>
+  <a href="#main-content" class="skip-to-content">Skip to main content</a>
+
+  <header class="header">
+    <nav class="nav container">
+      <a href="/" class="logo">Map United States</a>
+      <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-menu">
+        <li><a href="/">Home</a></li>
+        <li><a href="/maps/time-zones/">Time Zones</a></li>
+        <li><a href="/compare/">Compare States</a></li>
+        <li><a href="/quiz/">Quiz</a></li>
+        <li><a href="/download/">Downloads</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span class="separator">/</span>
+        <a href="/">States</a>
+        <span class="separator">/</span>
+        <span aria-current="page">Vermont</span>
+      </nav>
+
+      <article>
+        <header class="page-header">
+          <h1>Vermont - The Green Mountain State</h1>
+          <p class="lead">Maple syrup, fall foliage, and New England independence</p>
+        </header>
+
+        <div class="grid grid-2">
+          <div class="card">
+            <h2>Quick Facts</h2>
+            <table class="info-table">
+              <tr><th>Capital</th><td>Montpelier</td></tr>
+              <tr><th>Largest City</th><td>Burlington</td></tr>
+              <tr><th>Population</th><td>647,064 (2023)</td></tr>
+              <tr><th>Area</th><td>9,616 sq mi</td></tr>
+              <tr><th>Statehood</th><td>March 4, 1791 (14th)</td></tr>
+              <tr><th>Nickname</th><td>The Green Mountain State</td></tr>
+              <tr><th>Time Zone</th><td>Eastern (ET)</td></tr>
+              <tr><th>State Motto</th><td>"Freedom and Unity"</td></tr>
+            </table>
+          </div>
+
+          <div class="map-container">
+            <div id="vt-map" style="height: 400px; border-radius: 8px; border: 2px solid #e5e7eb;"></div>
+            <p class="map-caption">Interactive map of Vermont showing major cities</p>
+          </div>
+        </div>
+
+        <section class="section">
+          <h2>About Vermont</h2>
+          <p>Vermont, officially the State of Vermont, is located in the New England region of the northeastern United States. With approximately 647,000 residents, Vermont is the second-least populous state (only Wyoming has fewer people). Montpelier is the smallest state capital by population (about 8,000), while Burlington is Vermont's largest city and vibrant cultural center on the shores of Lake Champlain.</p>
+
+          <p>Vermont's name comes from French "vert mont" meaning "green mountain," referencing the heavily forested Green Mountains running the length of the state. Vermont is the most rural state in America with no cities over 50,000 population and a culture emphasizing small-town community, environmental stewardship, and fierce independence. The state was an independent republic from 1777-1791 before joining the Union as the 14th state—the first added after the original thirteen colonies.</p>
+
+          <div class="info-box mt-3">
+            <h3>Geography & Climate</h3>
+            <p>Vermont features mountains, valleys, and forests. Climate is humid continental with cold, snowy winters and warm summers. Major features include:</p>
+            <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+              <li>Highest point: Mount Mansfield (4,395 ft), highest in Vermont</li>
+              <li>Major waterways: Lake Champlain, Connecticut River, Winooski River</li>
+              <li>Green Mountains: Forested range running north-south through state</li>
+              <li>78% forested—among most forested states</li>
+              <li>Long Trail: 273-mile hiking trail predating Appalachian Trail</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>Maple Syrup Capital</h2>
+          <p>Vermont produces more maple syrup than any other U.S. state, accounting for approximately 50% of national production with over 2 million gallons annually. Maple sugaring is deeply embedded in Vermont culture and economy. Every spring (typically March), when daytime temperatures rise above freezing while nights remain cold, sap flows in sugar maple trees. Sugarmakers tap trees, collect sap (98% water, 2% sugar), and boil it down—requiring about 40 gallons of sap to produce one gallon of syrup.</p>
+
+          <p>Traditional methods used buckets hanging from taps to collect sap, transported by horse-drawn sleds to sugarhouses. Modern operations employ tubing systems connecting thousands of trees directly to collection tanks, and reverse osmosis to remove water before boiling, improving efficiency. However, many small producers maintain traditional practices, and sugarhouses welcome visitors during "sugaring season" to watch boiling, taste samples, and buy fresh syrup. Vermont maple syrup is graded by color and flavor—from Golden (delicate) to Very Dark (robust).</p>
+
+          <p>Climate change threatens maple syrup production as warmer winters and unpredictable temperature swings affect sap flow. Vermont's maple industry represents not just economics but cultural identity—maple leaf on state quarter, maple-themed festivals, and syrup as Vermont's most iconic export. The state strictly regulates "Vermont maple syrup" labeling to ensure authenticity, protecting the brand's premium reputation.</p>
+        </section>
+
+        <section class="section">
+          <h2>Fall Foliage Tourism</h2>
+          <p>Vermont's autumn foliage is legendary, attracting "leaf-peepers" from around the world. The state's hardwood forests—sugar maples, red maples, oaks, birches, and beeches—create spectacular color displays peaking typically late September through mid-October. The combination of cool nights, warm days, and dry weather produces the most vibrant colors as chlorophyll breaks down revealing red, orange, and yellow pigments.</p>
+
+          <p>Scenic drives through Vermont during foliage season offer breathtaking views. Route 100, running the length of the state through the Green Mountains, is particularly spectacular. Covered bridges, white-steepled churches, red barns, and small villages surrounded by blazing autumn forests create quintessential New England scenes. Tourism during foliage season is vital to Vermont's economy, with hotels, inns, and restaurants booked months in advance.</p>
+
+          <p>Vermont carefully manages tourism to preserve character—banning billboards statewide (one of four states with complete bans), limiting chain development, and emphasizing local, sustainable tourism. This approach maintains the rural charm that attracts visitors while generating essential revenue for small communities. Foliage tourism represents Vermont's ability to market natural beauty while protecting what makes Vermont special.</p>
+        </section>
+
+        <section class="section">
+          <h2>Ben & Jerry's & Local Food</h2>
+          <p>Ben & Jerry's, founded in Burlington in 1978 by Ben Cohen and Jerry Greenfield in a renovated gas station, became an iconic Vermont brand. Starting with a $12,000 investment and correspondence course in ice cream making, they built an empire known for inventive flavors (Cherry Garcia, Chunky Monkey, Phish Food), creative names, and social activism. Ben & Jerry's championed progressive causes including environmentalism, fair trade, and marriage equality before being acquired by Unilever in 2000, though maintaining independent operations.</p>
+
+          <p>Ben & Jerry's factory in Waterbury offers popular tours where visitors see production and enjoy free samples. The "Flavor Graveyard" memorializes discontinued flavors with humorous tombstones. The company exemplifies Vermont values—quality local ingredients (Vermont dairy), environmental responsibility, and using business as force for social good. Though no longer Vermont-owned, Ben & Jerry's remains deeply associated with Vermont identity.</p>
+
+          <p>Vermont's local food movement extends beyond ice cream to cheese (Cabot Creamery cooperative, Vermont artisan cheeses), craft beer (hundreds of breweries including Magic Hat, Long Trail), cider, and farm-to-table restaurants. Vermont passed GMO labeling laws and promotes sustainable agriculture. Farmers markets, CSAs (Community Supported Agriculture), and direct farm sales are widespread. This commitment to local, sustainable food reflects Vermont's environmental values and supports small farms maintaining working landscapes.</p>
+        </section>
+
+        <section class="section">
+          <h2>Skiing & Winter Recreation</h2>
+          <p>Vermont is the birthplace of American skiing, with the first ski tow in North America installed in Woodstock in 1934. The state developed as a major ski destination with resorts including Stowe ("Ski Capital of the East"), Killington (largest ski area in Eastern U.S.), Sugarbush, Stratton, and others. Vermont's Green Mountains may lack the elevation of Western ranges, but consistent snowfall, accessible terrain, and New England charm attract millions of skiers annually.</p>
+
+          <p>Stowe, at the base of Mount Mansfield, epitomizes Vermont skiing—challenging trails, historic lodges, and picturesque village. The area has hosted World Cup races and Olympic training. Cross-country skiing and backcountry skiing are popular, with the Catamount Trail traversing Vermont's length. Ice skating, snowshoeing, and winter hiking draw outdoor enthusiasts to Vermont's snowy landscapes.</p>
+
+          <p>Skiing faces climate challenges as warming reduces snowfall and shortens seasons. Vermont resorts invest in snowmaking technology, but warmer winters threaten the industry's viability. The ski economy employs thousands and generates hundreds of millions annually, making climate adaptation crucial. Vermont balances ski industry needs with environmental protection—some resorts emphasize sustainability through renewable energy, conservation easements, and limiting development.</p>
+        </section>
+
+        <section class="section">
+          <h2>Progressive Politics & Bernie Sanders</h2>
+          <p>Vermont has a reputation for progressive politics and independent thinking. Bernie Sanders, longtime Vermont Senator and two-time Democratic presidential candidate, embodies Vermont's political culture. Sanders served as Burlington mayor (1981-1989), U.S. Representative (1991-2007), and U.S. Senator (2007-present), the longest-serving independent in congressional history. His democratic socialist platform—Medicare for All, free college, wealth redistribution—resonated nationally, particularly with younger voters.</p>
+
+          <p>Vermont was the first state to legalize civil unions for same-sex couples (2000) and the first to legalize same-sex marriage through legislature rather than court ruling (2009). The state passed single-payer healthcare legislation (though implementation proved financially unfeasible) and decriminalized marijuana early. Vermont has no death penalty, strict gun control by rural state standards, and progressive environmental laws.</p>
+
+          <p>However, Vermont's progressive image contrasts with its demographic homogeneity—Vermont is the second-whitest state (94%), creating tensions around racial justice, inclusion, and whether progressive policies translate to diverse populations. Vermont's small population and town meeting democracy foster civic engagement but also insularity. The state's independent streak is bipartisan—Vermont elected Republican governors while sending Sanders to Washington, reflecting pragmatic independence over strict ideology.</p>
+        </section>
+
+        <section class="section">
+          <h2>Major Cities & Towns</h2>
+          <div class="grid grid-3">
+            <div class="card">
+              <h3>Burlington</h3>
+              <p><strong>Population:</strong> 44,743<br>
+              <strong>Metro Area:</strong> 225,562<br>
+              Largest city, University of Vermont, Lake Champlain, Church Street marketplace</p>
+            </div>
+            <div class="card">
+              <h3>South Burlington</h3>
+              <p><strong>Population:</strong> 20,292<br>
+              Suburban, commercial center, residential growth</p>
+            </div>
+            <div class="card">
+              <h3>Rutland</h3>
+              <p><strong>Population:</strong> 15,807<br>
+              Marble quarrying heritage, western Vermont hub</p>
+            </div>
+            <div class="card">
+              <h3>Essex Junction</h3>
+              <p><strong>Population:</strong> 10,761<br>
+              Burlington suburb, family-oriented community</p>
+            </div>
+            <div class="card">
+              <h3>Montpelier</h3>
+              <p><strong>Population:</strong> 7,855<br>
+              State capital, smallest state capital in U.S., walkable downtown</p>
+            </div>
+            <div class="card">
+              <h3>Brattleboro</h3>
+              <p><strong>Population:</strong> 7,016<br>
+              Arts community, Connecticut River, southern Vermont</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>Counties</h2>
+          <p>Vermont has 14 counties. Major counties include:</p>
+          <div class="grid grid-4 mt-3">
+            <div class="card"><strong>Chittenden County</strong><br>Pop: 169,869</div>
+            <div class="card"><strong>Rutland County</strong><br>Pop: 58,320</div>
+            <div class="card"><strong>Washington County</strong><br>Pop: 58,634</div>
+            <div class="card"><strong>Windsor County</strong><br>Pop: 54,726</div>
+            <div class="card"><strong>Franklin County</strong><br>Pop: 50,336</div>
+            <div class="card"><strong>Windham County</strong><br>Pop: 45,791</div>
+            <div class="card"><strong>Bennington County</strong><br>Pop: 35,802</div>
+            <div class="card"><strong>Addison County</strong><br>Pop: 37,363</div>
+          </div>
+        </section>
+
+        <section class="section" style="background: var(--gray-50); padding: 2rem; border-radius: var(--radius-lg);">
+          <h2>Interesting Facts</h2>
+          <div class="grid grid-2" style="gap: 1rem;">
+            <div class="card"><strong>🍁 Maple Syrup Leader</strong><p>Produces 50% of U.S. maple syrup—over 2 million gallons annually</p></div>
+            <div class="card"><strong>👥 Second-Least Populous</strong><p>Only 647,000 residents—only Wyoming has fewer people</p></div>
+            <div class="card"><strong>🏛️ Smallest Capital</strong><p>Montpelier has only 8,000 people—smallest state capital in America</p></div>
+            <div class="card"><strong>🍦 Ben & Jerry's</strong><p>Founded in Burlington 1978—iconic socially conscious ice cream brand</p></div>
+            <div class="card"><strong>🎿 Birthplace of U.S. Skiing</strong><p>First ski tow in North America installed in Woodstock, Vermont (1934)</p></div>
+            <div class="card"><strong>🍂 Fall Foliage Capital</strong><p>Legendary autumn colors attract millions of "leaf-peepers" annually</p></div>
+            <div class="card"><strong>🌲 Most Rural State</strong><p>No cities over 50,000; most rural state in America by various metrics</p></div>
+            <div class="card"><strong>🏔️ Green Mountains</strong><p>Named from French "vert mont"; heavily forested range through state</p></div>
+            <div class="card"><strong>🗳️ Bernie Sanders</strong><p>Longest-serving independent in Congress; shaped progressive politics nationally</p></div>
+            <div class="card"><strong>🏳️‍🌈 Marriage Equality Leader</strong><p>First state to legalize same-sex marriage via legislature (2009)</p></div>
+            <div class="card"><strong>🚫 No Billboards</strong><p>One of four states banning billboards statewide—preserves scenic beauty</p></div>
+            <div class="card"><strong>🏞️ Long Trail</strong><p>273-mile hiking trail (1910)—oldest long-distance trail in U.S., predates Appalachian Trail</p></div>
+            <div class="card"><strong>🧀 Cabot Cheese</strong><p>Farmer cooperative since 1919; award-winning Vermont cheddar</p></div>
+            <div class="card"><strong>🌉 Covered Bridges</strong><p>Over 100 historic covered bridges—picturesque symbols of Vermont</p></div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>Neighboring States</h2>
+          <div class="flex gap-2" style="flex-wrap: wrap;">
+            <a href="/states/massachusetts/" class="btn btn-secondary">Massachusetts (South)</a>
+            <a href="/states/new-hampshire/" class="btn btn-secondary">New Hampshire (East)</a>
+            <a href="/states/new-york/" class="btn btn-secondary">New York (West)</a>
+          </div>
+          <p class="mt-2" style="font-size: 0.9rem; color: var(--gray-600);">Vermont shares its northern border with Quebec, Canada.</p>
+        </section>
+
+        <section class="section">
+          <div class="card">
+            <h2>Compare Vermont</h2>
+            <p>Compare Vermont with other states by population, area, economy, and demographics.</p>
+            <a href="/compare/?states=vermont" class="btn btn-primary mt-2">Compare with Other States</a>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div>
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/compare/">Compare States</a></li>
+            <li><a href="/quiz/">Quiz</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Neighboring States</h4>
+          <ul>
+            <li><a href="/states/massachusetts/">Massachusetts</a></li>
+            <li><a href="/states/new-hampshire/">New Hampshire</a></li>
+            <li><a href="/states/new-york/">New York</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Popular States</h4>
+          <ul>
+            <li><a href="/states/texas/">Texas</a></li>
+            <li><a href="/states/florida/">Florida</a></li>
+            <li><a href="/states/california/">California</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Map United States. Educational resource for US geography.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/utils.js" defer></script>
+  <script>
+  (function() {
+    var s = document.createElement('script');
+    s.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+    s.async = true;
+    s.onload = function() {
+      var c = document.createElement('script');
+      c.src = '/assets/js/leaflet-config.js';
+      c.onload = function() {
+        var map = initStateMap('vt-map', 'vermont');
+        var cities = [
+          {name: 'Montpelier', coords: [44.2601, -72.5754], isCapital: true, population: '8K'},
+          {name: 'Burlington', coords: [44.4759, -73.2121], population: '45K'},
+          {name: 'South Burlington', coords: [44.4669, -73.1709], population: '20K'},
+          {name: 'Rutland', coords: [43.6106, -72.9726], population: '16K'},
+          {name: 'Essex Junction', coords: [44.4906, -73.1107], population: '11K'},
+          {name: 'Brattleboro', coords: [42.8509, -72.5579], population: '7K'}
+        ];
+        if (map && typeof addCityMarkers === 'function') {
+          addCityMarkers(map, cities);
+        }
+      };
+      document.body.appendChild(c);
+    };
+    document.body.appendChild(s);
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore Rhode Island's interactive map featuring Providence, Newport, and Narragansett Bay. Discover the Ocean State's colonial history, mansions, beaches, and smallest state charm.">
+  <meta name="keywords" content="rhode island map, providence, newport, ocean state, newport mansions, narragansett bay, colonial history, smallest state, roger williams">
+
+  <meta property="og:title" content="Rhode Island Map - The Ocean State | Newport Mansions & Colonial Heritage">
+  <meta property="og:description" content="Interactive map of Rhode Island showing Providence, Newport, and coastal towns. Explore America's smallest state and colonial founding.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mapunitedstates.com/states/rhode-island/">
+
+  <link rel="canonical" href="https://mapunitedstates.com/states/rhode-island/">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32x32.png">
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#2563eb">
+
+  <title>Rhode Island Map - Ocean State, Newport Mansions & Smallest State | Map United States</title>
+
+  <style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{font-size:16px;-webkit-text-size-adjust:100%}body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;line-height:1.6;color:#1f2937;background:#fff}.container{max-width:1280px;margin:0 auto;padding:0 1rem}.header{background:#fff;border-bottom:1px solid #e5e7eb;position:sticky;top:0;z-index:100}.nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 0}.logo{font-size:1.25rem;font-weight:700;color:#2563eb;text-decoration:none}h1,h2,h3{font-weight:700;line-height:1.2;color:#111827}h1{font-size:2.5rem;margin-bottom:1rem}@media(max-width:768px){h1{font-size:2rem}}.leaflet-control-attribution{display:none!important}</style>
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" media="print" onload="this.media='all'">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Place",
+    "name": "Rhode Island",
+    "alternateName": "The Ocean State",
+    "description": "Rhode Island is the 45th most populous state and smallest by area, known as the Ocean State. Home to Providence, Newport mansions, and Roger Williams heritage. Famous for religious freedom founding, colonial history, Gilded Age wealth, beaches, sailing, and Federal Hill Italian culture. One of original 13 colonies.",
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": "41.5801",
+      "longitude": "-71.4774"
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "addressRegion": "RI",
+      "addressCountry": "US"
+    }
+  }
+  </script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9SES92580W"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-9SES92580W');
+</script></head>
+<body>
+  <a href="#main-content" class="skip-to-content">Skip to main content</a>
+
+  <header class="header">
+    <nav class="nav container">
+      <a href="/" class="logo">Map United States</a>
+      <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-menu">
+        <li><a href="/">Home</a></li>
+        <li><a href="/maps/time-zones/">Time Zones</a></li>
+        <li><a href="/compare/">Compare States</a></li>
+        <li><a href="/quiz/">Quiz</a></li>
+        <li><a href="/download/">Downloads</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span class="separator">/</span>
+        <a href="/">States</a>
+        <span class="separator">/</span>
+        <span aria-current="page">Rhode Island</span>
+      </nav>
+
+      <article>
+        <header class="page-header">
+          <h1>Rhode Island - The Ocean State</h1>
+          <p class="lead">America's smallest state with outsized history and coastal charm</p>
+        </header>
+
+        <div class="grid grid-2">
+          <div class="card">
+            <h2>Quick Facts</h2>
+            <table class="info-table">
+              <tr><th>Capital</th><td>Providence</td></tr>
+              <tr><th>Largest City</th><td>Providence</td></tr>
+              <tr><th>Population</th><td>1,095,962 (2023)</td></tr>
+              <tr><th>Area</th><td>1,214 sq mi</td></tr>
+              <tr><th>Statehood</th><td>May 29, 1790 (13th)</td></tr>
+              <tr><th>Nickname</th><td>The Ocean State</td></tr>
+              <tr><th>Time Zone</th><td>Eastern (ET)</td></tr>
+              <tr><th>State Motto</th><td>"Hope"</td></tr>
+            </table>
+          </div>
+
+          <div class="map-container">
+            <div id="ri-map" style="height: 400px; border-radius: 8px; border: 2px solid #e5e7eb;"></div>
+            <p class="map-caption">Interactive map of Rhode Island showing major cities</p>
+          </div>
+        </div>
+
+        <section class="section">
+          <h2>About Rhode Island</h2>
+          <p>Rhode Island, officially the State of Rhode Island, is the smallest U.S. state by area at just 1,214 square miles—roughly 37 miles long and 48 miles wide. Despite its tiny size, over 1 million people call Rhode Island home, making it the second-most densely populated state after New Jersey. The state's full official name was "State of Rhode Island and Providence Plantations" until 2020, when voters approved removing "and Providence Plantations" due to slavery connotations, making it simply the State of Rhode Island.</p>
+
+          <p>Rhode Island consists of two main parts: the mainland and 35+ islands in Narragansett Bay, including Aquidneck Island (home to Newport and Middletown), Conanicut Island (Jamestown), and Block Island. Providence serves as both state capital and largest city. Despite being America's smallest state, Rhode Island has 400 miles of coastline due to its complex geography of bays, inlets, and islands, earning its nickname "The Ocean State." The state's compact size means you can drive from one end to the other in less than an hour.</p>
+
+          <div class="info-box mt-3">
+            <h3>Geography & Climate</h3>
+            <p>Rhode Island features coastal lowlands, Narragansett Bay, and gentle hills. The climate is humid continental with maritime influences. Major geographic features include:</p>
+            <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+              <li>Highest point: Jerimoth Hill (812 ft), highest in state</li>
+              <li>Major water bodies: Narragansett Bay, Block Island Sound</li>
+              <li>400 miles of coastline despite tiny size</li>
+              <li>35+ islands including Aquidneck Island (largest), Block Island</li>
+              <li>Smallest state: 1,214 square miles total, 1,034 square miles land</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>Roger Williams & Religious Freedom</h2>
+          <p>Rhode Island was founded on principles of religious freedom and separation of church and state—revolutionary concepts in the 1600s. Roger Williams, a Puritan minister banished from Massachusetts Bay Colony in 1636 for his radical beliefs in religious liberty and fair treatment of Native Americans, fled south and founded Providence. Williams purchased land from the Narragansett Indians, establishing a settlement where people of all faiths could worship freely without government interference.</p>
+
+          <p>Williams's principles attracted religious minorities persecuted elsewhere. Anne Hutchinson, also banished from Massachusetts for challenging Puritan orthodoxy, founded Portsmouth on Aquidneck Island in 1638. Other settlements including Newport (1639) and Warwick (1642) formed Rhode Island's early communities. The colony welcomed Quakers, Jews, Baptists, and others denied religious freedom in other colonies. In 1658, 15 Jewish families arrived in Newport, establishing Touro Synagogue in 1763—the oldest surviving synagogue in the United States and a National Historic Site.</p>
+
+          <p>Williams's radical ideas about religious freedom, individual conscience, and separation of church and state profoundly influenced American democracy. His concepts appeared in the First Amendment to the U.S. Constitution over a century later. Rhode Island was the last of the original 13 colonies to ratify the Constitution (May 29, 1790), waiting until the Bill of Rights was added to protect individual liberties. This independent streak and commitment to personal freedom remain central to Rhode Island's identity.</p>
+        </section>
+
+        <section class="section">
+          <h2>Newport Mansions & Gilded Age</h2>
+          <p>Newport became America's premier summer resort during the Gilded Age (1870s-1900s), when wealthy families including the Vanderbilts, Astors, and Morgans built extravagant "summer cottages" that were actually palatial mansions. These estates, concentrated along Bellevue Avenue and Ocean Drive, showcased unprecedented wealth and architectural grandeur. The Breakers, built by Cornelius Vanderbilt II in 1895, is the most famous—a 70-room Italian Renaissance palazzo costing $7 million (over $200 million today) with rooms decorated in marble, gold, and alabaster.</p>
+
+          <p>Other magnificent mansions include Marble House (built by William K. Vanderbilt, inspired by Versailles' Petit Trianon), Rosecliff (modeled after Versailles' Grand Trianon), and The Elms (French château-style). These estates hosted lavish parties and social events where Gilded Age society competed for status through displays of wealth and extravagance. Mrs. Astor's legendary "400" represented New York high society's inner circle, many of whom summered in Newport. The mansions employed armies of servants, featured cutting-edge technology, and contained priceless art and furnishings.</p>
+
+          <p>Today, the Preservation Society of Newport County maintains nine historic mansions open to the public, offering glimpses into Gilded Age opulence. Newport attracts millions of visitors annually to tour the mansions, walk the Cliff Walk (a 3.5-mile public path along the shoreline behind the estates), and explore the historic waterfront. The mansions represent both architectural masterpieces and symbols of the extreme wealth inequality that characterized the Gilded Age, when industrial titans amassed fortunes while workers labored in difficult conditions.</p>
+        </section>
+
+        <section class="section">
+          <h2>Naval Heritage & America's Cup</h2>
+          <p>Newport has been a Navy town since the American Revolution. The Naval Station Newport, established in 1883, remains a major Navy presence housing the Naval War College (founded 1884), the oldest institution of its kind in the world, where Navy officers study strategy, national security, and leadership. Naval Station Newport also hosts Naval Undersea Warfare Center and other commands. Thousands of military personnel and civilians work at Navy installations, making the military a significant economic factor.</p>
+
+          <p>Newport was home to the America's Cup, yacht racing's most prestigious competition, from 1930 to 1983. The America's Cup, named after the yacht America which won the inaugural race around the Isle of Wight in 1851, became synonymous with Newport. The New York Yacht Club successfully defended the Cup 24 consecutive times over 132 years, the longest winning streak in sports history. Most defenses occurred in Newport waters. In 1983, Australia II's victory ended the streak, breaking American dominance and beginning the Cup's travels to other nations.</p>
+
+          <p>Despite losing the America's Cup, Newport remains a world sailing capital. The International Tennis Hall of Fame is also located in Newport, housed in the Newport Casino where the first U.S. National Lawn Tennis Championship (now the U.S. Open) was held in 1881. The Newport Folk Festival, founded in 1959, is where Bob Dylan famously "went electric" in 1965, and the Newport Jazz Festival, founded in 1954, brought legends like Duke Ellington and Miles Davis to perform. These festivals continue attracting music fans to Fort Adams State Park each summer.</p>
+        </section>
+
+        <section class="section">
+          <h2>Industrial Revolution & Textiles</h2>
+          <p>Rhode Island played a crucial role in America's Industrial Revolution. Samuel Slater, known as the "Father of the American Industrial Revolution," built the first successful water-powered cotton spinning mill in Pawtucket in 1793. Slater had worked in English textile mills and memorized the designs of machinery (exporting plans was illegal). His mill at Slater Mill Historic Site launched America's textile industry, transforming the nation from agricultural to industrial economy.</p>
+
+          <p>The Blackstone River, connecting Worcester, Massachusetts, to Providence, powered numerous mills, making the Blackstone Valley one of America's first industrialized regions. Textile mills proliferated across Rhode Island through the 1800s, attracting immigrant workers from Ireland, Italy, Portugal, French Canada, and Eastern Europe. Cities like Pawtucket, Woonsocket, and Central Falls developed around mills. Rhode Island became a manufacturing powerhouse producing textiles, jewelry, silverware, and machinery.</p>
+
+          <p>The textile industry declined in the 20th century as companies moved south for cheaper labor, then overseas. Mill closures devastated Rhode Island communities economically. However, many historic mill buildings have been adaptively reused as apartments, offices, museums, and restaurants. The Blackstone River Valley National Historical Park preserves this industrial heritage. Rhode Island has transitioned toward education, healthcare, tourism, and technology sectors, though it still maintains jewelry and silverware manufacturing in Providence's Jewelry District.</p>
+        </section>
+
+        <section class="section">
+          <h2>Federal Hill & Italian Heritage</h2>
+          <p>Providence's Federal Hill neighborhood is one of America's most authentic Italian-American communities, often called "Little Italy." Italian immigrants arrived in large numbers in the late 1800s and early 1900s, primarily from southern Italy and Sicily, seeking work in mills, construction, and other industries. They established homes, businesses, churches, and social clubs centered on Federal Hill, creating a vibrant ethnic enclave that preserved Italian language, customs, and traditions.</p>
+
+          <p>Federal Hill's Atwells Avenue is lined with Italian restaurants, bakeries, cafes, specialty food shops, and bocce courts. The neighborhood's iconic gateway arch, topped with a bronze pine cone (La Pigna), symbolizes welcome, abundance, and quality—Italian hospitality values. The area comes alive during feasts honoring patron saints, with processions, music, food, and community gatherings. The Columbus Day celebration and St. Joseph's Day feast are major annual events.</p>
+
+          <p>Rhode Island's Italian-American influence extends beyond Federal Hill. The state has the highest percentage of Italian-Americans of any state (approximately 19% of the population). This heritage shapes Rhode Island cuisine (pizza strips, stuffies, calamari), politics (numerous Italian-American politicians), and culture. Federal Hill remains a living Italian neighborhood where families still run businesses, Italian is spoken, and traditions are maintained, unlike many other "Little Italys" that have become primarily tourist destinations.</p>
+        </section>
+
+        <section class="section">
+          <h2>Major Cities</h2>
+          <div class="grid grid-3">
+            <div class="card">
+              <h3>Providence</h3>
+              <p><strong>Population:</strong> 190,934<br>
+              <strong>Metro Area:</strong> 1,676,579<br>
+              Capital and largest city, universities, arts, Federal Hill Italian district</p>
+            </div>
+            <div class="card">
+              <h3>Warwick</h3>
+              <p><strong>Population:</strong> 82,823<br>
+              Second largest city, T.F. Green Airport, suburban residential</p>
+            </div>
+            <div class="card">
+              <h3>Cranston</h3>
+              <p><strong>Population:</strong> 82,490<br>
+              Residential city, diverse community, part of Providence metro</p>
+            </div>
+            <div class="card">
+              <h3>Pawtucket</h3>
+              <p><strong>Population:</strong> 75,604<br>
+              Birthplace of American Industrial Revolution, Slater Mill</p>
+            </div>
+            <div class="card">
+              <h3>East Providence</h3>
+              <p><strong>Population:</strong> 47,442<br>
+              Residential community, waterfront along Seekonk River</p>
+            </div>
+            <div class="card">
+              <h3>Woonsocket</h3>
+              <p><strong>Population:</strong> 43,240<br>
+              Northern Rhode Island, historic mill city, French-Canadian heritage</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>Counties</h2>
+          <p>Rhode Island has 5 counties, though they have no governmental functions (abolished 1846). Counties are used for statistical purposes:</p>
+          <div class="grid grid-4 mt-3">
+            <div class="card"><strong>Providence County</strong><br>Pop: 660,741</div>
+            <div class="card"><strong>Kent County</strong><br>Pop: 170,774</div>
+            <div class="card"><strong>Washington County</strong><br>Pop: 127,613</div>
+            <div class="card"><strong>Newport County</strong><br>Pop: 85,643</div>
+            <div class="card"><strong>Bristol County</strong><br>Pop: 50,793</div>
+          </div>
+        </section>
+
+        <section class="section" style="background: var(--gray-50); padding: 2rem; border-radius: var(--radius-lg);">
+          <h2>Interesting Facts</h2>
+          <div class="grid grid-2" style="gap: 1rem;">
+            <div class="card">
+              <strong>📏 Smallest State</strong>
+              <p>Only 1,214 square miles—48 miles long, 37 miles wide; can drive across in under an hour</p>
+            </div>
+            <div class="card">
+              <strong>🏰 Newport Mansions</strong>
+              <p>Gilded Age "summer cottages" like The Breakers—70-room Vanderbilt palazzo costing $7 million in 1895</p>
+            </div>
+            <div class="card">
+              <strong>⛪ First Baptist Church</strong>
+              <p>Roger Williams founded first Baptist church in America in Providence (1638)</p>
+            </div>
+            <div class="card">
+              <strong>🕍 Oldest Synagogue</strong>
+              <p>Touro Synagogue in Newport (1763) oldest surviving synagogue in United States</p>
+            </div>
+            <div class="card">
+              <strong>🏭 Industrial Revolution Birthplace</strong>
+              <p>Samuel Slater's mill in Pawtucket (1793) launched America's Industrial Revolution</p>
+            </div>
+            <div class="card">
+              <strong>🗳️ Last to Ratify</strong>
+              <p>Last of 13 colonies to ratify Constitution (May 29, 1790)—waited for Bill of Rights</p>
+            </div>
+            <div class="card">
+              <strong>⛵ America's Cup</strong>
+              <p>Newport defended yacht racing's most prestigious trophy 24 consecutive times (1930-1983)</p>
+            </div>
+            <div class="card">
+              <strong>🍕 Highest Italian-American %</strong>
+              <p>19% Italian-American population—highest percentage of any U.S. state</p>
+            </div>
+            <div class="card">
+              <strong>🌊 400 Miles of Coastline</strong>
+              <p>Despite tiny size, 400 miles of coastline from bays, inlets, and 35+ islands</p>
+            </div>
+            <div class="card">
+              <strong>🎾 Tennis Hall of Fame</strong>
+              <p>Newport Casino hosted first U.S. National Championship (1881); now International Tennis Hall of Fame</p>
+            </div>
+            <div class="card">
+              <strong>🎸 Dylan Goes Electric</strong>
+              <p>Bob Dylan controversially plugged in at 1965 Newport Folk Festival—music history moment</p>
+            </div>
+            <div class="card">
+              <strong>☕ Coffee Milk</strong>
+              <p>Official state drink—coffee syrup mixed with milk, Rhode Island tradition</p>
+            </div>
+            <div class="card">
+              <strong>🎓 Brown University</strong>
+              <p>Ivy League university in Providence, founded 1764, seventh-oldest college in U.S.</p>
+            </div>
+            <div class="card">
+              <strong>🍦 Del's Lemonade</strong>
+              <p>Frozen lemonade invented in Cranston (1948), Rhode Island summer staple</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>Neighboring States</h2>
+          <div class="flex gap-2" style="flex-wrap: wrap;">
+            <a href="/states/massachusetts/" class="btn btn-secondary">Massachusetts (North & East)</a>
+            <a href="/states/connecticut/" class="btn btn-secondary">Connecticut (West)</a>
+          </div>
+          <p class="mt-2" style="font-size: 0.9rem; color: var(--gray-600);">Rhode Island also has extensive coastline along the Atlantic Ocean to the south, including Block Island Sound.</p>
+        </section>
+
+        <section class="section">
+          <div class="card">
+            <h2>Compare Rhode Island</h2>
+            <p>Compare Rhode Island with other states by population, area, economy, and demographics.</p>
+            <a href="/compare/?states=rhode-island" class="btn btn-primary mt-2">Compare with Other States</a>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div>
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/compare/">Compare States</a></li>
+            <li><a href="/quiz/">Quiz</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Neighboring States</h4>
+          <ul>
+            <li><a href="/states/massachusetts/">Massachusetts</a></li>
+            <li><a href="/states/connecticut/">Connecticut</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Popular States</h4>
+          <ul>
+            <li><a href="/states/texas/">Texas</a></li>
+            <li><a href="/states/florida/">Florida</a></li>
+            <li><a href="/states/california/">California</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Map United States. Educational resource for US geography.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/utils.js" defer></script>
+  <script>
+  (function() {
+    var s = document.createElement('script');
+    s.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+    s.async = true;
+    s.onload = function() {
+      var c = document.createElement('script');
+      c.src = '/assets/js/leaflet-config.js';
+      c.onload = function() {
+        var map = initStateMap('ri-map', 'rhodeisland');
+        var cities = [
+          {name: 'Providence', coords: [41.8240, -71.4128], isCapital: true, population: '191K'},
+          {name: 'Warwick', coords: [41.7001, -71.4162], population: '83K'},
+          {name: 'Cranston', coords: [41.7798, -71.4373], population: '82K'},
+          {name: 'Pawtucket', coords: [41.8787, -71.3828], population: '76K'},
+          {name: 'East Providence', coords: [41.8137, -71.3701], population: '47K'},
+          {name: 'Woonsocket', coords: [42.0029, -71.5147], population: '43K'}
+        ];
+        if (map && typeof addCityMarkers === 'function') {
+          addCityMarkers(map, cities);
+        }
+      };
+      document.body.appendChild(c);
+    };
+    document.body.appendChild(s);
+  })();
+  </script>
+</body>
+</html>

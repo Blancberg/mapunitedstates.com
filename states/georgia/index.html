@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Comprehensive guide to Georgia - The Peach State's cities, history, and landmarks. Interactive maps of Atlanta, Savannah, Augusta, and more.">
+  <meta name="keywords" content="georgia map, atlanta, savannah, augusta, peach state, georgia history, georgia cities">
+  <meta property="og:title" content="Georgia Map - Complete Guide to the Peach State">
+  <meta property="og:description" content="Explore Georgia with interactive maps, major cities, and comprehensive state information.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mapunitedstates.com/states/georgia/">
+  <link rel="canonical" href="https://mapunitedstates.com/states/georgia/">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🗺️</text></svg>">
+  <title>Georgia Map - Atlanta, Savannah & Complete State Guide</title>
+  <style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{font-size:16px;-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased}body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;line-height:1.6;color:#1f2937;background:#fff}.container{max-width:1280px;margin:0 auto;padding:0 1rem}.header{background:#fff;border-bottom:1px solid #e5e7eb;position:sticky;top:0;z-index:100}.nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 0}.logo{font-size:1.25rem;font-weight:700;color:#2563eb;text-decoration:none}h1,h2,h3{font-weight:700;line-height:1.2;color:#111827}h1{font-size:2.5rem;margin-bottom:1rem}@media(max-width:768px){h1{font-size:2rem}}</style>
+  <link rel="preconnect" href="https://unpkg.com">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="/assets/css/leaflet-custom.css" media="print" onload="this.media='all'">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Place","name":"Georgia","alternateName":"GA","description":"Georgia, the Peach State, is located in the Southeast and is known for its diverse geography, civil rights history, and thriving economy centered around Atlanta.","geo":{"@type":"GeoCoordinates","latitude":"32.1656","longitude":"-82.9001"},"address":{"@type":"PostalAddress","addressRegion":"GA","addressCountry":"US"}}
+  </script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9SES92580W"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-9SES92580W');
+</script></head>
+<body>
+  <a href="#main-content" class="skip-to-content">Skip to main content</a>
+  <header class="header">
+    <nav class="nav container">
+      <a href="/" class="logo">🗺️ Map United States</a>
+      <button class="menu-toggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+      <ul class="nav-menu">
+        <li><a href="/">Home</a></li>
+        <li><a href="/maps/time-zones/">Time Zones</a></li>
+        <li><a href="/compare/">Compare</a></li>
+        <li><a href="/quiz/">Quiz</a></li>
+        <li><a href="/download/">Downloads</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main-content">
+    <div class="container">
+      <nav class="breadcrumbs"><a href="/">Home</a><span class="separator">/</span><a href="/">States</a><span class="separator">/</span><span>Georgia</span></nav>
+      <article>
+        <header class="hero" style="background: linear-gradient(135deg, #dbeafe 0%, #eff6ff 100%); padding: 2rem; border-radius: 12px; margin-top: 1rem;">
+          <h1>Georgia - The Peach State</h1>
+          <p style="font-size: 1.125rem; color: var(--gray-700); margin-top: 0.5rem;"><strong>Capital:</strong> Atlanta | <strong>Abbreviation:</strong> GA | <strong>Region:</strong> Southeast | <strong>Population:</strong> 10.9 million</p>
+        </header>
+        <div class="grid grid-2 mt-4">
+          <div class="card">
+            <h2>Quick Facts</h2>
+            <table class="data-table">
+              <tbody>
+                <tr><td><strong>Population</strong></td><td>10,912,876</td></tr>
+                <tr><td><strong>Area</strong></td><td>59,425 sq mi (153,910 km²)</td></tr>
+                <tr><td><strong>Population Rank</strong></td><td>8th</td></tr>
+                <tr><td><strong>Area Rank</strong></td><td>24th</td></tr>
+                <tr><td><strong>Capital</strong></td><td>Atlanta</td></tr>
+                <tr><td><strong>Largest City</strong></td><td>Atlanta (499K)</td></tr>
+                <tr><td><strong>Statehood</strong></td><td>January 2, 1788 (4th state)</td></tr>
+                <tr><td><strong>Time Zone</strong></td><td>Eastern (UTC-5 / UTC-4)</td></tr>
+                <tr><td><strong>Nickname</strong></td><td>The Peach State</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="map-container">
+            <h2>Interactive Map</h2>
+            <div class="map-wrapper"><div id="ga-map" style="width: 100%; height: 400px;"></div></div>
+            <p class="text-center mt-2" style="font-size: 0.875rem; color: var(--gray-500);">🔴 Atlanta (Capital)</p>
+          </div>
+        </div>
+        <section class="section">
+          <h2>About Georgia</h2>
+          <p>Georgia is a southeastern state with a population of nearly 11 million, making it the eighth-most populous state. The state capital and largest city is Atlanta, a major economic and cultural hub with a metropolitan area exceeding 6 million people. Georgia was one of the original Thirteen Colonies and the fourth state to ratify the US Constitution on January 2, 1788. The state is named after King George II of Great Britain.</p>
+          <p>Georgia played a complex and significant role in American history. As a slave state, Georgia was central to the plantation economy growing cotton and other crops. During the Civil War, Georgia was a Confederate state and experienced major battles and Sherman's March to the Sea in 1864. In the 20th century, Georgia became the birthplace of the Civil Rights Movement, with Atlanta as its center. Dr. Martin Luther King Jr. was born in Atlanta, and the city served as headquarters for the Southern Christian Leadership Conference.</p>
+          <p>Today, Georgia has a diverse, robust economy ranked 10th nationally in GDP. Atlanta serves as a global business center, home to 18 Fortune 500 companies including The Coca-Cola Company, Delta Air Lines, The Home Depot, and UPS. The state leads the nation in peanut, pecan, and blueberry production. Georgia is also known as "the Hollywood of the South" due to its booming film and television production industry. Hartsfield-Jackson Atlanta International Airport is the world's busiest airport by passenger traffic.</p>
+          <div class="info-box mt-3">
+            <h3>Geography & Climate</h3>
+            <p>Georgia features remarkable geographic diversity from mountains to coast:</p>
+            <ul style="margin-left: 1.5rem; margin-top: 0.5rem; line-height: 1.8;">
+              <li><strong>Blue Ridge Mountains:</strong> North Georgia with Brasstown Bald, state's highest point (4,784 ft)</li>
+              <li><strong>Piedmont:</strong> Central region with rolling hills, largest geographic region</li>
+              <li><strong>Coastal Plain:</strong> Southern region with flat terrain, agriculture, and forests</li>
+              <li><strong>Atlantic Coast:</strong> 100 miles of coastline with barrier islands and marshlands</li>
+              <li><strong>Okefenokee Swamp:</strong> One of largest freshwater ecosystems in North America</li>
+              <li><strong>Climate:</strong> Humid subtropical with hot summers, mild winters, longer growing season</li>
+            </ul>
+          </div>
+        </section>
+        <section class="section">
+          <h2>Major Cities</h2>
+          <div class="grid grid-3">
+            <div class="card"><h3>Atlanta</h3><p><strong>Population:</strong> 498,715<br><strong>Metro:</strong> 6.1M<br><strong>Known For:</strong> State capital, business hub, Hartsfield-Jackson Airport, Coca-Cola, CNN, civil rights history</p></div>
+            <div class="card"><h3>Columbus</h3><p><strong>Population:</strong> 206,922<br><strong>Metro:</strong> 328K<br><strong>Known For:</strong> Fort Benning military base, Chattahoochee River, manufacturing</p></div>
+            <div class="card"><h3>Augusta</h3><p><strong>Population:</strong> 202,081<br><strong>Metro:</strong> 611K<br><strong>Known For:</strong> The Masters golf tournament, medical hub, Savannah River</p></div>
+            <div class="card"><h3>Macon</h3><p><strong>Population:</strong> 157,346<br><strong>Known For:</strong> Music heritage, historic architecture, central Georgia location</p></div>
+            <div class="card"><h3>Savannah</h3><p><strong>Population:</strong> 147,780<br><strong>Metro:</strong> 404K<br><strong>Known For:</strong> Historic squares, port city, coastal charm, tourism</p></div>
+            <div class="card"><h3>Athens</h3><p><strong>Population:</strong> 127,315<br><strong>Known For:</strong> University of Georgia, music scene, college town culture</p></div>
+          </div>
+        </section>
+        <section class="section" style="background: var(--gray-50); padding: 2rem; border-radius: 12px;">
+          <h2>Civil Rights History</h2>
+          <p>Georgia was at the center of the American Civil Rights Movement:</p>
+          <ul style="margin-left: 1.5rem; margin-top: 1rem; line-height: 1.8;">
+            <li><strong>Dr. Martin Luther King Jr.:</strong> Born in Atlanta on January 15, 1929; led the movement from Atlanta's Ebenezer Baptist Church</li>
+            <li><strong>Southern Christian Leadership Conference:</strong> Founded in Atlanta in 1957 with King as first president</li>
+            <li><strong>Albany Movement:</strong> Major desegregation campaign in Albany, Georgia (1961-1962)</li>
+            <li><strong>Atlanta Student Movement:</strong> Student-led sit-ins and protests in Atlanta during 1960s</li>
+            <li><strong>Martin Luther King Jr. National Historical Park:</strong> Preserves King's birth home and church in Atlanta</li>
+            <li><strong>Political Progress:</strong> Andrew Young became first African American congressman from Georgia since Reconstruction (1972)</li>
+            <li><strong>Legacy:</strong> Atlanta became known as "the city too busy to hate" and model for integration</li>
+          </ul>
+        </section>
+        <section class="section">
+          <h2>Economy & Industry</h2>
+          <p>Georgia has a large, diversified economy with major sectors:</p>
+          <ul style="margin-left: 1.5rem; margin-top: 1rem; line-height: 1.8;">
+            <li><strong>Transportation & Logistics:</strong> Hartsfield-Jackson Airport (world's busiest), Port of Savannah (4th largest in US), Delta Air Lines, UPS</li>
+            <li><strong>Film & Entertainment:</strong> Major film production hub with $4+ billion industry, numerous studios, tax incentives</li>
+            <li><strong>Corporate Headquarters:</strong> Home Depot, Coca-Cola, UPS, Delta, Southern Company, NCR, and 16 other Fortune 500 companies</li>
+            <li><strong>Agriculture:</strong> Top producer of peanuts, pecans, blueberries, broilers (chickens), cotton, peaches</li>
+            <li><strong>Manufacturing:</strong> Automotive (Kia), aerospace, food processing, textiles, paper products</li>
+            <li><strong>Technology:</strong> Growing tech sector in Atlanta, cybersecurity, fintech, health tech</li>
+            <li><strong>Tourism:</strong> Stone Mountain, Savannah historic district, beaches, mountains, aquarium</li>
+          </ul>
+        </section>
+        <section class="section">
+          <h2>History & Culture</h2>
+          <p>Georgia was founded as a British colony in 1733 by James Oglethorpe, the last of the Thirteen Colonies. Originally established as a buffer against Spanish Florida and a haven for debtors, Georgia quickly developed a plantation economy. After the Revolutionary War, Georgia was the fourth state to ratify the Constitution.</p>
+          <p>During the Civil War, Georgia was a major Confederate state and site of significant battles including the Atlanta Campaign (1864) and Sherman's March to the Sea. The war devastated Georgia's economy, but the state rebuilt during Reconstruction and the 20th century. Atlanta emerged as the commercial capital of the "New South," while maintaining connections to Southern culture and traditions.</p>
+          <p>Georgia's cultural contributions include a rich musical heritage spanning gospel, blues, country, rock, and hip-hop. Notable Georgians include musicians Ray Charles, James Brown, Outkast, and R.E.M., authors Margaret Mitchell and Flannery O'Connor, and political figures Jimmy Carter (39th US President) and Stacey Abrams.</p>
+        </section>
+        <section class="section">
+          <h2>Interesting Facts</h2>
+          <div class="grid grid-2">
+            <ul style="margin-left: 1.5rem; line-height: 1.8;">
+              <li>Hartsfield-Jackson Atlanta Airport is world's busiest by passenger traffic (over 100 million annually)</li>
+              <li>Coca-Cola was invented in Atlanta in 1886 by John Pemberton</li>
+              <li>Georgia is the largest state east of the Mississippi River by land area</li>
+              <li>Stone Mountain has the world's largest bas-relief sculpture</li>
+              <li>The Masters golf tournament held annually in Augusta since 1934</li>
+              <li>Georgia produces more peanuts than any other state</li>
+              <li>Savannah has 22 historic squares in downtown district</li>
+            </ul>
+            <ul style="margin-left: 1.5rem; line-height: 1.8;">
+              <li>Georgia Aquarium was world's largest when it opened (2005)</li>
+              <li>Jimmy Carter, 39th US President, from Plains, Georgia</li>
+              <li>Gone with the Wind author Margaret Mitchell from Atlanta</li>
+              <li>Okefenokee Swamp is one of Seven Natural Wonders of Georgia</li>
+              <li>First gold rush in US occurred in Dahlonega, Georgia (1829)</li>
+              <li>Brasstown Bald is highest point in Georgia at 4,784 feet</li>
+              <li>State produces 130+ films and TV shows annually</li>
+            </ul>
+          </div>
+        </section>
+        <section class="section">
+          <h2>Neighboring States</h2>
+          <div class="flex gap-2" style="flex-wrap: wrap;">
+            <a href="/states/tennessee/" class="btn btn-secondary">Tennessee (North)</a>
+            <a href="/states/north-carolina/" class="btn btn-secondary">North Carolina (Northeast)</a>
+            <a href="/states/south-carolina/" class="btn btn-secondary">South Carolina (East)</a>
+            <a href="/states/florida/" class="btn btn-secondary">Florida (South)</a>
+            <a href="/states/alabama/" class="btn btn-secondary">Alabama (West)</a>
+          </div>
+          <p class="mt-2" style="font-size: 0.875rem; color: var(--gray-600);">Also borders: Atlantic Ocean (Southeast)</p>
+        </section>
+        <section class="section">
+          <div class="card"><h2>Compare Georgia</h2><p>See how Georgia compares to other states in population, economy, and more.</p><a href="/compare/?states=georgia" class="btn btn-primary mt-2">Compare Georgia</a></div>
+        </section>
+      </article>
+    </div>
+  </main>
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div><h4>Navigation</h4><ul><li><a href="/">Home</a></li><li><a href="/compare/">Compare</a></li></ul></div>
+        <div><h4>Neighboring States</h4><ul><li><a href="/states/florida/">Florida</a></li><li><a href="/states/alabama/">Alabama</a></li><li><a href="/states/south-carolina/">South Carolina</a></li></ul></div>
+        <div><h4>Popular States</h4><ul><li><a href="/states/california/">California</a></li><li><a href="/states/texas/">Texas</a></li><li><a href="/states/new-york/">New York</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><p>&copy; 2026 Map United States.</p></div>
+    </div>
+  </footer>
+  <script src="/assets/js/utils.js" defer></script>
+  <script>
+    (function() {
+      var s = document.createElement('script');
+      s.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+      s.async = true;
+      s.onload = function() {
+        var c = document.createElement('script');
+        c.src = '/assets/js/leaflet-config.js';
+        c.onload = function() {
+          var map = initStateMap('ga-map', 'georgia');
+          var cities = [
+            {name: 'Atlanta', coords: [33.7490, -84.3880], isCapital: true, population: '499K'},
+            {name: 'Columbus', coords: [32.4609, -84.9877], population: '207K'},
+            {name: 'Augusta', coords: [33.4735, -82.0105], population: '202K'},
+            {name: 'Macon', coords: [32.8407, -83.6324], population: '157K'},
+            {name: 'Savannah', coords: [32.0809, -81.0912], population: '148K'},
+            {name: 'Athens', coords: [33.9519, -83.3576], population: '127K'}
+          ];
+          if (map && typeof addCityMarkers === 'function') { addCityMarkers(map, cities); }
+        };
+        document.body.appendChild(c);
+      };
+      document.body.appendChild(s);
+    })();
+  </script>
+</body>
+</html>

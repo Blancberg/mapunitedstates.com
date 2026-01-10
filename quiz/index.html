@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Test your US geography knowledge with interactive quizzes. Identify states, capitals, flags, and landmarks. Educational and fun!">
+  <meta name="keywords" content="us geography quiz, state quiz, capital quiz, geography test, educational quiz">
+
+  <meta property="og:title" content="US Geography Quiz | Test Your Knowledge">
+  <meta property="og:description" content="Test your knowledge of US states, capitals, and geography with fun interactive quizzes.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mapunitedstates.com/quiz/">
+
+  <link rel="canonical" href="https://mapunitedstates.com/quiz/">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32x32.png">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#2563eb">
+
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" media="print" onload="this.media='all'">
+
+  <title>US Geography Quiz - Test Your Knowledge | Map United States</title>
+
+  <style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{font-size:16px;-webkit-text-size-adjust:100%;scroll-behavior:smooth}body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;line-height:1.6;color:#1f2937;background:#f9fafb}.container{max-width:1100px;margin:0 auto;padding:0 1rem}.header{background:#fff;border-bottom:1px solid #e5e7eb;position:sticky;top:0;z-index:100;box-shadow:0 1px 3px rgba(0,0,0,0.05)}.nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 0}.logo{font-size:1.25rem;font-weight:700;color:#2563eb;text-decoration:none}h1,h2,h3{font-weight:700;line-height:1.2;color:#111827}h1{font-size:2.5rem;margin-bottom:1rem}h2{font-size:1.875rem;margin-bottom:0.875rem}@media(max-width:768px){h1{font-size:2rem}h2{font-size:1.5rem}}.leaflet-control-attribution{display:none!important}
+  .hero{background:linear-gradient(135deg,#dbeafe 0%,#eff6ff 100%);padding:3rem 1rem;text-align:center;margin-bottom:2rem}.hero h1{color:#111827}.hero-subtitle{font-size:1.125rem;color:#4b5563;margin-top:0.5rem}.quiz-selector{background:#fff;border-radius:16px;padding:2rem;box-shadow:0 1px 3px rgba(0,0,0,0.1);margin-bottom:2rem}.selector-header{text-align:center;margin-bottom:2rem}.quiz-modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem}.quiz-mode-card{background:#fff;border:2px solid #e5e7eb;border-radius:12px;padding:2rem;text-align:center;cursor:pointer;transition:all 0.3s ease}.quiz-mode-card:hover{transform:translateY(-4px);border-color:#2563eb;box-shadow:0 8px 20px rgba(0,0,0,0.1)}.mode-icon{font-size:3rem;margin-bottom:1rem}.mode-title{font-size:1.25rem;font-weight:700;color:#111827;margin-bottom:0.5rem}.mode-description{font-size:0.875rem;color:#6b7280;margin-bottom:1rem}.mode-stats{display:flex;justify-content:center;gap:1.5rem;padding-top:1rem;border-top:1px solid #f3f4f6}.mode-stat{text-align:center}.mode-stat-value{font-family:ui-monospace,SFMono-Regular,Monaco,monospace;font-weight:700;color:#2563eb;font-size:1.125rem}.mode-stat-label{font-size:0.75rem;color:#9ca3af;text-transform:uppercase;letter-spacing:0.05em}.quiz-container{display:none;background:#fff;border-radius:16px;padding:2rem;box-shadow:0 1px 3px rgba(0,0,0,0.1)}.quiz-container.active{display:block}.quiz-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:2rem;padding-bottom:1rem;border-bottom:2px solid #f3f4f6;flex-wrap:wrap;gap:1rem}.quiz-title{font-size:1.5rem;color:#111827}.quiz-progress{display:flex;gap:1.5rem;align-items:center}.progress-item{text-align:center}.progress-label{font-size:0.75rem;color:#6b7280;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.25rem}.progress-value{font-family:ui-monospace,SFMono-Regular,Monaco,monospace;font-size:1.25rem;font-weight:700;color:#2563eb}.progress-bar{width:100%;height:8px;background:#f3f4f6;border-radius:100px;overflow:hidden;margin-bottom:2rem}.progress-fill{height:100%;background:linear-gradient(90deg,#2563eb,#3b82f6);border-radius:100px;transition:width 0.3s ease}.question-card{background:linear-gradient(135deg,#f0f9ff 0%,#e0f2fe 100%);border-radius:12px;padding:2rem;margin-bottom:2rem}.question-number{font-size:0.875rem;color:#6b7280;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:0.5rem}.question-text{font-size:1.5rem;font-weight:700;color:#111827;margin-bottom:1.5rem}.quiz-map{height:350px;width:100%;border-radius:8px;border:2px solid #bae6fd;margin-bottom:1.5rem}.answer-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}.answer-btn{padding:1rem 1.5rem;background:#fff;border:2px solid #e5e7eb;border-radius:8px;font-size:1rem;font-weight:600;color:#111827;cursor:pointer;transition:all 0.2s ease;text-align:left}.answer-btn:hover:not(:disabled){border-color:#2563eb;transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,0.1)}.answer-btn:disabled{cursor:not-allowed;opacity:0.6}.answer-btn.correct{background:#10b981;border-color:#10b981;color:#fff}.answer-btn.incorrect{background:#ef4444;border-color:#ef4444;color:#fff}.answer-feedback{display:none;padding:1.5rem;border-radius:8px;margin-bottom:1.5rem}.answer-feedback.show{display:block}.feedback-correct{background:#d1fae5;border:2px solid #10b981;color:#065f46}.feedback-incorrect{background:#fee2e2;border:2px solid #ef4444;color:#991b1b}.feedback-icon{font-size:1.5rem;margin-right:0.5rem}.quiz-actions{display:flex;gap:1rem;justify-content:center}.btn{padding:1rem 2rem;border:none;border-radius:8px;font-size:1rem;font-weight:600;cursor:pointer;transition:all 0.2s ease}.btn-primary{background:#2563eb;color:#fff}.btn-primary:hover{background:#1d4ed8;transform:translateY(-2px);box-shadow:0 4px 12px rgba(37,99,235,0.3)}.btn-secondary{background:#fff;color:#6b7280;border:2px solid #e5e7eb}.btn-secondary:hover{border-color:#cbd5e1;color:#374151}.results-card{text-align:center;padding:3rem 2rem}.results-icon{font-size:5rem;margin-bottom:1rem}.results-title{font-size:2rem;font-weight:700;color:#111827;margin-bottom:0.5rem}.results-score{font-family:ui-monospace,SFMono-Regular,Monaco,monospace;font-size:3rem;font-weight:700;color:#2563eb;margin-bottom:1rem}.results-message{font-size:1.125rem;color:#6b7280;margin-bottom:2rem}.results-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1.5rem;max-width:600px;margin:0 auto 2rem}.stat-box{background:#f9fafb;border-radius:8px;padding:1.5rem}.stat-value{font-family:ui-monospace,SFMono-Regular,Monaco,monospace;font-size:2rem;font-weight:700;color:#111827;margin-bottom:0.25rem}.stat-label{font-size:0.875rem;color:#6b7280}</style>
+  <link rel="stylesheet" href="/assets/css/main.css">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9SES92580W"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-9SES92580W');
+</script></head>
+<body>
+  <a href="#main-content" class="skip-to-content">Skip to main content</a>
+
+  <header class="header">
+    <nav class="nav container">
+      <a href="/" class="logo">🗺️ Map United States</a>
+      <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-menu">
+        <li><a href="/">Home</a></li>
+        <li><a href="/maps/time-zones/">Time Zones</a></li>
+        <li><a href="/compare/">Compare States</a></li>
+        <li><a href="/quiz/" class="active">Quiz</a></li>
+        <li><a href="/download/">Downloads</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <div class="hero">
+      <div class="container">
+        <h1>US Geography Quiz</h1>
+        <p class="hero-subtitle">Test your knowledge of American states, capitals, and geography</p>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="quiz-selector" id="quizSelector">
+        <div class="selector-header">
+          <h2>Choose Your Quiz Mode</h2>
+          <p style="color: #6b7280; font-size: 0.9375rem;">Select a quiz type to begin testing your geography skills</p>
+        </div>
+
+        <div class="quiz-modes">
+          <div class="quiz-mode-card" data-mode="capitals">
+            <div class="mode-icon">🏛️</div>
+            <div class="mode-title">State Capitals</div>
+            <div class="mode-description">Identify the capital cities of US states</div>
+            <div class="mode-stats">
+              <div class="mode-stat">
+                <div class="mode-stat-value">15</div>
+                <div class="mode-stat-label">Questions</div>
+              </div>
+              <div class="mode-stat">
+                <div class="mode-stat-value">⭐⭐</div>
+                <div class="mode-stat-label">Medium</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="quiz-mode-card" data-mode="identify">
+            <div class="mode-icon">🗺️</div>
+            <div class="mode-title">Identify States</div>
+            <div class="mode-description">Identify states by their location on the map</div>
+            <div class="mode-stats">
+              <div class="mode-stat">
+                <div class="mode-stat-value">20</div>
+                <div class="mode-stat-label">Questions</div>
+              </div>
+              <div class="mode-stat">
+                <div class="mode-stat-value">⭐⭐⭐</div>
+                <div class="mode-stat-label">Hard</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="quiz-mode-card" data-mode="trivia">
+            <div class="mode-icon">🧠</div>
+            <div class="mode-title">Geography Trivia</div>
+            <div class="mode-description">Answer questions about state facts and features</div>
+            <div class="mode-stats">
+              <div class="mode-stat">
+                <div class="mode-stat-value">20</div>
+                <div class="mode-stat-label">Questions</div>
+              </div>
+              <div class="mode-stat">
+                <div class="mode-stat-value">⭐</div>
+                <div class="mode-stat-label">Easy</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="quiz-container" id="quizContainer">
+        <div class="quiz-header">
+          <div class="quiz-title" id="quizModeTitle">State Capitals Quiz</div>
+          <div class="quiz-progress">
+            <div class="progress-item">
+              <div class="progress-label">Question</div>
+              <div class="progress-value"><span id="currentQ">1</span>/<span id="totalQ">15</span></div>
+            </div>
+            <div class="progress-item">
+              <div class="progress-label">Score</div>
+              <div class="progress-value" id="currentScore">0</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+        </div>
+
+        <div id="quizContent"></div>
+
+        <div id="resultsContent" style="display: none;"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div>
+          <h4>Explore Maps</h4>
+          <ul>
+            <li><a href="/">Interactive US Map</a></li>
+            <li><a href="/maps/time-zones/">Time Zones</a></li>
+            <li><a href="/compare/">Compare States</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Tools</h4>
+          <ul>
+            <li><a href="/compare/">State Comparison</a></li>
+            <li><a href="/quiz/">Geography Quiz</a></li>
+            <li><a href="/download/">Download Maps</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Popular States</h4>
+          <ul>
+            <li><a href="/states/california/">California</a></li>
+            <li><a href="/states/texas/">Texas</a></li>
+            <li><a href="/states/new-york/">New York</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Map United States. Educational resource for US geography.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/utils.js" defer></script>
+  <script>
+    const quizData = {
+      capitals: [
+        {q: "What is the capital of California?", a: "Sacramento", opts: ["Los Angeles", "San Francisco", "Sacramento", "San Diego"]},
+        {q: "What is the capital of New York?", a: "Albany", opts: ["New York City", "Albany", "Buffalo", "Syracuse"]},
+        {q: "What is the capital of Texas?", a: "Austin", opts: ["Houston", "Dallas", "Austin", "San Antonio"]},
+        {q: "What is the capital of Florida?", a: "Tallahassee", opts: ["Miami", "Orlando", "Tampa", "Tallahassee"]},
+        {q: "What is the capital of Illinois?", a: "Springfield", opts: ["Chicago", "Springfield", "Naperville", "Rockford"]},
+        {q: "What is the capital of Pennsylvania?", a: "Harrisburg", opts: ["Philadelphia", "Pittsburgh", "Harrisburg", "Allentown"]},
+        {q: "What is the capital of Ohio?", a: "Columbus", opts: ["Cleveland", "Cincinnati", "Columbus", "Toledo"]},
+        {q: "What is the capital of Georgia?", a: "Atlanta", opts: ["Atlanta", "Savannah", "Augusta", "Macon"]},
+        {q: "What is the capital of Washington?", a: "Olympia", opts: ["Seattle", "Spokane", "Tacoma", "Olympia"]},
+        {q: "What is the capital of Massachusetts?", a: "Boston", opts: ["Boston", "Worcester", "Springfield", "Cambridge"]},
+        {q: "What is the capital of Arizona?", a: "Phoenix", opts: ["Phoenix", "Tucson", "Mesa", "Scottsdale"]},
+        {q: "What is the capital of Nevada?", a: "Carson City", opts: ["Las Vegas", "Reno", "Carson City", "Henderson"]},
+        {q: "What is the capital of Oregon?", a: "Salem", opts: ["Portland", "Eugene", "Salem", "Bend"]},
+        {q: "What is the capital of Colorado?", a: "Denver", opts: ["Denver", "Colorado Springs", "Aurora", "Boulder"]},
+        {q: "What is the capital of Missouri?", a: "Jefferson City", opts: ["Kansas City", "St. Louis", "Springfield", "Jefferson City"]}
+      ],
+      trivia: [
+        {q: "Which state is known as the 'Golden State'?", a: "California", opts: ["Nevada", "California", "Arizona", "New Mexico"]},
+        {q: "Which state has the most coastline?", a: "Alaska", opts: ["California", "Florida", "Alaska", "Maine"]},
+        {q: "Which state is the largest by area?", a: "Alaska", opts: ["Texas", "California", "Alaska", "Montana"]},
+        {q: "Which state is the smallest by area?", a: "Rhode Island", opts: ["Delaware", "Connecticut", "Rhode Island", "Hawaii"]},
+        {q: "Which state has the highest population?", a: "California", opts: ["Texas", "California", "Florida", "New York"]},
+        {q: "Mount Rushmore is located in which state?", a: "South Dakota", opts: ["North Dakota", "South Dakota", "Montana", "Wyoming"]},
+        {q: "The Grand Canyon is primarily in which state?", a: "Arizona", opts: ["Utah", "Nevada", "Arizona", "New Mexico"]},
+        {q: "Which state is known as the 'Sunshine State'?", a: "Florida", opts: ["California", "Arizona", "Florida", "Hawaii"]},
+        {q: "The Space Needle is in which state?", a: "Washington", opts: ["Oregon", "Washington", "California", "Nevada"]},
+        {q: "Yellowstone National Park is primarily in which state?", a: "Wyoming", opts: ["Montana", "Wyoming", "Idaho", "Colorado"]},
+        {q: "Which state produces the most maple syrup?", a: "Vermont", opts: ["Maine", "Vermont", "New Hampshire", "New York"]},
+        {q: "The Gateway Arch is in which state?", a: "Missouri", opts: ["Illinois", "Missouri", "Indiana", "Kansas"]},
+        {q: "Which state is known as the 'Lone Star State'?", a: "Texas", opts: ["Texas", "Oklahoma", "Arizona", "New Mexico"]},
+        {q: "Disney World is located in which state?", a: "Florida", opts: ["California", "Florida", "Georgia", "South Carolina"]},
+        {q: "Which state was the first to ratify the Constitution?", a: "Delaware", opts: ["Virginia", "Pennsylvania", "Delaware", "New Jersey"]},
+        {q: "The Statue of Liberty is in which state?", a: "New York", opts: ["New York", "New Jersey", "Pennsylvania", "Massachusetts"]},
+        {q: "Which state is home to the city of Las Vegas?", a: "Nevada", opts: ["California", "Nevada", "Arizona", "Utah"]},
+        {q: "The Liberty Bell is in which state?", a: "Pennsylvania", opts: ["Massachusetts", "New York", "Pennsylvania", "Virginia"]},
+        {q: "Which state has the most national parks?", a: "California", opts: ["Alaska", "California", "Utah", "Colorado"]},
+        {q: "Niagara Falls borders which US state?", a: "New York", opts: ["Pennsylvania", "New York", "Vermont", "Maine"]}
+      ]
+    };
+
+    let currentMode = null;
+    let currentQuestionIndex = 0;
+    let score = 0;
+    let questions = [];
+    let answered = false;
+
+    // Mode selection
+    document.querySelectorAll('.quiz-mode-card').forEach(card => {
+      card.addEventListener('click', function() {
+        const mode = this.dataset.mode;
+        startQuiz(mode);
+      });
+    });
+
+    function startQuiz(mode) {
+      currentMode = mode;
+      currentQuestionIndex = 0;
+      score = 0;
+      answered = false;
+
+      if (mode === 'capitals') {
+        document.getElementById('quizModeTitle').textContent = 'State Capitals Quiz';
+        questions = shuffleArray([...quizData.capitals]).slice(0, 15);
+      } else if (mode === 'trivia') {
+        document.getElementById('quizModeTitle').textContent = 'Geography Trivia Quiz';
+        questions = shuffleArray([...quizData.trivia]).slice(0, 20);
+      } else if (mode === 'identify') {
+        document.getElementById('quizModeTitle').textContent = 'Identify States Quiz';
+        questions = shuffleArray([...quizData.trivia]).slice(0, 20); // Placeholder
+      }
+
+      document.getElementById('totalQ').textContent = questions.length;
+      document.getElementById('quizSelector').style.display = 'none';
+      document.getElementById('quizContainer').classList.add('active');
+      document.getElementById('resultsContent').style.display = 'none';
+
+      showQuestion();
+    }
+
+    function showQuestion() {
+      if (currentQuestionIndex >= questions.length) {
+        showResults();
+        return;
+      }
+
+      const question = questions[currentQuestionIndex];
+      answered = false;
+
+      document.getElementById('currentQ').textContent = currentQuestionIndex + 1;
+      document.getElementById('currentScore').textContent = score;
+
+      const progress = ((currentQuestionIndex) / questions.length) * 100;
+      document.getElementById('progressFill').style.width = progress + '%';
+
+      const shuffledOptions = shuffleArray([...question.opts]);
+
+      document.getElementById('quizContent').innerHTML = `
+        <div class="question-card">
+          <div class="question-number">Question ${currentQuestionIndex + 1} of ${questions.length}</div>
+          <div class="question-text">${question.q}</div>
+        </div>
+        <div class="answer-options" id="answerOptions">
+          ${shuffledOptions.map(opt => `
+            <button class="answer-btn" onclick="checkAnswer('${opt.replace(/'/g, "\\'")}', '${question.a.replace(/'/g, "\\'")}')">${opt}</button>
+          `).join('')}
+        </div>
+        <div class="answer-feedback" id="answerFeedback"></div>
+        <div class="quiz-actions" id="quizActions" style="display: none;">
+          <button class="btn btn-primary" onclick="nextQuestion()">
+            ${currentQuestionIndex + 1 === questions.length ? 'See Results' : 'Next Question'} →
+          </button>
+        </div>
+      `;
+    }
+
+    function checkAnswer(selected, correct) {
+      if (answered) return;
+      answered = true;
+
+      const buttons = document.querySelectorAll('.answer-btn');
+      const feedback = document.getElementById('answerFeedback');
+      const isCorrect = selected === correct;
+
+      if (isCorrect) {
+        score++;
+        document.getElementById('currentScore').textContent = score;
+      }
+
+      buttons.forEach(btn => {
+        btn.disabled = true;
+        if (btn.textContent === correct) {
+          btn.classList.add('correct');
+        } else if (btn.textContent === selected && !isCorrect) {
+          btn.classList.add('incorrect');
+        }
+      });
+
+      feedback.className = 'answer-feedback show ' + (isCorrect ? 'feedback-correct' : 'feedback-incorrect');
+      feedback.innerHTML = isCorrect
+        ? '<span class="feedback-icon">✓</span> Correct! Well done!'
+        : '<span class="feedback-icon">✗</span> Incorrect. The correct answer is: ' + correct;
+
+      document.getElementById('quizActions').style.display = 'flex';
+    }
+
+    function nextQuestion() {
+      currentQuestionIndex++;
+      showQuestion();
+    }
+
+    function showResults() {
+      const percentage = Math.round((score / questions.length) * 100);
+      let message, icon;
+
+      if (percentage >= 90) {
+        message = "Outstanding! You're a geography expert!";
+        icon = "🏆";
+      } else if (percentage >= 70) {
+        message = "Great job! You know your states well!";
+        icon = "⭐";
+      } else if (percentage >= 50) {
+        message = "Good effort! Keep learning!";
+        icon = "👍";
+      } else {
+        message = "Keep practicing! You'll improve!";
+        icon = "📚";
+      }
+
+      document.getElementById('quizContent').style.display = 'none';
+      document.getElementById('resultsContent').style.display = 'block';
+      document.getElementById('resultsContent').innerHTML = `
+        <div class="results-card">
+          <div class="results-icon">${icon}</div>
+          <div class="results-title">${message}</div>
+          <div class="results-score">${percentage}%</div>
+          <div class="results-message">You scored ${score} out of ${questions.length}</div>
+          <div class="results-stats">
+            <div class="stat-box">
+              <div class="stat-value">${score}</div>
+              <div class="stat-label">Correct</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-value">${questions.length - score}</div>
+              <div class="stat-label">Incorrect</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-value">${questions.length}</div>
+              <div class="stat-label">Total</div>
+            </div>
+          </div>
+          <div class="quiz-actions">
+            <button class="btn btn-primary" onclick="restartQuiz()">Try Again</button>
+            <button class="btn btn-secondary" onclick="backToMenu()">Back to Menu</button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('progressFill').style.width = '100%';
+    }
+
+    function restartQuiz() {
+      startQuiz(currentMode);
+    }
+
+    function backToMenu() {
+      document.getElementById('quizSelector').style.display = 'block';
+      document.getElementById('quizContainer').classList.remove('active');
+      document.getElementById('quizContent').style.display = 'block';
+      document.getElementById('resultsContent').style.display = 'none';
+    }
+
+    function shuffleArray(array) {
+      const newArray = [...array];
+      for (let i = newArray.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
+      }
+      return newArray;
+    }
+  </script>
+</body>
+</html>

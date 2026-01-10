@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Comprehensive guide to Michigan - The Great Lakes State. Interactive maps of Detroit, Grand Rapids, Lansing, and more.">
+  <meta name="keywords" content="michigan map, detroit, lansing, grand rapids, great lakes, wolverine state, michigan cities">
+  <meta property="og:title" content="Michigan Map - Complete Guide to the Great Lakes State">
+  <meta property="og:description" content="Explore Michigan with interactive maps, major cities, and comprehensive state information.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mapunitedstates.com/states/michigan/">
+  <link rel="canonical" href="https://mapunitedstates.com/states/michigan/">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🗺️</text></svg>">
+  <title>Michigan Map - Detroit, Great Lakes & Complete State Guide</title>
+  <style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{font-size:16px;-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased}body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;line-height:1.6;color:#1f2937;background:#fff}.container{max-width:1280px;margin:0 auto;padding:0 1rem}.header{background:#fff;border-bottom:1px solid #e5e7eb;position:sticky;top:0;z-index:100}.nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 0}.logo{font-size:1.25rem;font-weight:700;color:#2563eb;text-decoration:none}h1,h2,h3{font-weight:700;line-height:1.2;color:#111827}h1{font-size:2.5rem;margin-bottom:1rem}@media(max-width:768px){h1{font-size:2rem}}</style>
+  <link rel="preconnect" href="https://unpkg.com">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="/assets/css/leaflet-custom.css" media="print" onload="this.media='all'">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Place","name":"Michigan","alternateName":"MI","description":"Michigan, the Great Lakes State, is surrounded by four of the five Great Lakes and known for automotive industry, diverse geography, and outdoor recreation.","geo":{"@type":"GeoCoordinates","latitude":"44.314844","longitude":"-85.602364"},"address":{"@type":"PostalAddress","addressRegion":"MI","addressCountry":"US"}}
+  </script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9SES92580W"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-9SES92580W');
+</script></head>
+<body>
+  <a href="#main-content" class="skip-to-content">Skip to main content</a>
+  <header class="header">
+    <nav class="nav container">
+      <a href="/" class="logo">🗺️ Map United States</a>
+      <button class="menu-toggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+      <ul class="nav-menu">
+        <li><a href="/">Home</a></li>
+        <li><a href="/maps/time-zones/">Time Zones</a></li>
+        <li><a href="/compare/">Compare</a></li>
+        <li><a href="/quiz/">Quiz</a></li>
+        <li><a href="/download/">Downloads</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main-content">
+    <div class="container">
+      <nav class="breadcrumbs"><a href="/">Home</a><span class="separator">/</span><a href="/">States</a><span class="separator">/</span><span>Michigan</span></nav>
+      <article>
+        <header class="hero" style="background: linear-gradient(135deg, #dbeafe 0%, #eff6ff 100%); padding: 2rem; border-radius: 12px; margin-top: 1rem;">
+          <h1>Michigan - The Great Lakes State</h1>
+          <p style="font-size: 1.125rem; color: var(--gray-700); margin-top: 0.5rem;"><strong>Capital:</strong> Lansing | <strong>Abbreviation:</strong> MI | <strong>Region:</strong> Midwest | <strong>Population:</strong> 10.0 million</p>
+        </header>
+        <div class="grid grid-2 mt-4">
+          <div class="card">
+            <h2>Quick Facts</h2>
+            <table class="data-table">
+              <tbody>
+                <tr><td><strong>Population</strong></td><td>10,034,113</td></tr>
+                <tr><td><strong>Area</strong></td><td>96,714 sq mi (250,487 km²)</td></tr>
+                <tr><td><strong>Population Rank</strong></td><td>10th</td></tr>
+                <tr><td><strong>Area Rank</strong></td><td>11th (largest by total area)</td></tr>
+                <tr><td><strong>Capital</strong></td><td>Lansing</td></tr>
+                <tr><td><strong>Largest City</strong></td><td>Detroit (639K)</td></tr>
+                <tr><td><strong>Statehood</strong></td><td>January 26, 1837 (26th state)</td></tr>
+                <tr><td><strong>Time Zones</strong></td><td>Eastern & Central</td></tr>
+                <tr><td><strong>Nickname</strong></td><td>The Great Lakes State</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="map-container">
+            <h2>Interactive Map</h2>
+            <div class="map-wrapper"><div id="mi-map" style="width: 100%; height: 400px;"></div></div>
+            <p class="text-center mt-2" style="font-size: 0.875rem; color: var(--gray-500);">🔴 Lansing (Capital)</p>
+          </div>
+        </div>
+        <section class="section">
+          <h2>About Michigan</h2>
+          <p>Michigan is a Midwestern state with a population of over 10 million, making it the tenth-most populous state. Michigan's unique geography consists of two peninsulas - the Lower Peninsula and Upper Peninsula - separated by the Straits of Mackinac and connected by the Mackinac Bridge. The state capital is Lansing, while Detroit is the largest city and historic center of the American automotive industry. Michigan is bordered by four of the five Great Lakes: Superior, Michigan, Huron, and Erie.</p>
+          <p>Michigan has more freshwater coastline than any other political subdivision in the world - over 3,200 miles of Great Lakes shoreline. The state's name comes from the Ojibwe word "mishigami," meaning "large water" or "large lake." No point in Michigan is more than 85 miles from a Great Lake, and no point is more than 6 miles from an inland lake or stream. This abundance of water has shaped Michigan's economy, culture, and recreation.</p>
+          <p>Michigan's economy has historically been dominated by the automotive industry, earning Detroit the title "Motor City" and Michigan the nickname "The Automotive Capital of the World." The Big Three automakers - General Motors, Ford, and Stellantis (formerly Chrysler) - all have headquarters in metro Detroit. However, Michigan has diversified its economy to include manufacturing, agriculture, tourism, technology, and healthcare. The state is also a leader in cherry production, producing 75% of the nation's tart cherries.</p>
+          <div class="info-box mt-3">
+            <h3>Geography & Climate</h3>
+            <p>Michigan's unique geography features two peninsulas and extensive Great Lakes coastline:</p>
+            <ul style="margin-left: 1.5rem; margin-top: 0.5rem; line-height: 1.8;">
+              <li><strong>Lower Peninsula:</strong> Mitten-shaped, contains 96% of population, major cities, agricultural areas</li>
+              <li><strong>Upper Peninsula:</strong> Sparsely populated, forests, mining heritage, rugged terrain</li>
+              <li><strong>Great Lakes:</strong> Bordered by Superior, Michigan, Huron, Erie - 3,200+ miles of coastline</li>
+              <li><strong>Mackinac Bridge:</strong> 5-mile suspension bridge connecting peninsulas (opened 1957)</li>
+              <li><strong>Islands:</strong> Mackinac Island (no cars allowed), Isle Royale National Park in Lake Superior</li>
+              <li><strong>Climate:</strong> Humid continental, lake-effect snow in winter, four distinct seasons</li>
+            </ul>
+          </div>
+        </section>
+        <section class="section">
+          <h2>Major Cities</h2>
+          <div class="grid grid-3">
+            <div class="card"><h3>Detroit</h3><p><strong>Population:</strong> 639,111<br><strong>Metro:</strong> 4.4M<br><strong>Known For:</strong> Motor City, automotive industry, Motown music, Renaissance Center, comeback story</p></div>
+            <div class="card"><h3>Grand Rapids</h3><p><strong>Population:</strong> 198,917<br><strong>Metro:</strong> 1.1M<br><strong>Known For:</strong> Furniture manufacturing, craft beer scene, Gerald Ford Museum, ArtPrize</p></div>
+            <div class="card"><h3>Warren</h3><p><strong>Population:</strong> 139,387<br><strong>Known For:</strong> Suburban Detroit, General Motors Tech Center, manufacturing</p></div>
+            <div class="card"><h3>Sterling Heights</h3><p><strong>Population:</strong> 134,346<br><strong>Known For:</strong> Automotive research, Fiat Chrysler headquarters, suburban community</p></div>
+            <div class="card"><h3>Ann Arbor</h3><p><strong>Population:</strong> 123,851<br><strong>Known For:</strong> University of Michigan, research hub, college town, high quality of life</p></div>
+            <div class="card"><h3>Lansing</h3><p><strong>Population:</strong> 112,644<br><strong>Known For:</strong> State capital, Michigan State University nearby, government, automotive</p></div>
+          </div>
+        </section>
+        <section class="section" style="background: var(--gray-50); padding: 2rem; border-radius: 12px;">
+          <h2>Automotive Industry Legacy</h2>
+          <p>Michigan is the birthplace and center of the American automotive industry:</p>
+          <ul style="margin-left: 1.5rem; margin-top: 1rem; line-height: 1.8;">
+            <li><strong>Henry Ford:</strong> Revolutionized manufacturing with assembly line in Highland Park (1913), made cars affordable</li>
+            <li><strong>Big Three Headquarters:</strong> General Motors (Detroit), Ford (Dearborn), Stellantis/Chrysler (Auburn Hills)</li>
+            <li><strong>Motor City:</strong> Detroit earned nickname as center of auto manufacturing in early 1900s</li>
+            <li><strong>Innovation Hub:</strong> Autonomous vehicles, electric vehicles, connected car technology</li>
+            <li><strong>Economic Impact:</strong> Automotive industry employs hundreds of thousands directly and indirectly</li>
+            <li><strong>Henry Ford Museum:</strong> Dearborn - world's largest indoor-outdoor museum complex</li>
+            <li><strong>Auto Shows:</strong> North American International Auto Show (Detroit) showcases latest innovations</li>
+          </ul>
+        </section>
+        <section class="section">
+          <h2>Economy & Industry</h2>
+          <p>Michigan has a diverse economy with major sectors:</p>
+          <ul style="margin-left: 1.5rem; margin-top: 1rem; line-height: 1.8;">
+            <li><strong>Automotive & Manufacturing:</strong> Vehicle production, parts suppliers, research and development, emerging EV technology</li>
+            <li><strong>Agriculture:</strong> Leading producer of cherries, blueberries, apples, Christmas trees, dairy, corn, soybeans</li>
+            <li><strong>Tourism:</strong> Great Lakes beaches, Mackinac Island, ski resorts, national parks, fall colors, wine country</li>
+            <li><strong>Technology:</strong> Growing tech sector in Detroit and Ann Arbor, software, IT services, automotive tech</li>
+            <li><strong>Healthcare:</strong> Major health systems, medical research, University of Michigan Health</li>
+            <li><strong>Furniture:</strong> Grand Rapids is historic furniture manufacturing center</li>
+            <li><strong>Higher Education:</strong> University of Michigan, Michigan State University, Wayne State contribute to economy and research</li>
+          </ul>
+        </section>
+        <section class="section">
+          <h2>Music & Cultural Heritage</h2>
+          <p>Michigan has made enormous contributions to American music and culture:</p>
+          <div class="grid grid-2 mt-3">
+            <div>
+              <h3 style="font-size: 1.125rem; margin-bottom: 0.75rem;">Motown Sound</h3>
+              <p>Detroit's Motown Records, founded by Berry Gordy in 1959, created the "Motown Sound" and launched careers of legends including Stevie Wonder, Diana Ross & The Supremes, Marvin Gaye, The Temptations, The Four Tops, and Smokey Robinson. Motown Museum preserves this legacy at the original Hitsville U.S.A. studio.</p>
+            </div>
+            <div>
+              <h3 style="font-size: 1.125rem; margin-bottom: 0.75rem;">Other Music Contributions</h3>
+              <p>Michigan produced rock legend Bob Seger, Eminem (best-selling rapper of all time), Madonna, Aretha Franklin (Queen of Soul), and influential rock bands like MC5 and The Stooges. Detroit techno music emerged in the 1980s as an influential electronic music genre.</p>
+            </div>
+          </div>
+        </section>
+        <section class="section">
+          <h2>Interesting Facts</h2>
+          <div class="grid grid-2">
+            <ul style="margin-left: 1.5rem; line-height: 1.8;">
+              <li>Michigan has more lighthouses than any other state (over 120)</li>
+              <li>Mackinac Island has banned motor vehicles since 1898 - transportation by horse or bicycle only</li>
+              <li>Michigan produces 75% of America's tart cherries</li>
+              <li>State has more than 11,000 inland lakes</li>
+              <li>Kellogg's cereal company founded in Battle Creek (1906)</li>
+              <li>Pictured Rocks National Lakeshore features stunning multicolored cliffs</li>
+              <li>Isle Royale National Park is least-visited national park in lower 48 states</li>
+            </ul>
+            <ul style="margin-left: 1.5rem; line-height: 1.8;">
+              <li>Michigan Stadium (U of M) is largest stadium in US (107,000+ capacity)</li>
+              <li>Detroit-Windsor Tunnel was first international underwater tunnel (1930)</li>
+              <li>Vernors ginger ale, created in Detroit (1866), is oldest American soft drink</li>
+              <li>Sleeping Bear Dunes National Lakeshore voted "Most Beautiful Place in America"</li>
+              <li>Michigan is only state consisting of two peninsulas</li>
+              <li>More than 100 waterfalls in Upper Peninsula</li>
+              <li>Coney Island hot dog style originated in Detroit and Flint</li>
+            </ul>
+          </div>
+        </section>
+        <section class="section">
+          <h2>Neighboring States & Borders</h2>
+          <div class="flex gap-2" style="flex-wrap: wrap;">
+            <a href="/states/wisconsin/" class="btn btn-secondary">Wisconsin (West)</a>
+            <a href="/states/indiana/" class="btn btn-secondary">Indiana (South)</a>
+            <a href="/states/ohio/" class="btn btn-secondary">Ohio (South)</a>
+          </div>
+          <p class="mt-2" style="font-size: 0.875rem; color: var(--gray-600);">Also borders: Canada (Ontario) via Detroit River, St. Clair River, and international bridges/tunnels | Four Great Lakes (Superior, Michigan, Huron, Erie)</p>
+        </section>
+        <section class="section">
+          <div class="card"><h2>Compare Michigan</h2><p>See how Michigan compares to other states in population, economy, and more.</p><a href="/compare/?states=michigan" class="btn btn-primary mt-2">Compare Michigan</a></div>
+        </section>
+      </article>
+    </div>
+  </main>
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div><h4>Navigation</h4><ul><li><a href="/">Home</a></li><li><a href="/compare/">Compare</a></li></ul></div>
+        <div><h4>Neighboring States</h4><ul><li><a href="/states/ohio/">Ohio</a></li><li><a href="/states/indiana/">Indiana</a></li><li><a href="/states/wisconsin/">Wisconsin</a></li></ul></div>
+        <div><h4>Popular States</h4><ul><li><a href="/states/california/">California</a></li><li><a href="/states/texas/">Texas</a></li><li><a href="/states/florida/">Florida</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><p>&copy; 2026 Map United States.</p></div>
+    </div>
+  </footer>
+  <script src="/assets/js/utils.js" defer></script>
+  <script>
+    (function() {
+      var s = document.createElement('script');
+      s.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+      s.async = true;
+      s.onload = function() {
+        var c = document.createElement('script');
+        c.src = '/assets/js/leaflet-config.js';
+        c.onload = function() {
+          var map = initStateMap('mi-map', 'michigan');
+          var cities = [
+            {name: 'Lansing', coords: [42.7325, -84.5555], isCapital: true, population: '113K'},
+            {name: 'Detroit', coords: [42.3314, -83.0458], population: '639K'},
+            {name: 'Grand Rapids', coords: [42.9634, -85.6681], population: '199K'},
+            {name: 'Warren', coords: [42.5145, -83.0147], population: '139K'},
+            {name: 'Ann Arbor', coords: [42.2808, -83.7430], population: '124K'}
+          ];
+          if (map && typeof addCityMarkers === 'function') { addCityMarkers(map, cities); }
+        };
+        document.body.appendChild(c);
+      };
+      document.body.appendChild(s);
+    })();
+  </script>
+</body>
+</html>

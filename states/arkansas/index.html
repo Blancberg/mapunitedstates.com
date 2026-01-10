@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore Arkansas's interactive map featuring Little Rock, the Ozark Mountains, and Hot Springs. Discover the Natural State's beauty, Walmart heritage, and outdoor recreation.">
+  <meta name="keywords" content="arkansas map, little rock, ozark mountains, hot springs, natural state, walmart, diamonds, buffalo national river">
+
+  <meta property="og:title" content="Arkansas Map - The Natural State | Ozarks & Hot Springs">
+  <meta property="og:description" content="Interactive map of Arkansas showing Little Rock, Ozark Mountains, and major cities. Explore natural beauty and Southern charm.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mapunitedstates.com/states/arkansas/">
+
+  <link rel="canonical" href="https://mapunitedstates.com/states/arkansas/">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32x32.png">
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#2563eb">
+
+  <title>Arkansas Map - Natural State, Ozarks & Walmart Headquarters | Map United States</title>
+
+  <style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{font-size:16px;-webkit-text-size-adjust:100%}body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;line-height:1.6;color:#1f2937;background:#fff}.container{max-width:1280px;margin:0 auto;padding:0 1rem}.header{background:#fff;border-bottom:1px solid #e5e7eb;position:sticky;top:0;z-index:100}.nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 0}.logo{font-size:1.25rem;font-weight:700;color:#2563eb;text-decoration:none}h1,h2,h3{font-weight:700;line-height:1.2;color:#111827}h1{font-size:2.5rem;margin-bottom:1rem}@media(max-width:768px){h1{font-size:2rem}}.leaflet-control-attribution{display:none!important}</style>
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" media="print" onload="this.media='all'">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Place",
+    "name": "Arkansas",
+    "alternateName": "The Natural State",
+    "description": "Arkansas is the 33rd most populous state, known as the Natural State for its beautiful mountains, forests, and rivers. Home to Little Rock, Walmart headquarters, and the Ozark Mountains.",
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": "35.2010",
+      "longitude": "-91.8318"
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "addressRegion": "AR",
+      "addressCountry": "US"
+    }
+  }
+  </script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9SES92580W"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-9SES92580W');
+</script></head>
+<body>
+  <a href="#main-content" class="skip-to-content">Skip to main content</a>
+
+  <header class="header">
+    <nav class="nav container">
+      <a href="/" class="logo">Map United States</a>
+      <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-menu">
+        <li><a href="/">Home</a></li>
+        <li><a href="/maps/time-zones/">Time Zones</a></li>
+        <li><a href="/compare/">Compare States</a></li>
+        <li><a href="/quiz/">Quiz</a></li>
+        <li><a href="/download/">Downloads</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span class="separator">/</span>
+        <a href="/">States</a>
+        <span class="separator">/</span>
+        <span aria-current="page">Arkansas</span>
+      </nav>
+
+      <article>
+        <header class="page-header">
+          <h1>Arkansas - The Natural State</h1>
+          <p class="lead">Mountains, rivers, and natural beauty in America's heartland</p>
+        </header>
+
+        <div class="grid grid-2">
+          <div class="card">
+            <h2>Quick Facts</h2>
+            <table class="info-table">
+              <tr><th>Capital</th><td>Little Rock</td></tr>
+              <tr><th>Largest City</th><td>Little Rock</td></tr>
+              <tr><th>Population</th><td>3,067,732 (2023)</td></tr>
+              <tr><th>Area</th><td>53,179 sq mi</td></tr>
+              <tr><th>Statehood</th><td>June 15, 1836 (25th)</td></tr>
+              <tr><th>Nickname</th><td>The Natural State</td></tr>
+              <tr><th>Time Zone</th><td>Central (CT)</td></tr>
+              <tr><th>State Motto</th><td>"Regnat Populus" (The People Rule)</td></tr>
+            </table>
+          </div>
+
+          <div class="map-container">
+            <div id="ar-map" style="height: 400px; border-radius: 8px; border: 2px solid #e5e7eb;"></div>
+            <p class="map-caption">Interactive map of Arkansas showing major cities</p>
+          </div>
+        </div>
+
+        <section class="section">
+          <h2>About Arkansas</h2>
+          <p>Arkansas, officially the State of Arkansas, is located in the South region of the United States. With over 3 million residents, it is known for its natural beauty, including mountains, caves, rivers, and hot springs. Little Rock serves as both the state capital and largest city.</p>
+
+          <p>Arkansas's diverse geography includes the Ozark and Ouachita Mountains in the northwest and west, and the fertile Mississippi Delta lowlands in the east. The state is the only US state to have an active diamond mine and is a major producer of rice, poultry, and soybeans.</p>
+
+          <div class="info-box mt-3">
+            <h3>Geography & Climate</h3>
+            <p>Arkansas features highlands in the northwest transitioning to lowlands in the southeast. The climate is humid subtropical with hot summers and mild winters. Major geographic features include:</p>
+            <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+              <li>Highest point: Magazine Mountain (2,753 ft)</li>
+              <li>Major rivers: Mississippi, Arkansas, White, Red</li>
+              <li>Ozark Plateau and Ouachita Mountains in the north and west</li>
+              <li>Crater of Diamonds: Only diamond-producing site open to the public</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>Major Cities</h2>
+          <div class="grid grid-3">
+            <div class="card">
+              <h3>Little Rock</h3>
+              <p><strong>Population:</strong> 202,591<br>
+              <strong>Metro Area:</strong> 748,031<br>
+              State capital, economic hub, cultural center</p>
+            </div>
+            <div class="card">
+              <h3>Fort Smith</h3>
+              <p><strong>Population:</strong> 89,142<br>
+              <strong>Metro Area:</strong> 280,467<br>
+              Historic frontier town, manufacturing center</p>
+            </div>
+            <div class="card">
+              <h3>Fayetteville</h3>
+              <p><strong>Population:</strong> 93,949<br>
+              <strong>Metro Area:</strong> 546,725<br>
+              University of Arkansas, tech corridor</p>
+            </div>
+            <div class="card">
+              <h3>Springdale</h3>
+              <p><strong>Population:</strong> 84,161<br>
+              Poultry industry hub, rapid growth</p>
+            </div>
+            <div class="card">
+              <h3>Jonesboro</h3>
+              <p><strong>Population:</strong> 78,576<br>
+              Regional economic center, agriculture</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>Counties</h2>
+          <p>Arkansas has 75 counties. Major counties include:</p>
+          <div class="grid grid-4 mt-3">
+            <div class="card"><strong>Pulaski County</strong><br>Pop: 399,125</div>
+            <div class="card"><strong>Benton County</strong><br>Pop: 284,333</div>
+            <div class="card"><strong>Washington County</strong><br>Pop: 245,871</div>
+            <div class="card"><strong>Sebastian County</strong><br>Pop: 127,799</div>
+            <div class="card"><strong>Faulkner County</strong><br>Pop: 123,498</div>
+            <div class="card"><strong>Craighead County</strong><br>Pop: 111,231</div>
+            <div class="card"><strong>Saline County</strong><br>Pop: 123,416</div>
+            <div class="card"><strong>Garland County</strong><br>Pop: 100,180</div>
+          </div>
+        </section>
+
+        <section class="section" style="background: var(--gray-50); padding: 2rem; border-radius: var(--radius-lg);">
+          <h2>Interesting Facts</h2>
+          <ul style="margin-left: 1.5rem; line-height: 1.8;">
+            <li>Crater of Diamonds State Park is the only diamond-producing site in the world open to the public</li>
+            <li>Arkansas is home to the only active diamond mine in the United States</li>
+            <li>Hot Springs National Park is the oldest area in the national park system</li>
+            <li>Walmart, the world's largest retailer, was founded in Bentonville, Arkansas</li>
+            <li>The state produces more than 90% of the nation's rice crop</li>
+            <li>Arkansas has over 600,000 acres of lakes and 9,700 miles of streams and rivers</li>
+            <li>The mockingbird is the state bird and the apple blossom is the state flower</li>
+          </ul>
+        </section>
+
+        <section class="section">
+          <h2>Neighboring States</h2>
+          <div class="flex gap-2" style="flex-wrap: wrap;">
+            <a href="/states/missouri/" class="btn btn-secondary">Missouri (North)</a>
+            <a href="/states/tennessee/" class="btn btn-secondary">Tennessee (Northeast)</a>
+            <a href="/states/mississippi/" class="btn btn-secondary">Mississippi (East)</a>
+            <a href="/states/louisiana/" class="btn btn-secondary">Louisiana (South)</a>
+            <a href="/states/texas/" class="btn btn-secondary">Texas (Southwest)</a>
+            <a href="/states/oklahoma/" class="btn btn-secondary">Oklahoma (West)</a>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="card">
+            <h2>Compare Arkansas</h2>
+            <p>Compare Arkansas with other states by population, area, economy, and demographics.</p>
+            <a href="/compare/?states=arkansas" class="btn btn-primary mt-2">Compare with Other States</a>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div>
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/compare/">Compare States</a></li>
+            <li><a href="/quiz/">Quiz</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Neighboring States</h4>
+          <ul>
+            <li><a href="/states/missouri/">Missouri</a></li>
+            <li><a href="/states/tennessee/">Tennessee</a></li>
+            <li><a href="/states/mississippi/">Mississippi</a></li>
+            <li><a href="/states/louisiana/">Louisiana</a></li>
+            <li><a href="/states/texas/">Texas</a></li>
+            <li><a href="/states/oklahoma/">Oklahoma</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Popular States</h4>
+          <ul>
+            <li><a href="/states/texas/">Texas</a></li>
+            <li><a href="/states/florida/">Florida</a></li>
+            <li><a href="/states/california/">California</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Map United States. Educational resource for US geography.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/utils.js" defer></script>
+  <script>
+  (function() {
+    var s = document.createElement('script');
+    s.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+    s.async = true;
+    s.onload = function() {
+      var c = document.createElement('script');
+      c.src = '/assets/js/leaflet-config.js';
+      c.onload = function() {
+        var map = initStateMap('ar-map', 'arkansas');
+        var cities = [
+          {name: 'Little Rock', coords: [34.7465, -92.2896], isCapital: true, population: '204K'},
+          {name: 'Fayetteville', coords: [36.0626, -94.1574], population: '95K'},
+          {name: 'Fort Smith', coords: [35.3859, -94.3985], population: '89K'},
+          {name: 'Springdale', coords: [36.1867, -94.1288], population: '87K'},
+          {name: 'Jonesboro', coords: [35.8423, -90.7043], population: '80K'},
+          {name: 'Rogers', coords: [36.3320, -94.1185], population: '73K'}
+        ];
+        if (map && typeof addCityMarkers === 'function') {
+          addCityMarkers(map, cities);
+        }
+      };
+      document.body.appendChild(c);
+    };
+    document.body.appendChild(s);
+  })();
+  </script>
+</body>
+</html>

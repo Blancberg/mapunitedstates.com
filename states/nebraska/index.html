@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore Nebraska's interactive map featuring Lincoln, Omaha, and the Great Plains. Discover the Cornhusker State's agriculture, Chimney Rock, Arbor Day origins, and Warren Buffett's hometown.">
+  <meta name="keywords" content="nebraska map, lincoln, omaha, cornhusker state, chimney rock, arbor day, warren buffett, great plains, agriculture, college football">
+
+  <meta property="og:title" content="Nebraska Map - The Cornhusker State | Great Plains & Agriculture">
+  <meta property="og:description" content="Interactive map of Nebraska showing Lincoln, Omaha, and major cities. Explore America's agricultural heartland and pioneer heritage.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mapunitedstates.com/states/nebraska/">
+
+  <link rel="canonical" href="https://mapunitedstates.com/states/nebraska/">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32x32.png">
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#2563eb">
+
+  <title>Nebraska Map - Cornhusker State, Omaha & Great Plains Heritage | Map United States</title>
+
+  <style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{font-size:16px;-webkit-text-size-adjust:100%}body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;line-height:1.6;color:#1f2937;background:#fff}.container{max-width:1280px;margin:0 auto;padding:0 1rem}.header{background:#fff;border-bottom:1px solid #e5e7eb;position:sticky;top:0;z-index:100}.nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 0}.logo{font-size:1.25rem;font-weight:700;color:#2563eb;text-decoration:none}h1,h2,h3{font-weight:700;line-height:1.2;color:#111827}h1{font-size:2.5rem;margin-bottom:1rem}@media(max-width:768px){h1{font-size:2rem}}.leaflet-control-attribution{display:none!important}</style>
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" media="print" onload="this.media='all'">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Place",
+    "name": "Nebraska",
+    "alternateName": "The Cornhusker State",
+    "description": "Nebraska is the 37th most populous state, known as the Cornhusker State for its vast agricultural production. Home to Lincoln, Omaha, the Great Plains, Chimney Rock, birthplace of Arbor Day, and Warren Buffett. Famous for college football, pioneer heritage, and America's breadbasket.",
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": "41.4925",
+      "longitude": "-99.9018"
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "addressRegion": "NE",
+      "addressCountry": "US"
+    }
+  }
+  </script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9SES92580W"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-9SES92580W');
+</script></head>
+<body>
+  <a href="#main-content" class="skip-to-content">Skip to main content</a>
+
+  <header class="header">
+    <nav class="nav container">
+      <a href="/" class="logo">Map United States</a>
+      <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-menu">
+        <li><a href="/">Home</a></li>
+        <li><a href="/maps/time-zones/">Time Zones</a></li>
+        <li><a href="/compare/">Compare States</a></li>
+        <li><a href="/quiz/">Quiz</a></li>
+        <li><a href="/download/">Downloads</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span class="separator">/</span>
+        <a href="/">States</a>
+        <span class="separator">/</span>
+        <span aria-current="page">Nebraska</span>
+      </nav>
+
+      <article>
+        <header class="page-header">
+          <h1>Nebraska - The Cornhusker State</h1>
+          <p class="lead">America's agricultural heartland and pioneer heritage on the Great Plains</p>
+        </header>
+
+        <div class="grid grid-2">
+          <div class="card">
+            <h2>Quick Facts</h2>
+            <table class="info-table">
+              <tr><th>Capital</th><td>Lincoln</td></tr>
+              <tr><th>Largest City</th><td>Omaha</td></tr>
+              <tr><th>Population</th><td>1,967,923 (2023)</td></tr>
+              <tr><th>Area</th><td>77,348 sq mi</td></tr>
+              <tr><th>Statehood</th><td>March 1, 1867 (37th)</td></tr>
+              <tr><th>Nickname</th><td>The Cornhusker State</td></tr>
+              <tr><th>Time Zone</th><td>Central/Mountain (CT/MT)</td></tr>
+              <tr><th>State Motto</th><td>"Equality Before the Law"</td></tr>
+            </table>
+          </div>
+
+          <div class="map-container">
+            <div id="ne-map" style="height: 400px; border-radius: 8px; border: 2px solid #e5e7eb;"></div>
+            <p class="map-caption">Interactive map of Nebraska showing major cities</p>
+          </div>
+        </div>
+
+        <section class="section">
+          <h2>About Nebraska</h2>
+          <p>Nebraska, officially the State of Nebraska, is a landlocked state in the Great Plains region of the Midwestern United States. With nearly 2 million residents, it is known for its vast agricultural production, particularly corn and beef, earning its nickname "The Cornhusker State." Lincoln serves as the state capital, while Omaha is the largest city and economic center.</p>
+
+          <p>Nebraska's geography is dominated by the Great Plains, with gently rolling hills, prairies, and the unique Sand Hills region covering a quarter of the state. The state played a crucial role in westward expansion as part of the Oregon Trail, California Trail, and Mormon Trail, with landmarks like Chimney Rock and Scotts Bluff serving as waypoints for pioneers. Today, Nebraska is a major agricultural powerhouse, producing more corn per acre than any other state and ranking first in commercial red meat production.</p>
+
+          <div class="info-box mt-3">
+            <h3>Geography & Climate</h3>
+            <p>Nebraska features diverse geography from rolling prairies to unique sand dunes. The climate is continental with hot summers, cold winters, and dramatic weather changes. Major geographic features include:</p>
+            <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+              <li>Highest point: Panorama Point (5,424 ft)</li>
+              <li>Major rivers: Missouri, Platte, Niobrara, Republican</li>
+              <li>Sand Hills: 19,000 square miles of grass-stabilized sand dunes, largest in Western Hemisphere</li>
+              <li>Chimney Rock: Iconic 300-foot natural spire, National Historic Site</li>
+              <li>Two time zones: Eastern 3/4 in Central, western panhandle in Mountain</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>Agriculture & Economy</h2>
+          <p>Nebraska's economy is deeply rooted in agriculture, with the state being one of America's top agricultural producers. The state leads the nation in commercial red meat production and is the third-largest producer of corn, soybeans, and grain sorghum. Nebraska's fertile soil and efficient farming practices have made it a cornerstone of American food production.</p>
+
+          <p>Beyond agriculture, Nebraska has diversified its economy significantly. Omaha serves as a major center for insurance, telecommunications, and transportation, home to five Fortune 500 companies including Berkshire Hathaway, Union Pacific Railroad, and Mutual of Omaha. The city is also known as the birthplace of the TV dinner, Reuben sandwich, and the 911 emergency system. Lincoln, the state capital, anchors government operations and is home to the University of Nebraska, a major research institution.</p>
+
+          <p>The state's strategic location has made it a transportation and logistics hub. Union Pacific Railroad, the largest railroad network in North America, is headquartered in Omaha. The state's central position and excellent infrastructure support numerous distribution centers and freight operations. Nebraska also has a growing tech sector, with companies like TD Ameritrade (now part of Charles Schwab) and PayPal maintaining significant operations in Omaha.</p>
+        </section>
+
+        <section class="section">
+          <h2>Pioneer Heritage & History</h2>
+          <p>Nebraska's history is inextricably linked to westward expansion and the pioneer spirit. During the 1840s-1860s, hundreds of thousands of emigrants traveled through Nebraska on the Oregon Trail, California Trail, and Mormon Trail. Landmarks like Chimney Rock, Scotts Bluff, and Courthouse Rock served as crucial waypoints, and many of these sites are now preserved as national monuments and historic sites.</p>
+
+          <p>The Homestead Act of 1862 transformed Nebraska, offering 160 acres of free land to settlers willing to farm it for five years. The first homestead claim under this act was made by Daniel Freeman near Beatrice, Nebraska, on January 1, 1863. This site is now Homestead National Historical Park, commemorating the millions of homesteaders who settled the American West. The act brought waves of immigrants from Germany, Scandinavia, Eastern Europe, and Ireland, creating the diverse cultural heritage that defines Nebraska today.</p>
+
+          <p>Nebraska became the 37th state on March 1, 1867, just after the Civil War. The state capital was moved from Omaha to the newly founded Lancaster (renamed Lincoln after President Abraham Lincoln) in 1867. The transcontinental railroad, completed in 1869, ran through Nebraska, further accelerating settlement and economic development. The state's agricultural economy expanded rapidly with mechanized farming, irrigation projects, and the introduction of winter wheat and hybrid corn varieties.</p>
+        </section>
+
+        <section class="section">
+          <h2>Arbor Day & Environmental Legacy</h2>
+          <p>Nebraska is the birthplace of Arbor Day, one of America's most enduring environmental traditions. J. Sterling Morton, a Nebraska newspaper editor and politician, proposed a tree-planting holiday in 1872 to encourage settlers to plant trees on the nearly treeless Great Plains. On the first Arbor Day, April 10, 1872, Nebraskans planted an estimated one million trees. The holiday spread across America and eventually worldwide, with Arbor Day now celebrated in dozens of countries.</p>
+
+          <p>Morton's vision transformed Nebraska's landscape. When pioneers first arrived, the state had few trees outside river valleys. Today, Nebraska has planted more trees than any other state, with tree-lined communities, windbreaks protecting farmland, and the National Arbor Day Foundation headquartered in Nebraska City. The state is home to Arbor Lodge State Historical Park, Morton's estate, which features 72 acres of diverse trees and gardens demonstrating the lasting impact of his environmental advocacy.</p>
+
+          <p>Nebraska continues this conservation legacy through modern environmental initiatives. The Platte River serves as a critical stopover for millions of migrating birds, including 80% of North America's sandhill cranes, which gather near Kearney each spring. Conservation efforts protect this vital habitat, making the annual crane migration one of the world's great wildlife spectacles. Nebraska also leads in center-pivot irrigation innovation, efficiently watering crops while managing precious groundwater resources from the Ogallala Aquifer.</p>
+        </section>
+
+        <section class="section">
+          <h2>College Football & Cultural Identity</h2>
+          <p>Few states embrace college football with the passion of Nebraska. The University of Nebraska Cornhuskers football program is woven into the state's cultural identity. On game days, Memorial Stadium in Lincoln becomes Nebraska's third-largest city, with over 85,000 fans creating one of college football's most legendary home-field advantages. The stadium has sold out every single game since November 3, 1962—a streak spanning over 400 games and more than six decades, an NCAA record.</p>
+
+          <p>This football tradition reflects Nebraska's broader values of community, loyalty, and excellence. The Cornhuskers dominated college football in the 1990s, winning national championships in 1994, 1995, and 1997 under coach Tom Osborne, who is revered as a state icon. Osborne later served in the U.S. Congress and as Nebraska's athletic director. The program produced numerous NFL stars including Heisman Trophy winners Johnny Rodgers, Mike Rozier, and Eric Crouch.</p>
+
+          <p>Beyond football, Nebraska's cultural landscape includes vibrant arts scenes in Omaha and Lincoln, world-class museums like the Durham Museum and Joslyn Art Museum, and unique attractions like Carhenge (a replica of Stonehenge made from vintage cars) and the world's largest indoor rainforest at Omaha's Henry Doorly Zoo. The state celebrates its diverse heritage through festivals honoring Czech, German, Irish, and other immigrant communities that shaped Nebraska's character.</p>
+        </section>
+
+        <section class="section">
+          <h2>Warren Buffett & Omaha's Business Legacy</h2>
+          <p>Warren Buffett, one of the world's most successful investors and one of the wealthiest people on Earth, has lived in Omaha his entire life. Known as the "Oracle of Omaha," Buffett runs Berkshire Hathaway from a modest office building in downtown Omaha, managing a conglomerate worth hundreds of billions of dollars. Despite his immense wealth, Buffett still lives in the same house he bought in 1958 for $31,500, embodying the modest, practical values associated with the Midwest.</p>
+
+          <p>Berkshire Hathaway's annual shareholder meeting in Omaha, held each May, is often called the "Woodstock of Capitalism." Tens of thousands of investors from around the world descend on Omaha to hear Buffett and his longtime business partner, the late Charlie Munger, discuss investing, business, and life. This event has put Omaha on the global financial map and contributed significantly to the city's economy and reputation as a center of business excellence.</p>
+
+          <p>Buffett's philanthropic legacy is equally significant. He has pledged to give away 99% of his wealth to charitable causes, primarily through the Bill & Melinda Gates Foundation. His sister, Doris Buffett, founded the Sunshine Lady Foundation in Omaha, and Warren has donated millions to Nebraska organizations, including the University of Nebraska and various Omaha charities. His commitment to his hometown exemplifies the strong community ties and civic responsibility that characterize Nebraska culture.</p>
+        </section>
+
+        <section class="section">
+          <h2>Major Cities</h2>
+          <div class="grid grid-3">
+            <div class="card">
+              <h3>Omaha</h3>
+              <p><strong>Population:</strong> 486,051<br>
+              <strong>Metro Area:</strong> 967,604<br>
+              Largest city, financial center, Fortune 500 headquarters, Warren Buffett's home</p>
+            </div>
+            <div class="card">
+              <h3>Lincoln</h3>
+              <p><strong>Population:</strong> 294,757<br>
+              <strong>Metro Area:</strong> 340,217<br>
+              State capital, University of Nebraska, insurance and tech hub</p>
+            </div>
+            <div class="card">
+              <h3>Bellevue</h3>
+              <p><strong>Population:</strong> 63,970<br>
+              Offutt Air Force Base, oldest continuous town in Nebraska (1822)</p>
+            </div>
+            <div class="card">
+              <h3>Grand Island</h3>
+              <p><strong>Population:</strong> 53,131<br>
+              Agricultural processing, railroad hub, near sandhill crane migration</p>
+            </div>
+            <div class="card">
+              <h3>Kearney</h3>
+              <p><strong>Population:</strong> 34,549<br>
+              On original Oregon Trail, central Nebraska commerce</p>
+            </div>
+            <div class="card">
+              <h3>Fremont</h3>
+              <p><strong>Population:</strong> 27,141<br>
+              Manufacturing center, historic downtown</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>Counties</h2>
+          <p>Nebraska has 93 counties. Major counties include:</p>
+          <div class="grid grid-4 mt-3">
+            <div class="card"><strong>Douglas County</strong><br>Pop: 584,526</div>
+            <div class="card"><strong>Lancaster County</strong><br>Pop: 322,608</div>
+            <div class="card"><strong>Sarpy County</strong><br>Pop: 190,604</div>
+            <div class="card"><strong>Hall County</strong><br>Pop: 62,895</div>
+            <div class="card"><strong>Buffalo County</strong><br>Pop: 50,084</div>
+            <div class="card"><strong>Dodge County</strong><br>Pop: 37,167</div>
+            <div class="card"><strong>Madison County</strong><br>Pop: 35,585</div>
+            <div class="card"><strong>Platte County</strong><br>Pop: 34,296</div>
+          </div>
+        </section>
+
+        <section class="section" style="background: var(--gray-50); padding: 2rem; border-radius: var(--radius-lg);">
+          <h2>Interesting Facts</h2>
+          <div class="grid grid-2" style="gap: 1rem;">
+            <div class="card">
+              <strong>🌳 Birthplace of Arbor Day</strong>
+              <p>J. Sterling Morton founded Arbor Day in Nebraska in 1872; one million trees planted on first celebration</p>
+            </div>
+            <div class="card">
+              <strong>💰 Warren Buffett's Home</strong>
+              <p>The "Oracle of Omaha" runs Berkshire Hathaway from Nebraska, still lives in house bought in 1958</p>
+            </div>
+            <div class="card">
+              <strong>🏈 Memorial Stadium Sellout Streak</strong>
+              <p>Nebraska football has sold out every home game since 1962—over 400 consecutive games</p>
+            </div>
+            <div class="card">
+              <strong>🌾 Top Agricultural Producer</strong>
+              <p>Number one in commercial red meat, top three in corn and soybeans production</p>
+            </div>
+            <div class="card">
+              <strong>🏔️ Sand Hills</strong>
+              <p>19,000 square miles of grass-stabilized sand dunes—largest in Western Hemisphere</p>
+            </div>
+            <div class="card">
+              <strong>🚂 Union Pacific Headquarters</strong>
+              <p>America's largest railroad network headquartered in Omaha since 1867</p>
+            </div>
+            <div class="card">
+              <strong>🦅 Sandhill Crane Migration</strong>
+              <p>80% of world's sandhill cranes (600,000 birds) stop in Nebraska during spring migration</p>
+            </div>
+            <div class="card">
+              <strong>🏛️ First Homestead</strong>
+              <p>First claim under Homestead Act of 1862 made by Daniel Freeman near Beatrice, January 1, 1863</p>
+            </div>
+            <div class="card">
+              <strong>🏛️ Only Unicameral Legislature</strong>
+              <p>Nebraska has the only one-house state legislature in America, established 1937</p>
+            </div>
+            <div class="card">
+              <strong>🗿 Chimney Rock</strong>
+              <p>Most famous landmark on Oregon Trail, 300-foot natural spire visible for miles</p>
+            </div>
+            <div class="card">
+              <strong>🦓 Henry Doorly Zoo</strong>
+              <p>Omaha's zoo features world's largest indoor desert, nocturnal exhibit, and indoor rainforest</p>
+            </div>
+            <div class="card">
+              <strong>🥩 Omaha Steaks</strong>
+              <p>Famous mail-order steak company founded in Omaha in 1917, now ships worldwide</p>
+            </div>
+            <div class="card">
+              <strong>📞 911 System Birthplace</strong>
+              <p>First 911 emergency call system in United States launched in Lincoln in 1968</p>
+            </div>
+            <div class="card">
+              <strong>🌽 Kool-Aid Invented Here</strong>
+              <p>Powdered drink mix invented by Edwin Perkins in Hastings, Nebraska in 1927</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>Neighboring States</h2>
+          <div class="flex gap-2" style="flex-wrap: wrap;">
+            <a href="/states/south-dakota/" class="btn btn-secondary">South Dakota (North)</a>
+            <a href="/states/iowa/" class="btn btn-secondary">Iowa (East)</a>
+            <a href="/states/missouri/" class="btn btn-secondary">Missouri (Southeast)</a>
+            <a href="/states/kansas/" class="btn btn-secondary">Kansas (South)</a>
+            <a href="/states/colorado/" class="btn btn-secondary">Colorado (Southwest)</a>
+            <a href="/states/wyoming/" class="btn btn-secondary">Wyoming (West)</a>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="card">
+            <h2>Compare Nebraska</h2>
+            <p>Compare Nebraska with other states by population, area, economy, and demographics.</p>
+            <a href="/compare/?states=nebraska" class="btn btn-primary mt-2">Compare with Other States</a>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div>
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/compare/">Compare States</a></li>
+            <li><a href="/quiz/">Quiz</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Neighboring States</h4>
+          <ul>
+            <li><a href="/states/south-dakota/">South Dakota</a></li>
+            <li><a href="/states/iowa/">Iowa</a></li>
+            <li><a href="/states/missouri/">Missouri</a></li>
+            <li><a href="/states/kansas/">Kansas</a></li>
+            <li><a href="/states/colorado/">Colorado</a></li>
+            <li><a href="/states/wyoming/">Wyoming</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Popular States</h4>
+          <ul>
+            <li><a href="/states/texas/">Texas</a></li>
+            <li><a href="/states/florida/">Florida</a></li>
+            <li><a href="/states/california/">California</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Map United States. Educational resource for US geography.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/utils.js" defer></script>
+  <script>
+  (function() {
+    var s = document.createElement('script');
+    s.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+    s.async = true;
+    s.onload = function() {
+      var c = document.createElement('script');
+      c.src = '/assets/js/leaflet-config.js';
+      c.onload = function() {
+        var map = initStateMap('ne-map', 'nebraska');
+        var cities = [
+          {name: 'Lincoln', coords: [40.8136, -96.7026], isCapital: true, population: '295K'},
+          {name: 'Omaha', coords: [41.2565, -95.9345], population: '486K'},
+          {name: 'Bellevue', coords: [41.1364, -95.8906], population: '64K'},
+          {name: 'Grand Island', coords: [40.9264, -98.3420], population: '53K'},
+          {name: 'Kearney', coords: [40.6993, -99.0817], population: '35K'},
+          {name: 'Fremont', coords: [41.4333, -96.4980], population: '27K'}
+        ];
+        if (map && typeof addCityMarkers === 'function') {
+          addCityMarkers(map, cities);
+        }
+      };
+      document.body.appendChild(c);
+    };
+    document.body.appendChild(s);
+  })();
+  </script>
+</body>
+</html>

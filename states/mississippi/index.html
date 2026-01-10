@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore Mississippi's interactive map featuring Jackson, the Mississippi River, and Delta blues heritage. Discover the Magnolia State's music, history, and Southern culture.">
+  <meta name="keywords" content="mississippi map, jackson, magnolia state, delta blues, mississippi river, civil rights, elvis presley">
+
+  <meta property="og:title" content="Mississippi Map - The Magnolia State | Delta Blues & Civil Rights">
+  <meta property="og:description" content="Interactive map of Mississippi showing Jackson, Delta region, and major cities. Explore birthplace of blues and civil rights history.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mapunitedstates.com/states/mississippi/">
+
+  <link rel="canonical" href="https://mapunitedstates.com/states/mississippi/">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32x32.png">
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#2563eb">
+
+  <title>Mississippi Map - Magnolia State, Delta Blues & Music Heritage | Map United States</title>
+
+  <style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{font-size:16px;-webkit-text-size-adjust:100%}body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;line-height:1.6;color:#1f2937;background:#fff}.container{max-width:1280px;margin:0 auto;padding:0 1rem}.header{background:#fff;border-bottom:1px solid #e5e7eb;position:sticky;top:0;z-index:100}.nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 0}.logo{font-size:1.25rem;font-weight:700;color:#2563eb;text-decoration:none}h1,h2,h3{font-weight:700;line-height:1.2;color:#111827}h1{font-size:2.5rem;margin-bottom:1rem}@media(max-width:768px){h1{font-size:2rem}}.leaflet-control-attribution{display:none!important}</style>
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" media="print" onload="this.media='all'">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Place",
+    "name": "Mississippi",
+    "alternateName": "The Magnolia State",
+    "description": "Mississippi is the 35th most populous state, known as the Magnolia State. Famous as the birthplace of blues music, Elvis Presley, civil rights history, and Delta culture. Home to Jackson and the Mississippi River.",
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": "32.3547",
+      "longitude": "-89.3985"
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "addressRegion": "MS",
+      "addressCountry": "US"
+    }
+  }
+  </script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9SES92580W"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-9SES92580W');
+</script></head>
+<body>
+  <a href="#main-content" class="skip-to-content">Skip to main content</a>
+
+  <header class="header">
+    <nav class="nav container">
+      <a href="/" class="logo">Map United States</a>
+      <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-menu">
+        <li><a href="/">Home</a></li>
+        <li><a href="/maps/time-zones/">Time Zones</a></li>
+        <li><a href="/compare/">Compare States</a></li>
+        <li><a href="/quiz/">Quiz</a></li>
+        <li><a href="/download/">Downloads</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span class="separator">/</span>
+        <a href="/">States</a>
+        <span class="separator">/</span>
+        <span aria-current="page">Mississippi</span>
+      </nav>
+
+      <article>
+        <header class="page-header">
+          <h1>Mississippi - The Magnolia State</h1>
+          <p class="lead">Birthplace of the blues and heart of the American South</p>
+        </header>
+
+        <div class="grid grid-2">
+          <div class="card">
+            <h2>Quick Facts</h2>
+            <table class="info-table">
+              <tr><th>Capital</th><td>Jackson</td></tr>
+              <tr><th>Largest City</th><td>Jackson</td></tr>
+              <tr><th>Population</th><td>2,939,690 (2023)</td></tr>
+              <tr><th>Area</th><td>48,432 sq mi</td></tr>
+              <tr><th>Statehood</th><td>December 10, 1817 (20th)</td></tr>
+              <tr><th>Nickname</th><td>The Magnolia State</td></tr>
+              <tr><th>Time Zone</th><td>Central (CT)</td></tr>
+              <tr><th>State Motto</th><td>"Virtute et Armis" (By Valor and Arms)</td></tr>
+            </table>
+          </div>
+
+          <div class="map-container">
+            <div id="ms-map" style="height: 400px; border-radius: 8px; border: 2px solid #e5e7eb;"></div>
+            <p class="map-caption">Interactive map of Mississippi showing major cities</p>
+          </div>
+        </div>
+
+        <section class="content-section">
+          <h2>About Mississippi</h2>
+          <p>Mississippi, the 35th most populous state with approximately 2.9 million residents, is known as the Magnolia State for the abundance of magnolia trees and blossoms that grace the landscape. Located in the Deep South along the Gulf Coast, Mississippi holds profound significance in American history and culture as the birthplace of the blues, home to literary giants like William Faulkner and Eudora Welty, and a central battleground of the Civil Rights Movement. The state's name comes from the mighty Mississippi River, which forms its entire western border.</p>
+
+          <p>Jackson, the state capital and largest city with a metropolitan population exceeding 580,000, serves as Mississippi's economic, political, and cultural center. Named after President Andrew Jackson, the city features the Mississippi State Capitol, museums chronicling civil rights history, and a diverse economy including government, healthcare, and education. The University of Mississippi Medical Center is the state's only academic medical center and largest employer in the Jackson metro area.</p>
+
+          <p>The Mississippi Delta, a distinctive alluvial plain between the Mississippi and Yazoo Rivers in northwest Mississippi, created blues music and produced legendary musicians including B.B. King, Muddy Waters, Robert Johnson, and John Lee Hooker. This fertile region, covered with cotton plantations worked by enslaved people before the Civil War and sharecroppers afterward, developed a unique African American culture that profoundly influenced American music, literature, and foodways. Today the Delta preserves blues heritage through museums, festivals, and juke joints while grappling with poverty and economic challenges.</p>
+
+          <p>Mississippi's economy centers on agriculture (particularly soybeans, cotton, poultry, and catfish farming), manufacturing (aerospace, automotive, shipbuilding), and gaming (coastal casinos generate billions in revenue). The state faces significant challenges including persistent poverty, healthcare access issues, and educational achievement gaps, but also showcases remarkable resilience, warm hospitality, exceptional cuisine, and rich cultural traditions. Mississippi consistently produces outsized cultural influence through music, literature, and civil rights legacy despite being one of the nation's poorest states by per capita income.</p>
+        </section>
+
+        <section class="content-section">
+          <h2>Major Cities in Mississippi</h2>
+
+          <div class="city-grid">
+            <div class="city-card">
+              <h3>Jackson</h3>
+              <p><strong>Population:</strong> 143,709 (metro: 580,166)</p>
+              <p>Mississippi's capital and largest city sits along the Pearl River in the central part of the state. The city features the impressive Mississippi State Capitol building (1903), the Mississippi Museum of Art, and the Museum of Mississippi History. Jackson played significant roles in the Civil Rights Movement, including the assassination of NAACP leader Medgar Evers in 1963. Today Jackson's economy includes state government, healthcare (University of Mississippi Medical Center), education, and distribution. The city faces challenges including population decline and aging infrastructure but maintains cultural vitality through music, food, and community.</p>
+            </div>
+
+            <div class="city-card">
+              <h3>Gulfport</h3>
+              <p><strong>Population:</strong> 72,923</p>
+              <p>Gulfport sits on the Gulf of Mexico and serves as Mississippi's second-largest city and a major shipping port. The Port of Gulfport handles millions of tons of cargo annually, particularly bananas and other imports from Central and South America. The city's economy includes the port, casinos (including the massive Island View Casino Resort), shipbuilding at Ingalls Shipbuilding in nearby Pascagoula, and tourism. Hurricane Katrina (2005) devastated Gulfport, but the city rebuilt with improved hurricane protection. Gulfport's beaches, seafood restaurants, and coastal lifestyle attract visitors and residents.</p>
+            </div>
+
+            <div class="city-card">
+              <h3>Southaven</h3>
+              <p><strong>Population:</strong> 54,648</p>
+              <p>Southaven is Mississippi's third-largest city and fastest-growing community, located in DeSoto County immediately south of Memphis, Tennessee. The city functions primarily as a Memphis suburb, offering more affordable housing and lower taxes while providing access to Memphis employment and amenities. Southaven features retail development including Tanger Outlets, the BankPlus Amphitheater entertainment venue, and Snowden Grove Park with baseball complex. The city's growth reflects Memphis metro expansion southward into Mississippi, creating economic opportunities while changing traditional Mississippi character.</p>
+            </div>
+
+            <div class="city-card">
+              <h3>Hattiesburg</h3>
+              <p><strong>Population:</strong> 48,730</p>
+              <p>Hattiesburg is home to the University of Southern Mississippi (USM), a major research university with over 14,000 students. The city's economy centers on education, healthcare (particularly Forrest General Hospital), and military (Camp Shelby is the largest state-owned National Guard training site in America). Hattiesburg features a vibrant downtown with restaurants, shops, and cultural venues. The city's location in the Pine Belt region provides access to Longleaf Trace, a 44-mile rails-to-trails path popular for cycling and running. Hattiesburg balances college-town energy with Southern charm.</p>
+            </div>
+
+            <div class="city-card">
+              <h3>Biloxi</h3>
+              <p><strong>Population:</strong> 49,449</p>
+              <p>Biloxi, one of Mississippi's oldest cities (founded 1699), sits on the Gulf Coast and is famous for casinos, seafood, and beaches. The city's gaming industry includes major casino resorts along Beach Boulevard generating hundreds of millions in revenue and employing thousands. Keesler Air Force Base contributes significantly to Biloxi's economy with military and contractor employment. Biloxi's seafood industry, particularly shrimping and oyster harvesting, has rebounded since Hurricane Katrina. The Ohr-O'Keefe Museum of Art showcases pottery by George Ohr, the "Mad Potter of Biloxi." The city blends French, Spanish, and Southern influences.</p>
+            </div>
+
+            <div class="city-card">
+              <h3>Meridian</h3>
+              <p><strong>Population:</strong> 35,052</p>
+              <p>Meridian served as a major railroad hub in the late 1800s and early 1900s, creating prosperity visible in downtown's Victorian architecture. The city's strategic location where major rail lines intersected made it Mississippi's largest city in 1900. Today Meridian's economy includes Naval Air Station Meridian (training Navy and Marine pilots), healthcare, and manufacturing. The Mississippi Arts & Entertainment Experience (The MAX) museum celebrates the state's remarkable cultural contributions. Meridian maintains historic character while serving as an economic center for east-central Mississippi.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="content-section highlight-section">
+          <h2>Blues Heritage & Musical Legacy</h2>
+          <p>Mississippi is universally recognized as the birthplace of the blues, the uniquely American musical form that emerged from African American communities in the Mississippi Delta in the late 1800s and early 1900s. The blues combined African musical traditions, field hollers, work songs, spirituals, and Delta experiences to create deeply emotional music expressing hardship, loss, love, and resilience. This musical revolution from Mississippi sharecroppers and laborers would fundamentally shape American and global popular music.</p>
+
+          <p>The Mississippi Delta produced an extraordinary concentration of blues legends. Robert Johnson, the mythical "King of the Delta Blues," allegedly sold his soul to the devil at a crossroads near Clarksdale to gain supernatural guitar skills. B.B. King, born near Indianola, became the "King of the Blues" with his expressive guitar style and worldwide influence. Muddy Waters, born in Rolling Fork, electrified the Delta blues and influenced rock and roll. John Lee Hooker, Howlin' Wolf, Son House, Charley Patton, and countless others created the soundtrack of American life from Delta cotton fields.</p>
+
+          <p>Clarksdale stands as the spiritual capital of Delta blues, home to the Delta Blues Museum, Ground Zero Blues Club (co-owned by actor Morgan Freeman), and Red's Lounge, an authentic juke joint where blues still rings out. The Crossroads where Highways 61 and 49 intersect features guitar-shaped signs commemorating Robert Johnson's legendary deal with the devil. The annual Juke Joint Festival attracts blues enthusiasts worldwide to experience authentic Delta blues in its birthplace.</p>
+
+          <p>Beyond blues, Mississippi produced remarkable musical diversity. Elvis Presley was born in Tupelo in a two-room shotgun house (now a museum and pilgrimage site). Jimmie Rodgers, "The Father of Country Music," hailed from Meridian. Opera singer Leontyne Price grew up in Laurel. Faith Hill and LeAnn Rimes represent Mississippi in country music. Mississippi's musical influence far exceeds what might be expected from one of America's poorest states, demonstrating how cultural richness transcends economic conditions. The Mississippi Blues Trail marks significant sites with over 200 blue markers throughout the state, preserving and celebrating this extraordinary heritage.</p>
+        </section>
+
+        <section class="content-section">
+          <h2>Civil Rights History</h2>
+          <p>Mississippi was the most violent and oppressive state for African Americans during the Jim Crow era and consequently became the central battleground of the Civil Rights Movement. The state's resistance to integration and voting rights, combined with brutal violence against activists, drew national attention and federal intervention that ultimately broke legal segregation. Mississippi's civil rights history is painful but essential to understanding American democracy's struggle and progress.</p>
+
+          <p>Medgar Evers, NAACP field secretary in Mississippi, was assassinated in his Jackson driveway in 1963 by white supremacist Byron De La Beckwith. Evers had led voting rights campaigns and anti-segregation efforts despite constant threats. His murder shocked the nation and galvanized the movement. The Medgar and Myrlie Evers Home National Monument preserves the site. Evers's widow, Myrlie Evers-Williams, continued civil rights work and later chaired the NAACP.</p>
+
+          <p>Freedom Summer (1964) brought hundreds of volunteers, mostly white college students from the North, to Mississippi to register Black voters and establish Freedom Schools. The disappearance and murder of three civil rights workers—James Chaney, Andrew Goodman, and Michael Schwerner—near Philadelphia, Mississippi shocked America. Their bodies were found buried in an earthen dam after a massive FBI investigation. This tragedy, and the Mississippi Freedom Democratic Party's challenge at the Democratic National Convention, exposed Mississippi's violent resistance to democracy.</p>
+
+          <p>The Mississippi Civil Rights Museum in Jackson opened in 2017, providing comprehensive examination of the struggle for equality. The museum's powerful exhibits include the Edmund Pettus Bridge from Selma (Alabama, but connected to Mississippi activism), Freedom Riders' experiences, and profiles of known and unknown heroes. Sites across Mississippi preserve civil rights history: Bryant's Grocery in Money (Emmett Till case), the Woolworth's lunch counter in Jackson, and numerous churches, schools, and communities where activists risked and sometimes lost their lives fighting for basic rights denied by Mississippi's white power structure.</p>
+        </section>
+
+        <section class="content-section">
+          <h2>Economy & Agriculture</h2>
+          <p>Mississippi's economy generates over $120 billion in gross state product, with significant contributions from agriculture, manufacturing, gaming, and military installations. The state has worked to diversify beyond traditional cotton farming, though agriculture remains culturally and economically important. Mississippi ranks among the poorest states by per capita income but has pockets of prosperity and growing sectors showing promise for economic development.</p>
+
+          <p>Agriculture contributes over $7 billion annually to Mississippi's economy. The state leads the nation in farm-raised catfish production, with operations primarily in the Delta. Poultry is Mississippi's top agricultural commodity, generating over $2.5 billion annually, with major processing facilities operated by companies like Tyson, Sanderson Farms, and Wayne Farms. Cotton, once the undisputed king, remains significant with Mississippi ranking among top cotton-producing states. Soybeans have largely replaced cotton on many Delta farms, with Mississippi ranking among the top 10 soybean states. Forestry is also vital—nearly two-thirds of Mississippi is forested, supporting lumber, paper, and wood products industries.</p>
+
+          <p>Manufacturing employs over 150,000 Mississippians across diverse sectors. Ingalls Shipbuilding in Pascagoula is one of the largest private employers, building destroyers and amphibious ships for the U.S. Navy. Automotive manufacturing includes a Nissan plant in Canton producing trucks and SUVs, plus Toyota's Corolla plant in Blue Springs (opened 2011). Aerospace is growing with companies like GE Aviation, Rolls-Royce, and numerous suppliers operating in Mississippi. Steel production at Nucor in various locations contributes to the industrial base.</p>
+
+          <p>Gaming has generated billions since Mississippi legalized casino gambling in 1990. Coastal casinos in Biloxi and Gulfport, plus riverboat casinos in Tunica County (near Memphis) and Vicksburg, employ thousands and generate tax revenue funding education and infrastructure. The Tunica casinos transformed one of America's poorest counties into a gaming destination, though economic impacts have been debated. Military installations including Keesler Air Force Base, Naval Air Station Meridian, and Camp Shelby provide stable employment and economic activity. Healthcare and education also employ significant numbers, with universities and medical centers serving as major regional employers.</p>
+        </section>
+
+        <div class="facts-grid">
+          <h2 style="grid-column: 1/-1;">Interesting Facts About Mississippi</h2>
+
+          <div class="fact-card">
+            <h3>Birthplace of Blues</h3>
+            <p>The Mississippi Delta is universally recognized as the birthplace of blues music</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Elvis's Birthplace</h3>
+            <p>Elvis Presley was born in Tupelo in 1935 in a two-room shotgun house now a museum</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Catfish Capital</h3>
+            <p>Mississippi leads the nation in farm-raised catfish production, primarily in the Delta</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Teddy Bear Origin</h3>
+            <p>The teddy bear was inspired by President Theodore Roosevelt's 1902 bear hunting trip in Mississippi</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Coca-Cola First Bottled</h3>
+            <p>Coca-Cola was first bottled in Vicksburg, Mississippi in 1894</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Literary Giants</h3>
+            <p>William Faulkner, Eudora Welty, Tennessee Williams, and Richard Wright all called Mississippi home</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Root Beer Invention</h3>
+            <p>Barq's Root Beer was invented in Biloxi in 1898 by Edward Barq</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Longest River Border</h3>
+            <p>The Mississippi River forms the entire western border of the state at about 350 miles</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Heart Transplant</h3>
+            <p>The first human lung transplant and first human heart transplant were both performed by Mississippi doctors</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Jim Henson</h3>
+            <p>Muppets creator Jim Henson grew up in Leland, Mississippi in the Delta</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Oprah Winfrey</h3>
+            <p>Media mogul Oprah Winfrey was born in Kosciusko, Mississippi in 1954</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Oldest City</h3>
+            <p>Natchez is the oldest permanent European settlement on the Mississippi River (1716)</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Petrified Forest</h3>
+            <p>Mississippi Petrified Forest near Flora features ancient logs turned to stone millions of years ago</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Two State Songs</h3>
+            <p>Mississippi is one of few states with two official state songs: "Go, Mississippi" and "One Mississippi"</p>
+          </div>
+        </div>
+
+        <section class="content-section">
+          <h2>Neighboring States</h2>
+          <div class="neighbors-grid">
+            <a href="/states/tennessee/" class="neighbor-card">
+              <h3>Tennessee</h3>
+              <p>North • Volunteer State</p>
+            </a>
+            <a href="/states/alabama/" class="neighbor-card">
+              <h3>Alabama</h3>
+              <p>East • Yellowhammer State</p>
+            </a>
+            <a href="/states/louisiana/" class="neighbor-card">
+              <h3>Louisiana</h3>
+              <p>South & West • Pelican State</p>
+            </a>
+            <a href="/states/arkansas/" class="neighbor-card">
+              <h3>Arkansas</h3>
+              <p>Northwest (across Mississippi River) • Natural State</p>
+            </a>
+          </div>
+        </section>
+
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="footer-section">
+        <h3>Map United States</h3>
+        <p>Explore interactive maps and comprehensive information about all 50 U.S. states.</p>
+      </div>
+      <div class="footer-section">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/maps/time-zones/">Time Zones</a></li>
+          <li><a href="/compare/">Compare States</a></li>
+          <li><a href="/quiz/">Geography Quiz</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Neighboring States</h4>
+        <ul>
+          <li><a href="/states/tennessee/">Tennessee</a></li>
+          <li><a href="/states/alabama/">Alabama</a></li>
+          <li><a href="/states/louisiana/">Louisiana</a></li>
+          <li><a href="/states/arkansas/">Arkansas</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Popular States</h4>
+        <ul>
+          <li><a href="/states/california/">California</a></li>
+          <li><a href="/states/texas/">Texas</a></li>
+          <li><a href="/states/florida/">Florida</a></li>
+          <li><a href="/states/new-york/">New York</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Map United States. Educational resource for geography enthusiasts.</p>
+    </div>
+  </footer>
+
+  <script src="/assets/js/utils.js" defer></script>
+  <script>
+  (function() {
+    var s = document.createElement('script');
+    s.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+    s.async = true;
+    s.onload = function() {
+      var c = document.createElement('script');
+      c.src = '/assets/js/leaflet-config.js';
+      c.onload = function() {
+        var map = initStateMap('ms-map', 'mississippi');
+        var cities = [
+          {name: 'Jackson', coords: [32.2988, -90.1848], isCapital: true, population: '144K'},
+          {name: 'Gulfport', coords: [30.3674, -89.0928], population: '73K'},
+          {name: 'Southaven', coords: [34.9889, -90.0126], population: '55K'},
+          {name: 'Hattiesburg', coords: [31.3271, -89.2903], population: '49K'},
+          {name: 'Biloxi', coords: [30.3960, -88.8853], population: '49K'},
+          {name: 'Meridian', coords: [32.3643, -88.7034], population: '35K'}
+        ];
+        if (map && typeof addCityMarkers === 'function') {
+          addCityMarkers(map, cities);
+        }
+      };
+      document.body.appendChild(c);
+    };
+    document.body.appendChild(s);
+  })();
+  </script>
+</body>
+</html>

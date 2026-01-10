@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore Idaho's interactive map featuring Boise, Sun Valley, and Craters of the Moon. Discover the Gem State's potatoes, wilderness areas, Basque culture, and outdoor recreation paradise.">
+  <meta name="keywords" content="idaho map, boise, sun valley, craters of the moon, gem state, idaho potatoes, sawtooth mountains, snake river, basque culture, skiing">
+
+  <meta property="og:title" content="Idaho Map - The Gem State | Mountains, Potatoes & Wilderness">
+  <meta property="og:description" content="Interactive map of Idaho showing Boise, mountain ranges, and major cities. Explore rugged wilderness and outdoor adventure.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mapunitedstates.com/states/idaho/">
+
+  <link rel="canonical" href="https://mapunitedstates.com/states/idaho/">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32x32.png">
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#2563eb">
+
+  <title>Idaho Map - Gem State, Potatoes & Mountain Wilderness | Map United States</title>
+
+  <style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{font-size:16px;-webkit-text-size-adjust:100%}body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;line-height:1.6;color:#1f2937;background:#fff}.container{max-width:1280px;margin:0 auto;padding:0 1rem}.header{background:#fff;border-bottom:1px solid #e5e7eb;position:sticky;top:0;z-index:100}.nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 0}.logo{font-size:1.25rem;font-weight:700;color:#2563eb;text-decoration:none}h1,h2,h3{font-weight:700;line-height:1.2;color:#111827}h1{font-size:2.5rem;margin-bottom:1rem}@media(max-width:768px){h1{font-size:2rem}}.leaflet-control-attribution{display:none!important}</style>
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" media="print" onload="this.media='all'">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Place",
+    "name": "Idaho",
+    "alternateName": "The Gem State",
+    "description": "Idaho is the 38th most populous state, known as the Gem State for its natural beauty and mineral resources. Home to Boise, Sun Valley, Craters of the Moon, Sawtooth Mountains, and famous for potatoes. Features more wilderness area than any Lower 48 state, world-class skiing, Basque culture, and outdoor recreation paradise.",
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": "44.0682",
+      "longitude": "-114.7420"
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "addressRegion": "ID",
+      "addressCountry": "US"
+    }
+  }
+  </script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9SES92580W"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-9SES92580W');
+</script></head>
+<body>
+  <a href="#main-content" class="skip-to-content">Skip to main content</a>
+
+  <header class="header">
+    <nav class="nav container">
+      <a href="/" class="logo">Map United States</a>
+      <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-menu">
+        <li><a href="/">Home</a></li>
+        <li><a href="/maps/time-zones/">Time Zones</a></li>
+        <li><a href="/compare/">Compare States</a></li>
+        <li><a href="/quiz/">Quiz</a></li>
+        <li><a href="/download/">Downloads</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span class="separator">/</span>
+        <a href="/">States</a>
+        <span class="separator">/</span>
+        <span aria-current="page">Idaho</span>
+      </nav>
+
+      <article>
+        <header class="page-header">
+          <h1>Idaho - The Gem State</h1>
+          <p class="lead">Rugged mountains, pristine wilderness, and outdoor adventure paradise</p>
+        </header>
+
+        <div class="grid grid-2">
+          <div class="card">
+            <h2>Quick Facts</h2>
+            <table class="info-table">
+              <tr><th>Capital</th><td>Boise</td></tr>
+              <tr><th>Largest City</th><td>Boise</td></tr>
+              <tr><th>Population</th><td>1,964,726 (2023)</td></tr>
+              <tr><th>Area</th><td>83,569 sq mi</td></tr>
+              <tr><th>Statehood</th><td>July 3, 1890 (43rd)</td></tr>
+              <tr><th>Nickname</th><td>The Gem State</td></tr>
+              <tr><th>Time Zone</th><td>Mountain/Pacific (MT/PT)</td></tr>
+              <tr><th>State Motto</th><td>"Esto Perpetua" (Let it be perpetual)</td></tr>
+            </table>
+          </div>
+
+          <div class="map-container">
+            <div id="id-map" style="height: 400px; border-radius: 8px; border: 2px solid #e5e7eb;"></div>
+            <p class="map-caption">Interactive map of Idaho showing major cities</p>
+          </div>
+        </div>
+
+        <section class="section">
+          <h2>About Idaho</h2>
+          <p>Idaho, officially the State of Idaho, is a mountainous state in the Pacific Northwest region of the United States. With nearly 2 million residents, it is known for its dramatic natural beauty, vast wilderness areas, and outdoor recreation opportunities. Boise serves as both the state capital and largest city, home to nearly half the state's population in its metropolitan area.</p>
+
+          <p>Idaho's geography is among the most rugged in America, with the Rocky Mountains dominating the central and northern regions. The state contains more federally designated wilderness than any state in the Lower 48, with pristine areas like the Frank Church-River of No Return Wilderness covering 2.4 million acres. The Snake River, one of America's great rivers, flows across southern Idaho, carving spectacular canyons including Hells Canyon, the deepest river gorge in North America at 7,993 feet deep—deeper than the Grand Canyon.</p>
+
+          <div class="info-box mt-3">
+            <h3>Geography & Climate</h3>
+            <p>Idaho features diverse geography from high desert to alpine peaks. The climate varies dramatically with elevation and region. Major geographic features include:</p>
+            <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+              <li>Highest point: Borah Peak (12,662 ft), tallest in Idaho</li>
+              <li>Major rivers: Snake, Salmon, Clearwater, Boise</li>
+              <li>Hells Canyon: 7,993 feet deep, deepest river gorge in North America</li>
+              <li>Craters of the Moon: 750,000 acres of volcanic landscape, otherworldly terrain</li>
+              <li>63% of Idaho is public land, including 4.8 million acres of wilderness</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>Famous Idaho Potatoes</h2>
+          <p>Idaho is synonymous with potatoes, producing nearly one-third of all potatoes grown in the United States. The state's unique combination of rich volcanic soil, clean water from mountain snowmelt, warm sunny days, and cool nights creates ideal conditions for growing exceptional potatoes. Idaho's russet Burbank potatoes are considered the gold standard, prized by restaurants and food processors worldwide for their high starch content, fluffy texture, and excellent flavor.</p>
+
+          <p>The potato industry has shaped Idaho's economy and identity since the late 1800s. Today, Idaho grows potatoes on approximately 300,000 acres, producing over 13 billion pounds annually. The famous "Big Idaho Potato Tour" features a six-ton, 28-foot-long potato on wheels that travels America promoting Idaho potatoes. While potatoes are iconic, Idaho's agricultural sector is diverse, also leading in trout production (raising 75% of commercial trout in America), sugar beets, wheat, barley, and hops for craft brewing.</p>
+
+          <p>Beyond agriculture, Idaho has cultivated a growing technology sector. Boise has emerged as a tech hub, earning the nickname "Silicon Valley of the Rockies." Major companies including Micron Technology (a global leader in semiconductors), Hewlett-Packard, and numerous tech startups have established operations in Idaho, attracted by quality of life, lower costs, and an educated workforce from Boise State University and other institutions.</p>
+        </section>
+
+        <section class="section">
+          <h2>Wilderness & Outdoor Recreation</h2>
+          <p>Idaho is an outdoor enthusiast's paradise, offering unparalleled wilderness experiences. The state contains nine designated wilderness areas covering 4.8 million acres, more than any state in the Lower 48. The Frank Church-River of No Return Wilderness is the largest contiguous wilderness area in the continental United States outside Alaska, an immense roadless region where wolves, bears, elk, and mountain lions roam freely.</p>
+
+          <p>The Salmon River, known as the "River of No Return," carves through central Idaho's wilderness, offering world-class whitewater rafting and fishing. This legendary river was named because early explorers found it impossible to navigate upstream through its fierce rapids and narrow canyons. Today, it attracts adventurers from around the world for multi-day float trips through pristine wilderness. The river also supports important salmon and steelhead runs, though populations have declined from historic levels.</p>
+
+          <p>Idaho's mountain ranges provide exceptional skiing and snowboarding. Sun Valley, founded in 1936, was America's first destination ski resort, attracting celebrities, world leaders, and skiing pioneers for generations. Other renowned ski areas include Schweitzer, Bogus Basin, Brundage, and Grand Targhee. In summer, these same mountains offer hiking, mountain biking, and backpacking through alpine meadows, past pristine lakes, and up granite peaks. Craters of the Moon National Monument presents a starkly different landscape—a surreal volcanic terrain so moonlike that NASA astronauts trained there before Apollo missions.</p>
+        </section>
+
+        <section class="section">
+          <h2>Basque Culture & Heritage</h2>
+          <p>Idaho, particularly Boise, is home to the largest Basque community in the United States and one of the largest outside the Basque Country of Spain and France. Beginning in the 1890s, Basque immigrants came to Idaho to work as sheepherders in the remote mountains and high desert ranges. These hardy people from the Pyrenees Mountains found Idaho's rugged landscape familiar and established a thriving community that has preserved its unique culture for over a century.</p>
+
+          <p>Boise's Basque Block is the cultural heart of this community, featuring Basque restaurants serving traditional cuisine like solomo (pork loin), chorizo, and lamb stews served family-style. The Basque Museum and Cultural Center, located in the historic Cyrus Jacobs-Uberuaga House, preserves and shares Basque heritage through exhibits, festivals, and educational programs. Every five years, Boise hosts Jaialdi, the largest Basque festival outside the Basque Country, attracting thousands of participants and visitors.</p>
+
+          <p>Basque traditions remain vibrant in Idaho, from traditional dancing and music to the sport of pelota (Basque handball) played at frontons throughout the state. Basque sheepherders carved arborglyphs (tree carvings) into aspen trees during lonely seasons in mountain camps; these historical carvings are now protected cultural artifacts. The Basque community's contribution to Idaho extends beyond culture—Basque families built successful businesses, ranches, and played important roles in state politics and society.</p>
+        </section>
+
+        <section class="section">
+          <h2>Lewis & Clark Expedition</h2>
+          <p>Idaho played a crucial role in the Lewis and Clark Expedition, the first American overland expedition to the Pacific coast and back. In September 1805, the Corps of Discovery entered present-day Idaho, crossing the Continental Divide at Lemhi Pass. They met the Shoshone people, whose chief, Cameahwait, was the brother of Sacagawea, the expedition's invaluable guide and interpreter. The Shoshone provided horses essential for the expedition's survival.</p>
+
+          <p>The expedition's journey through Idaho proved to be the most difficult of their entire adventure. Following the treacherous Lolo Trail across the Bitterroot Mountains, they nearly starved while navigating steep, snow-covered terrain with little game. The Nez Perce people saved the expedition, providing food and assistance when they emerged exhausted from the mountains. The Nez Perce also cared for the expedition's horses during the winter and helped them build canoes to navigate the Clearwater and Snake Rivers toward the Pacific.</p>
+
+          <p>The relationship between the Nez Perce and Americans began positively but tragically deteriorated. Despite never engaging in hostilities against the United States, the Nez Perce were eventually forced from most of their ancestral lands. The Nez Perce War of 1877, led by Chief Joseph, saw the tribe's dramatic 1,170-mile fighting retreat toward Canada, ending just 40 miles from the border. Chief Joseph's surrender speech—"I will fight no more forever"—remains one of American history's most poignant moments. Today, the Nez Perce Tribe maintains its presence in Idaho, working to preserve language, culture, and sacred sites.</p>
+        </section>
+
+        <section class="section">
+          <h2>Mining Heritage & the Gem State</h2>
+          <p>Idaho earned its nickname "The Gem State" from its rich mineral resources and stunning natural beauty. The state has produced significant quantities of silver, lead, zinc, and other minerals. The Coeur d'Alene Mining District in northern Idaho was one of the world's richest silver mining regions, producing over 1.2 billion ounces of silver since the 1880s. Mining towns like Wallace and Kellogg boomed, attracting prospectors, miners, and entrepreneurs from around the world.</p>
+
+          <p>Idaho produces 72 types of precious and semi-precious gemstones, more varieties than any other state. The star garnet, found primarily in Idaho and India, is Idaho's state gem. Rockhounds and gem hunters visit Idaho to search for opals, jasper, garnets, and other treasures in the mountains and rivers. Gold mining also played an important role in Idaho's history, with significant strikes in the Boise Basin, Warren, and other districts bringing thousands of prospectors during the 1860s gold rush.</p>
+
+          <p>Modern Idaho has diversified beyond extractive industries while maintaining some mining operations. The state leads in production of pumice and silver, and mining remains important in some regions. Environmental cleanup efforts in areas like the Coeur d'Alene Basin work to remediate historical mining pollution while preserving this important heritage. Mining ghost towns scattered across Idaho serve as reminders of boom-and-bust cycles that shaped the state's development.</p>
+        </section>
+
+        <section class="section">
+          <h2>Major Cities</h2>
+          <div class="grid grid-3">
+            <div class="card">
+              <h3>Boise</h3>
+              <p><strong>Population:</strong> 237,446<br>
+              <strong>Metro Area:</strong> 764,718<br>
+              Capital and largest city, tech hub, Basque cultural center</p>
+            </div>
+            <div class="card">
+              <h3>Meridian</h3>
+              <p><strong>Population:</strong> 134,758<br>
+              Fast-growing Boise suburb, family-friendly community</p>
+            </div>
+            <div class="card">
+              <h3>Nampa</h3>
+              <p><strong>Population:</strong> 103,215<br>
+              Agricultural center, railroad history, Treasure Valley</p>
+            </div>
+            <div class="card">
+              <h3>Idaho Falls</h3>
+              <p><strong>Population:</strong> 67,334<br>
+              Eastern Idaho hub, Idaho National Laboratory nearby</p>
+            </div>
+            <div class="card">
+              <h3>Caldwell</h3>
+              <p><strong>Population:</strong> 63,278<br>
+              College of Idaho, wine country, agriculture</p>
+            </div>
+            <div class="card">
+              <h3>Coeur d'Alene</h3>
+              <p><strong>Population:</strong> 56,220<br>
+              Resort town, beautiful lake, northern Idaho tourism hub</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>Counties</h2>
+          <p>Idaho has 44 counties. Major counties include:</p>
+          <div class="grid grid-4 mt-3">
+            <div class="card"><strong>Ada County</strong><br>Pop: 494,967</div>
+            <div class="card"><strong>Canyon County</strong><br>Pop: 251,194</div>
+            <div class="card"><strong>Kootenai County</strong><br>Pop: 171,362</div>
+            <div class="card"><strong>Bonneville County</strong><br>Pop: 123,964</div>
+            <div class="card"><strong>Twin Falls County</strong><br>Pop: 90,046</div>
+            <div class="card"><strong>Bannock County</strong><br>Pop: 87,018</div>
+            <div class="card"><strong>Nez Perce County</strong><br>Pop: 42,090</div>
+            <div class="card"><strong>Elmore County</strong><br>Pop: 28,764</div>
+          </div>
+        </section>
+
+        <section class="section" style="background: var(--gray-50); padding: 2rem; border-radius: var(--radius-lg);">
+          <h2>Interesting Facts</h2>
+          <div class="grid grid-2" style="gap: 1rem;">
+            <div class="card">
+              <strong>🥔 Potato Capital</strong>
+              <p>Idaho produces one-third of all U.S. potatoes—13 billion pounds annually from volcanic soil</p>
+            </div>
+            <div class="card">
+              <strong>🏔️ Deepest Gorge</strong>
+              <p>Hells Canyon is 7,993 feet deep—deeper than Grand Canyon at its deepest point</p>
+            </div>
+            <div class="card">
+              <strong>🌲 Most Wilderness</strong>
+              <p>More federally designated wilderness area than any state in Lower 48—4.8 million acres</p>
+            </div>
+            <div class="card">
+              <strong>⛷️ First Destination Resort</strong>
+              <p>Sun Valley, opened 1936, was America's first destination ski resort</p>
+            </div>
+            <div class="card">
+              <strong>🌋 Craters of the Moon</strong>
+              <p>750,000 acres of volcanic landscape so moonlike NASA astronauts trained there</p>
+            </div>
+            <div class="card">
+              <strong>💎 72 Types of Gems</strong>
+              <p>More varieties of gemstones than any other state; star garnet found only in Idaho and India</p>
+            </div>
+            <div class="card">
+              <strong>🐟 Trout Capital</strong>
+              <p>Idaho raises 75% of all commercial trout in United States in pristine mountain waters</p>
+            </div>
+            <div class="card">
+              <strong>🏴 Largest Basque Community</strong>
+              <p>Boise hosts largest Basque population in U.S., preserving unique Pyrenees culture</p>
+            </div>
+            <div class="card">
+              <strong>🧬 Micron Technology</strong>
+              <p>Global semiconductor leader headquartered in Boise, major tech employer</p>
+            </div>
+            <div class="card">
+              <strong>🦅 Sacagawea</strong>
+              <p>Famous Lewis & Clark guide was Shoshone from Idaho; met her brother here in 1805</p>
+            </div>
+            <div class="card">
+              <strong>🏞️ River of No Return</strong>
+              <p>Salmon River called "River of No Return"—early explorers couldn't navigate upstream</p>
+            </div>
+            <div class="card">
+              <strong>🪙 Silver Production</strong>
+              <p>Coeur d'Alene district produced over 1.2 billion ounces of silver since 1880s</p>
+            </div>
+            <div class="card">
+              <strong>🌊 Shoshone Falls</strong>
+              <p>212 feet high, taller than Niagara Falls, called "Niagara of the West"</p>
+            </div>
+            <div class="card">
+              <strong>⚛️ Idaho National Laboratory</strong>
+              <p>First nuclear reactor to generate electricity (1951), leading nuclear research facility</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>Neighboring States</h2>
+          <div class="flex gap-2" style="flex-wrap: wrap;">
+            <a href="/states/montana/" class="btn btn-secondary">Montana (North & East)</a>
+            <a href="/states/wyoming/" class="btn btn-secondary">Wyoming (East)</a>
+            <a href="/states/nevada/" class="btn btn-secondary">Nevada (South)</a>
+            <a href="/states/utah/" class="btn btn-secondary">Utah (South)</a>
+            <a href="/states/oregon/" class="btn btn-secondary">Oregon (West)</a>
+            <a href="/states/washington/" class="btn btn-secondary">Washington (Northwest)</a>
+          </div>
+          <p class="mt-2" style="font-size: 0.9rem; color: var(--gray-600);">Idaho also shares a short border with British Columbia, Canada to the north.</p>
+        </section>
+
+        <section class="section">
+          <div class="card">
+            <h2>Compare Idaho</h2>
+            <p>Compare Idaho with other states by population, area, economy, and demographics.</p>
+            <a href="/compare/?states=idaho" class="btn btn-primary mt-2">Compare with Other States</a>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div>
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/compare/">Compare States</a></li>
+            <li><a href="/quiz/">Quiz</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Neighboring States</h4>
+          <ul>
+            <li><a href="/states/montana/">Montana</a></li>
+            <li><a href="/states/wyoming/">Wyoming</a></li>
+            <li><a href="/states/nevada/">Nevada</a></li>
+            <li><a href="/states/utah/">Utah</a></li>
+            <li><a href="/states/oregon/">Oregon</a></li>
+            <li><a href="/states/washington/">Washington</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Popular States</h4>
+          <ul>
+            <li><a href="/states/texas/">Texas</a></li>
+            <li><a href="/states/florida/">Florida</a></li>
+            <li><a href="/states/california/">California</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Map United States. Educational resource for US geography.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/utils.js" defer></script>
+  <script>
+  (function() {
+    var s = document.createElement('script');
+    s.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+    s.async = true;
+    s.onload = function() {
+      var c = document.createElement('script');
+      c.src = '/assets/js/leaflet-config.js';
+      c.onload = function() {
+        var map = initStateMap('id-map', 'idaho');
+        var cities = [
+          {name: 'Boise', coords: [43.6150, -116.2023], isCapital: true, population: '237K'},
+          {name: 'Meridian', coords: [43.6121, -116.3915], population: '135K'},
+          {name: 'Nampa', coords: [43.5407, -116.5635], population: '103K'},
+          {name: 'Idaho Falls', coords: [43.4916, -112.0339], population: '67K'},
+          {name: 'Caldwell', coords: [43.6629, -116.6874], population: '63K'},
+          {name: 'Coeur d\'Alene', coords: [47.6777, -116.7805], population: '56K'}
+        ];
+        if (map && typeof addCityMarkers === 'function') {
+          addCityMarkers(map, cities);
+        }
+      };
+      document.body.appendChild(c);
+    };
+    document.body.appendChild(s);
+  })();
+  </script>
+</body>
+</html>

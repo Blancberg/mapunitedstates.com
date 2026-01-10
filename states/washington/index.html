@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Comprehensive guide to Washington State - The Evergreen State. Interactive maps of Seattle, Olympia, Spokane, and more.">
+  <meta name="keywords" content="washington map, seattle, olympia, spokane, evergreen state, washington state">
+  <meta property="og:title" content="Washington State Map - Complete Guide to the Evergreen State">
+  <meta property="og:description" content="Explore Washington with interactive maps, major cities, and comprehensive state information.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mapunitedstates.com/states/washington/">
+  <link rel="canonical" href="https://mapunitedstates.com/states/washington/">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🗺️</text></svg>">
+  <title>Washington State Map - Seattle, Mountains & Coast Guide</title>
+  <style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{font-size:16px;-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased}body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;line-height:1.6;color:#1f2937;background:#fff}.container{max-width:1280px;margin:0 auto;padding:0 1rem}.header{background:#fff;border-bottom:1px solid #e5e7eb;position:sticky;top:0;z-index:100}.nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 0}.logo{font-size:1.25rem;font-weight:700;color:#2563eb;text-decoration:none}h1,h2,h3{font-weight:700;line-height:1.2;color:#111827}h1{font-size:2.5rem;margin-bottom:1rem}@media(max-width:768px){h1{font-size:2rem}}</style>
+  <link rel="preconnect" href="https://unpkg.com">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="/assets/css/leaflet-custom.css" media="print" onload="this.media='all'">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Place","name":"Washington","alternateName":"WA","description":"Washington State, the Evergreen State, features stunning natural beauty from Pacific Coast to Cascade Mountains, home to Seattle and major technology companies.","geo":{"@type":"GeoCoordinates","latitude":"47.751074","longitude":"-120.740139"},"address":{"@type":"PostalAddress","addressRegion":"WA","addressCountry":"US"}}
+  </script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9SES92580W"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-9SES92580W');
+</script></head>
+<body>
+  <a href="#main-content" class="skip-to-content">Skip to main content</a>
+  <header class="header">
+    <nav class="nav container">
+      <a href="/" class="logo">🗺️ Map United States</a>
+      <button class="menu-toggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+      <ul class="nav-menu">
+        <li><a href="/">Home</a></li>
+        <li><a href="/maps/time-zones/">Time Zones</a></li>
+        <li><a href="/compare/">Compare</a></li>
+        <li><a href="/quiz/">Quiz</a></li>
+        <li><a href="/download/">Downloads</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main-content">
+    <div class="container">
+      <nav class="breadcrumbs"><a href="/">Home</a><span class="separator">/</span><a href="/">States</a><span class="separator">/</span><span>Washington</span></nav>
+      <article>
+        <header class="hero" style="background: linear-gradient(135deg, #dbeafe 0%, #eff6ff 100%); padding: 2rem; border-radius: 12px; margin-top: 1rem;">
+          <h1>Washington - The Evergreen State</h1>
+          <p style="font-size: 1.125rem; color: var(--gray-700); margin-top: 0.5rem;"><strong>Capital:</strong> Olympia | <strong>Abbreviation:</strong> WA | <strong>Region:</strong> Pacific Northwest | <strong>Population:</strong> 7.8 million</p>
+        </header>
+        <div class="grid grid-2 mt-4">
+          <div class="card">
+            <h2>Quick Facts</h2>
+            <table class="data-table">
+              <tbody>
+                <tr><td><strong>Population</strong></td><td>7,785,786</td></tr>
+                <tr><td><strong>Area</strong></td><td>71,298 sq mi (184,661 km²)</td></tr>
+                <tr><td><strong>Population Rank</strong></td><td>13th</td></tr>
+                <tr><td><strong>Area Rank</strong></td><td>18th</td></tr>
+                <tr><td><strong>Capital</strong></td><td>Olympia</td></tr>
+                <tr><td><strong>Largest City</strong></td><td>Seattle (749K)</td></tr>
+                <tr><td><strong>Statehood</strong></td><td>November 11, 1889 (42nd state)</td></tr>
+                <tr><td><strong>Time Zone</strong></td><td>Pacific (UTC-8 / UTC-7)</td></tr>
+                <tr><td><strong>Nickname</strong></td><td>The Evergreen State</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="map-container">
+            <h2>Interactive Map</h2>
+            <div class="map-wrapper"><div id="wa-map" style="width: 100%; height: 400px;"></div></div>
+            <p class="text-center mt-2" style="font-size: 0.875rem; color: var(--gray-500);">🔴 Olympia (Capital)</p>
+          </div>
+        </div>
+        <section class="section">
+          <h2>About Washington</h2>
+          <p>Washington is a Pacific Northwest state with a population of 7.8 million, making it the thirteenth-most populous state. The state capital is Olympia, while Seattle is the largest city with 749,000 residents and a metropolitan area of 4 million. Washington became the 42nd state on November 11, 1889. The state is named after George Washington and is often called "Washington State" to distinguish it from Washington, D.C.</p>
+          <p>Washington features extraordinary geographic diversity, from the rocky Pacific coastline to the volcanic Cascade Range to the arid Columbia Plateau in the east. The Cascade Mountains divide the state into two distinct climate zones: the wet, temperate west side and the drier, more extreme east side. Washington is home to iconic Mount Rainier (14,411 feet), an active volcano visible from Seattle, and Mount St. Helens, which erupted catastrophically in 1980.</p>
+          <p>Washington has a robust economy ranking 14th nationally in GDP. Seattle is a global technology hub, home to Microsoft (Redmond), Amazon (Seattle), and significant operations of Google, Meta, and Apple. The state leads the nation in apple production and is a major producer of cherries, pears, and hops. Boeing's commercial airplane manufacturing has been centered in Washington since 1916. The Port of Seattle and Port of Tacoma form the third-largest container gateway in North America. Washington is also a leader in hydroelectric power, wind energy, and has no state income tax.</p>
+          <div class="info-box mt-3">
+            <h3>Geography & Climate</h3>
+            <p>Washington's geography is divided by the Cascade Mountains into distinct regions:</p>
+            <ul style="margin-left: 1.5rem; margin-top: 0.5rem; line-height: 1.8;">
+              <li><strong>Pacific Coast:</strong> Rocky coastline, Olympic Peninsula, rainforests, beaches</li>
+              <li><strong>Puget Sound Lowlands:</strong> Seattle, Tacoma, Olympia, mild climate, most populous region</li>
+              <li><strong>Cascade Range:</strong> Volcanic mountains including Rainier, St. Helens, Baker, skiing, hiking</li>
+              <li><strong>Columbia Plateau:</strong> Eastern region, arid, wheat farming, Columbia River</li>
+              <li><strong>Climate:</strong> Oceanic west of Cascades (mild, rainy), semi-arid to continental east of Cascades</li>
+              <li><strong>Rainforests:</strong> Hoh Rainforest receives 140+ inches of rain annually</li>
+            </ul>
+          </div>
+        </section>
+        <section class="section">
+          <h2>Major Cities</h2>
+          <div class="grid grid-3">
+            <div class="card"><h3>Seattle</h3><p><strong>Population:</strong> 749,256<br><strong>Metro:</strong> 4.0M<br><strong>Known For:</strong> Tech hub (Amazon, Microsoft), Space Needle, coffee culture, music scene, port</p></div>
+            <div class="card"><h3>Spokane</h3><p><strong>Population:</strong> 230,176<br><strong>Metro:</strong> 590K<br><strong>Known For:</strong> Eastern Washington hub, Gonzaga University, Riverfront Park, medical center</p></div>
+            <div class="card"><h3>Tacoma</h3><p><strong>Population:</strong> 219,346<br><strong>Metro:</strong> 910K<br><strong>Known For:</strong> Port of Tacoma, museums, industry, Joint Base Lewis-McChord</p></div>
+            <div class="card"><h3>Vancouver</h3><p><strong>Population:</strong> 190,915<br><strong>Known For:</strong> Portland metro area, Fort Vancouver, Columbia River, growth</p></div>
+            <div class="card"><h3>Bellevue</h3><p><strong>Population:</strong> 151,854<br><strong>Known For:</strong> Affluent Seattle suburb, tech companies, downtown skyline</p></div>
+            <div class="card"><h3>Olympia</h3><p><strong>Population:</strong> 55,605<br><strong>Metro:</strong> 295K<br><strong>Known For:</strong> State capital, government, Puget Sound, Evergreen State College</p></div>
+          </div>
+        </section>
+        <section class="section" style="background: var(--gray-50); padding: 2rem; border-radius: 12px;">
+          <h2>Technology & Innovation Hub</h2>
+          <p>Washington, particularly the Seattle metro area, is a global center for technology and innovation:</p>
+          <ul style="margin-left: 1.5rem; margin-top: 1rem; line-height: 1.8;">
+            <li><strong>Microsoft:</strong> Founded in 1975, headquartered in Redmond, one of world's most valuable companies</li>
+            <li><strong>Amazon:</strong> Founded in Seattle (1994), now world's largest online retailer and major cloud provider (AWS)</li>
+            <li><strong>Other Tech Giants:</strong> Major operations from Google, Meta, Apple, Oracle, Salesforce</li>
+            <li><strong>Startups:</strong> Thriving startup ecosystem, venture capital, innovation culture</li>
+            <li><strong>Cloud Computing:</strong> AWS pioneered cloud services, data centers throughout region</li>
+            <li><strong>Gaming:</strong> Valve, Nintendo of America, Xbox (Microsoft), PopCap, Bungie</li>
+            <li><strong>Research:</strong> University of Washington ranked top public university for research funding</li>
+          </ul>
+        </section>
+        <section class="section">
+          <h2>Economy & Industry</h2>
+          <p>Washington has a diverse, innovation-driven economy with major sectors:</p>
+          <ul style="margin-left: 1.5rem; margin-top: 1rem; line-height: 1.8;">
+            <li><strong>Technology:</strong> Software, cloud computing, e-commerce, gaming - Microsoft, Amazon leading employers</li>
+            <li><strong>Aerospace:</strong> Boeing commercial airplanes, Blue Origin (space company), aerospace suppliers</li>
+            <li><strong>Agriculture:</strong> #1 in apples, hops, pears; major wheat, cherries, potatoes, wine grapes (over 1,000 wineries)</li>
+            <li><strong>International Trade:</strong> Ports of Seattle and Tacoma, gateway to Asia-Pacific, container shipping</li>
+            <li><strong>Clean Energy:</strong> Hydroelectric power (67% of electricity), wind farms, leader in renewable energy</li>
+            <li><strong>Military:</strong> Joint Base Lewis-McChord, Naval Base Kitsap, significant defense presence</li>
+            <li><strong>Tourism:</strong> National parks, mountains, Seattle attractions, San Juan Islands, wine country</li>
+          </ul>
+        </section>
+        <section class="section">
+          <h2>Natural Wonders & Outdoor Recreation</h2>
+          <p>Washington offers spectacular natural beauty and outdoor opportunities:</p>
+          <div class="grid grid-2 mt-3">
+            <div>
+              <h3 style="font-size: 1.125rem; margin-bottom: 0.75rem;">National Parks</h3>
+              <ul style="margin-left: 1.5rem; line-height: 1.8;">
+                <li><strong>Olympic National Park:</strong> Rainforests, mountains, rugged coastline</li>
+                <li><strong>Mount Rainier National Park:</strong> 14,411-ft active volcano, glaciers, wildflowers</li>
+                <li><strong>North Cascades National Park:</strong> "American Alps" with jagged peaks, glaciers</li>
+              </ul>
+            </div>
+            <div>
+              <h3 style="font-size: 1.125rem; margin-bottom: 0.75rem;">Outdoor Activities</h3>
+              <ul style="margin-left: 1.5rem; line-height: 1.8;">
+                <li>Skiing: Crystal Mountain, Stevens Pass, Mt. Baker</li>
+                <li>Hiking: Pacific Crest Trail, thousands of trails</li>
+                <li>Water: Kayaking, sailing, whale watching in Puget Sound</li>
+                <li>San Juan Islands: Ferry-accessible islands, orcas</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+        <section class="section">
+          <h2>Interesting Facts</h2>
+          <div class="grid grid-2">
+            <ul style="margin-left: 1.5rem; line-height: 1.8;">
+              <li>Only state named after a US president (George Washington)</li>
+              <li>Starbucks coffee company founded in Seattle's Pike Place Market (1971)</li>
+              <li>Grunge music movement originated in Seattle (Nirvana, Pearl Jam, Soundgarden)</li>
+              <li>Mount St. Helens erupted in 1980, deadliest volcanic event in US history</li>
+              <li>Pike Place Market is oldest continuously operating public market in US (1907)</li>
+              <li>No state income tax in Washington</li>
+              <li>Produces more apples than any other state (65% of US crop)</li>
+            </ul>
+            <ul style="margin-left: 1.5rem; line-height: 1.8;">
+              <li>Space Needle built for 1962 World's Fair in Seattle</li>
+              <li>Hoh Rainforest is one of few temperate rainforests in continental US</li>
+              <li>Boeing 747 and 787 Dreamliner assembled in Everett (world's largest building by volume)</li>
+              <li>Jimi Hendrix, Bing Crosby, Bill Gates from Washington</li>
+              <li>Grand Coulee Dam is largest hydroelectric facility in US</li>
+              <li>State has active volcanoes part of Pacific Ring of Fire</li>
+              <li>Seattle's first Whole Foods opened in 1980 (under different name)</li>
+            </ul>
+          </div>
+        </section>
+        <section class="section">
+          <h2>Neighboring States & Borders</h2>
+          <div class="flex gap-2" style="flex-wrap: wrap;">
+            <a href="/states/oregon/" class="btn btn-secondary">Oregon (South)</a>
+            <a href="/states/idaho/" class="btn btn-secondary">Idaho (East)</a>
+          </div>
+          <p class="mt-2" style="font-size: 0.875rem; color: var(--gray-600);">Also borders: Canada (British Columbia) to the North | Pacific Ocean to the West</p>
+        </section>
+        <section class="section">
+          <div class="card"><h2>Compare Washington</h2><p>See how Washington compares to other states in population, economy, and more.</p><a href="/compare/?states=washington" class="btn btn-primary mt-2">Compare Washington</a></div>
+        </section>
+      </article>
+    </div>
+  </main>
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div><h4>Navigation</h4><ul><li><a href="/">Home</a></li><li><a href="/compare/">Compare</a></li></ul></div>
+        <div><h4>Neighboring States</h4><ul><li><a href="/states/oregon/">Oregon</a></li><li><a href="/states/idaho/">Idaho</a></li></ul></div>
+        <div><h4>Popular States</h4><ul><li><a href="/states/california/">California</a></li><li><a href="/states/texas/">Texas</a></li><li><a href="/states/florida/">Florida</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><p>&copy; 2026 Map United States.</p></div>
+    </div>
+  </footer>
+  <script src="/assets/js/utils.js" defer></script>
+  <script>
+    (function() {
+      var s = document.createElement('script');
+      s.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+      s.async = true;
+      s.onload = function() {
+        var c = document.createElement('script');
+        c.src = '/assets/js/leaflet-config.js';
+        c.onload = function() {
+          var map = initStateMap('wa-map', 'washington');
+          var cities = [
+            {name: 'Olympia', coords: [47.0379, -122.9007], isCapital: true, population: '56K'},
+            {name: 'Seattle', coords: [47.6062, -122.3321], population: '749K'},
+            {name: 'Spokane', coords: [47.6588, -117.4260], population: '230K'},
+            {name: 'Tacoma', coords: [47.2529, -122.4443], population: '219K'},
+            {name: 'Vancouver', coords: [45.6387, -122.6615], population: '191K'},
+            {name: 'Bellevue', coords: [47.6101, -122.2015], population: '152K'}
+          ];
+          if (map && typeof addCityMarkers === 'function') { addCityMarkers(map, cities); }
+        };
+        document.body.appendChild(c);
+      };
+      document.body.appendChild(s);
+    })();
+  </script>
+</body>
+</html>

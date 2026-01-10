@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore Nevada's interactive map featuring Las Vegas, Reno, and the Mojave Desert. Discover the Silver State's entertainment capital, mining heritage, and desert landscapes.">
+  <meta name="keywords" content="nevada map, las vegas, reno, silver state, hoover dam, gaming, mojave desert, lake tahoe">
+
+  <meta property="og:title" content="Nevada Map - The Silver State | Las Vegas & Desert Landscapes">
+  <meta property="og:description" content="Interactive map of Nevada showing Las Vegas, Reno, and major cities. Explore the entertainment capital and desert wilderness.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mapunitedstates.com/states/nevada/">
+
+  <link rel="canonical" href="https://mapunitedstates.com/states/nevada/">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32x32.png">
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#2563eb">
+
+  <title>Nevada Map - Silver State, Las Vegas & Hoover Dam | Map United States</title>
+
+  <style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{font-size:16px;-webkit-text-size-adjust:100%}body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;line-height:1.6;color:#1f2937;background:#fff}.container{max-width:1280px;margin:0 auto;padding:0 1rem}.header{background:#fff;border-bottom:1px solid #e5e7eb;position:sticky;top:0;z-index:100}.nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 0}.logo{font-size:1.25rem;font-weight:700;color:#2563eb;text-decoration:none}h1,h2,h3{font-weight:700;line-height:1.2;color:#111827}h1{font-size:2.5rem;margin-bottom:1rem}@media(max-width:768px){h1{font-size:2rem}}.leaflet-control-attribution{display:none!important}</style>
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" media="print" onload="this.media='all'">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Place",
+    "name": "Nevada",
+    "alternateName": "The Silver State",
+    "description": "Nevada is the 32nd most populous state, known as the Silver State for its mining heritage. Famous for Las Vegas, gaming, entertainment, and the Mojave Desert. Home to Hoover Dam and Lake Tahoe.",
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": "38.8026",
+      "longitude": "-116.4194"
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "addressRegion": "NV",
+      "addressCountry": "US"
+    }
+  }
+  </script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9SES92580W"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-9SES92580W');
+</script></head>
+<body>
+  <a href="#main-content" class="skip-to-content">Skip to main content</a>
+
+  <header class="header">
+    <nav class="nav container">
+      <a href="/" class="logo">Map United States</a>
+      <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-menu">
+        <li><a href="/">Home</a></li>
+        <li><a href="/maps/time-zones/">Time Zones</a></li>
+        <li><a href="/compare/">Compare States</a></li>
+        <li><a href="/quiz/">Quiz</a></li>
+        <li><a href="/download/">Downloads</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span class="separator">/</span>
+        <a href="/">States</a>
+        <span class="separator">/</span>
+        <span aria-current="page">Nevada</span>
+      </nav>
+
+      <article>
+        <header class="page-header">
+          <h1>Nevada - The Silver State</h1>
+          <p class="lead">Home to Las Vegas, the entertainment capital of the world</p>
+        </header>
+
+        <div class="grid grid-2">
+          <div class="card">
+            <h2>Quick Facts</h2>
+            <table class="info-table">
+              <tr><th>Capital</th><td>Carson City</td></tr>
+              <tr><th>Largest City</th><td>Las Vegas</td></tr>
+              <tr><th>Population</th><td>3,194,176 (2023)</td></tr>
+              <tr><th>Area</th><td>110,572 sq mi</td></tr>
+              <tr><th>Statehood</th><td>October 31, 1864 (36th)</td></tr>
+              <tr><th>Nickname</th><td>The Silver State</td></tr>
+              <tr><th>Time Zone</th><td>Pacific (PT) / Mountain (MT)</td></tr>
+              <tr><th>State Motto</th><td>"All For Our Country"</td></tr>
+            </table>
+          </div>
+
+          <div class="map-container">
+            <div id="nv-map" style="height: 400px; border-radius: 8px; border: 2px solid #e5e7eb;"></div>
+            <p class="map-caption">Interactive map of Nevada showing major cities</p>
+          </div>
+        </div>
+
+        <section class="content-section">
+          <h2>About Nevada</h2>
+          <p>Nevada, the 32nd most populous state with approximately 3.2 million residents, is known worldwide as the Silver State for its rich mining heritage and as home to Las Vegas, the entertainment capital of the world. Nevada presents striking contrasts: glittering casino resorts alongside vast desert wilderness, booming urban growth in Las Vegas and Reno surrounded by some of America's most sparsely populated counties, and 24/7 entertainment industry coexisting with cattle ranching and mining traditions.</p>
+
+          <p>Las Vegas dominates Nevada demographically and economically, with the Las Vegas metropolitan area accounting for approximately 2.2 million residents—nearly 70% of the state's population. The Las Vegas Strip, a 4.2-mile stretch of Las Vegas Boulevard South, features the world's largest concentration of resort hotels, casinos, and entertainment venues. These mega-resorts—including Caesars Palace, Bellagio, The Venetian, MGM Grand, and Wynn—create a fantasy landscape of recreated world landmarks, spectacular fountains, and architectural marvels that attract over 42 million visitors annually.</p>
+
+          <p>Beyond the glitz of Las Vegas, Nevada is predominantly high desert and mountain ranges. The state is the most mountainous in the contiguous United States, with over 300 named mountain ranges. The Great Basin covers most of Nevada, a vast desert region where water doesn't drain to the ocean but instead collects in valleys or evaporates. Nevada is also the driest state, averaging just 9 inches of precipitation annually. Despite aridity, Nevada contains stunning natural beauty including Lake Tahoe (shared with California), one of North America's deepest and clearest alpine lakes, and diverse desert ecosystems supporting unique flora and fauna.</p>
+
+          <p>Nevada's economy centers on tourism and gaming, which generate over $70 billion annually and employ over 450,000 Nevadans. Beyond tourism, mining remains vital—Nevada produces over 70% of America's gold and significant silver, copper, and lithium. The state has no personal income tax, funded instead by gaming taxes and sales taxes, making it attractive for businesses and retirees. Technology companies have established major data centers and facilities in Nevada, attracted by low costs, favorable taxes, and proximity to California markets. Tesla's Gigafactory near Reno, one of the world's largest buildings by footprint, produces batteries for electric vehicles and has catalyzed advanced manufacturing growth in northern Nevada.</p>
+        </section>
+
+        <section class="content-section">
+          <h2>Geography & Climate</h2>
+          <p>Nevada's geography is dominated by the Great Basin, a vast desert region covering most of the state characterized by over 300 north-south trending mountain ranges separated by flat valleys. This basin-and-range topography creates a distinctive landscape where mountains rise abruptly from valley floors, often exceeding 5,000 feet of vertical relief. Boundary Peak, Nevada's highest point at 13,147 feet, sits on the California border. The Great Basin receives limited precipitation because the Sierra Nevada mountain range to the west blocks moisture from Pacific storms, creating a rain shadow effect.</p>
+
+          <p>The Mojave Desert covers southern Nevada, including Las Vegas, featuring extreme heat, Joshua trees, and unique desert ecosystems. Summer temperatures regularly exceed 110°F in Las Vegas, with the record reaching 117°F. The desert's aridity is extreme—Las Vegas averages just 4.2 inches of annual precipitation, making it one of America's driest cities. Despite harsh conditions, the Mojave supports diverse life including desert tortoises, bighorn sheep, roadrunners, and numerous reptiles and insects adapted to extreme heat and scarce water.</p>
+
+          <p>Lake Tahoe, straddling the Nevada-California border in the Sierra Nevada, provides dramatic contrast to Nevada's deserts. At 6,225 feet elevation, Tahoe is North America's largest alpine lake and the second-deepest lake in the United States at 1,645 feet. The lake's exceptional clarity (visible to 70 feet depth in places) and stunning blue color attract millions of visitors for skiing, boating, hiking, and scenic beauty. The Nevada side features casino resorts at Stateline while maintaining natural beauty and outdoor recreation access.</p>
+
+          <p>Nevada's climate varies dramatically with elevation and geography. Southern lowlands experience hot desert conditions with scorching summers and mild winters. Northern Nevada and higher elevations experience cold winters with significant snowfall—the mountains around Lake Tahoe receive over 400 inches annually, supporting major ski resorts. The state receives over 300 days of sunshine annually, contributing to solar power potential. Temperature extremes are common, with daily temperature swings of 40°F typical in desert areas. Water scarcity defines Nevada—the Colorado River supplies much of southern Nevada's water via Lake Mead, created by Hoover Dam, while northern Nevada relies on groundwater and Truckee River flows from Lake Tahoe.</p>
+        </section>
+
+        <section class="content-section">
+          <h2>Major Cities in Nevada</h2>
+
+          <div class="city-grid">
+            <div class="city-card">
+              <h3>Las Vegas</h3>
+              <p><strong>Population:</strong> 656,274 (metro: 2.2 million)</p>
+              <p>Las Vegas is the entertainment capital of the world, famous for world-class casinos, shows, dining, and nightlife. The Las Vegas Strip features mega-resort complexes like Bellagio (famous for choreographed fountains), The Venetian (featuring gondola rides in replicated Venice canals), Caesars Palace, and MGM Grand. Beyond gaming, Las Vegas has diversified into conventions (hosting over 6 million convention attendees annually), professional sports (NHL Golden Knights, WNBA Aces, NFL Raiders), and residencies by major entertainers. Downtown Las Vegas features the Fremont Street Experience with its LED canopy and vintage casinos, while the city has grown into a major metropolitan area with suburbs, shopping, and all urban amenities.</p>
+            </div>
+
+            <div class="city-card">
+              <h3>Henderson</h3>
+              <p><strong>Population:</strong> 320,189</p>
+              <p>Henderson is Nevada's second-largest city and Las Vegas's largest suburb, offering residential communities, shopping, and recreation while maintaining proximity to the Strip. Originally founded during World War II for magnesium production, Henderson has evolved into a planned community with master-planned neighborhoods, parks, and the Lake Las Vegas resort area. The city consistently ranks among America's safest cities and offers a family-oriented alternative to Las Vegas proper while benefiting from the metropolitan area's job market and amenities.</p>
+            </div>
+
+            <div class="city-card">
+              <h3>Reno</h3>
+              <p><strong>Population:</strong> 264,165</p>
+              <p>Reno markets itself as "The Biggest Little City in the World" and serves as northern Nevada's cultural and economic center. Located near Lake Tahoe and the Sierra Nevada, Reno offers casino gaming combined with outdoor recreation access. The city has successfully diversified beyond gaming, attracting technology companies and warehouses including Tesla's Gigafactory, Google and Apple data centers, and numerous distribution facilities serving California markets. The University of Nevada, Reno contributes research and education. Reno's Riverwalk District along the Truckee River features restaurants, shops, and outdoor activities, while the city serves as a gateway to Lake Tahoe skiing and recreation just 45 minutes away.</p>
+            </div>
+
+            <div class="city-card">
+              <h3>North Las Vegas</h3>
+              <p><strong>Population:</strong> 280,543</p>
+              <p>North Las Vegas is one of the fastest-growing cities in America, evolving from a small separate municipality into a major city within the Las Vegas metropolitan area. The city provides more affordable housing than Las Vegas proper while offering access to metropolitan amenities and employment. North Las Vegas has attracted logistics and distribution centers due to available land and proximity to Interstate 15. The city is working to develop its own identity and downtown area while serving primarily as a residential community for the broader Las Vegas region.</p>
+            </div>
+
+            <div class="city-card">
+              <h3>Sparks</h3>
+              <p><strong>Population:</strong> 108,445</p>
+              <p>Sparks adjoins Reno and has grown rapidly as northern Nevada's economy diversifies. The city hosts major industrial and warehouse facilities, including portions of Tesla's Gigafactory and numerous distribution centers. The Legends shopping district and Sparks Marina provide recreation and entertainment. Sparks maintains some independence from Reno with its own downtown and identity while functioning as part of the greater Reno-Sparks metropolitan area. The city's strategic location along I-80 and proximity to California make it attractive for logistics and manufacturing.</p>
+            </div>
+
+            <div class="city-card">
+              <h3>Carson City</h3>
+              <p><strong>Population:</strong> 58,639</p>
+              <p>Carson City serves as Nevada's state capital, located in the Carson River valley east of Lake Tahoe. Unlike most state capitals, Carson City is an independent city, not part of any county. The Nevada State Capitol building, completed in 1871, features distinctive silver dome and sandstone construction. The city's economy centers on state government, though it has some gaming and serves as a residential community for Lake Tahoe workers. Carson City offers small-town character combined with capital status, with easy access to both Reno and Lake Tahoe recreation. The Nevada State Museum preserves the state's mining, Native American, and natural history.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="content-section highlight-section">
+          <h2>Las Vegas Strip & Gaming Industry</h2>
+          <p>The Las Vegas Strip represents the pinnacle of the global gaming and entertainment industry, generating over $7 billion in gaming revenue annually from just a 4.2-mile stretch of boulevard. The Strip's mega-resorts are among the world's largest hotels—MGM Grand has 6,852 rooms, while The Venetian and Palazzo combined offer over 7,000 suites. These properties function as self-contained cities with casinos, restaurants, shows, nightclubs, pools, spas, and shopping, designed to keep visitors entertained without leaving the premises.</p>
+
+          <p>The modern Las Vegas Strip emerged in the 1940s-1950s with properties like Flamingo (opened by Bugsy Siegel in 1946) and Sahara, but transformed dramatically in the 1990s-2000s with themed mega-resorts. Steve Wynn pioneered luxury gaming with The Mirage (1989), featuring a volcano out front, followed by Bellagio (1998) with its famous fountains choreographed to music. Other resorts created fantasy environments: The Venetian recreates Venice with gondola rides through canals, Caesars Palace evokes ancient Rome, Luxor features a pyramid and sphinx, and Paris Las Vegas includes a half-scale Eiffel Tower.</p>
+
+          <p>Las Vegas has evolved beyond pure gaming as casino revenue percentages have declined while non-gaming amenities have expanded. World-class restaurants operated by celebrity chefs—including Gordon Ramsay, Wolfgang Puck, and José Andrés—have made Las Vegas a premier dining destination. Cirque du Soleil operates seven permanent shows on the Strip, while residencies by major artists from Celine Dion to Adele attract fans worldwide. Nightclubs with superstar DJs generate hundreds of millions annually. The city has added professional sports with the NHL Golden Knights, NFL Raiders, and WNBA Aces, plus the Las Vegas Grand Prix Formula 1 race.</p>
+
+          <p>Gaming remains economically vital despite diversification. Nevada's gaming industry employs over 185,000 people and generates over $28 billion in gross gaming revenue statewide (Las Vegas area accounts for about $12 billion). Casinos pay substantial gaming taxes funding state government and public services—Nevada has no personal income tax, relying heavily on gaming and sales taxes. The industry faces challenges including competition from other states legalizing gaming, online gambling, and economic downturns affecting discretionary spending, but Las Vegas's unique scale, variety, and entertainment options maintain its position as the gaming capital of the world.</p>
+        </section>
+
+        <section class="content-section">
+          <h2>Mining Heritage & Modern Economy</h2>
+          <p>Nevada earned the nickname "Silver State" from the legendary Comstock Lode, discovered in 1859 near Virginia City. The Comstock Lode became America's first major silver discovery, producing over $300 million in silver and gold (1860s-1880s dollars) and creating instant millionaires. Virginia City boomed to over 25,000 residents, featuring grand buildings, opera houses, and all the trappings of sudden wealth. Mining barons like George Hearst and John Mackay built San Francisco mansions with Nevada mining fortunes. The Comstock Lode's wealth helped finance the Union during the Civil War and accelerated Nevada's statehood in 1864.</p>
+
+          <p>Today, Nevada leads the nation in gold production, mining over 5 million ounces annually—approximately 73% of U.S. gold production and 5% of global production. The Carlin Trend in northeastern Nevada contains one of the world's largest gold deposits, with massive open-pit and underground operations. Nevada also produces significant silver (the state still honors its Silver State heritage despite gold's dominance), copper, lithium, gypsum, and other minerals. Mining contributes over $9 billion to Nevada's economy and employs approximately 14,000 workers in high-wage jobs.</p>
+
+          <p>Lithium mining has gained importance as electric vehicle battery demand soars. Nevada's Clayton Valley hosts America's only operational lithium brine operation, while several companies are developing additional lithium projects. Tesla's Gigafactory, located near Reno, produces lithium-ion batteries and has spurred interest in developing Nevada's lithium resources to create a complete supply chain from mining to battery production. This positions Nevada as critical to America's electric vehicle and renewable energy transition.</p>
+
+          <p>Beyond mining and tourism, Nevada's economy includes significant technology presence. Major data centers for Google, Apple, and Switch Communications are located in Nevada, attracted by low power costs, connectivity, favorable taxes, and earthquake-free geology. Amazon and other e-commerce companies operate massive distribution facilities serving California and western markets. The aerospace industry has presence through Nellis Air Force Base and the Nevada National Security Site (formerly Nevada Test Site), where over 900 nuclear tests were conducted from 1951-1992. Defense spending and federal land management (the federal government owns 85% of Nevada) contribute billions to the economy.</p>
+        </section>
+
+        <section class="content-section">
+          <h2>History & Hoover Dam</h2>
+          <p>Nevada's indigenous peoples included the Northern Paiute, Southern Paiute, Shoshone, and Washoe tribes who adapted to harsh desert conditions through seasonal migration and intimate knowledge of desert resources. Spanish explorers skirted Nevada's edges but the interior remained largely unexplored by Europeans until American fur trappers in the 1820s. Jedediah Smith crossed Nevada in 1827, and Peter Skene Ogden explored the Humboldt River, which became crucial for California-bound emigrants.</p>
+
+          <p>The California Gold Rush of 1849 brought emigrants through Nevada along the California Trail, but few stayed in the harsh desert. The 1859 Comstock Lode silver discovery changed everything, creating Virginia City's boom and attracting prospectors, merchants, and fortune-seekers. Nevada Territory was created in 1861, carved from Utah Territory. President Lincoln pushed for quick statehood to gain electoral votes and congressional support during the Civil War. Nevada became the 36th state on October 31, 1864—nicknamed the "Battle Born" state for achieving statehood during the Civil War.</p>
+
+          <p>Hoover Dam, completed in 1936 during the Great Depression, ranks among America's most impressive engineering achievements. The 726-foot concrete arch-gravity dam on the Colorado River between Nevada and Arizona created Lake Mead, America's largest reservoir by volume. The dam's construction employed over 21,000 workers in brutal desert conditions—96 workers died during construction. Hoover Dam provides hydroelectric power to Nevada, Arizona, and California, generates over $140 million in annual revenue, and supplies water to 25 million people. The dam's Art Deco design and massive scale attract over 1 million visitors annually.</p>
+
+          <p>Nevada's 20th-century transformation centered on gaming legalization. Nevada legalized gambling in 1931 during the Great Depression to generate tax revenue. Initially, gaming remained small-scale until organized crime figures like Bugsy Siegel built luxurious casino resorts in the 1940s. Corporate ownership eventually replaced mob control following federal investigations and regulations. The 1960s-1980s saw rapid growth, while the 1990s-2000s mega-resort boom transformed Las Vegas into the entertainment capital it is today. Nevada's rapid population growth—from 160,000 in 1950 to over 3 million today—reflects tourism success and favorable business climate, making it one of America's fastest-growing states despite water scarcity challenges.</p>
+        </section>
+
+        <div class="facts-grid">
+          <h2 style="grid-column: 1/-1;">Interesting Facts About Nevada</h2>
+
+          <div class="fact-card">
+            <h3>Driest State</h3>
+            <p>Nevada is America's driest state, averaging just 9 inches of precipitation annually</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Most Mountainous</h3>
+            <p>Nevada has over 300 named mountain ranges—more than any other state in the contiguous U.S.</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Gold Production Leader</h3>
+            <p>Nevada produces 73% of U.S. gold—over 5 million ounces annually worth billions</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Federal Land</h3>
+            <p>The federal government owns 85% of Nevada's land—highest percentage of any state</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>No State Income Tax</h3>
+            <p>Nevada has no personal income tax, funded instead by gaming taxes and sales taxes</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>42 Million Visitors</h3>
+            <p>Las Vegas attracts over 42 million visitors annually to the Strip and downtown casinos</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Hoover Dam</h3>
+            <p>Hoover Dam, completed 1936, is 726 feet tall and provides power to 1.3 million people</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Extraterrestrial Highway</h3>
+            <p>State Route 375 is officially the "Extraterrestrial Highway" near Area 51</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Tesla Gigafactory</h3>
+            <p>Tesla's Gigafactory near Reno is one of the world's largest buildings by footprint</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Battle Born State</h3>
+            <p>Nevada achieved statehood during the Civil War (1864), earning the nickname "Battle Born"</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Lake Tahoe Clarity</h3>
+            <p>Lake Tahoe's water is so clear you can see 70 feet deep—one of the world's clearest lakes</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Comstock Lode</h3>
+            <p>The Comstock Lode silver discovery (1859) produced over $300 million in 19th-century wealth</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Nuclear Testing</h3>
+            <p>Over 900 nuclear tests occurred at the Nevada Test Site from 1951-1992</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Quickest Divorce</h3>
+            <p>Nevada historically offered quick divorces—Reno was the "divorce capital" in the 1930s-1960s</p>
+          </div>
+        </div>
+
+        <section class="content-section">
+          <h2>Neighboring States</h2>
+          <div class="neighbors-grid">
+            <a href="/states/oregon/" class="neighbor-card">
+              <h3>Oregon</h3>
+              <p>Northwest • Beaver State</p>
+            </a>
+            <a href="/states/idaho/" class="neighbor-card">
+              <h3>Idaho</h3>
+              <p>Northeast • Gem State</p>
+            </a>
+            <a href="/states/utah/" class="neighbor-card">
+              <h3>Utah</h3>
+              <p>East • Beehive State</p>
+            </a>
+            <a href="/states/arizona/" class="neighbor-card">
+              <h3>Arizona</h3>
+              <p>Southeast • Grand Canyon State</p>
+            </a>
+            <a href="/states/california/" class="neighbor-card">
+              <h3>California</h3>
+              <p>South & West • Golden State</p>
+            </a>
+          </div>
+        </section>
+
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="footer-section">
+        <h3>Map United States</h3>
+        <p>Explore interactive maps and comprehensive information about all 50 U.S. states.</p>
+      </div>
+      <div class="footer-section">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/maps/time-zones/">Time Zones</a></li>
+          <li><a href="/compare/">Compare States</a></li>
+          <li><a href="/quiz/">Geography Quiz</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Neighboring States</h4>
+        <ul>
+          <li><a href="/states/oregon/">Oregon</a></li>
+          <li><a href="/states/idaho/">Idaho</a></li>
+          <li><a href="/states/utah/">Utah</a></li>
+          <li><a href="/states/arizona/">Arizona</a></li>
+          <li><a href="/states/california/">California</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Popular States</h4>
+        <ul>
+          <li><a href="/states/california/">California</a></li>
+          <li><a href="/states/texas/">Texas</a></li>
+          <li><a href="/states/florida/">Florida</a></li>
+          <li><a href="/states/new-york/">New York</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Map United States. Educational resource for geography enthusiasts.</p>
+    </div>
+  </footer>
+
+  <script src="/assets/js/utils.js" defer></script>
+  <script>
+  (function() {
+    var s = document.createElement('script');
+    s.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+    s.async = true;
+    s.onload = function() {
+      var c = document.createElement('script');
+      c.src = '/assets/js/leaflet-config.js';
+      c.onload = function() {
+        var map = initStateMap('nv-map', 'nevada');
+        var cities = [
+          {name: 'Carson City', coords: [39.1638, -119.7674], isCapital: true, population: '59K'},
+          {name: 'Las Vegas', coords: [36.1699, -115.1398], population: '656K'},
+          {name: 'Henderson', coords: [36.0395, -114.9817], population: '320K'},
+          {name: 'North Las Vegas', coords: [36.1989, -115.1175], population: '281K'},
+          {name: 'Reno', coords: [39.5296, -119.8138], population: '264K'},
+          {name: 'Sparks', coords: [39.5349, -119.7527], population: '108K'}
+        ];
+        if (map && typeof addCityMarkers === 'function') {
+          addCityMarkers(map, cities);
+        }
+      };
+      document.body.appendChild(c);
+    };
+    document.body.appendChild(s);
+  })();
+  </script>
+</body>
+</html>

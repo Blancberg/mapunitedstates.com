@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>U.S. National Parks Map - Interactive Guide to All 63 National Parks | Map United States</title>
+    <meta name="description" content="Explore all 63 U.S. National Parks with our interactive map. Discover locations, features, visitor information, and travel tips for America's natural treasures.">
+    <meta name="keywords" content="national parks map, US national parks, NPS, national park locations, parks by state, visitor guide">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://mapunitedstates.com/maps/national-parks/">
+    <meta property="og:title" content="U.S. National Parks Map - Interactive Guide to All 63 National Parks">
+    <meta property="og:description" content="Explore all 63 U.S. National Parks with our interactive map. Discover America's natural treasures.">
+    <meta property="og:image" content="https://mapunitedstates.com/assets/images/national-parks-og.png">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://mapunitedstates.com/maps/national-parks/">
+    <meta property="twitter:title" content="U.S. National Parks Map - Interactive Guide to All 63 National Parks">
+    <meta property="twitter:description" content="Explore all 63 U.S. National Parks with our interactive map.">
+    <meta property="twitter:image" content="https://mapunitedstates.com/assets/images/national-parks-og.png">
+
+    <link rel="canonical" href="https://mapunitedstates.com/maps/national-parks/">
+
+    <!-- Critical CSS inline -->
+    <style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{font-size:16px;-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;scroll-behavior:smooth}body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;line-height:1.6;color:#1f2937;background:#fff;overflow-x:hidden}.container{max-width:1280px;margin:0 auto;padding:0 1rem}.header{background:#fff;border-bottom:1px solid #e5e7eb;position:sticky;top:0;z-index:100;box-shadow:0 1px 3px rgba(0,0,0,0.05)}.nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 0;gap:2rem}.logo{font-size:1.25rem;font-weight:700;color:#2563eb;text-decoration:none}h1,h2,h3,h4{font-weight:700;line-height:1.2;color:#111827}h1{font-size:2.5rem;margin-bottom:1rem}h2{font-size:2rem;margin-bottom:0.875rem}h3{font-size:1.5rem;margin-bottom:0.75rem}p{margin-bottom:1rem}img{max-width:100%;height:auto;display:block}@media(max-width:768px){h1{font-size:2rem}h2{font-size:1.5rem}h3{font-size:1.25rem}}</style>
+
+    <!-- Preconnect for performance -->
+    <link rel="preconnect" href="https://unpkg.com">
+    <link rel="dns-prefetch" href="https://unpkg.com">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="/assets/css/main.css">
+
+    <!-- Leaflet CSS - loaded with media for async -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="/assets/css/leaflet-custom.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    
+
+    <style>
+        .parks-map-container {
+            margin: 2rem 0;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        #parks-map {
+            height: 600px;
+            width: 100%;
+        }
+
+        .park-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .stat-card h3 {
+            color: #1e40af;
+            margin: 0 0 0.5rem 0;
+            font-size: 1rem;
+        }
+
+        .stat-card .number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #2563eb;
+            margin: 0.5rem 0;
+        }
+
+        .stat-card p {
+            color: #666;
+            margin: 0;
+            font-size: 0.9rem;
+        }
+
+        .content-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin: 2rem 0;
+        }
+
+        .content-section h2 {
+            color: #1e40af;
+            margin-top: 0;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #2563eb;
+        }
+
+        .content-section h3 {
+            color: #1e40af;
+            margin-top: 1.5rem;
+        }
+
+        .parks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .park-card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: transform 0.2s;
+        }
+
+        .park-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .park-card-header {
+            background: linear-gradient(135deg, #1e40af 0%, #2563eb 100%);
+            color: white;
+            padding: 1rem;
+        }
+
+        .park-card-header h3 {
+            margin: 0;
+            color: white;
+            font-size: 1.1rem;
+        }
+
+        .park-card-header .state {
+            font-size: 0.85rem;
+            opacity: 0.9;
+            margin-top: 0.25rem;
+        }
+
+        .park-card-body {
+            padding: 1rem;
+        }
+
+        .park-card-body p {
+            color: #666;
+            margin: 0.5rem 0;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .park-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.75rem;
+        }
+
+        .feature-tag {
+            background: #eff6ff;
+            color: #1e40af;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .highlight-box {
+            background: #eff6ff;
+            border-left: 4px solid #2563eb;
+            padding: 1rem 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 4px;
+        }
+
+        .highlight-box strong {
+            color: #1e40af;
+        }
+
+        .states-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .states-list li {
+            background: #f3f4f6;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            list-style: none;
+        }
+
+        .states-list ul {
+            padding: 0;
+            margin: 0;
+        }
+
+        .custom-marker {
+            background-color: #16a34a;
+            border: 2px solid white;
+            border-radius: 50%;
+            width: 12px;
+            height: 12px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .leaflet-popup-content-wrapper {
+            border-radius: 8px;
+        }
+
+        .leaflet-popup-content {
+            margin: 12px;
+            min-width: 200px;
+        }
+
+        .popup-title {
+            font-weight: bold;
+            color: #1e40af;
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .popup-state {
+            color: #666;
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .popup-established {
+            color: #666;
+            font-size: 0.8rem;
+        }
+
+        @media (max-width: 768px) {
+            #parks-map {
+                height: 400px;
+            }
+
+            .parks-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "U.S. National Parks Map",
+        "description": "Interactive map showing all 63 U.S. National Parks with locations, features, and visitor information",
+        "url": "https://mapunitedstates.com/maps/national-parks/"
+    }
+    </script>
+</head>
+<body>
+    <nav class="main-nav">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="/">Map United States</a>
+            </div>
+            <button class="mobile-menu-toggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu">
+                <li><a href="/states/">States</a></li>
+                <li><a href="/maps/">Maps</a></li>
+                <li><a href="/quiz/">Quiz</a></li>
+                <li><a href="/compare/">Compare</a></li>
+                <li><a href="/download/">Download</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <h1>U.S. National Parks Map</h1>
+
+        <div class="intro">
+            <p>Discover America's 63 national parks, protecting the nation's most spectacular natural and cultural treasures. From the geysers of Yellowstone to the peaks of Denali, explore these magnificent landscapes preserved for future generations.</p>
+        </div>
+
+        <div class="park-stats">
+            <div class="stat-card">
+                <h3>Total National Parks</h3>
+                <div class="number">63</div>
+                <p>Across 30 states & territories</p>
+            </div>
+            <div class="stat-card">
+                <h3>Total Area</h3>
+                <div class="number">52M</div>
+                <p>Acres of protected land</p>
+            </div>
+            <div class="stat-card">
+                <h3>Annual Visitors</h3>
+                <div class="number">312M</div>
+                <p>Visits in 2022</p>
+            </div>
+            <div class="stat-card">
+                <h3>First Park</h3>
+                <div class="number">1872</div>
+                <p>Yellowstone established</p>
+            </div>
+        </div>
+
+        <div class="parks-map-container">
+            <div id="parks-map"></div>
+        </div>
+
+        <div class="content-section">
+            <h2>National Parks by State</h2>
+
+            <p>While some states have numerous national parks, others have none. California leads with 9 national parks, followed by Alaska with 8.</p>
+
+            <h3>States with the Most National Parks</h3>
+            <ul class="states-list">
+                <li><strong>California:</strong> 9 parks</li>
+                <li><strong>Alaska:</strong> 8 parks</li>
+                <li><strong>Utah:</strong> 5 parks</li>
+                <li><strong>Colorado:</strong> 4 parks</li>
+                <li><strong>Arizona:</strong> 3 parks</li>
+                <li><strong>Washington:</strong> 3 parks</li>
+                <li><strong>Florida:</strong> 3 parks</li>
+            </ul>
+
+            <div class="highlight-box">
+                <strong>Did You Know?</strong> Twenty states have no national parks at all, though many have other National Park Service units like national monuments, historic sites, or recreation areas.
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2>Featured National Parks</h2>
+
+            <div class="parks-grid">
+                <div class="park-card">
+                    <div class="park-card-header">
+                        <h3>Yellowstone</h3>
+                        <div class="state">Wyoming, Montana, Idaho</div>
+                    </div>
+                    <div class="park-card-body">
+                        <p>The world's first national park, famous for Old Faithful geyser, hot springs, and diverse wildlife including bison, wolves, and grizzly bears.</p>
+                        <div class="park-features">
+                            <span class="feature-tag">Geothermal</span>
+                            <span class="feature-tag">Wildlife</span>
+                            <span class="feature-tag">Est. 1872</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="park-card">
+                    <div class="park-card-header">
+                        <h3>Grand Canyon</h3>
+                        <div class="state">Arizona</div>
+                    </div>
+                    <div class="park-card-body">
+                        <p>One of the Seven Natural Wonders of the World, carved by the Colorado River over millions of years, revealing spectacular layered rock formations.</p>
+                        <div class="park-features">
+                            <span class="feature-tag">Canyon</span>
+                            <span class="feature-tag">Geology</span>
+                            <span class="feature-tag">Est. 1919</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="park-card">
+                    <div class="park-card-header">
+                        <h3>Yosemite</h3>
+                        <div class="state">California</div>
+                    </div>
+                    <div class="park-card-body">
+                        <p>Known for towering granite cliffs, waterfalls, giant sequoia trees, and El Capitan. A paradise for hikers and rock climbers.</p>
+                        <div class="park-features">
+                            <span class="feature-tag">Mountains</span>
+                            <span class="feature-tag">Waterfalls</span>
+                            <span class="feature-tag">Est. 1890</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="park-card">
+                    <div class="park-card-header">
+                        <h3>Zion</h3>
+                        <div class="state">Utah</div>
+                    </div>
+                    <div class="park-card-body">
+                        <p>Features massive sandstone cliffs of cream, pink, and red, plus narrow slot canyons. Famous for Angels Landing and The Narrows hikes.</p>
+                        <div class="park-features">
+                            <span class="feature-tag">Canyons</span>
+                            <span class="feature-tag">Hiking</span>
+                            <span class="feature-tag">Est. 1919</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="park-card">
+                    <div class="park-card-header">
+                        <h3>Rocky Mountain</h3>
+                        <div class="state">Colorado</div>
+                    </div>
+                    <div class="park-card-body">
+                        <p>Over 300 miles of trails through alpine tundra, mountain lakes, and forests. Trail Ridge Road reaches over 12,000 feet elevation.</p>
+                        <div class="park-features">
+                            <span class="feature-tag">Mountains</span>
+                            <span class="feature-tag">Alpine</span>
+                            <span class="feature-tag">Est. 1915</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="park-card">
+                    <div class="park-card-header">
+                        <h3>Great Smoky Mountains</h3>
+                        <div class="state">Tennessee, North Carolina</div>
+                    </div>
+                    <div class="park-card-body">
+                        <p>America's most visited national park, known for biodiversity, ancient mountains, and synchronous fireflies. No entrance fee required.</p>
+                        <div class="park-features">
+                            <span class="feature-tag">Biodiversity</span>
+                            <span class="feature-tag">Forests</span>
+                            <span class="feature-tag">Est. 1934</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="park-card">
+                    <div class="park-card-header">
+                        <h3>Acadia</h3>
+                        <div class="state">Maine</div>
+                    </div>
+                    <div class="park-card-body">
+                        <p>Rugged Atlantic coastline, granite peaks, and woodlands. Cadillac Mountain is the first place to see sunrise in the U.S. (in winter).</p>
+                        <div class="park-features">
+                            <span class="feature-tag">Coastal</span>
+                            <span class="feature-tag">Mountains</span>
+                            <span class="feature-tag">Est. 1919</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="park-card">
+                    <div class="park-card-header">
+                        <h3>Denali</h3>
+                        <div class="state">Alaska</div>
+                    </div>
+                    <div class="park-card-body">
+                        <p>Home to North America's tallest peak (20,310 ft). Six million acres of wild tundra, glaciers, and incredible wildlife viewing.</p>
+                        <div class="park-features">
+                            <span class="feature-tag">Mountain</span>
+                            <span class="feature-tag">Wildlife</span>
+                            <span class="feature-tag">Est. 1917</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="park-card">
+                    <div class="park-card-header">
+                        <h3>Everglades</h3>
+                        <div class="state">Florida</div>
+                    </div>
+                    <div class="park-card-body">
+                        <p>Largest tropical wilderness in the U.S., protecting rare and endangered species like the manatee, American crocodile, and Florida panther.</p>
+                        <div class="park-features">
+                            <span class="feature-tag">Wetlands</span>
+                            <span class="feature-tag">Wildlife</span>
+                            <span class="feature-tag">Est. 1947</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2>Complete List of National Parks</h2>
+
+            <h3>Western United States</h3>
+            <p><strong>Alaska (8 parks):</strong> Denali, Gates of the Arctic, Glacier Bay, Katmai, Kenai Fjords, Kobuk Valley, Lake Clark, Wrangell-St. Elias</p>
+
+            <p><strong>California (9 parks):</strong> Channel Islands, Death Valley, Joshua Tree, Kings Canyon, Lassen Volcanic, Pinnacles, Redwood, Sequoia, Yosemite</p>
+
+            <p><strong>Washington (3 parks):</strong> Mount Rainier, North Cascades, Olympic</p>
+
+            <p><strong>Oregon (1 park):</strong> Crater Lake</p>
+
+            <p><strong>Utah (5 parks):</strong> Arches, Bryce Canyon, Canyonlands, Capitol Reef, Zion</p>
+
+            <p><strong>Arizona (3 parks):</strong> Grand Canyon, Petrified Forest, Saguaro</p>
+
+            <p><strong>Nevada (1 park):</strong> Great Basin</p>
+
+            <p><strong>New Mexico (1 park):</strong> Carlsbad Caverns</p>
+
+            <p><strong>Colorado (4 parks):</strong> Black Canyon of the Gunnison, Great Sand Dunes, Mesa Verde, Rocky Mountain</p>
+
+            <p><strong>Montana (2 parks):</strong> Glacier, Yellowstone (shared)</p>
+
+            <p><strong>Wyoming (2 parks):</strong> Grand Teton, Yellowstone (shared)</p>
+
+            <p><strong>Idaho (1 park):</strong> Yellowstone (shared)</p>
+
+            <p><strong>North Dakota (1 park):</strong> Theodore Roosevelt</p>
+
+            <p><strong>South Dakota (1 park):</strong> Badlands, Wind Cave</p>
+
+            <h3>Eastern United States</h3>
+            <p><strong>Maine (1 park):</strong> Acadia</p>
+
+            <p><strong>Virginia (1 park):</strong> Shenandoah</p>
+
+            <p><strong>West Virginia (1 park):</strong> New River Gorge</p>
+
+            <p><strong>Kentucky (1 park):</strong> Mammoth Cave</p>
+
+            <p><strong>Tennessee (1 park):</strong> Great Smoky Mountains (shared)</p>
+
+            <p><strong>North Carolina (1 park):</strong> Great Smoky Mountains (shared)</p>
+
+            <p><strong>South Carolina (1 park):</strong> Congaree</p>
+
+            <p><strong>Florida (3 parks):</strong> Biscayne, Dry Tortugas, Everglades</p>
+
+            <h3>Midwest</h3>
+            <p><strong>Michigan (1 park):</strong> Isle Royale</p>
+
+            <p><strong>Minnesota (1 park):</strong> Voyageurs</p>
+
+            <p><strong>Indiana (1 park):</strong> Indiana Dunes</p>
+
+            <p><strong>Missouri (1 park):</strong> Gateway Arch</p>
+
+            <p><strong>Arkansas (1 park):</strong> Hot Springs</p>
+
+            <h3>U.S. Territories</h3>
+            <p><strong>American Samoa (1 park):</strong> National Park of American Samoa</p>
+
+            <p><strong>U.S. Virgin Islands (1 park):</strong> Virgin Islands</p>
+
+            <h3>Pacific</h3>
+            <p><strong>Hawaii (2 parks):</strong> Haleakalā, Hawaiʻi Volcanoes</p>
+
+            <div class="highlight-box">
+                <strong>Newest National Park:</strong> New River Gorge in West Virginia became the 63rd national park on December 27, 2020, converted from a national river designation.
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2>Most Visited National Parks</h2>
+
+            <p>Based on 2022 visitation numbers, these are the most popular national parks:</p>
+
+            <ol>
+                <li><strong>Great Smoky Mountains (Tennessee/North Carolina):</strong> 12.9 million visitors</li>
+                <li><strong>Grand Canyon (Arizona):</strong> 4.7 million visitors</li>
+                <li><strong>Zion (Utah):</strong> 4.7 million visitors</li>
+                <li><strong>Rocky Mountain (Colorado):</strong> 4.3 million visitors</li>
+                <li><strong>Acadia (Maine):</strong> 3.9 million visitors</li>
+                <li><strong>Yosemite (California):</strong> 3.7 million visitors</li>
+                <li><strong>Yellowstone (Wyoming/Montana/Idaho):</strong> 3.3 million visitors</li>
+                <li><strong>Joshua Tree (California):</strong> 3.1 million visitors</li>
+                <li><strong>Cuyahoga Valley (Ohio):</strong> 2.9 million visitors</li>
+                <li><strong>Glacier (Montana):</strong> 2.9 million visitors</li>
+            </ol>
+
+            <div class="highlight-box">
+                <strong>Least Visited:</strong> Gates of the Arctic in Alaska receives fewer than 10,000 visitors annually, offering true wilderness for those willing to make the journey.
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2>Planning Your Visit</h2>
+
+            <h3>Entrance Fees</h3>
+            <p>Most national parks charge entrance fees ranging from $15-$35 per vehicle. Consider these options:</p>
+            <ul>
+                <li><strong>America the Beautiful Pass:</strong> $80 annual pass for all national parks and federal recreation sites</li>
+                <li><strong>Free Entrance Days:</strong> Several days per year offer free entrance (MLK Day, first day of National Park Week, etc.)</li>
+                <li><strong>No Fee Parks:</strong> Great Smoky Mountains, Congaree, Hot Springs, and several others have no entrance fee</li>
+            </ul>
+
+            <h3>Best Times to Visit</h3>
+            <p><strong>Spring (March-May):</strong></p>
+            <ul>
+                <li>Wildflowers in bloom</li>
+                <li>Waterfalls at peak flow</li>
+                <li>Fewer crowds than summer</li>
+                <li>Weather can be unpredictable</li>
+            </ul>
+
+            <p><strong>Summer (June-August):</strong></p>
+            <ul>
+                <li>All facilities and roads typically open</li>
+                <li>Peak season with largest crowds</li>
+                <li>Best weather for high-elevation parks</li>
+                <li>Reservations often required</li>
+            </ul>
+
+            <p><strong>Fall (September-November):</strong></p>
+            <ul>
+                <li>Beautiful autumn foliage</li>
+                <li>Cooler temperatures</li>
+                <li>Smaller crowds after Labor Day</li>
+                <li>Some facilities may close late in season</li>
+            </ul>
+
+            <p><strong>Winter (December-February):</strong></p>
+            <ul>
+                <li>Smallest crowds and lowest prices</li>
+                <li>Winter sports opportunities</li>
+                <li>Many roads and facilities closed</li>
+                <li>Stunning snow-covered landscapes</li>
+            </ul>
+
+            <h3>Reservations and Permits</h3>
+            <ul>
+                <li><strong>Camping:</strong> Reserve campsites up to 6 months in advance at recreation.gov</li>
+                <li><strong>Timed Entry:</strong> Some parks require timed entry reservations during peak season</li>
+                <li><strong>Backcountry Permits:</strong> Required for overnight backpacking in most parks</li>
+                <li><strong>Climbing Permits:</strong> Needed for technical climbs in certain parks</li>
+            </ul>
+
+            <h3>Safety Tips</h3>
+            <ul>
+                <li>Stay on designated trails</li>
+                <li>Keep safe distance from wildlife (25 yards for most animals, 100 yards for bears and wolves)</li>
+                <li>Carry plenty of water and sun protection</li>
+                <li>Check weather forecasts and trail conditions</li>
+                <li>Tell someone your plans before hiking</li>
+                <li>Pack out all trash (Leave No Trace principles)</li>
+            </ul>
+        </div>
+
+        <div class="content-section">
+            <h2>National Park Service History</h2>
+
+            <p>The National Park Service (NPS) was created by an act signed by President Woodrow Wilson on August 25, 1916, though the first national park (Yellowstone) was established 44 years earlier in 1872.</p>
+
+            <h3>Key Milestones</h3>
+            <ul>
+                <li><strong>1872:</strong> Yellowstone becomes world's first national park</li>
+                <li><strong>1890:</strong> Yosemite and Sequoia designated as national parks</li>
+                <li><strong>1916:</strong> National Park Service created to manage parks</li>
+                <li><strong>1933:</strong> National monuments and military sites transferred to NPS</li>
+                <li><strong>1980:</strong> Alaska National Interest Lands Conservation Act doubles NPS land</li>
+                <li><strong>2020:</strong> New River Gorge becomes 63rd national park</li>
+            </ul>
+
+            <h3>Purpose and Mission</h3>
+            <p>The National Park Service mission is to "preserve unimpaired the natural and cultural resources and values of the National Park System for the enjoyment, education, and inspiration of this and future generations."</p>
+
+            <div class="highlight-box">
+                <strong>Beyond National Parks:</strong> The NPS manages 423 areas including national monuments, battlefields, historic sites, seashores, recreation areas, and parkways - totaling more than 85 million acres.
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2>Frequently Asked Questions</h2>
+
+            <h3>What's the difference between a national park and a national monument?</h3>
+            <p>National parks are designated by Congress and typically protect large areas of outstanding natural beauty or unique geological features. National monuments can be designated by the President and often protect specific natural, cultural, or historical objects. Both are managed by the National Park Service.</p>
+
+            <h3>Can I bring my dog to a national park?</h3>
+            <p>Pets are allowed in most national parks but with significant restrictions. Generally, they must be on a leash and are only allowed on paved roads, parking areas, and designated campgrounds - not on trails or in buildings. Check specific park regulations before visiting.</p>
+
+            <h3>Which national park is the largest?</h3>
+            <p>Wrangell-St. Elias in Alaska is the largest national park at 13.2 million acres - larger than the nine smallest states combined. In the contiguous 48 states, Death Valley is the largest at 3.4 million acres.</p>
+
+            <h3>Do I need a reservation to visit a national park?</h3>
+            <p>It depends on the park and the time of year. Some parks require timed entry reservations during peak season (like Glacier, Rocky Mountain, and Arches). Always check the specific park's website at nps.gov before your visit.</p>
+
+            <h3>What is the Junior Ranger program?</h3>
+            <p>The Junior Ranger program is a free educational program for kids (and adults!) where participants complete activities in a workbook to earn a Junior Ranger badge. It's available at most national parks and is a great way for families to learn about the park.</p>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Map United States</h3>
+                    <p>Your comprehensive resource for U.S. geography, maps, and state information.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="/states/">Browse States</a></li>
+                        <li><a href="/maps/">Interactive Maps</a></li>
+                        <li><a href="/quiz/">Geography Quiz</a></li>
+                        <li><a href="/compare/">Compare States</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="/download/">Printable Maps</a></li>
+                        <li><a href="/about/">About Us</a></li>
+                        <li><a href="/privacy/">Privacy Policy</a></li>
+                        <li><a href="/contact/">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Map United States. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/assets/js/utils.js" defer></script>
+    <script>
+        (function() {
+            var s = document.createElement('script');
+            s.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+            s.async = true;
+            s.onload = function() {
+                initParksMap();
+            };
+            document.body.appendChild(s);
+        })();
+
+        function initParksMap() {
+            const map = L.map('parks-map', {
+                attributionControl: false
+            }).setView([39.8, -98.5], 4);
+
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                maxZoom: 19
+            }).addTo(map);
+
+            // Major National Parks with coordinates
+            const nationalParks = [
+                { name: 'Yellowstone', state: 'WY/MT/ID', lat: 44.4280, lng: -110.5885, year: 1872 },
+                { name: 'Yosemite', state: 'CA', lat: 37.8651, lng: -119.5383, year: 1890 },
+                { name: 'Grand Canyon', state: 'AZ', lat: 36.0544, lng: -112.1401, year: 1919 },
+                { name: 'Zion', state: 'UT', lat: 37.2982, lng: -113.0263, year: 1919 },
+                { name: 'Rocky Mountain', state: 'CO', lat: 40.3428, lng: -105.6836, year: 1915 },
+                { name: 'Acadia', state: 'ME', lat: 44.3386, lng: -68.2733, year: 1919 },
+                { name: 'Great Smoky Mountains', state: 'TN/NC', lat: 35.6118, lng: -83.4895, year: 1934 },
+                { name: 'Grand Teton', state: 'WY', lat: 43.7904, lng: -110.6818, year: 1929 },
+                { name: 'Olympic', state: 'WA', lat: 47.8021, lng: -123.6044, year: 1938 },
+                { name: 'Glacier', state: 'MT', lat: 48.7596, lng: -113.7870, year: 1910 },
+                { name: 'Bryce Canyon', state: 'UT', lat: 37.5930, lng: -112.1871, year: 1928 },
+                { name: 'Arches', state: 'UT', lat: 38.7331, lng: -109.5925, year: 1971 },
+                { name: 'Canyonlands', state: 'UT', lat: 38.3269, lng: -109.8783, year: 1964 },
+                { name: 'Capitol Reef', state: 'UT', lat: 38.3670, lng: -111.2615, year: 1971 },
+                { name: 'Death Valley', state: 'CA/NV', lat: 36.5323, lng: -117.0794, year: 1994 },
+                { name: 'Joshua Tree', state: 'CA', lat: 33.8734, lng: -115.9010, year: 1994 },
+                { name: 'Sequoia', state: 'CA', lat: 36.4864, lng: -118.5658, year: 1890 },
+                { name: 'Kings Canyon', state: 'CA', lat: 36.8879, lng: -118.5551, year: 1940 },
+                { name: 'Redwood', state: 'CA', lat: 41.2132, lng: -124.0046, year: 1968 },
+                { name: 'Crater Lake', state: 'OR', lat: 42.8684, lng: -122.1685, year: 1902 },
+                { name: 'Mount Rainier', state: 'WA', lat: 46.8523, lng: -121.7603, year: 1899 },
+                { name: 'North Cascades', state: 'WA', lat: 48.7718, lng: -121.2985, year: 1968 },
+                { name: 'Denali', state: 'AK', lat: 63.1148, lng: -151.1926, year: 1917 },
+                { name: 'Gates of the Arctic', state: 'AK', lat: 67.7845, lng: -153.2989, year: 1980 },
+                { name: 'Katmai', state: 'AK', lat: 58.5974, lng: -155.0641, year: 1980 },
+                { name: 'Glacier Bay', state: 'AK', lat: 58.6658, lng: -136.9001, year: 1980 },
+                { name: 'Kenai Fjords', state: 'AK', lat: 59.9181, lng: -149.6506, year: 1980 },
+                { name: 'Everglades', state: 'FL', lat: 25.2866, lng: -80.8987, year: 1947 },
+                { name: 'Biscayne', state: 'FL', lat: 25.4900, lng: -80.2089, year: 1980 },
+                { name: 'Dry Tortugas', state: 'FL', lat: 24.6285, lng: -82.8732, year: 1992 },
+                { name: 'Shenandoah', state: 'VA', lat: 38.2928, lng: -78.6795, year: 1935 },
+                { name: 'Mammoth Cave', state: 'KY', lat: 37.1862, lng: -86.1000, year: 1941 },
+                { name: 'Hot Springs', state: 'AR', lat: 34.5217, lng: -93.0424, year: 1921 },
+                { name: 'Mesa Verde', state: 'CO', lat: 37.2309, lng: -108.4618, year: 1906 },
+                { name: 'Petrified Forest', state: 'AZ', lat: 34.9099, lng: -109.8067, year: 1962 },
+                { name: 'Saguaro', state: 'AZ', lat: 32.2967, lng: -111.1666, year: 1994 },
+                { name: 'Carlsbad Caverns', state: 'NM', lat: 32.1479, lng: -104.5567, year: 1930 },
+                { name: 'Badlands', state: 'SD', lat: 43.8791, lng: -102.3395, year: 1978 },
+                { name: 'Theodore Roosevelt', state: 'ND', lat: 46.9790, lng: -103.5387, year: 1978 },
+                { name: 'Great Basin', state: 'NV', lat: 38.9833, lng: -114.3000, year: 1986 },
+                { name: 'Great Sand Dunes', state: 'CO', lat: 37.7916, lng: -105.5943, year: 2004 },
+                { name: 'Black Canyon of the Gunnison', state: 'CO', lat: 38.5754, lng: -107.7416, year: 1999 },
+                { name: 'Voyageurs', state: 'MN', lat: 48.4839, lng: -92.8382, year: 1975 },
+                { name: 'Isle Royale', state: 'MI', lat: 47.9959, lng: -88.9092, year: 1940 },
+                { name: 'Wind Cave', state: 'SD', lat: 43.5744, lng: -103.4266, year: 1903 },
+                { name: 'Congaree', state: 'SC', lat: 33.7948, lng: -80.7821, year: 2003 },
+                { name: 'Haleakalā', state: 'HI', lat: 20.7204, lng: -156.1552, year: 1961 },
+                { name: 'Hawaiʻi Volcanoes', state: 'HI', lat: 19.4194, lng: -155.2885, year: 1916 },
+                { name: 'Channel Islands', state: 'CA', lat: 34.0069, lng: -119.7785, year: 1980 },
+                { name: 'Pinnacles', state: 'CA', lat: 36.4906, lng: -121.1825, year: 2013 },
+                { name: 'Lassen Volcanic', state: 'CA', lat: 40.4977, lng: -121.4207, year: 1916 },
+                { name: 'Virgin Islands', state: 'VI', lat: 18.3425, lng: -64.7447, year: 1956 },
+                { name: 'New River Gorge', state: 'WV', lat: 37.9727, lng: -81.0632, year: 2020 },
+                { name: 'Indiana Dunes', state: 'IN', lat: 41.6533, lng: -87.0524, year: 2019 },
+                { name: 'Gateway Arch', state: 'MO', lat: 38.6247, lng: -90.1848, year: 2018 }
+            ];
+
+            // Add markers for each park
+            nationalParks.forEach(park => {
+                const marker = L.circleMarker([park.lat, park.lng], {
+                    radius: 6,
+                    fillColor: '#16a34a',
+                    color: '#fff',
+                    weight: 2,
+                    opacity: 1,
+                    fillOpacity: 0.9
+                }).addTo(map);
+
+                marker.bindPopup(`
+                    <div class="popup-title">${park.name}</div>
+                    <div class="popup-state">${park.state}</div>
+                    <div class="popup-established">Established: ${park.year}</div>
+                `);
+            });
+        }
+    </script>
+</body>
+</html>

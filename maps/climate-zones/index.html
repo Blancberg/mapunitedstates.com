@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>U.S. Climate Zones Map - Köppen Classification & Regional Climate | Map United States</title>
+    <meta name="description" content="Explore climate zones across the United States with interactive Köppen climate classification maps. Understand temperature zones, precipitation patterns, and regional climate differences.">
+    <meta name="keywords" content="US climate zones, Köppen climate classification, climate map, temperature zones, precipitation patterns, climate regions">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://mapunitedstates.com/maps/climate-zones/">
+    <meta property="og:title" content="U.S. Climate Zones Map - Köppen Classification & Regional Climate">
+    <meta property="og:description" content="Explore climate zones across the United States with interactive Köppen climate classification maps.">
+    <meta property="og:image" content="https://mapunitedstates.com/assets/images/climate-zones-og.png">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://mapunitedstates.com/maps/climate-zones/">
+    <meta property="twitter:title" content="U.S. Climate Zones Map - Köppen Classification & Regional Climate">
+    <meta property="twitter:description" content="Explore climate zones across the United States with interactive Köppen climate classification maps.">
+    <meta property="twitter:image" content="https://mapunitedstates.com/assets/images/climate-zones-og.png">
+
+    <link rel="canonical" href="https://mapunitedstates.com/maps/climate-zones/">
+
+    <!-- Critical CSS inline -->
+    <style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{font-size:16px;-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;scroll-behavior:smooth}body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;line-height:1.6;color:#1f2937;background:#fff;overflow-x:hidden}.container{max-width:1280px;margin:0 auto;padding:0 1rem}.header{background:#fff;border-bottom:1px solid #e5e7eb;position:sticky;top:0;z-index:100;box-shadow:0 1px 3px rgba(0,0,0,0.05)}.nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 0;gap:2rem}.logo{font-size:1.25rem;font-weight:700;color:#2563eb;text-decoration:none}h1,h2,h3,h4{font-weight:700;line-height:1.2;color:#111827}h1{font-size:2.5rem;margin-bottom:1rem}h2{font-size:2rem;margin-bottom:0.875rem}h3{font-size:1.5rem;margin-bottom:0.75rem}p{margin-bottom:1rem}img{max-width:100%;height:auto;display:block}@media(max-width:768px){h1{font-size:2rem}h2{font-size:1.5rem}h3{font-size:1.25rem}}</style>
+
+    <!-- Preconnect for performance -->
+    <link rel="preconnect" href="https://unpkg.com">
+    <link rel="dns-prefetch" href="https://unpkg.com">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="/assets/css/main.css">
+
+    <!-- Leaflet CSS - loaded with media for async -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="/assets/css/leaflet-custom.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    
+
+    <style>
+        .climate-map-container {
+            margin: 2rem 0;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        #climate-map {
+            height: 600px;
+            width: 100%;
+        }
+
+        .info {
+            padding: 6px 8px;
+            font: 14px/16px Arial, Helvetica, sans-serif;
+            background: white;
+            background: rgba(255,255,255,0.95);
+            box-shadow: 0 0 15px rgba(0,0,0,0.2);
+            border-radius: 5px;
+            max-width: 250px;
+        }
+
+        .info h4 {
+            margin: 0 0 5px;
+            color: #777;
+        }
+
+        .legend {
+            line-height: 20px;
+            color: #555;
+            background: white;
+            background: rgba(255,255,255,0.95);
+            padding: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.2);
+            border-radius: 5px;
+        }
+
+        .legend i {
+            width: 18px;
+            height: 18px;
+            float: left;
+            margin-right: 8px;
+            opacity: 0.9;
+            border: 1px solid #ccc;
+        }
+
+        .legend .title {
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #333;
+        }
+
+        .climate-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .climate-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border-left: 4px solid #2563eb;
+        }
+
+        .climate-card h3 {
+            color: #1e40af;
+            margin: 0 0 1rem 0;
+            font-size: 1.2rem;
+        }
+
+        .climate-card .climate-code {
+            display: inline-block;
+            background: #eff6ff;
+            color: #1e40af;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .climate-card p {
+            color: #666;
+            margin: 0.5rem 0;
+            line-height: 1.6;
+        }
+
+        .climate-card ul {
+            margin: 0.5rem 0;
+            padding-left: 1.5rem;
+        }
+
+        .climate-card li {
+            color: #666;
+            margin: 0.25rem 0;
+        }
+
+        .content-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin: 2rem 0;
+        }
+
+        .content-section h2 {
+            color: #1e40af;
+            margin-top: 0;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #2563eb;
+        }
+
+        .content-section h3 {
+            color: #1e40af;
+            margin-top: 1.5rem;
+        }
+
+        .highlight-box {
+            background: #eff6ff;
+            border-left: 4px solid #2563eb;
+            padding: 1rem 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 4px;
+        }
+
+        .highlight-box strong {
+            color: #1e40af;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            background: white;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .comparison-table th {
+            background: #f3f4f6;
+            color: #1e40af;
+            font-weight: 600;
+        }
+
+        .comparison-table tr:hover {
+            background: #f9fafb;
+        }
+
+        @media (max-width: 768px) {
+            #climate-map {
+                height: 400px;
+            }
+
+            .climate-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .comparison-table {
+                font-size: 0.9rem;
+            }
+
+            .comparison-table th,
+            .comparison-table td {
+                padding: 0.75rem 0.5rem;
+            }
+        }
+    </style>
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "U.S. Climate Zones Map",
+        "description": "Interactive map showing climate zones across the United States using Köppen climate classification",
+        "url": "https://mapunitedstates.com/maps/climate-zones/"
+    }
+    </script>
+</head>
+<body>
+    <nav class="main-nav">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="/">Map United States</a>
+            </div>
+            <button class="mobile-menu-toggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu">
+                <li><a href="/states/">States</a></li>
+                <li><a href="/maps/">Maps</a></li>
+                <li><a href="/quiz/">Quiz</a></li>
+                <li><a href="/compare/">Compare</a></li>
+                <li><a href="/download/">Download</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <h1>U.S. Climate Zones Map</h1>
+
+        <div class="intro">
+            <p>Discover the diverse climate zones of the United States using the Köppen climate classification system. From the arctic tundra of Alaska to the tropical warmth of Hawaii and southern Florida, explore how temperature, precipitation, and seasonal patterns create distinct climate regions across America.</p>
+        </div>
+
+        <div class="climate-map-container">
+            <div id="climate-map"></div>
+        </div>
+
+        <div class="content-section">
+            <h2>Major U.S. Climate Zones</h2>
+
+            <div class="climate-cards">
+                <div class="climate-card">
+                    <h3>Humid Subtropical</h3>
+                    <span class="climate-code">Cfa</span>
+                    <p>Hot, humid summers and mild to cool winters with year-round precipitation.</p>
+                    <ul>
+                        <li><strong>States:</strong> Southeast U.S. (Georgia, Alabama, Mississippi, Louisiana, South Carolina, North Carolina, Virginia, Arkansas, Tennessee)</li>
+                        <li><strong>Average Temperature:</strong> 50-70°F (10-21°C)</li>
+                        <li><strong>Precipitation:</strong> 40-60 inches/year</li>
+                        <li><strong>Characteristics:</strong> Heavy summer thunderstorms, occasional winter snow in northern areas</li>
+                    </ul>
+                </div>
+
+                <div class="climate-card">
+                    <h3>Humid Continental</h3>
+                    <span class="climate-code">Dfa/Dfb</span>
+                    <p>Large temperature differences between summer and winter, four distinct seasons.</p>
+                    <ul>
+                        <li><strong>States:</strong> Northeast and Midwest (New York, Pennsylvania, Ohio, Michigan, Wisconsin, Minnesota, Illinois, Indiana)</li>
+                        <li><strong>Average Temperature:</strong> 40-55°F (4-13°C)</li>
+                        <li><strong>Precipitation:</strong> 30-40 inches/year</li>
+                        <li><strong>Characteristics:</strong> Warm summers, cold snowy winters, colorful fall foliage</li>
+                    </ul>
+                </div>
+
+                <div class="climate-card">
+                    <h3>Semiarid/Steppe</h3>
+                    <span class="climate-code">BSk</span>
+                    <p>Moderate precipitation, grassland climate with hot summers and cold winters.</p>
+                    <ul>
+                        <li><strong>States:</strong> Great Plains (Montana, Wyoming, Colorado, Kansas, Oklahoma, parts of Texas, New Mexico)</li>
+                        <li><strong>Average Temperature:</strong> 45-60°F (7-16°C)</li>
+                        <li><strong>Precipitation:</strong> 10-20 inches/year</li>
+                        <li><strong>Characteristics:</strong> Short grass prairies, occasional droughts, strong winds</li>
+                    </ul>
+                </div>
+
+                <div class="climate-card">
+                    <h3>Arid/Desert</h3>
+                    <span class="climate-code">BWk/BWh</span>
+                    <p>Very low precipitation, extreme temperature variations between day and night.</p>
+                    <ul>
+                        <li><strong>States:</strong> Southwest (Nevada, Arizona, parts of California, Utah, New Mexico)</li>
+                        <li><strong>Average Temperature:</strong> 55-75°F (13-24°C)</li>
+                        <li><strong>Precipitation:</strong> Less than 10 inches/year</li>
+                        <li><strong>Characteristics:</strong> Sparse vegetation, dramatic landscapes, intense sunshine</li>
+                    </ul>
+                </div>
+
+                <div class="climate-card">
+                    <h3>Mediterranean</h3>
+                    <span class="climate-code">Csa/Csb</span>
+                    <p>Dry summers and mild, wet winters characteristic of California coast.</p>
+                    <ul>
+                        <li><strong>States:</strong> California coast, parts of Oregon</li>
+                        <li><strong>Average Temperature:</strong> 55-65°F (13-18°C)</li>
+                        <li><strong>Precipitation:</strong> 15-30 inches/year (mostly winter)</li>
+                        <li><strong>Characteristics:</strong> Long dry summers, ideal for agriculture, wildfire season</li>
+                    </ul>
+                </div>
+
+                <div class="climate-card">
+                    <h3>Oceanic/Marine</h3>
+                    <span class="climate-code">Cfb</span>
+                    <p>Mild temperatures year-round with frequent cloud cover and precipitation.</p>
+                    <ul>
+                        <li><strong>States:</strong> Pacific Northwest (Washington, Oregon coast)</li>
+                        <li><strong>Average Temperature:</strong> 50-60°F (10-15°C)</li>
+                        <li><strong>Precipitation:</strong> 40-100+ inches/year</li>
+                        <li><strong>Characteristics:</strong> Overcast skies, lush vegetation, temperate rainforests</li>
+                    </ul>
+                </div>
+
+                <div class="climate-card">
+                    <h3>Subarctic</h3>
+                    <span class="climate-code">Dfc/Dsc</span>
+                    <p>Very cold winters, short cool summers, limited precipitation.</p>
+                    <ul>
+                        <li><strong>States:</strong> Alaska interior, northern Minnesota</li>
+                        <li><strong>Average Temperature:</strong> 20-35°F (-7 to 2°C)</li>
+                        <li><strong>Precipitation:</strong> 10-20 inches/year</li>
+                        <li><strong>Characteristics:</strong> Long, harsh winters, permafrost in some areas, taiga forests</li>
+                    </ul>
+                </div>
+
+                <div class="climate-card">
+                    <h3>Tundra</h3>
+                    <span class="climate-code">ET</span>
+                    <p>Extremely cold year-round, no true summer, permanently frozen subsoil.</p>
+                    <ul>
+                        <li><strong>States:</strong> Northern Alaska, Alaska coastal areas</li>
+                        <li><strong>Average Temperature:</strong> Below 32°F (0°C) most of year</li>
+                        <li><strong>Precipitation:</strong> Less than 10 inches/year</li>
+                        <li><strong>Characteristics:</strong> Permafrost, treeless landscape, brief growing season</li>
+                    </ul>
+                </div>
+
+                <div class="climate-card">
+                    <h3>Tropical</h3>
+                    <span class="climate-code">Af/Am</span>
+                    <p>Warm temperatures year-round with significant rainfall.</p>
+                    <ul>
+                        <li><strong>States:</strong> Hawaii, southern tip of Florida</li>
+                        <li><strong>Average Temperature:</strong> 70-80°F (21-27°C)</li>
+                        <li><strong>Precipitation:</strong> 60-200+ inches/year</li>
+                        <li><strong>Characteristics:</strong> No winter season, lush rainforests, high humidity</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2>Understanding Köppen Climate Classification</h2>
+
+            <p>The Köppen climate classification system, developed by climatologist Wladimir Köppen in 1900, is the most widely used system for classifying the world's climates. It categorizes climates based on average monthly temperature and precipitation patterns.</p>
+
+            <h3>Climate Classification System</h3>
+            <p>The system uses a letter code system:</p>
+
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Code</th>
+                        <th>Climate Type</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>A</strong></td>
+                        <td>Tropical</td>
+                        <td>Average temperature of coldest month above 64°F (18°C)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>B</strong></td>
+                        <td>Arid</td>
+                        <td>Evaporation exceeds precipitation</td>
+                    </tr>
+                    <tr>
+                        <td><strong>C</strong></td>
+                        <td>Temperate</td>
+                        <td>Coldest month between 27-64°F (-3 to 18°C)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>D</strong></td>
+                        <td>Continental</td>
+                        <td>Coldest month below 27°F (-3°C), warmest above 50°F (10°C)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>E</strong></td>
+                        <td>Polar</td>
+                        <td>Warmest month below 50°F (10°C)</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Precipitation Patterns (Second Letter)</h3>
+            <ul>
+                <li><strong>f:</strong> Fully humid - Precipitation throughout the year</li>
+                <li><strong>s:</strong> Summer dry - Mediterranean pattern</li>
+                <li><strong>w:</strong> Winter dry - Monsoon pattern</li>
+                <li><strong>m:</strong> Monsoonal - Short dry season compensated by heavy monsoon rains</li>
+                <li><strong>W:</strong> Desert (arid)</li>
+                <li><strong>S:</strong> Steppe (semiarid)</li>
+            </ul>
+
+            <h3>Temperature Patterns (Third Letter)</h3>
+            <ul>
+                <li><strong>a:</strong> Hot summer - Warmest month above 72°F (22°C)</li>
+                <li><strong>b:</strong> Warm summer - Warmest month below 72°F (22°C)</li>
+                <li><strong>c:</strong> Cool summer - Fewer than 4 months above 50°F (10°C)</li>
+                <li><strong>d:</strong> Very cold winter - Coldest month below -36°F (-38°C)</li>
+                <li><strong>h:</strong> Hot arid - Mean annual temperature above 64°F (18°C)</li>
+                <li><strong>k:</strong> Cold arid - Mean annual temperature below 64°F (18°C)</li>
+            </ul>
+
+            <div class="highlight-box">
+                <strong>Example:</strong> "Cfa" means temperate climate (C) with precipitation year-round (f) and hot summers (a). This describes much of the southeastern United States.
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2>Climate Zones by State</h2>
+
+            <h3>States with Multiple Climate Zones</h3>
+            <p>Many large states span multiple climate zones due to variations in elevation, latitude, and proximity to water bodies:</p>
+
+            <p><strong>California</strong> - The most climatically diverse state:</p>
+            <ul>
+                <li>Mediterranean (Csa/Csb) - Coastal areas</li>
+                <li>Desert (BWh) - Southeastern California, Death Valley</li>
+                <li>Semiarid (BSk) - Central Valley regions</li>
+                <li>Highland (H) - Sierra Nevada mountains</li>
+                <li>Oceanic (Cfb) - Northern coastal areas</li>
+            </ul>
+
+            <p><strong>Texas</strong> - Climate varies dramatically across the state:</p>
+            <ul>
+                <li>Humid Subtropical (Cfa) - Eastern Texas</li>
+                <li>Semiarid (BSh/BSk) - Western Texas</li>
+                <li>Desert (BWh) - Far western Texas</li>
+                <li>Oceanic (Cfa) - Coastal areas</li>
+            </ul>
+
+            <p><strong>Alaska</strong> - Extreme climate diversity:</p>
+            <ul>
+                <li>Tundra (ET) - North Slope, Arctic coast</li>
+                <li>Subarctic (Dfc/Dsc) - Interior regions</li>
+                <li>Oceanic (Cfb/Cfc) - Southeast Alaska panhandle</li>
+                <li>Subarctic oceanic (Dfc) - South-central coast</li>
+            </ul>
+
+            <h3>States with Uniform Climate</h3>
+            <p>Some smaller states have relatively uniform climate zones:</p>
+            <ul>
+                <li><strong>Hawaii:</strong> Tropical (Af/Am) throughout</li>
+                <li><strong>Florida:</strong> Primarily humid subtropical (Cfa), with tropical (Af) in the southern tip</li>
+                <li><strong>Rhode Island:</strong> Humid continental (Dfa) throughout</li>
+                <li><strong>Delaware:</strong> Humid subtropical (Cfa) throughout</li>
+            </ul>
+        </div>
+
+        <div class="content-section">
+            <h2>Climate Change and Shifting Zones</h2>
+
+            <p>Climate zones are not static. Scientific evidence shows that climate zones in the United States are shifting due to global climate change.</p>
+
+            <h3>Observed Changes</h3>
+            <ul>
+                <li><strong>Northward Migration:</strong> Climate zones are shifting northward, with southern characteristics moving into traditionally cooler areas</li>
+                <li><strong>USDA Hardiness Zones:</strong> Plant hardiness zones have shifted significantly, with many areas now 5-10°F warmer than in 1990</li>
+                <li><strong>Precipitation Patterns:</strong> Changes in rainfall distribution affecting climate classifications</li>
+                <li><strong>Extreme Events:</strong> Increased frequency of extreme weather events challenging traditional classifications</li>
+            </ul>
+
+            <h3>Regional Impacts</h3>
+
+            <p><strong>Southwest:</strong></p>
+            <ul>
+                <li>Expansion of arid and semiarid zones</li>
+                <li>Longer and more severe drought periods</li>
+                <li>Earlier snowmelt in mountain regions</li>
+            </ul>
+
+            <p><strong>Southeast:</strong></p>
+            <ul>
+                <li>Longer, hotter summers</li>
+                <li>Changes in precipitation intensity</li>
+                <li>Increased tropical characteristics in southern areas</li>
+            </ul>
+
+            <p><strong>Northeast:</strong></p>
+            <ul>
+                <li>Warmer winters with less snow</li>
+                <li>Earlier spring onset</li>
+                <li>Shift toward more temperate characteristics</li>
+            </ul>
+
+            <p><strong>Alaska:</strong></p>
+            <ul>
+                <li>Rapid warming, especially in Arctic regions</li>
+                <li>Shrinking tundra zones</li>
+                <li>Thawing permafrost</li>
+                <li>Changes in subarctic forest boundaries</li>
+            </ul>
+
+            <div class="highlight-box">
+                <strong>Impact on Agriculture:</strong> Shifting climate zones affect what crops can be grown where. Farmers are adapting by planting different varieties or crops that were previously only viable further south.
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2>Microclimates and Local Variations</h2>
+
+            <p>While broad climate zones provide a general framework, local geography creates microclimates that can differ significantly from the surrounding region.</p>
+
+            <h3>Factors Creating Microclimates</h3>
+
+            <p><strong>Elevation:</strong></p>
+            <ul>
+                <li>Temperature drops approximately 3.5°F per 1,000 feet of elevation gain</li>
+                <li>Mountain ranges create dramatically different climates on their eastern and western slopes</li>
+                <li>Highland climates exist within states that are otherwise temperate or arid</li>
+            </ul>
+
+            <p><strong>Urban Heat Islands:</strong></p>
+            <ul>
+                <li>Cities can be 5-15°F warmer than surrounding rural areas</li>
+                <li>Affects growing seasons, energy use, and air quality</li>
+                <li>Major metro areas like Phoenix, Las Vegas, and Los Angeles show significant heat island effects</li>
+            </ul>
+
+            <p><strong>Water Bodies:</strong></p>
+            <ul>
+                <li>Great Lakes create "lake effect" snow in winter and cooler summers</li>
+                <li>Coastal areas have moderated temperatures year-round</li>
+                <li>Ocean currents influence coastal climates (California Current, Gulf Stream)</li>
+            </ul>
+
+            <p><strong>Rain Shadows:</strong></p>
+            <ul>
+                <li>Mountain ranges block moisture, creating dry conditions on the leeward side</li>
+                <li>Sierra Nevada creates rain shadow over Nevada</li>
+                <li>Cascade Range affects eastern Washington and Oregon</li>
+                <li>Rockies influence Great Plains climate</li>
+            </ul>
+
+            <h3>Notable Microclimates</h3>
+
+            <p><strong>San Francisco Bay Area:</strong> Contains numerous microclimates within a small region, from foggy coast to warm inland valleys, often varying dramatically within just a few miles.</p>
+
+            <p><strong>Puget Sound:</strong> Protected waterways create milder, drier conditions than the surrounding Pacific Northwest rainforest climate.</p>
+
+            <p><strong>Willamette Valley, Oregon:</strong> Rain shadow effect from Coast Range creates drier, warmer conditions ideal for wine production.</p>
+        </div>
+
+        <div class="content-section">
+            <h2>Climate and Human Activity</h2>
+
+            <h3>Population Distribution</h3>
+            <p>Climate zones significantly influence where Americans choose to live:</p>
+            <ul>
+                <li><strong>Temperate Zones:</strong> Highest population densities in humid subtropical and humid continental zones</li>
+                <li><strong>Coastal Areas:</strong> Mild oceanic and Mediterranean climates attract large populations</li>
+                <li><strong>Arid Zones:</strong> Lower population density but growing rapidly (Phoenix, Las Vegas) due to air conditioning</li>
+                <li><strong>Extreme Climates:</strong> Sparse population in tundra, subarctic, and hot desert regions</li>
+            </ul>
+
+            <h3>Economic Activities</h3>
+            <p>Climate zones dictate agricultural possibilities and economic development:</p>
+
+            <p><strong>Agriculture:</strong></p>
+            <ul>
+                <li>Humid subtropical: Cotton, tobacco, rice, soybeans</li>
+                <li>Mediterranean: Grapes, citrus, almonds, avocados</li>
+                <li>Humid continental: Corn, wheat, dairy farming</li>
+                <li>Semiarid: Wheat, cattle ranching</li>
+                <li>Tropical: Sugarcane, pineapples, coffee (Hawaii)</li>
+            </ul>
+
+            <p><strong>Energy Use:</strong></p>
+            <ul>
+                <li>Humid continental: High heating costs in winter</li>
+                <li>Humid subtropical: High cooling costs in summer</li>
+                <li>Desert: Extreme cooling demands, solar energy potential</li>
+                <li>Oceanic: Moderate energy use year-round</li>
+            </ul>
+
+            <h3>Tourism and Recreation</h3>
+            <p>Climate zones create diverse tourism opportunities:</p>
+            <ul>
+                <li><strong>Winter Sports:</strong> Subarctic and highland climates (Alaska, Colorado, Vermont)</li>
+                <li><strong>Beach Tourism:</strong> Tropical and subtropical climates (Florida, Hawaii, California)</li>
+                <li><strong>Fall Foliage:</strong> Humid continental climate (New England states)</li>
+                <li><strong>Desert Recreation:</strong> Arid climates (Arizona, Utah, Nevada)</li>
+            </ul>
+        </div>
+
+        <div class="content-section">
+            <h2>Frequently Asked Questions</h2>
+
+            <h3>What U.S. state has the most diverse climate?</h3>
+            <p>California has the most diverse climate, featuring Mediterranean, desert, semiarid, oceanic, and highland climates all within one state. This diversity is due to its large size, varied topography, and range of latitudes and elevations.</p>
+
+            <h3>Which climate zone covers the largest area in the U.S.?</h3>
+            <p>The semiarid/steppe climate (BSk) covers the largest continuous area, spanning much of the Great Plains and interior West. However, if we include subarctic climates in Alaska, that would be the most extensive single climate type by total area.</p>
+
+            <h3>Why doesn't the entire West Coast have the same climate?</h3>
+            <p>The West Coast climate varies dramatically due to latitude, ocean currents, and topography. The Pacific Northwest has an oceanic climate with heavy rainfall, California has a Mediterranean climate with dry summers, and Southern California transitions to semiarid and desert climates. The California Current brings cool water to the coast, while mountain ranges create rain shadows inland.</p>
+
+            <h3>How does climate affect where people live in the U.S.?</h3>
+            <p>Climate is a major factor in population distribution. Most Americans live in temperate climates (humid subtropical and humid continental zones). Extreme climates like arctic tundra, hot deserts, and subarctic regions have much lower population densities. However, technology like air conditioning has enabled population growth in previously challenging climates like the desert Southwest.</p>
+
+            <h3>Are U.S. climate zones changing?</h3>
+            <p>Yes, climate zones are shifting due to global climate change. Many areas are experiencing warmer temperatures, altered precipitation patterns, and earlier springs. USDA plant hardiness zones have shifted northward, and some regions are transitioning between climate classifications. These changes affect agriculture, ecosystems, and human activities.</p>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Map United States</h3>
+                    <p>Your comprehensive resource for U.S. geography, maps, and state information.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="/states/">Browse States</a></li>
+                        <li><a href="/maps/">Interactive Maps</a></li>
+                        <li><a href="/quiz/">Geography Quiz</a></li>
+                        <li><a href="/compare/">Compare States</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="/download/">Printable Maps</a></li>
+                        <li><a href="/about/">About Us</a></li>
+                        <li><a href="/privacy/">Privacy Policy</a></li>
+                        <li><a href="/contact/">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Map United States. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/assets/js/utils.js" defer></script>
+    <script>
+        (function() {
+            var s = document.createElement('script');
+            s.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+            s.async = true;
+            s.onload = function() {
+                initClimateMap();
+            };
+            document.body.appendChild(s);
+        })();
+
+        function initClimateMap() {
+            const map = L.map('climate-map', {
+                attributionControl: false
+            }).setView([37.8, -96], 4);
+
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                maxZoom: 19
+            }).addTo(map);
+
+            // Simplified climate zones by state (dominant climate)
+            const climateData = {
+                'Alabama': { zone: 'Humid Subtropical', code: 'Cfa', color: '#86efac' },
+                'Alaska': { zone: 'Subarctic/Tundra', code: 'Dfc/ET', color: '#e0f2fe' },
+                'Arizona': { zone: 'Desert', code: 'BWh', color: '#fde047' },
+                'Arkansas': { zone: 'Humid Subtropical', code: 'Cfa', color: '#86efac' },
+                'California': { zone: 'Mediterranean', code: 'Csa', color: '#fed7aa' },
+                'Colorado': { zone: 'Semiarid', code: 'BSk', color: '#fef08a' },
+                'Connecticut': { zone: 'Humid Continental', code: 'Dfa', color: '#93c5fd' },
+                'Delaware': { zone: 'Humid Subtropical', code: 'Cfa', color: '#86efac' },
+                'Florida': { zone: 'Humid Subtropical', code: 'Cfa', color: '#86efac' },
+                'Georgia': { zone: 'Humid Subtropical', code: 'Cfa', color: '#86efac' },
+                'Hawaii': { zone: 'Tropical', code: 'Af', color: '#fb923c' },
+                'Idaho': { zone: 'Semiarid', code: 'BSk', color: '#fef08a' },
+                'Illinois': { zone: 'Humid Continental', code: 'Dfa', color: '#93c5fd' },
+                'Indiana': { zone: 'Humid Continental', code: 'Dfa', color: '#93c5fd' },
+                'Iowa': { zone: 'Humid Continental', code: 'Dfa', color: '#93c5fd' },
+                'Kansas': { zone: 'Humid Continental', code: 'Dfa', color: '#93c5fd' },
+                'Kentucky': { zone: 'Humid Subtropical', code: 'Cfa', color: '#86efac' },
+                'Louisiana': { zone: 'Humid Subtropical', code: 'Cfa', color: '#86efac' },
+                'Maine': { zone: 'Humid Continental', code: 'Dfb', color: '#93c5fd' },
+                'Maryland': { zone: 'Humid Subtropical', code: 'Cfa', color: '#86efac' },
+                'Massachusetts': { zone: 'Humid Continental', code: 'Dfa', color: '#93c5fd' },
+                'Michigan': { zone: 'Humid Continental', code: 'Dfb', color: '#93c5fd' },
+                'Minnesota': { zone: 'Humid Continental', code: 'Dfb', color: '#93c5fd' },
+                'Mississippi': { zone: 'Humid Subtropical', code: 'Cfa', color: '#86efac' },
+                'Missouri': { zone: 'Humid Continental', code: 'Dfa', color: '#93c5fd' },
+                'Montana': { zone: 'Semiarid', code: 'BSk', color: '#fef08a' },
+                'Nebraska': { zone: 'Humid Continental', code: 'Dfa', color: '#93c5fd' },
+                'Nevada': { zone: 'Desert', code: 'BWk', color: '#fde047' },
+                'New Hampshire': { zone: 'Humid Continental', code: 'Dfb', color: '#93c5fd' },
+                'New Jersey': { zone: 'Humid Subtropical', code: 'Cfa', color: '#86efac' },
+                'New Mexico': { zone: 'Semiarid', code: 'BSk', color: '#fef08a' },
+                'New York': { zone: 'Humid Continental', code: 'Dfa', color: '#93c5fd' },
+                'North Carolina': { zone: 'Humid Subtropical', code: 'Cfa', color: '#86efac' },
+                'North Dakota': { zone: 'Humid Continental', code: 'Dfb', color: '#93c5fd' },
+                'Ohio': { zone: 'Humid Continental', code: 'Dfa', color: '#93c5fd' },
+                'Oklahoma': { zone: 'Humid Subtropical', code: 'Cfa', color: '#86efac' },
+                'Oregon': { zone: 'Oceanic', code: 'Cfb', color: '#a7f3d0' },
+                'Pennsylvania': { zone: 'Humid Continental', code: 'Dfa', color: '#93c5fd' },
+                'Rhode Island': { zone: 'Humid Continental', code: 'Dfa', color: '#93c5fd' },
+                'South Carolina': { zone: 'Humid Subtropical', code: 'Cfa', color: '#86efac' },
+                'South Dakota': { zone: 'Humid Continental', code: 'Dfa', color: '#93c5fd' },
+                'Tennessee': { zone: 'Humid Subtropical', code: 'Cfa', color: '#86efac' },
+                'Texas': { zone: 'Humid Subtropical', code: 'Cfa', color: '#86efac' },
+                'Utah': { zone: 'Semiarid', code: 'BSk', color: '#fef08a' },
+                'Vermont': { zone: 'Humid Continental', code: 'Dfb', color: '#93c5fd' },
+                'Virginia': { zone: 'Humid Subtropical', code: 'Cfa', color: '#86efac' },
+                'Washington': { zone: 'Oceanic', code: 'Cfb', color: '#a7f3d0' },
+                'West Virginia': { zone: 'Humid Subtropical', code: 'Cfa', color: '#86efac' },
+                'Wisconsin': { zone: 'Humid Continental', code: 'Dfb', color: '#93c5fd' },
+                'Wyoming': { zone: 'Semiarid', code: 'BSk', color: '#fef08a' }
+            };
+
+            const info = L.control();
+
+            info.onAdd = function (map) {
+                this._div = L.DomUtil.create('div', 'info');
+                this.update();
+                return this._div;
+            };
+
+            info.update = function (props) {
+                const contents = props ?
+                    `<b>${props.name}</b><br />${props.climate.zone}<br /><small>Köppen: ${props.climate.code}</small>` :
+                    'Hover over a state';
+                this._div.innerHTML = `<h4>U.S. Climate Zones</h4>${contents}`;
+            };
+
+            info.addTo(map);
+
+            // Load US states GeoJSON
+            fetch('https://raw.githubusercontent.com/PublicaMundi/MappingAPI/master/data/geojson/us-states.json')
+                .then(response => response.json())
+                .then(data => {
+                    // Add climate data to each state
+                    data.features.forEach(feature => {
+                        const stateName = feature.properties.name;
+                        feature.properties.climate = climateData[stateName] || { zone: 'Unknown', code: 'N/A', color: '#e5e7eb' };
+                    });
+
+                    function style(feature) {
+                        return {
+                            weight: 2,
+                            opacity: 1,
+                            color: 'white',
+                            dashArray: '3',
+                            fillOpacity: 0.7,
+                            fillColor: feature.properties.climate.color
+                        };
+                    }
+
+                    function highlightFeature(e) {
+                        const layer = e.target;
+
+                        layer.setStyle({
+                            weight: 5,
+                            color: '#666',
+                            dashArray: '',
+                            fillOpacity: 0.7
+                        });
+
+                        layer.bringToFront();
+                        info.update(layer.feature.properties);
+                    }
+
+                    function resetHighlight(e) {
+                        geojson.resetStyle(e.target);
+                        info.update();
+                    }
+
+                    function zoomToFeature(e) {
+                        map.fitBounds(e.target.getBounds());
+                    }
+
+                    function onEachFeature(feature, layer) {
+                        layer.on({
+                            mouseover: highlightFeature,
+                            mouseout: resetHighlight,
+                            click: zoomToFeature
+                        });
+                    }
+
+                    const geojson = L.geoJson(data, {
+                        style: style,
+                        onEachFeature: onEachFeature
+                    }).addTo(map);
+
+                    const legend = L.control({position: 'bottomright'});
+
+                    legend.onAdd = function (map) {
+                        const div = L.DomUtil.create('div', 'info legend');
+                        const climates = [
+                            { name: 'Tropical', color: '#fb923c' },
+                            { name: 'Desert', color: '#fde047' },
+                            { name: 'Semiarid', color: '#fef08a' },
+                            { name: 'Mediterranean', color: '#fed7aa' },
+                            { name: 'Humid Subtropical', color: '#86efac' },
+                            { name: 'Oceanic', color: '#a7f3d0' },
+                            { name: 'Humid Continental', color: '#93c5fd' },
+                            { name: 'Subarctic/Tundra', color: '#e0f2fe' }
+                        ];
+
+                        div.innerHTML = '<div class="title">Climate Zones</div>';
+
+                        climates.forEach(climate => {
+                            div.innerHTML +=
+                                `<i style="background:${climate.color}"></i> ${climate.name}<br>`;
+                        });
+
+                        return div;
+                    };
+
+                    legend.addTo(map);
+                })
+                .catch(error => {
+                    console.error('Error loading climate map data:', error);
+                });
+        }
+    </script>
+</body>
+</html>

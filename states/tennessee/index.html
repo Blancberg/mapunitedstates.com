@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Comprehensive guide to Tennessee - The Volunteer State. Interactive maps of Nashville, Memphis, Knoxville, and more.">
+  <meta name="keywords" content="tennessee map, nashville, memphis, knoxville, volunteer state, country music">
+  <meta property="og:title" content="Tennessee Map - Complete Guide to the Volunteer State">
+  <meta property="og:description" content="Explore Tennessee with interactive maps, major cities, and comprehensive state information.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mapunitedstates.com/states/tennessee/">
+  <link rel="canonical" href="https://mapunitedstates.com/states/tennessee/">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🗺️</text></svg>">
+  <title>Tennessee Map - Nashville, Memphis & Complete Guide</title>
+  <style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{font-size:16px;-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased}body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;line-height:1.6;color:#1f2937;background:#fff}.container{max-width:1280px;margin:0 auto;padding:0 1rem}.header{background:#fff;border-bottom:1px solid #e5e7eb;position:sticky;top:0;z-index:100}.nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 0}.logo{font-size:1.25rem;font-weight:700;color:#2563eb;text-decoration:none}h1,h2,h3{font-weight:700;line-height:1.2;color:#111827}h1{font-size:2.5rem;margin-bottom:1rem}@media(max-width:768px){h1{font-size:2rem}}</style>
+  <link rel="preconnect" href="https://unpkg.com">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="/assets/css/leaflet-custom.css" media="print" onload="this.media='all'">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Place","name":"Tennessee","alternateName":"TN","description":"Tennessee, the Volunteer State, is famous for country music, blues, barbecue, and Great Smoky Mountains National Park.","geo":{"@type":"GeoCoordinates","latitude":"35.517491","longitude":"-86.580447"},"address":{"@type":"PostalAddress","addressRegion":"TN","addressCountry":"US"}}
+  </script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9SES92580W"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-9SES92580W');
+</script></head>
+<body>
+  <a href="#main-content" class="skip-to-content">Skip to main content</a>
+  <header class="header">
+    <nav class="nav container">
+      <a href="/" class="logo">🗺️ Map United States</a>
+      <button class="menu-toggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+      <ul class="nav-menu">
+        <li><a href="/">Home</a></li>
+        <li><a href="/maps/time-zones/">Time Zones</a></li>
+        <li><a href="/compare/">Compare</a></li>
+        <li><a href="/quiz/">Quiz</a></li>
+        <li><a href="/download/">Downloads</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main-content">
+    <div class="container">
+      <nav class="breadcrumbs"><a href="/">Home</a><span class="separator">/</span><a href="/">States</a><span class="separator">/</span><span>Tennessee</span></nav>
+      <article>
+        <header class="hero" style="background: linear-gradient(135deg, #dbeafe 0%, #eff6ff 100%); padding: 2rem; border-radius: 12px; margin-top: 1rem;">
+          <h1>Tennessee - The Volunteer State</h1>
+          <p style="font-size: 1.125rem; color: var(--gray-700); margin-top: 0.5rem;"><strong>Capital:</strong> Nashville | <strong>Abbreviation:</strong> TN | <strong>Region:</strong> Southeast | <strong>Population:</strong> 7.0 million</p>
+        </header>
+        <div class="grid grid-2 mt-4">
+          <div class="card">
+            <h2>Quick Facts</h2>
+            <table class="data-table">
+              <tbody>
+                <tr><td><strong>Population</strong></td><td>7,051,339</td></tr>
+                <tr><td><strong>Area</strong></td><td>42,144 sq mi (109,153 km²)</td></tr>
+                <tr><td><strong>Population Rank</strong></td><td>16th</td></tr>
+                <tr><td><strong>Area Rank</strong></td><td>36th</td></tr>
+                <tr><td><strong>Capital</strong></td><td>Nashville</td></tr>
+                <tr><td><strong>Largest City</strong></td><td>Nashville (690K)</td></tr>
+                <tr><td><strong>Statehood</strong></td><td>June 1, 1796 (16th state)</td></tr>
+                <tr><td><strong>Time Zones</strong></td><td>Eastern & Central</td></tr>
+                <tr><td><strong>Nickname</strong></td><td>The Volunteer State</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="map-container">
+            <h2>Interactive Map</h2>
+            <div class="map-wrapper"><div id="tn-map" style="width: 100%; height: 400px;"></div></div>
+            <p class="text-center mt-2" style="font-size: 0.875rem; color: var(--gray-500);">🔴 Nashville (Capital)</p>
+          </div>
+        </div>
+        <section class="section">
+          <h2>About Tennessee</h2>
+          <p>Tennessee is a southeastern state with a population of 7 million, making it the sixteenth-most populous state. The state capital and largest city is Nashville, known worldwide as "Music City" with 690,000 residents and a rapidly growing metropolitan area of 2 million. Tennessee became the 16th state on June 1, 1796. The state's nickname "Volunteer State" originated during the War of 1812 when Tennessee volunteers played a crucial role in the Battle of New Orleans.</p>
+          <p>Tennessee is geographically divided into three distinct Grand Divisions: East Tennessee (Appalachian Mountains), Middle Tennessee (Nashville Basin), and West Tennessee (Mississippi Delta). The Great Smoky Mountains National Park, straddling the Tennessee-North Carolina border, is America's most-visited national park with over 12 million annual visitors. Tennessee's landscape ranges from mountain peaks over 6,000 feet to the Mississippi River bottomlands.</p>
+          <p>Tennessee has an enormous cultural impact, particularly in music. Nashville is the heart of country music with the Grand Ole Opry, while Memphis is the birthplace of blues, soul, and rock 'n' roll, home to Beale Street, Sun Studio (where Elvis recorded), and Graceland. The state has a diverse economy including healthcare (HCA Healthcare), automotive manufacturing (Nissan, Volkswagen, GM), logistics (FedEx), and tourism. Tennessee has no state income tax, attracting businesses and residents.</p>
+          <div class="info-box mt-3">
+            <h3>Geography & Climate</h3>
+            <p>Tennessee stretches 440 miles east to west with diverse geography:</p>
+            <ul style="margin-left: 1.5rem; margin-top: 0.5rem; line-height: 1.8;">
+              <li><strong>East Tennessee:</strong> Great Smoky Mountains, Appalachian ridges, Knoxville, Chattanooga</li>
+              <li><strong>Middle Tennessee:</strong> Nashville Basin, rolling hills, central region</li>
+              <li><strong>West Tennessee:</strong> Mississippi River, Memphis, flat Delta region</li>
+              <li><strong>Highest Point:</strong> Clingmans Dome (6,643 feet) in Great Smokies</li>
+              <li><strong>Rivers:</strong> Mississippi, Tennessee, Cumberland - major waterways</li>
+              <li><strong>Climate:</strong> Humid subtropical, hot summers, mild winters, four seasons</li>
+            </ul>
+          </div>
+        </section>
+        <section class="section">
+          <h2>Major Cities</h2>
+          <div class="grid grid-3">
+            <div class="card"><h3>Nashville</h3><p><strong>Population:</strong> 689,447<br><strong>Metro:</strong> 2.0M<br><strong>Known For:</strong> State capital, Music City, country music, Grand Ole Opry, healthcare, hot chicken</p></div>
+            <div class="card"><h3>Memphis</h3><p><strong>Population:</strong> 633,104<br><strong>Metro:</strong> 1.3M<br><strong>Known For:</strong> Blues, soul, Elvis, Graceland, Beale Street, FedEx, barbecue</p></div>
+            <div class="card"><h3>Knoxville</h3><p><strong>Population:</strong> 190,740<br><strong>Metro:</strong> 880K<br><strong>Known For:</strong> University of Tennessee, gateway to Smoky Mountains, Oak Ridge</p></div>
+            <div class="card"><h3>Chattanooga</h3><p><strong>Population:</strong> 185,291<br><strong>Known For:</strong> Lookout Mountain, Tennessee Aquarium, outdoor recreation, revitalized downtown</p></div>
+            <div class="card"><h3>Clarksville</h3><p><strong>Population:</strong> 166,722<br><strong>Known For:</strong> Fort Campbell military base, growing city, Austin Peay State University</p></div>
+            <div class="card"><h3>Murfreesboro</h3><p><strong>Population:</strong> 152,769<br><strong>Known For:</strong> Civil War sites, Middle Tennessee State University, Nashville suburb</p></div>
+          </div>
+        </section>
+        <section class="section" style="background: var(--gray-50); padding: 2rem; border-radius: 12px;">
+          <h2>Music Heritage</h2>
+          <p>Tennessee is America's undisputed music capital with unparalleled musical legacy:</p>
+          <div class="grid grid-2 mt-3">
+            <div>
+              <h3 style="font-size: 1.125rem; margin-bottom: 0.75rem;">Nashville - Country Music Capital</h3>
+              <ul style="margin-left: 1.5rem; line-height: 1.8;">
+                <li><strong>Grand Ole Opry:</strong> Longest-running radio show in America (since 1925)</li>
+                <li><strong>Music Row:</strong> Heart of country music industry, recording studios</li>
+                <li><strong>Country Music Hall of Fame:</strong> Premier museum and archive</li>
+                <li><strong>Ryman Auditorium:</strong> "Mother Church of Country Music"</li>
+                <li><strong>Honky Tonks:</strong> Broadway's famous live music venues</li>
+              </ul>
+            </div>
+            <div>
+              <h3 style="font-size: 1.125rem; margin-bottom: 0.75rem;">Memphis - Blues & Rock Birthplace</h3>
+              <ul style="margin-left: 1.5rem; line-height: 1.8;">
+                <li><strong>Beale Street:</strong> Historic blues district, live music every night</li>
+                <li><strong>Sun Studio:</strong> "Birthplace of Rock 'n' Roll," Elvis, Johnny Cash recorded here</li>
+                <li><strong>Graceland:</strong> Elvis Presley's mansion, second most-visited home in US</li>
+                <li><strong>Stax Records:</strong> Soul music legacy, Otis Redding, Isaac Hayes</li>
+                <li><strong>Memphis Blues:</strong> B.B. King, Howlin' Wolf, blues heritage</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+        <section class="section">
+          <h2>Economy & Industry</h2>
+          <p>Tennessee has a diverse, no-income-tax economy with major sectors:</p>
+          <ul style="margin-left: 1.5rem; margin-top: 1rem; line-height: 1.8;">
+            <li><strong>Healthcare:</strong> HCA Healthcare (largest hospital operator), medical devices, health services - Nashville is major healthcare hub</li>
+            <li><strong>Automotive Manufacturing:</strong> Nissan (Smyrna), Volkswagen (Chattanooga), GM (Spring Hill) - major production plants</li>
+            <li><strong>Logistics & Transportation:</strong> FedEx (Memphis headquarters), central location, distribution centers</li>
+            <li><strong>Music Industry:</strong> Country music publishing, recording, touring - multi-billion dollar industry in Nashville</li>
+            <li><strong>Agriculture:</strong> Cattle, soybeans, corn, cotton, tobacco, nursery products</li>
+            <li><strong>Tourism:</strong> Great Smoky Mountains, music attractions, Dollywood, outdoor recreation</li>
+            <li><strong>Manufacturing:</strong> Chemicals, food processing, electronics, machinery</li>
+          </ul>
+        </section>
+        <section class="section">
+          <h2>History & Civil War</h2>
+          <p>Tennessee played a complex and significant role in American history:</p>
+          <ul style="margin-left: 1.5rem; margin-top: 1rem; line-height: 1.8;">
+            <li><strong>Andrew Jackson:</strong> 7th US President from Tennessee, founder of Democratic Party, controversial legacy</li>
+            <li><strong>Civil War Battles:</strong> Over 450 battles fought in Tennessee, more than any state except Virginia</li>
+            <li><strong>Battle of Shiloh (1862):</strong> Bloody battle with 23,000+ casualties, Union victory</li>
+            <li><strong>Battle of Chattanooga (1863):</strong> Major Union victory, "Battle Above the Clouds"</li>
+            <li><strong>Last State to Secede:</strong> Tennessee last to join Confederacy, first to be readmitted to Union</li>
+            <li><strong>Oak Ridge:</strong> Secret Manhattan Project city during WWII, uranium enrichment for atomic bomb</li>
+            <li><strong>Civil Rights:</strong> Site of lunch counter sit-ins in Nashville (1960), civil rights activism</li>
+          </ul>
+        </section>
+        <section class="section">
+          <h2>Interesting Facts</h2>
+          <div class="grid grid-2">
+            <ul style="margin-left: 1.5rem; line-height: 1.8;">
+              <li>Great Smoky Mountains National Park is America's most-visited national park (12+ million annually)</li>
+              <li>Tennessee is only state to border eight other states</li>
+              <li>Jack Daniel's whiskey distillery in Lynchburg, ironically in a dry county</li>
+              <li>Graceland (Elvis's home) is second most-visited house in America after White House</li>
+              <li>FedEx world headquarters in Memphis, hub for overnight shipping</li>
+              <li>No state income tax in Tennessee</li>
+              <li>Dollywood in Pigeon Forge is Tennessee's most-visited ticketed attraction</li>
+            </ul>
+            <ul style="margin-left: 1.5rem; line-height: 1.8;">
+              <li>Nashville hot chicken originated at Prince's Hot Chicken Shack</li>
+              <li>Coca-Cola was first bottled in Chattanooga (1899)</li>
+              <li>Bristol is "Birthplace of Country Music" (1927 recording sessions)</li>
+              <li>Tennessee has produced three US presidents: Jackson, Polk, Andrew Johnson</li>
+              <li>Moon Pies made in Chattanooga since 1917</li>
+              <li>Parthenon replica in Nashville (only full-scale replica in world)</li>
+              <li>Tennessee walking horse is official state horse</li>
+            </ul>
+          </div>
+        </section>
+        <section class="section">
+          <h2>Neighboring States</h2>
+          <div class="flex gap-2" style="flex-wrap: wrap;">
+            <a href="/states/kentucky/" class="btn btn-secondary">Kentucky (North)</a>
+            <a href="/states/virginia/" class="btn btn-secondary">Virginia (Northeast)</a>
+            <a href="/states/north-carolina/" class="btn btn-secondary">North Carolina (East)</a>
+            <a href="/states/georgia/" class="btn btn-secondary">Georgia (South)</a>
+            <a href="/states/alabama/" class="btn btn-secondary">Alabama (South)</a>
+            <a href="/states/mississippi/" class="btn btn-secondary">Mississippi (South)</a>
+            <a href="/states/arkansas/" class="btn btn-secondary">Arkansas (West)</a>
+            <a href="/states/missouri/" class="btn btn-secondary">Missouri (Northwest)</a>
+          </div>
+          <p class="mt-2" style="font-size: 0.875rem; color: var(--gray-600);">Tennessee borders 8 states, more than any other state</p>
+        </section>
+        <section class="section">
+          <div class="card"><h2>Compare Tennessee</h2><p>See how Tennessee compares to other states in population, economy, and more.</p><a href="/compare/?states=tennessee" class="btn btn-primary mt-2">Compare Tennessee</a></div>
+        </section>
+      </article>
+    </div>
+  </main>
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div><h4>Navigation</h4><ul><li><a href="/">Home</a></li><li><a href="/compare/">Compare</a></li></ul></div>
+        <div><h4>Neighboring States</h4><ul><li><a href="/states/kentucky/">Kentucky</a></li><li><a href="/states/north-carolina/">North Carolina</a></li><li><a href="/states/georgia/">Georgia</a></li><li><a href="/states/alabama/">Alabama</a></li></ul></div>
+        <div><h4>Popular States</h4><ul><li><a href="/states/california/">California</a></li><li><a href="/states/texas/">Texas</a></li><li><a href="/states/florida/">Florida</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><p>&copy; 2026 Map United States.</p></div>
+    </div>
+  </footer>
+  <script src="/assets/js/utils.js" defer></script>
+  <script>
+    (function() {
+      var s = document.createElement('script');
+      s.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+      s.async = true;
+      s.onload = function() {
+        var c = document.createElement('script');
+        c.src = '/assets/js/leaflet-config.js';
+        c.onload = function() {
+          var map = initStateMap('tn-map', 'tennessee');
+          var cities = [
+            {name: 'Nashville', coords: [36.1627, -86.7816], isCapital: true, population: '689K'},
+            {name: 'Memphis', coords: [35.1495, -90.0490], population: '633K'},
+            {name: 'Knoxville', coords: [35.9606, -83.9207], population: '191K'},
+            {name: 'Chattanooga', coords: [35.0456, -85.3097], population: '185K'},
+            {name: 'Clarksville', coords: [36.5298, -87.3595], population: '167K'}
+          ];
+          if (map && typeof addCityMarkers === 'function') { addCityMarkers(map, cities); }
+        };
+        document.body.appendChild(c);
+      };
+      document.body.appendChild(s);
+    })();
+  </script>
+</body>
+</html>

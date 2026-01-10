@@ -1,0 +1,6 @@
+# robots.txt for mapunitedstates.com
+User-agent: *
+Allow: /
+
+# Sitemaps
+Sitemap: https://mapunitedstates.com/sitemap.xml

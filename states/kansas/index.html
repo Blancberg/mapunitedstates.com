@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore Kansas's interactive map featuring Topeka, Wichita, and the Great Plains. Discover the Sunflower State's wheat fields, Wizard of Oz heritage, and heartland culture.">
+  <meta name="keywords" content="kansas map, topeka, wichita, sunflower state, wheat, wizard of oz, dodge city, great plains">
+
+  <meta property="og:title" content="Kansas Map - The Sunflower State | Wheat Fields & Heartland">
+  <meta property="og:description" content="Interactive map of Kansas showing Topeka, Wichita, and major cities. Explore America's breadbasket and prairie landscapes.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mapunitedstates.com/states/kansas/">
+
+  <link rel="canonical" href="https://mapunitedstates.com/states/kansas/">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32x32.png">
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#2563eb">
+
+  <title>Kansas Map - Sunflower State, Wheat & Wizard of Oz | Map United States</title>
+
+  <style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{font-size:16px;-webkit-text-size-adjust:100%}body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;line-height:1.6;color:#1f2937;background:#fff}.container{max-width:1280px;margin:0 auto;padding:0 1rem}.header{background:#fff;border-bottom:1px solid #e5e7eb;position:sticky;top:0;z-index:100}.nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 0}.logo{font-size:1.25rem;font-weight:700;color:#2563eb;text-decoration:none}h1,h2,h3{font-weight:700;line-height:1.2;color:#111827}h1{font-size:2.5rem;margin-bottom:1rem}@media(max-width:768px){h1{font-size:2rem}}.leaflet-control-attribution{display:none!important}</style>
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" media="print" onload="this.media='all'">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Place",
+    "name": "Kansas",
+    "alternateName": "The Sunflower State",
+    "description": "Kansas is the 34th most populous state, known as the Sunflower State and America's breadbasket. Famous for wheat production, Wizard of Oz, and Great Plains landscapes. Home to Topeka and Wichita.",
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": "39.0119",
+      "longitude": "-98.4842"
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "addressRegion": "KS",
+      "addressCountry": "US"
+    }
+  }
+  </script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9SES92580W"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-9SES92580W');
+</script></head>
+<body>
+  <a href="#main-content" class="skip-to-content">Skip to main content</a>
+
+  <header class="header">
+    <nav class="nav container">
+      <a href="/" class="logo">Map United States</a>
+      <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-menu">
+        <li><a href="/">Home</a></li>
+        <li><a href="/maps/time-zones/">Time Zones</a></li>
+        <li><a href="/compare/">Compare States</a></li>
+        <li><a href="/quiz/">Quiz</a></li>
+        <li><a href="/download/">Downloads</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span class="separator">/</span>
+        <a href="/">States</a>
+        <span class="separator">/</span>
+        <span aria-current="page">Kansas</span>
+      </nav>
+
+      <article>
+        <header class="page-header">
+          <h1>Kansas - The Sunflower State</h1>
+          <p class="lead">America's breadbasket and heart of the Great Plains</p>
+        </header>
+
+        <div class="grid grid-2">
+          <div class="card">
+            <h2>Quick Facts</h2>
+            <table class="info-table">
+              <tr><th>Capital</th><td>Topeka</td></tr>
+              <tr><th>Largest City</th><td>Wichita</td></tr>
+              <tr><th>Population</th><td>2,940,865 (2023)</td></tr>
+              <tr><th>Area</th><td>82,278 sq mi</td></tr>
+              <tr><th>Statehood</th><td>January 29, 1861 (34th)</td></tr>
+              <tr><th>Nickname</th><td>The Sunflower State</td></tr>
+              <tr><th>Time Zone</th><td>Central (CT) / Mountain (MT)</td></tr>
+              <tr><th>State Motto</th><td>"Ad Astra per Aspera" (To the Stars Through Difficulties)</td></tr>
+            </table>
+          </div>
+
+          <div class="map-container">
+            <div id="ks-map" style="height: 400px; border-radius: 8px; border: 2px solid #e5e7eb;"></div>
+            <p class="map-caption">Interactive map of Kansas showing major cities</p>
+          </div>
+        </div>
+
+        <section class="content-section">
+          <h2>About Kansas</h2>
+          <p>Kansas, the 34th most populous state with approximately 2.9 million residents, sits at the geographic center of the contiguous United States and epitomizes America's agricultural heartland. Known as the Sunflower State (the wild sunflower is the state flower), Kansas produces more wheat than any other state, earning it the title "Wheat State" and "Breadbasket of America." The state's landscape of endless wheat fields, small towns, grain elevators, and big sky embodies the Great Plains and rural American identity.</p>
+
+          <p>Wichita, Kansas's largest city with over 397,000 residents, serves as the "Air Capital of the World" due to its aircraft manufacturing industry. Companies including Spirit AeroSystems, Textron Aviation (Cessna and Beechcraft), and Airbus maintain major facilities in Wichita, producing significant portions of America's general aviation aircraft and commercial airplane components. Topeka, the state capital with about 126,000 residents, gained national prominence as the site of the landmark Brown v. Board of Education Supreme Court case (1954) that declared school segregation unconstitutional.</p>
+
+          <p>Kansas's geography consists primarily of gently rolling plains with elevations gradually rising from about 700 feet in the east to over 4,000 feet in the west. The Flint Hills region in east-central Kansas preserves the largest remaining area of tallgrass prairie in North America, featuring distinctive limestone outcroppings and supporting cattle ranching. Western Kansas features high plains with wheat farming, cattle feedlots, and occasional buttes and rock formations. The state experiences continental climate with hot summers, cold winters, and significant tornado activity as part of Tornado Alley.</p>
+
+          <p>Beyond agriculture, Kansas's economy includes aerospace manufacturing, oil and natural gas production, cattle ranching, and growing bioscience and technology sectors. The state is home to major universities including the University of Kansas in Lawrence and Kansas State University in Manhattan. Kansas consistently ranks high for business climate, low unemployment, and quality of life, though challenges include rural population decline and economic disparities between urban and rural areas. The state's motto, "Ad Astra per Aspera" (To the Stars Through Difficulties), reflects Kansas's pioneering spirit and perseverance through challenges from territorial violence ("Bleeding Kansas") to Dust Bowl drought.</p>
+        </section>
+
+        <section class="content-section">
+          <h2>Major Cities in Kansas</h2>
+
+          <div class="city-grid">
+            <div class="city-card">
+              <h3>Wichita</h3>
+              <p><strong>Population:</strong> 397,532</p>
+              <p>Wichita is the "Air Capital of the World," producing significant portions of America's general aviation aircraft. Spirit AeroSystems (Boeing's largest supplier), Textron Aviation (Cessna and Beechcraft brands), and Airbus Engineering Center employ tens of thousands. The city's aviation heritage began in the 1920s with companies like Cessna, Beech, and Stearman. Beyond aerospace, Wichita features diverse economy including healthcare, energy, and agriculture-related industries. Old Town entertainment district offers restaurants and nightlife, while Botanica Wichita gardens and museums provide cultural attractions.</p>
+            </div>
+
+            <div class="city-card">
+              <h3>Overland Park</h3>
+              <p><strong>Population:</strong> 197,238</p>
+              <p>Overland Park is Kansas's second-largest city and a wealthy suburb of Kansas City, Missouri. The city features upscale shopping at Oak Park Mall and Town Center, numerous corporate headquarters, and highly-rated schools. Sprint's former world headquarters was located here before merging with T-Mobile. The city has evolved from farmland in the 1960s into a thriving suburban center with excellent quality of life rankings. Overland Park balances residential neighborhoods with commercial development and maintains extensive parks and recreation facilities.</p>
+            </div>
+
+            <div class="city-card">
+              <h3>Kansas City</h3>
+              <p><strong>Population:</strong> 156,607</p>
+              <p>Kansas City, Kansas (often abbreviated KCK) sits across the state line from Kansas City, Missouri, forming a bi-state metropolitan area. The city is home to Kansas Speedway (NASCAR races), Children's Mercy Park (Sporting Kansas City MLS soccer), and the Legends shopping and entertainment district. The historic stockyards once made Kansas City a major meatpacking center. Today the city features diverse population, casinos, and the University of Kansas Medical Center. KCK maintains distinct identity while being part of the larger Kansas City metro.</p>
+            </div>
+
+            <div class="city-card">
+              <h3>Olathe</h3>
+              <p><strong>Population:</strong> 141,290</p>
+              <p>Olathe is the county seat of Johnson County, one of the wealthiest counties in Kansas. The city has grown rapidly as a Kansas City suburb, offering family-friendly neighborhoods, excellent schools, and growing commercial development. Garmin, the GPS and wearable technology company, is headquartered in Olathe. The city's name comes from the Shawnee word meaning "beautiful." Mahaffie Stagecoach Stop preserves 1860s frontier history, while modern Olathe offers suburban amenities and easy access to Kansas City employment.</p>
+            </div>
+
+            <div class="city-card">
+              <h3>Topeka</h3>
+              <p><strong>Population:</strong> 126,587</p>
+              <p>Topeka serves as Kansas's state capital and is famous as the plaintiff city in Brown v. Board of Education (1954), the landmark Supreme Court case ending school segregation. The Brown v. Board of Education National Historic Site preserves Monroe Elementary School where Linda Brown was denied admission. The Kansas State Capitol building features impressive murals by John Steuart Curry. Topeka's economy centers on state government, healthcare, and distribution. The city's location along I-70 makes it a regional hub despite being smaller than Wichita.</p>
+            </div>
+
+            <div class="city-card">
+              <h3>Lawrence</h3>
+              <p><strong>Population:</strong> 94,934</p>
+              <p>Lawrence is home to the University of Kansas (KU), a major research university with over 27,000 students. The Jayhawks basketball program, coached for decades by legends like Phog Allen and later Bill Self, has won multiple national championships in historic Allen Fieldhouse. Lawrence maintains vibrant college-town character with Massachusetts Street ("Mass Street") featuring local shops, restaurants, and music venues. The city has progressive politics and active arts scene unusual for Kansas. Lawrence's history includes "Bleeding Kansas" violence and Civil War conflicts, including Quantrill's Raid in 1863 which destroyed much of the town.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="content-section highlight-section">
+          <h2>Wheat Production & Agriculture</h2>
+          <p>Kansas produces more wheat than any other state, typically harvesting over 300 million bushels annually from approximately 8 million acres. The state's wheat production accounts for about 20% of total U.S. wheat, earning Kansas the title "Wheat State." Hard red winter wheat, planted in fall and harvested in June, dominates Kansas production and is prized for bread flour due to high protein content. The annual wheat harvest creates a distinctive migration of combine harvesters moving north through the Great Plains as crops ripen—a tradition dating back generations.</p>
+
+          <p>Grain elevators, those towering concrete structures visible for miles across the flat plains, define Kansas's rural landscape. These elevators store wheat after harvest until it can be shipped by rail to flour mills, export terminals, or livestock feed operations. Many small Kansas towns feature grain elevators as their tallest and most prominent structures, serving as gathering places and economic centers for farming communities. The elevators symbolize Kansas agriculture and rural identity.</p>
+
+          <p>Beyond wheat, Kansas agriculture is remarkably diverse. The state ranks first nationally in grain sorghum production and among the top producers of corn, soybeans, and hay. Kansas is a major cattle state, ranking third in cattle and calf inventory with over 5.9 million head. Huge feedlots in western Kansas finish cattle for market, creating an integrated grain-livestock economy. The southwest region (particularly Finney County around Garden City) has become a major meatpacking center with massive beef processing plants operated by Tyson, Cargill, and National Beef.</p>
+
+          <p>Agricultural technology and innovation are advancing Kansas farming. Precision agriculture using GPS, drones, and sensors helps farmers optimize inputs and increase yields. Kansas State University's College of Agriculture conducts research on drought-resistant crops, sustainable practices, and livestock genetics. Irrigation from the Ogallala Aquifer supports agriculture in western Kansas, though declining water levels create sustainability concerns. The state's agricultural economy generates over $65 billion annually when accounting for production agriculture, food processing, and related industries, employing over 250,000 Kansans directly or indirectly.</p>
+        </section>
+
+        <section class="content-section">
+          <h2>History & Culture</h2>
+          <p>Kansas's indigenous history includes the Kansa (Kaw), Wichita, Pawnee, and later Cheyenne and Arapaho tribes who inhabited the region for centuries. The Louisiana Purchase (1803) brought Kansas under U.S. control, and the area became part of the frontier explored by Lewis and Clark (1804) and later Zebulon Pike. The Santa Fe Trail, established in 1821, crossed Kansas connecting Missouri to New Mexico, bringing traders, military expeditions, and eventually settlers through the region.</p>
+
+          <p>"Bleeding Kansas" refers to violent conflict during 1854-1861 over whether Kansas would enter the Union as a free or slave state. The Kansas-Nebraska Act (1854) allowed settlers to determine slavery's status through popular sovereignty, leading to warfare between pro-slavery "Border Ruffians" from Missouri and anti-slavery "Free-Staters." Towns like Lawrence were sacked, John Brown led violent raids, and guerrilla warfare plagued the territory. Kansas ultimately entered the Union as a free state on January 29, 1861, just before the Civil War began, earning the nickname "Bleeding Kansas" for this violent prelude to national conflict.</p>
+
+          <p>The post-Civil War period brought cattle drives, railroad construction, and frontier towns. Dodge City, Abilene, and Wichita served as "cow towns" where Texas longhorns were shipped east by rail after being driven up trails like the Chisholm Trail. Lawmen like Wyatt Earp and Bat Masterson enforced order (or attempted to) in these wild frontier communities. By the 1880s, farming replaced cattle drives as barbed wire and railroads transformed the open range. Thousands of settlers, including many European immigrants, claimed homesteads and established farming communities across Kansas prairies.</p>
+
+          <p>The 20th century brought challenges including the devastating Dust Bowl of the 1930s, when drought and poor farming practices created massive dust storms that darkened skies and buried farms. Kansas farmers, immortalized in John Steinbeck's "The Grapes of Wrath," abandoned failing farms for California. Those who remained adopted better practices including contour plowing, crop rotation, and windbreaks. Post-World War II mechanization revolutionized farming, allowing fewer farmers to cultivate more land with higher yields. Today Kansas balances agricultural heritage with modern economy, urban growth in Johnson County suburbs, and ongoing challenges of rural depopulation and changing demographics.</p>
+        </section>
+
+        <div class="facts-grid">
+          <h2 style="grid-column: 1/-1;">Interesting Facts About Kansas</h2>
+
+          <div class="fact-card">
+            <h3>Wheat Leader</h3>
+            <p>Kansas produces more wheat than any other state—about 20% of U.S. wheat production annually</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Air Capital</h3>
+            <p>Wichita is the "Air Capital of the World," producing significant portions of U.S. general aviation aircraft</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Geographic Center</h3>
+            <p>Lebanon, Kansas is the geographic center of the contiguous 48 United States</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Brown v. Board</h3>
+            <p>The landmark 1954 Supreme Court case ending school segregation originated in Topeka</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Wizard of Oz</h3>
+            <p>Dorothy's Kansas home in "The Wizard of Oz" made Kansas famous worldwide—though filmed in California</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Tallgrass Prairie</h3>
+            <p>The Flint Hills preserve the largest remaining tallgrass prairie ecosystem in North America</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Helium Discovery</h3>
+            <p>Helium was first discovered in Kansas in 1905, making it the first state to find the element</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Dodge City</h3>
+            <p>Legendary Wild West cow town where Wyatt Earp and Bat Masterson served as lawmen in the 1870s</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Largest Ball of Twine</h3>
+            <p>Cawker City claims the world's largest ball of twine, continuously growing since 1953</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Pizza Hut Birthplace</h3>
+            <p>Pizza Hut was founded in Wichita in 1958 by brothers Dan and Frank Carney</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Amelia Earhart</h3>
+            <p>Aviation pioneer Amelia Earhart was born in Atchison, Kansas in 1897</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Cattle Feedlots</h3>
+            <p>Kansas ranks third nationally in cattle inventory with over 5.9 million head</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Eisenhower Library</h3>
+            <p>President Dwight D. Eisenhower's presidential library and boyhood home are in Abilene</p>
+          </div>
+
+          <div class="fact-card">
+            <h3>Sunflower Symbol</h3>
+            <p>The wild sunflower is the state flower, giving Kansas its nickname "The Sunflower State"</p>
+          </div>
+        </div>
+
+        <section class="content-section">
+          <h2>Neighboring States</h2>
+          <div class="neighbors-grid">
+            <a href="/states/nebraska/" class="neighbor-card">
+              <h3>Nebraska</h3>
+              <p>North • Cornhusker State</p>
+            </a>
+            <a href="/states/missouri/" class="neighbor-card">
+              <h3>Missouri</h3>
+              <p>East • Show-Me State</p>
+            </a>
+            <a href="/states/oklahoma/" class="neighbor-card">
+              <h3>Oklahoma</h3>
+              <p>South • Sooner State</p>
+            </a>
+            <a href="/states/colorado/" class="neighbor-card">
+              <h3>Colorado</h3>
+              <p>West • Centennial State</p>
+            </a>
+          </div>
+        </section>
+
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="footer-section">
+        <h3>Map United States</h3>
+        <p>Explore interactive maps and comprehensive information about all 50 U.S. states.</p>
+      </div>
+      <div class="footer-section">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/maps/time-zones/">Time Zones</a></li>
+          <li><a href="/compare/">Compare States</a></li>
+          <li><a href="/quiz/">Geography Quiz</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Neighboring States</h4>
+        <ul>
+          <li><a href="/states/nebraska/">Nebraska</a></li>
+          <li><a href="/states/missouri/">Missouri</a></li>
+          <li><a href="/states/oklahoma/">Oklahoma</a></li>
+          <li><a href="/states/colorado/">Colorado</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Popular States</h4>
+        <ul>
+          <li><a href="/states/california/">California</a></li>
+          <li><a href="/states/texas/">Texas</a></li>
+          <li><a href="/states/florida/">Florida</a></li>
+          <li><a href="/states/new-york/">New York</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Map United States. Educational resource for geography enthusiasts.</p>
+    </div>
+  </footer>
+
+  <script src="/assets/js/utils.js" defer></script>
+  <script>
+  (function() {
+    var s = document.createElement('script');
+    s.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+    s.async = true;
+    s.onload = function() {
+      var c = document.createElement('script');
+      c.src = '/assets/js/leaflet-config.js';
+      c.onload = function() {
+        var map = initStateMap('ks-map', 'kansas');
+        var cities = [
+          {name: 'Topeka', coords: [39.0558, -95.6890], isCapital: true, population: '127K'},
+          {name: 'Wichita', coords: [37.6872, -97.3301], population: '398K'},
+          {name: 'Overland Park', coords: [38.9822, -94.6708], population: '197K'},
+          {name: 'Kansas City', coords: [39.1142, -94.6275], population: '157K'},
+          {name: 'Olathe', coords: [38.8814, -94.8191], population: '141K'},
+          {name: 'Lawrence', coords: [38.9717, -95.2353], population: '95K'}
+        ];
+        if (map && typeof addCityMarkers === 'function') {
+          addCityMarkers(map, cities);
+        }
+      };
+      document.body.appendChild(c);
+    };
+    document.body.appendChild(s);
+  })();
+  </script>
+</body>
+</html>

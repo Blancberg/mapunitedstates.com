@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Comprehensive guide to Florida - The Sunshine State's beaches, cities, attractions, and geography. Interactive maps of Miami, Orlando, Tampa, and more.">
+  <meta name="keywords" content="florida map, florida cities, tallahassee, miami, orlando, tampa, florida beaches, sunshine state">
+  <meta property="og:title" content="Florida Map - Complete Guide to the Sunshine State">
+  <meta property="og:url" content="https://mapunitedstates.com/states/florida/">
+  <link rel="canonical" href="https://mapunitedstates.com/states/florida/">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🗺️</text></svg>">
+  <title>Florida Map - Cities, Beaches & Complete State Guide</title>
+  <style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{font-size:16px;-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased}body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;line-height:1.6;color:#1f2937;background:#fff}.container{max-width:1280px;margin:0 auto;padding:0 1rem}.header{background:#fff;border-bottom:1px solid #e5e7eb;position:sticky;top:0;z-index:100}.nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 0}.logo{font-size:1.25rem;font-weight:700;color:#2563eb;text-decoration:none}h1,h2,h3{font-weight:700;line-height:1.2;color:#111827}h1{font-size:2.5rem;margin-bottom:1rem}@media(max-width:768px){h1{font-size:2rem}}</style>
+  <link rel="preconnect" href="https://unpkg.com">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="/assets/css/leaflet-custom.css" media="print" onload="this.media='all'">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Place","name":"Florida","alternateName":"FL","description":"Florida, the Sunshine State, is known for its beaches, theme parks, diverse ecosystems, and year-round warm climate.","geo":{"@type":"GeoCoordinates","latitude":"27.766279","longitude":"-81.686783"},"address":{"@type":"PostalAddress","addressRegion":"FL","addressCountry":"US"}}
+  </script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9SES92580W"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-9SES92580W');
+</script></head>
+<body>
+  <a href="#main-content" class="skip-to-content">Skip to main content</a>
+  <header class="header">
+    <nav class="nav container">
+      <a href="/" class="logo">🗺️ Map United States</a>
+      <button class="menu-toggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+      <ul class="nav-menu">
+        <li><a href="/">Home</a></li>
+        <li><a href="/maps/time-zones/">Time Zones</a></li>
+        <li><a href="/compare/">Compare</a></li>
+        <li><a href="/quiz/">Quiz</a></li>
+        <li><a href="/download/">Downloads</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main-content">
+    <div class="container">
+      <nav class="breadcrumbs"><a href="/">Home</a><span class="separator">/</span><a href="/">States</a><span class="separator">/</span><span>Florida</span></nav>
+      <article>
+        <header class="hero" style="background: linear-gradient(135deg, #dbeafe 0%, #eff6ff 100%); padding: 2rem; border-radius: 12px; margin-top: 1rem;">
+          <h1>Florida - The Sunshine State</h1>
+          <p style="font-size: 1.125rem; color: var(--gray-700); margin-top: 0.5rem;"><strong>Capital:</strong> Tallahassee | <strong>Abbreviation:</strong> FL | <strong>Region:</strong> Southeast | <strong>Population:</strong> 22.2 million</p>
+        </header>
+        <div class="grid grid-2 mt-4">
+          <div class="card">
+            <h2>Quick Facts</h2>
+            <table class="data-table">
+              <tbody>
+                <tr><td><strong>Population</strong></td><td>22,244,823</td></tr>
+                <tr><td><strong>Area</strong></td><td>65,758 sq mi (170,312 km²)</td></tr>
+                <tr><td><strong>Population Rank</strong></td><td>3rd</td></tr>
+                <tr><td><strong>Area Rank</strong></td><td>22nd</td></tr>
+                <tr><td><strong>Capital</strong></td><td>Tallahassee</td></tr>
+                <tr><td><strong>Largest City</strong></td><td>Jacksonville (950K)</td></tr>
+                <tr><td><strong>Statehood</strong></td><td>March 3, 1845 (27th state)</td></tr>
+                <tr><td><strong>Time Zones</strong></td><td>Eastern & Central</td></tr>
+                <tr><td><strong>Nickname</strong></td><td>The Sunshine State</td></tr>
+                <tr><td><strong>Coastline</strong></td><td>1,350 miles</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="map-container">
+            <h2>Interactive Map</h2>
+            <div class="map-wrapper"><div id="fl-map" style="width: 100%; height: 400px;"></div></div>
+            <p class="text-center mt-2" style="font-size: 0.875rem; color: var(--gray-500);">🔴 Tallahassee (Capital)</p>
+          </div>
+        </div>
+        <section class="section">
+          <h2>About Florida</h2>
+          <p>Florida is the southeasternmost state in the United States, known for its peninsular geography surrounded by the Atlantic Ocean and Gulf of Mexico. With over 22 million residents, Florida is the third-most populous state and one of the fastest-growing. The state capital is Tallahassee in the Panhandle, while Miami serves as the largest metropolitan area and a global cultural and economic center.</p>
+          <p>Florida's economy is the fourth-largest in the nation, driven by tourism, agriculture, aerospace, and international trade. The state welcomes over 130 million visitors annually, drawn to world-famous attractions like Walt Disney World, Universal Studios, beaches, and the Everglades. Florida has no state income tax and serves as a major retirement destination.</p>
+          <p>The state's geography includes 1,350 miles of coastline, the longest in the contiguous US. Florida is home to unique ecosystems including the Everglades (the largest tropical wilderness in the US), coral reefs, mangrove forests, and pine flatwoods. The subtropical to tropical climate provides year-round warm weather, earning Florida its "Sunshine State" nickname.</p>
+          <div class="info-box mt-3">
+            <h3>Geography & Climate</h3>
+            <ul style="margin-left: 1.5rem; margin-top: 0.5rem; line-height: 1.8;">
+              <li><strong>Coastline:</strong> 1,350 miles along Atlantic Ocean and Gulf of Mexico</li>
+              <li><strong>Florida Keys:</strong> Island chain extending 120 miles into the Caribbean</li>
+              <li><strong>Everglades:</strong> Unique "River of Grass" wetland ecosystem</li>
+              <li><strong>Climate:</strong> Subtropical north, tropical south, humid year-round</li>
+              <li><strong>Hurricane Season:</strong> June through November</li>
+              <li><strong>Highest Point:</strong> Britton Hill (345 ft, lowest high point of any state)</li>
+            </ul>
+          </div>
+        </section>
+        <section class="section">
+          <h2>Major Cities</h2>
+          <div class="grid grid-3">
+            <div class="card"><h3>Jacksonville</h3><p><strong>Population:</strong> 949,611<br><strong>Metro:</strong> 1.6M<br><strong>Known For:</strong> Largest city by area in US, major port, beaches, banking</p></div>
+            <div class="card"><h3>Miami</h3><p><strong>Population:</strong> 442,241<br><strong>Metro:</strong> 6.1M<br><strong>Known For:</strong> International hub, beaches, Art Deco, Latin culture, cruise port</p></div>
+            <div class="card"><h3>Tampa</h3><p><strong>Population:</strong> 384,959<br><strong>Metro:</strong> 3.2M<br><strong>Known For:</strong> Port, business center, Ybor City, tourism</p></div>
+            <div class="card"><h3>Orlando</h3><p><strong>Population:</strong> 307,573<br><strong>Metro:</strong> 2.7M<br><strong>Known For:</strong> Theme park capital, Disney World, Universal Studios, tourism</p></div>
+            <div class="card"><h3>St. Petersburg</h3><p><strong>Population:</strong> 258,308<br><strong>Known For:</strong> Museums, beaches, arts scene, waterfront</p></div>
+            <div class="card"><h3>Tallahassee</h3><p><strong>Population:</strong> 196,169<br><strong>Known For:</strong> State capital, Florida State University, government</p></div>
+          </div>
+        </section>
+        <section class="section" style="background: var(--gray-50); padding: 2rem; border-radius: 12px;">
+          <h2>Tourism & Attractions</h2>
+          <p>Florida is America's #1 tourist destination with world-class attractions:</p>
+          <ul style="margin-left: 1.5rem; margin-top: 1rem; line-height: 1.8;">
+            <li><strong>Walt Disney World:</strong> World's most visited theme park resort in Orlando</li>
+            <li><strong>Universal Orlando:</strong> Theme parks including Wizarding World of Harry Potter</li>
+            <li><strong>Miami Beach:</strong> Art Deco District, nightlife, South Beach</li>
+            <li><strong>Everglades National Park:</strong> Unique wetland ecosystem, alligators, wildlife</li>
+            <li><strong>Kennedy Space Center:</strong> NASA's launch facility on Space Coast</li>
+            <li><strong>Key West:</strong> Southernmost point in continental US, coral reefs, Ernest Hemingway House</li>
+            <li><strong>Beaches:</strong> Over 660 miles of beaches including Clearwater, Destin, Panama City</li>
+          </ul>
+        </section>
+        <section class="section">
+          <h2>Interesting Facts</h2>
+          <div class="grid grid-2">
+            <ul style="margin-left: 1.5rem; line-height: 1.8;">
+              <li>No point in Florida is more than 60 miles from saltwater</li>
+              <li>State has more golf courses than any other state</li>
+              <li>Miami is only major US city founded by a woman (Julia Tuttle)</li>
+              <li>St. Augustine is the oldest continuously occupied European settlement in the US (1565)</li>
+              <li>Florida produces 70% of the US orange crop</li>
+              <li>Most lightning strikes of any state</li>
+              <li>Home to the only place where alligators and crocodiles coexist</li>
+            </ul>
+            <ul style="margin-left: 1.5rem; line-height: 1.8;">
+              <li>Cape Canaveral is America's busiest spaceport</li>
+              <li>Everglades is the only place in the world where alligators and crocodiles live together</li>
+              <li>Florida has over 30,000 lakes</li>
+              <li>No state income tax attracts retirees and businesses</li>
+              <li>Port of Miami is world's busiest cruise ship port</li>
+              <li>State is home to endangered Florida panthers and manatees</li>
+              <li>Strawberry capital: Plant City</li>
+            </ul>
+          </div>
+        </section>
+        <section class="section">
+          <h2>Neighboring States & Borders</h2>
+          <div class="flex gap-2" style="flex-wrap: wrap;">
+            <a href="/states/georgia/" class="btn btn-secondary">Georgia (North)</a>
+            <a href="/states/alabama/" class="btn btn-secondary">Alabama (Northwest)</a>
+          </div>
+          <p class="mt-2" style="font-size: 0.875rem; color: var(--gray-600);">Also borders: Atlantic Ocean (East), Gulf of Mexico (West), Straits of Florida (South)</p>
+        </section>
+        <section class="section">
+          <div class="card"><h2>Compare Florida</h2><p>See how Florida compares to other states.</p><a href="/compare/?states=florida" class="btn btn-primary mt-2">Compare Florida</a></div>
+        </section>
+      </article>
+    </div>
+  </main>
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div><h4>Navigation</h4><ul><li><a href="/">Home</a></li><li><a href="/compare/">Compare</a></li></ul></div>
+        <div><h4>Neighboring States</h4><ul><li><a href="/states/georgia/">Georgia</a></li><li><a href="/states/alabama/">Alabama</a></li></ul></div>
+        <div><h4>Popular States</h4><ul><li><a href="/states/california/">California</a></li><li><a href="/states/texas/">Texas</a></li><li><a href="/states/new-york/">New York</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><p>&copy; 2026 Map United States.</p></div>
+    </div>
+  </footer>
+  <script src="/assets/js/utils.js" defer></script>
+  <script>
+    (function() {
+      var s = document.createElement('script');
+      s.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+      s.async = true;
+      s.onload = function() {
+        var c = document.createElement('script');
+        c.src = '/assets/js/leaflet-config.js';
+        c.onload = function() {
+          var map = initStateMap('fl-map', 'florida');
+          var cities = [
+            {name: 'Tallahassee', coords: [30.4383, -84.2807], isCapital: true},
+            {name: 'Jacksonville', coords: [30.3322, -81.6557], population: '950K'},
+            {name: 'Miami', coords: [25.7617, -80.1918], population: '442K'},
+            {name: 'Tampa', coords: [27.9506, -82.4572], population: '385K'},
+            {name: 'Orlando', coords: [28.5383, -81.3792], population: '308K'}
+          ];
+          if (map && typeof addCityMarkers === 'function') { addCityMarkers(map, cities); }
+        };
+        document.body.appendChild(c);
+      };
+      document.body.appendChild(s);
+    })();
+  </script>
+</body>
+</html>

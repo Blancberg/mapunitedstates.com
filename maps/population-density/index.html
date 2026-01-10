@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Interactive US population density map 2026 showing population distribution across all 50 states. Explore demographic patterns, urban vs rural populations, and state-by-state density data.">
+  <meta name="keywords" content="population density map, us demographics, population by state, urban density, population distribution">
+
+  <meta property="og:title" content="US Population Density Map 2026 | Interactive Demographics">
+  <meta property="og:description" content="Explore interactive US population density map with comprehensive demographic data for all 50 states.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mapunitedstates.com/maps/population-density/">
+
+  <link rel="canonical" href="https://mapunitedstates.com/maps/population-density/">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32x32.png">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#2563eb">
+
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" media="print" onload="this.media='all'">
+
+  <title>US Population Density Map 2026 - Interactive State Demographics | Map United States</title>
+
+  <style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{font-size:16px;-webkit-text-size-adjust:100%;scroll-behavior:smooth}body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;line-height:1.6;color:#1f2937;background:#fff}.container{max-width:1280px;margin:0 auto;padding:0 1rem}.header{background:#fff;border-bottom:1px solid #e5e7eb;position:sticky;top:0;z-index:100;box-shadow:0 1px 3px rgba(0,0,0,0.05)}.nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 0}.logo{font-size:1.25rem;font-weight:700;color:#2563eb;text-decoration:none}h1,h2,h3{font-weight:700;line-height:1.2;color:#111827}h1{font-size:2.5rem;margin-bottom:1rem}h2{font-size:1.875rem;margin-bottom:0.875rem;padding-bottom:0.5rem;border-bottom:2px solid #dbeafe}h3{font-size:1.375rem;margin:1.5rem 0 1rem;color:#2563eb}@media(max-width:768px){h1{font-size:2rem}h2{font-size:1.5rem}}.leaflet-control-attribution{display:none!important}
+  .hero{background:linear-gradient(135deg,#dbeafe 0%,#eff6ff 100%);padding:3rem 1rem;text-align:center;margin-bottom:2rem}.hero h1{color:#111827}.hero-subtitle{font-size:1.125rem;color:#4b5563;margin-top:0.5rem;max-width:800px;margin-left:auto;margin-right:auto}.section{margin-bottom:3rem}.section p{margin-bottom:1rem;text-align:justify;line-height:1.8}.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.5rem;margin:2rem 0}.stat-card{background:#fff;border:2px solid #e5e7eb;border-radius:12px;padding:1.5rem;text-align:center;border-left:4px solid #2563eb;box-shadow:0 1px 3px rgba(0,0,0,0.05);transition:all 0.3s ease}.stat-card:hover{transform:translateY(-4px);box-shadow:0 8px 20px rgba(0,0,0,0.1)}.stat-number{font-family:ui-monospace,SFMono-Regular,Monaco,monospace;font-size:2.5rem;font-weight:700;color:#2563eb;margin-bottom:0.5rem}.stat-label{font-size:0.875rem;color:#6b7280;font-weight:600;text-transform:uppercase;letter-spacing:0.05em}#density-map{height:550px;width:100%;border-radius:12px;border:2px solid #e5e7eb;margin:2rem 0;box-shadow:0 4px 12px rgba(0,0,0,0.1)}.info{padding:8px 12px;font:14px/18px Arial,sans-serif;background:white;background:rgba(255,255,255,0.95);box-shadow:0 2px 8px rgba(0,0,0,0.15);border-radius:8px;border:2px solid #e5e7eb}.info h4{margin:0 0 8px;color:#2563eb;font-size:1rem}.legend{text-align:left;line-height:20px;color:#4b5563;font-size:0.875rem}.legend i{width:20px;height:20px;float:left;margin-right:10px;opacity:0.8;border-radius:3px}table{width:100%;border-collapse:collapse;margin:1.5rem 0;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.05)}th,td{padding:1rem;text-align:left;border-bottom:1px solid #e5e7eb}th{background:#2563eb;color:#fff;font-weight:600;font-size:0.875rem;text-transform:uppercase;letter-spacing:0.05em}tr:nth-child(even){background:#f9fafb}tr:hover{background:#f3f4f6}ul{margin:1rem 0;padding-left:2rem}li{margin-bottom:0.75rem;line-height:1.7}strong{color:#111827}.content-box{background:#f9fafb;border-left:4px solid #2563eb;padding:1.5rem;border-radius:8px;margin:1.5rem 0}.breadcrumb{margin-bottom:1.5rem;font-size:0.875rem;color:#6b7280}.breadcrumb a{color:#2563eb;text-decoration:none}.breadcrumb a:hover{text-decoration:underline}</style>
+  <link rel="stylesheet" href="/assets/css/main.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "US Population Density Map 2026",
+    "description": "Interactive US population density map showing demographic distribution across all 50 states with comprehensive analysis",
+    "url": "https://mapunitedstates.com/maps/population-density/",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Map United States",
+      "url": "https://mapunitedstates.com"
+    }
+  }
+  </script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9SES92580W"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-9SES92580W');
+</script></head>
+<body>
+  <a href="#main-content" class="skip-to-content">Skip to main content</a>
+
+  <header class="header">
+    <nav class="nav container">
+      <a href="/" class="logo">🗺️ Map United States</a>
+      <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-menu">
+        <li><a href="/">Home</a></li>
+        <li><a href="/maps/time-zones/">Time Zones</a></li>
+        <li><a href="/compare/">Compare States</a></li>
+        <li><a href="/quiz/">Quiz</a></li>
+        <li><a href="/download/">Downloads</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <div class="hero">
+      <div class="container">
+        <h1>US Population Density Map 2026</h1>
+        <p class="hero-subtitle">Interactive demographic analysis showing population distribution across all 50 states with comprehensive density data and regional patterns</p>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="/">Home</a> > <a href="/maps/time-zones/">Maps</a> > Population Density
+      </div>
+
+      <section class="section">
+        <h2>Interactive US Population Density Map</h2>
+        <p>This interactive population density map displays the distribution of America's 335 million residents across all 50 states. Hover over any state to see detailed population density information measured in people per square mile. The color-coded visualization makes it easy to identify concentration patterns, from densely packed urban corridors to sparsely populated rural regions. Click on states to zoom in and explore specific demographic patterns.</p>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-number">335M</div>
+            <div class="stat-label">Total US Population</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">96</div>
+            <div class="stat-label">People per Square Mile</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">1,210</div>
+            <div class="stat-label">Highest Density (NJ)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">1.3</div>
+            <div class="stat-label">Lowest Density (AK)</div>
+          </div>
+        </div>
+
+        <div id="density-map"></div>
+
+        <p>The interactive nature of this map allows you to explore demographic patterns revealing the complex relationship between geography, urbanization, and population distribution. Dense urban areas appear in darker colors, while rural regions with lower population density are shown in lighter shades. This visualization demonstrates how approximately 80% of Americans live in urban areas comprising less than 3% of the nation's total land.</p>
+      </section>
+
+      <section class="section">
+        <h2>USA Population Distribution Overview</h2>
+
+        <p>The United States population exceeds 335 million people, distributed unevenly across 3.8 million square miles. This population density map reveals fascinating patterns in how Americans live and where they choose to settle. The national average of approximately 96 people per square mile masks dramatic variations between states—from New Jersey's 1,210 people per square mile to Alaska's mere 1.3 people per square mile.</p>
+
+        <p>Understanding population density provides crucial insights into economic development, infrastructure needs, political representation, and resource allocation. The stark contrasts visible on this map reflect historical settlement patterns, geographic constraints, economic opportunities, and lifestyle preferences that have shaped American demographics over centuries.</p>
+
+        <div class="content-box">
+          <h3>Key Population Facts</h3>
+          <ul>
+            <li><strong>Urban Concentration:</strong> 80% of Americans live in urban areas occupying just 3% of total land</li>
+            <li><strong>Regional Variation:</strong> Density ranges from over 1,200/mi² (New Jersey) to under 2/mi² (Alaska)</li>
+            <li><strong>Metropolitan Areas:</strong> Major metro regions account for most population growth</li>
+            <li><strong>Rural Decline:</strong> Many rural counties have experienced population decreases since the 1950s</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>States with Highest Population Density</h2>
+
+        <p>The northeastern corridor dominates the highest population density rankings. These states demonstrate how historical settlement patterns, geographic constraints, and economic development have created some of the most densely populated regions in North America.</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>State</th>
+              <th>People per Sq Mi</th>
+              <th>Population</th>
+              <th>Land Area (Sq Mi)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td><a href="/states/new-jersey/">New Jersey</a></td>
+              <td>1,210</td>
+              <td>9.3 million</td>
+              <td>7,354</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td><a href="/states/rhode-island/">Rhode Island</a></td>
+              <td>1,061</td>
+              <td>1.1 million</td>
+              <td>1,034</td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td><a href="/states/massachusetts/">Massachusetts</a></td>
+              <td>894</td>
+              <td>7.0 million</td>
+              <td>7,800</td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td><a href="/states/connecticut/">Connecticut</a></td>
+              <td>745</td>
+              <td>3.6 million</td>
+              <td>4,842</td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td><a href="/states/maryland/">Maryland</a></td>
+              <td>636</td>
+              <td>6.2 million</td>
+              <td>9,707</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p>New Jersey leads the nation with 1,210 people per square mile, clearly visible as the darkest region on the interactive map. This state's position between New York City and Philadelphia creates extraordinary population concentration. Rhode Island ranks second despite being the smallest state, with 1,061 people per square mile concentrated in the Boston-Washington corridor.</p>
+
+        <h3>Urban Concentration Factors</h3>
+        <p>High-density states share common characteristics:</p>
+        <ul>
+          <li><strong>Metropolitan Proximity:</strong> Close to major cities like NYC, Boston, and Washington D.C.</li>
+          <li><strong>Limited Land Area:</strong> Smaller states naturally achieve higher density</li>
+          <li><strong>Economic Hubs:</strong> Financial and technological centers attract populations</li>
+          <li><strong>Historical Settlement:</strong> Early colonization established lasting population centers</li>
+          <li><strong>Transportation Networks:</strong> Well-developed infrastructure supports density</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>States with Lowest Population Density</h2>
+
+        <p>The western United States dominates the lowest density rankings, as clearly visible on the map. These vast states showcase how geography, climate, and terrain influence settlement patterns.</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>State</th>
+              <th>People per Sq Mi</th>
+              <th>Population</th>
+              <th>Land Area (Sq Mi)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>50</td>
+              <td><a href="/states/alaska/">Alaska</a></td>
+              <td>1.3</td>
+              <td>733,000</td>
+              <td>570,641</td>
+            </tr>
+            <tr>
+              <td>49</td>
+              <td><a href="/states/wyoming/">Wyoming</a></td>
+              <td>6.0</td>
+              <td>577,000</td>
+              <td>97,093</td>
+            </tr>
+            <tr>
+              <td>48</td>
+              <td><a href="/states/montana/">Montana</a></td>
+              <td>7.5</td>
+              <td>1.1 million</td>
+              <td>145,546</td>
+            </tr>
+            <tr>
+              <td>47</td>
+              <td><a href="/states/north-dakota/">North Dakota</a></td>
+              <td>11.0</td>
+              <td>779,000</td>
+              <td>69,001</td>
+            </tr>
+            <tr>
+              <td>46</td>
+              <td><a href="/states/south-dakota/">South Dakota</a></td>
+              <td>12.0</td>
+              <td>887,000</td>
+              <td>75,811</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p>Alaska represents the extreme with only 1.3 people per square mile, appearing as the lightest region on the map. This massive state—larger than Texas, California, and Montana combined—demonstrates how challenging terrain and climate limit population despite abundant natural resources. Wyoming's 6.0 people per square mile showcases the American West's vast open spaces.</p>
+
+        <h3>Geographic Influences</h3>
+        <p>Low-density states share these characteristics:</p>
+        <ul>
+          <li><strong>Harsh Climate:</strong> Extreme weather limits year-round settlement</li>
+          <li><strong>Challenging Terrain:</strong> Mountains, deserts, and tundra restrict habitable land</li>
+          <li><strong>Resource Economy:</strong> Mining and ranching require large areas but employ fewer people</li>
+          <li><strong>Infrastructure Costs:</strong> Vast distances make development expensive</li>
+          <li><strong>Geographic Isolation:</strong> Distance from population centers limits opportunities</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>Regional Population Patterns</h2>
+
+        <p>The population density map reveals distinct regional patterns reflecting geography, history, and economic development across the United States.</p>
+
+        <h3>Northeast Corridor Megalopolis</h3>
+        <p>The darkest region stretches from Boston to Washington D.C., representing one of the world's largest megalopolitan areas. This Northeast Corridor contains approximately 50 million people—about 15% of the US population—within just 2% of the nation's land. The continuous urban development represents centuries of economic growth, with cities like New York, Philadelphia, Boston, and Washington forming an almost unbroken chain of high-density development.</p>
+
+        <h3>Great Lakes Industrial Belt</h3>
+        <p>The Great Lakes region shows moderate to high density reflecting industrial heritage and agricultural productivity. States like Ohio, Illinois, Michigan, and Wisconsin display darker coloring around metropolitan areas like Chicago, Detroit, Cleveland, and Milwaukee. This pattern reflects the 19th and 20th century industrial boom when manufacturing drew millions to Great Lakes cities.</p>
+
+        <h3>Sunbelt Growth Corridor</h3>
+        <p>The southern and southwestern states show increasingly darker coloration, reflecting ongoing Sunbelt migration. Texas, Florida, Arizona, and North Carolina display growing concentrations around metros like Houston, Dallas, Miami, Phoenix, and Charlotte. This trend continues reshaping population distribution as people migrate toward warmer climates and growing economies.</p>
+
+        <h3>Western Mountain Regions</h3>
+        <p>The West displays dramatic density variations. While Nevada, Utah, and Colorado show intense concentration around Las Vegas, Salt Lake City, and Denver (dark spots), vast areas remain virtually uninhabited (lightest colors). This pattern reflects challenging geography where populations cluster around water sources and transportation corridors.</p>
+      </section>
+
+      <section class="section">
+        <h2>Urban vs Rural Distribution</h2>
+
+        <p>The map's most striking feature is the stark contrast between urban and rural areas, representing one of America's most significant demographic trends with profound implications for politics, economics, and social policy.</p>
+
+        <h3>Urban Concentration</h3>
+        <p>Approximately 80% of Americans live in urban areas despite comprising less than 3% of total land. This creates dramatic dark spots on the map where metropolitan areas appear as islands of high density. Major metros include:</p>
+        <ul>
+          <li><strong>New York Metro:</strong> 20.1 million people in the tri-state area</li>
+          <li><strong>Los Angeles Metro:</strong> 13.2 million in Southern California</li>
+          <li><strong>Chicago Metro:</strong> 9.6 million in the Great Lakes region</li>
+          <li><strong>Dallas-Fort Worth:</strong> 7.6 million in North Texas</li>
+          <li><strong>Houston Metro:</strong> 7.1 million in Southeast Texas</li>
+        </ul>
+
+        <h3>Rural Population Patterns</h3>
+        <p>Lighter areas represent rural regions experiencing decades of population decline. Many rural counties have lost population since the 1950s as mechanization reduced agricultural employment and young people migrated to cities. This decline is particularly visible in the Great Plains, where counties contain fewer than 5 people per square mile.</p>
+
+        <div class="content-box">
+          <h3>Implications of Urban-Rural Divide</h3>
+          <ul>
+            <li><strong>Political Representation:</strong> Rural areas maintain influence through Senate representation</li>
+            <li><strong>Infrastructure Challenges:</strong> Sparse populations make maintenance expensive per capita</li>
+            <li><strong>Economic Opportunities:</strong> Limited job diversity drives continued urban migration</li>
+            <li><strong>Service Delivery:</strong> Healthcare and education become challenging in low-density areas</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Future Population Trends</h2>
+
+        <p>Demographic trends suggest significant changes ahead. The Census Bureau projects US population reaching 400 million by 2050—a 19% increase unevenly distributed across regions.</p>
+
+        <h3>Projected Growth Patterns</h3>
+        <ul>
+          <li><strong>Sunbelt Expansion:</strong> Texas, Florida, Arizona, North Carolina expected to gain most</li>
+          <li><strong>Mountain West Growth:</strong> Colorado, Utah, Idaho, Nevada projected for significant increases</li>
+          <li><strong>Urban Intensification:</strong> Major metros likely becoming even denser</li>
+          <li><strong>Suburban Sprawl:</strong> Continued outward expansion around growing cities</li>
+          <li><strong>Climate Migration:</strong> Population shifts influenced by climate change impacts</li>
+        </ul>
+
+        <h3>Technological Impacts</h3>
+        <p>Remote work capabilities and digital infrastructure may reduce economic advantages of expensive urban living, potentially reshaping future population distribution. These changes could enable rural economic revitalization while reducing pressure on overcrowded metro areas.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div>
+          <h4>Explore Maps</h4>
+          <ul>
+            <li><a href="/">Interactive US Map</a></li>
+            <li><a href="/maps/time-zones/">Time Zones</a></li>
+            <li><a href="/maps/population-density/">Population Density</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Tools</h4>
+          <ul>
+            <li><a href="/compare/">Compare States</a></li>
+            <li><a href="/quiz/">Geography Quiz</a></li>
+            <li><a href="/download/">Download Maps</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Data Sources</h4>
+          <ul>
+            <li>US Census Bureau</li>
+            <li>American Community Survey</li>
+            <li>USGS Geographic Data</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Map United States. Educational resource for US geography.</p>
+        <p style="font-size: 0.875rem; margin-top: 0.5rem;">Population data from U.S. Census Bureau</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/utils.js" defer></script>
+  <script src="/assets/js/us-population-density.js"></script>
+  <script>
+    (function() {
+      var s = document.createElement('script');
+      s.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+      s.async = true;
+      s.onload = function() {
+        initDensityMap();
+      };
+      document.body.appendChild(s);
+    })();
+
+    function initDensityMap() {
+      const map = L.map('density-map', {
+        attributionControl: false
+      }).setView([37.8, -96], 4);
+
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19
+      }).addTo(map);
+
+      const info = L.control();
+      info.onAdd = function (map) {
+        this._div = L.DomUtil.create('div', 'info');
+        this.update();
+        return this._div;
+      };
+
+      info.update = function (props) {
+        const contents = props ? `<b>${props.name}</b><br />${props.density} people / mi<sup>2</sup>` : 'Hover over a state';
+        this._div.innerHTML = `<h4>US Population Density</h4>${contents}`;
+      };
+
+      info.addTo(map);
+
+      function getColor(d) {
+        return d > 1000 ? '#7f1d1d' :
+               d > 500  ? '#dc2626' :
+               d > 200  ? '#f97316' :
+               d > 100  ? '#facc15' :
+               d > 50   ? '#84cc16' :
+               d > 20   ? '#22c55e' :
+               d > 10   ? '#10b981' : '#14b8a6';
+      }
+
+      function style(feature) {
+        return {
+          weight: 2,
+          opacity: 1,
+          color: 'white',
+          dashArray: '3',
+          fillOpacity: 0.7,
+          fillColor: getColor(feature.properties.density)
+        };
+      }
+
+      function highlightFeature(e) {
+        const layer = e.target;
+        layer.setStyle({
+          weight: 5,
+          color: '#666',
+          dashArray: '',
+          fillOpacity: 0.7
+        });
+        layer.bringToFront();
+        info.update(layer.feature.properties);
+      }
+
+      function resetHighlight(e) {
+        geojson.resetStyle(e.target);
+        info.update();
+      }
+
+      function zoomToFeature(e) {
+        map.fitBounds(e.target.getBounds());
+      }
+
+      function onEachFeature(feature, layer) {
+        layer.on({
+          mouseover: highlightFeature,
+          mouseout: resetHighlight,
+          click: zoomToFeature
+        });
+      }
+
+      const geojson = L.geoJson(statesData, {
+        style: style,
+        onEachFeature: onEachFeature
+      }).addTo(map);
+
+      const legend = L.control({position: 'bottomright'});
+      legend.onAdd = function (map) {
+        const div = L.DomUtil.create('div', 'info legend');
+        const grades = [0, 10, 20, 50, 100, 200, 500, 1000];
+        const labels = [];
+
+        for (let i = 0; i < grades.length; i++) {
+          const from = grades[i];
+          const to = grades[i + 1];
+          labels.push(`<i style="background:${getColor(from + 1)}"></i> ${from}${to ? `&ndash;${to}` : '+'}`);
+        }
+
+        div.innerHTML = labels.join('<br>');
+        return div;
+      };
+      legend.addTo(map);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>U.S. Major Cities Map - Interactive Map of Largest American Cities | Map United States</title>
+    <meta name="description" content="Explore major cities across the United States with our interactive map. Discover population data, metro areas, and key facts about America's largest urban centers.">
+    <meta name="keywords" content="US cities map, major cities, largest cities, metro areas, urban population, city locations">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://mapunitedstates.com/maps/major-cities/">
+    <meta property="og:title" content="U.S. Major Cities Map - Interactive Map of Largest American Cities">
+    <meta property="og:description" content="Explore major cities across the United States with our interactive map.">
+    <meta property="og:image" content="https://mapunitedstates.com/assets/images/major-cities-og.png">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://mapunitedstates.com/maps/major-cities/">
+    <meta property="twitter:title" content="U.S. Major Cities Map - Interactive Map of Largest American Cities">
+    <meta property="twitter:description" content="Explore major cities across the United States with our interactive map.">
+    <meta property="twitter:image" content="https://mapunitedstates.com/assets/images/major-cities-og.png">
+
+    <link rel="canonical" href="https://mapunitedstates.com/maps/major-cities/">
+
+    <!-- Critical CSS inline -->
+    <style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{font-size:16px;-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;scroll-behavior:smooth}body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;line-height:1.6;color:#1f2937;background:#fff;overflow-x:hidden}.container{max-width:1280px;margin:0 auto;padding:0 1rem}.header{background:#fff;border-bottom:1px solid #e5e7eb;position:sticky;top:0;z-index:100;box-shadow:0 1px 3px rgba(0,0,0,0.05)}.nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 0;gap:2rem}.logo{font-size:1.25rem;font-weight:700;color:#2563eb;text-decoration:none}h1,h2,h3,h4{font-weight:700;line-height:1.2;color:#111827}h1{font-size:2.5rem;margin-bottom:1rem}h2{font-size:2rem;margin-bottom:0.875rem}h3{font-size:1.5rem;margin-bottom:0.75rem}p{margin-bottom:1rem}img{max-width:100%;height:auto;display:block}@media(max-width:768px){h1{font-size:2rem}h2{font-size:1.5rem}h3{font-size:1.25rem}}</style>
+
+    <!-- Preconnect for performance -->
+    <link rel="preconnect" href="https://unpkg.com">
+    <link rel="dns-prefetch" href="https://unpkg.com">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="/assets/css/main.css">
+
+    <!-- Leaflet CSS - loaded with media for async -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="/assets/css/leaflet-custom.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    
+
+    <style>
+        .cities-map-container {
+            margin: 2rem 0;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        #cities-map {
+            height: 600px;
+            width: 100%;
+        }
+
+        .city-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .stat-card h3 {
+            color: #1e40af;
+            margin: 0 0 0.5rem 0;
+            font-size: 1rem;
+        }
+
+        .stat-card .number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #2563eb;
+            margin: 0.5rem 0;
+        }
+
+        .stat-card p {
+            color: #666;
+            margin: 0;
+            font-size: 0.9rem;
+        }
+
+        .content-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin: 2rem 0;
+        }
+
+        .content-section h2 {
+            color: #1e40af;
+            margin-top: 0;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #2563eb;
+        }
+
+        .content-section h3 {
+            color: #1e40af;
+            margin-top: 1.5rem;
+        }
+
+        .cities-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            background: white;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .cities-table th,
+        .cities-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .cities-table th {
+            background: #f3f4f6;
+            color: #1e40af;
+            font-weight: 600;
+        }
+
+        .cities-table tr:hover {
+            background: #f9fafb;
+        }
+
+        .cities-table .rank {
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        .highlight-box {
+            background: #eff6ff;
+            border-left: 4px solid #2563eb;
+            padding: 1rem 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 4px;
+        }
+
+        .highlight-box strong {
+            color: #1e40af;
+        }
+
+        .region-section {
+            margin: 2rem 0;
+        }
+
+        .city-marker {
+            background-color: #2563eb;
+            border: 2px solid white;
+            border-radius: 50%;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .city-marker-small {
+            width: 8px;
+            height: 8px;
+        }
+
+        .city-marker-medium {
+            width: 12px;
+            height: 12px;
+        }
+
+        .city-marker-large {
+            width: 16px;
+            height: 16px;
+        }
+
+        .leaflet-popup-content-wrapper {
+            border-radius: 8px;
+        }
+
+        .leaflet-popup-content {
+            margin: 12px;
+            min-width: 200px;
+        }
+
+        .popup-title {
+            font-weight: bold;
+            color: #1e40af;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .popup-state {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .popup-pop {
+            color: #2563eb;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 768px) {
+            #cities-map {
+                height: 400px;
+            }
+
+            .cities-table {
+                font-size: 0.9rem;
+            }
+
+            .cities-table th,
+            .cities-table td {
+                padding: 0.75rem 0.5rem;
+            }
+
+            .cities-table .rank {
+                display: inline-block;
+                min-width: 25px;
+            }
+        }
+    </style>
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "U.S. Major Cities Map",
+        "description": "Interactive map showing major cities across the United States with population data and metro area information",
+        "url": "https://mapunitedstates.com/maps/major-cities/"
+    }
+    </script>
+</head>
+<body>
+    <nav class="main-nav">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="/">Map United States</a>
+            </div>
+            <button class="mobile-menu-toggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu">
+                <li><a href="/states/">States</a></li>
+                <li><a href="/maps/">Maps</a></li>
+                <li><a href="/quiz/">Quiz</a></li>
+                <li><a href="/compare/">Compare</a></li>
+                <li><a href="/download/">Download</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <h1>U.S. Major Cities Map</h1>
+
+        <div class="intro">
+            <p>Explore the major cities and metropolitan areas of the United States. From the bustling streets of New York City to the tech hub of San Francisco, discover the urban centers that drive America's economy, culture, and innovation.</p>
+        </div>
+
+        <div class="city-stats">
+            <div class="stat-card">
+                <h3>Cities Over 1 Million</h3>
+                <div class="number">10</div>
+                <p>Major metropolitan centers</p>
+            </div>
+            <div class="stat-card">
+                <h3>Urban Population</h3>
+                <div class="number">83%</div>
+                <p>Americans living in urban areas</p>
+            </div>
+            <div class="stat-card">
+                <h3>Largest City</h3>
+                <div class="number">8.3M</div>
+                <p>New York City population</p>
+            </div>
+            <div class="stat-card">
+                <h3>Metro Areas 100K+</h3>
+                <div class="number">384</div>
+                <p>Metropolitan statistical areas</p>
+            </div>
+        </div>
+
+        <div class="cities-map-container">
+            <div id="cities-map"></div>
+        </div>
+
+        <div class="content-section">
+            <h2>Top 50 U.S. Cities by Population</h2>
+
+            <p>Based on 2023 U.S. Census Bureau estimates, these are the most populous cities in the United States (city proper, not metro area).</p>
+
+            <table class="cities-table">
+                <thead>
+                    <tr>
+                        <th>Rank</th>
+                        <th>City</th>
+                        <th>State</th>
+                        <th>Population</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="rank">1</td>
+                        <td>New York</td>
+                        <td>New York</td>
+                        <td>8,336,817</td>
+                    </tr>
+                    <tr>
+                        <td class="rank">2</td>
+                        <td>Los Angeles</td>
+                        <td>California</td>
+                        <td>3,898,747</td>
+                    </tr>
+                    <tr>
+                        <td class="rank">3</td>
+                        <td>Chicago</td>
+                        <td>Illinois</td>
+                        <td>2,746,388</td>
+                    </tr>
+                    <tr>
+                        <td class="rank">4</td>
+                        <td>Houston</td>
+                        <td>Texas</td>
+                        <td>2,304,580</td>
+                    </tr>
+                    <tr>
+                        <td class="rank">5</td>
+                        <td>Phoenix</td>
+                        <td>Arizona</td>
+                        <td>1,608,139</td>
+                    </tr>
+                    <tr>
+                        <td class="rank">6</td>
+                        <td>Philadelphia</td>
+                        <td>Pennsylvania</td>
+                        <td>1,603,797</td>
+                    </tr>
+                    <tr>
+                        <td class="rank">7</td>
+                        <td>San Antonio</td>
+                        <td>Texas</td>
+                        <td>1,434,625</td>
+                    </tr>
+                    <tr>
+                        <td class="rank">8</td>
+                        <td>San Diego</td>
+                        <td>California</td>
+                        <td>1,386,932</td>
+                    </tr>
+                    <tr>
+                        <td class="rank">9</td>
+                        <td>Dallas</td>
+                        <td>Texas</td>
+                        <td>1,304,379</td>
+                    </tr>
+                    <tr>
+                        <td class="rank">10</td>
+                        <td>San Jose</td>
+                        <td>California</td>
+                        <td>1,013,240</td>
+                    </tr>
+                    <tr>
+                        <td class="rank">11</td>
+                        <td>Austin</td>
+                        <td>Texas</td>
+                        <td>961,855</td>
+                    </tr>
+                    <tr>
+                        <td class="rank">12</td>
+                        <td>Jacksonville</td>
+                        <td>Florida</td>
+                        <td>949,611</td>
+                    </tr>
+                    <tr>
+                        <td class="rank">13</td>
+                        <td>Fort Worth</td>
+                        <td>Texas</td>
+                        <td>918,915</td>
+                    </tr>
+                    <tr>
+                        <td class="rank">14</td>
+                        <td>Columbus</td>
+                        <td>Ohio</td>
+                        <td>905,748</td>
+                    </tr>
+                    <tr>
+                        <td class="rank">15</td>
+                        <td>Charlotte</td>
+                        <td>North Carolina</td>
+                        <td>874,579</td>
+                    </tr>
+                    <tr>
+                        <td class="rank">16</td>
+                        <td>San Francisco</td>
+                        <td>California</td>
+                        <td>873,965</td>
+                    </tr>
+                    <tr>
+                        <td class="rank">17</td>
+                        <td>Indianapolis</td>
+                        <td>Indiana</td>
+                        <td>867,125</td>
+                    </tr>
+                    <tr>
+                        <td class="rank">18</td>
+                        <td>Seattle</td>
+                        <td>Washington</td>
+                        <td>749,256</td>
+                    </tr>
+                    <tr>
+                        <td class="rank">19</td>
+                        <td>Denver</td>
+                        <td>Colorado</td>
+                        <td>711,463</td>
+                    </tr>
+                    <tr>
+                        <td class="rank">20</td>
+                        <td>Oklahoma City</td>
+                        <td>Oklahoma</td>
+                        <td>687,725</td>
+                    </tr>
+                    <tr>
+                        <td class="rank">21</td>
+                        <td>Nashville</td>
+                        <td>Tennessee</td>
+                        <td>670,820</td>
+                    </tr>
+                    <tr>
+                        <td class="rank">22</td>
+                        <td>Washington</td>
+                        <td>District of Columbia</td>
+                        <td>670,050</td>
+                    </tr>
+                    <tr>
+                        <td class="rank">23</td>
+                        <td>Boston</td>
+                        <td>Massachusetts</td>
+                        <td>650,706</td>
+                    </tr>
+                    <tr>
+                        <td class="rank">24</td>
+                        <td>El Paso</td>
+                        <td>Texas</td>
+                        <td>678,815</td>
+                    </tr>
+                    <tr>
+                        <td class="rank">25</td>
+                        <td>Las Vegas</td>
+                        <td>Nevada</td>
+                        <td>641,903</td>
+                    </tr>
+                    <tr>
+                        <td class="rank">26</td>
+                        <td>Portland</td>
+                        <td>Oregon</td>
+                        <td>635,067</td>
+                    </tr>
+                    <tr>
+                        <td class="rank">27</td>
+                        <td>Detroit</td>
+                        <td>Michigan</td>
+                        <td>639,111</td>
+                    </tr>
+                    <tr>
+                        <td class="rank">28</td>
+                        <td>Memphis</td>
+                        <td>Tennessee</td>
+                        <td>633,104</td>
+                    </tr>
+                    <tr>
+                        <td class="rank">29</td>
+                        <td>Louisville</td>
+                        <td>Kentucky</td>
+                        <td>617,638</td>
+                    </tr>
+                    <tr>
+                        <td class="rank">30</td>
+                        <td>Baltimore</td>
+                        <td>Maryland</td>
+                        <td>585,708</td>
+                    </tr>
+                    <tr>
+                        <td class="rank">31</td>
+                        <td>Milwaukee</td>
+                        <td>Wisconsin</td>
+                        <td>577,222</td>
+                    </tr>
+                    <tr>
+                        <td class="rank">32</td>
+                        <td>Albuquerque</td>
+                        <td>New Mexico</td>
+                        <td>564,559</td>
+                    </tr>
+                    <tr>
+                        <td class="rank">33</td>
+                        <td>Tucson</td>
+                        <td>Arizona</td>
+                        <td>542,629</td>
+                    </tr>
+                    <tr>
+                        <td class="rank">34</td>
+                        <td>Fresno</td>
+                        <td>California</td>
+                        <td>542,107</td>
+                    </tr>
+                    <tr>
+                        <td class="rank">35</td>
+                        <td>Mesa</td>
+                        <td>Arizona</td>
+                        <td>504,258</td>
+                    </tr>
+                    <tr>
+                        <td class="rank">36</td>
+                        <td>Sacramento</td>
+                        <td>California</td>
+                        <td>524,943</td>
+                    </tr>
+                    <tr>
+                        <td class="rank">37</td>
+                        <td>Atlanta</td>
+                        <td>Georgia</td>
+                        <td>496,461</td>
+                    </tr>
+                    <tr>
+                        <td class="rank">38</td>
+                        <td>Kansas City</td>
+                        <td>Missouri</td>
+                        <td>508,090</td>
+                    </tr>
+                    <tr>
+                        <td class="rank">39</td>
+                        <td>Colorado Springs</td>
+                        <td>Colorado</td>
+                        <td>478,961</td>
+                    </tr>
+                    <tr>
+                        <td class="rank">40</td>
+                        <td>Raleigh</td>
+                        <td>North Carolina</td>
+                        <td>467,665</td>
+                    </tr>
+                    <tr>
+                        <td class="rank">41</td>
+                        <td>Omaha</td>
+                        <td>Nebraska</td>
+                        <td>486,051</td>
+                    </tr>
+                    <tr>
+                        <td class="rank">42</td>
+                        <td>Miami</td>
+                        <td>Florida</td>
+                        <td>449,514</td>
+                    </tr>
+                    <tr>
+                        <td class="rank">43</td>
+                        <td>Long Beach</td>
+                        <td>California</td>
+                        <td>466,742</td>
+                    </tr>
+                    <tr>
+                        <td class="rank">44</td>
+                        <td>Virginia Beach</td>
+                        <td>Virginia</td>
+                        <td>450,224</td>
+                    </tr>
+                    <tr>
+                        <td class="rank">45</td>
+                        <td>Oakland</td>
+                        <td>California</td>
+                        <td>430,666</td>
+                    </tr>
+                    <tr>
+                        <td class="rank">46</td>
+                        <td>Minneapolis</td>
+                        <td>Minnesota</td>
+                        <td>425,336</td>
+                    </tr>
+                    <tr>
+                        <td class="rank">47</td>
+                        <td>Tulsa</td>
+                        <td>Oklahoma</td>
+                        <td>413,066</td>
+                    </tr>
+                    <tr>
+                        <td class="rank">48</td>
+                        <td>Tampa</td>
+                        <td>Florida</td>
+                        <td>398,173</td>
+                    </tr>
+                    <tr>
+                        <td class="rank">49</td>
+                        <td>Arlington</td>
+                        <td>Texas</td>
+                        <td>394,266</td>
+                    </tr>
+                    <tr>
+                        <td class="rank">50</td>
+                        <td>New Orleans</td>
+                        <td>Louisiana</td>
+                        <td>383,997</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="content-section">
+            <h2>Largest Metropolitan Areas</h2>
+
+            <p>Metropolitan Statistical Areas (MSAs) include the city proper plus surrounding suburbs and communities. These are the 20 largest metro areas by population:</p>
+
+            <table class="cities-table">
+                <thead>
+                    <tr>
+                        <th>Rank</th>
+                        <th>Metro Area</th>
+                        <th>Population</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="rank">1</td>
+                        <td>New York-Newark-Jersey City, NY-NJ-PA</td>
+                        <td>19,768,458</td>
+                    </tr>
+                    <tr>
+                        <td class="rank">2</td>
+                        <td>Los Angeles-Long Beach-Anaheim, CA</td>
+                        <td>13,200,998</td>
+                    </tr>
+                    <tr>
+                        <td class="rank">3</td>
+                        <td>Chicago-Naperville-Elgin, IL-IN-WI</td>
+                        <td>9,618,502</td>
+                    </tr>
+                    <tr>
+                        <td class="rank">4</td>
+                        <td>Dallas-Fort Worth-Arlington, TX</td>
+                        <td>7,637,387</td>
+                    </tr>
+                    <tr>
+                        <td class="rank">5</td>
+                        <td>Houston-The Woodlands-Sugar Land, TX</td>
+                        <td>7,122,240</td>
+                    </tr>
+                    <tr>
+                        <td class="rank">6</td>
+                        <td>Washington-Arlington-Alexandria, DC-VA-MD-WV</td>
+                        <td>6,385,162</td>
+                    </tr>
+                    <tr>
+                        <td class="rank">7</td>
+                        <td>Philadelphia-Camden-Wilmington, PA-NJ-DE-MD</td>
+                        <td>6,245,051</td>
+                    </tr>
+                    <tr>
+                        <td class="rank">8</td>
+                        <td>Miami-Fort Lauderdale-West Palm Beach, FL</td>
+                        <td>6,138,333</td>
+                    </tr>
+                    <tr>
+                        <td class="rank">9</td>
+                        <td>Atlanta-Sandy Springs-Roswell, GA</td>
+                        <td>6,089,815</td>
+                    </tr>
+                    <tr>
+                        <td class="rank">10</td>
+                        <td>Phoenix-Mesa-Scottsdale, AZ</td>
+                        <td>4,845,832</td>
+                    </tr>
+                    <tr>
+                        <td class="rank">11</td>
+                        <td>Boston-Cambridge-Newton, MA-NH</td>
+                        <td>4,941,632</td>
+                    </tr>
+                    <tr>
+                        <td class="rank">12</td>
+                        <td>San Francisco-Oakland-Berkeley, CA</td>
+                        <td>4,623,264</td>
+                    </tr>
+                    <tr>
+                        <td class="rank">13</td>
+                        <td>Riverside-San Bernardino-Ontario, CA</td>
+                        <td>4,599,839</td>
+                    </tr>
+                    <tr>
+                        <td class="rank">14</td>
+                        <td>Detroit-Warren-Dearborn, MI</td>
+                        <td>4,365,205</td>
+                    </tr>
+                    <tr>
+                        <td class="rank">15</td>
+                        <td>Seattle-Tacoma-Bellevue, WA</td>
+                        <td>4,018,762</td>
+                    </tr>
+                    <tr>
+                        <td class="rank">16</td>
+                        <td>Minneapolis-St. Paul-Bloomington, MN-WI</td>
+                        <td>3,690,261</td>
+                    </tr>
+                    <tr>
+                        <td class="rank">17</td>
+                        <td>San Diego-Chula Vista-Carlsbad, CA</td>
+                        <td>3,298,634</td>
+                    </tr>
+                    <tr>
+                        <td class="rank">18</td>
+                        <td>Tampa-St. Petersburg-Clearwater, FL</td>
+                        <td>3,175,275</td>
+                    </tr>
+                    <tr>
+                        <td class="rank">19</td>
+                        <td>Denver-Aurora-Lakewood, CO</td>
+                        <td>2,963,821</td>
+                    </tr>
+                    <tr>
+                        <td class="rank">20</td>
+                        <td>St. Louis, MO-IL</td>
+                        <td>2,820,253</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="highlight-box">
+                <strong>Metro vs. City:</strong> The New York metro area is nearly 20 million people, while New York City proper is about 8.3 million. Metro areas better represent the true economic and population centers of urban regions.
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2>Cities by Region</h2>
+
+            <div class="region-section">
+                <h3>Northeast Cities</h3>
+                <p>The Northeast Corridor is the most densely populated urban region in the U.S., stretching from Boston to Washington D.C.</p>
+                <ul>
+                    <li><strong>New York, NY:</strong> Financial capital, cultural center, most populous city</li>
+                    <li><strong>Philadelphia, PA:</strong> Historic city, major port, birthplace of American democracy</li>
+                    <li><strong>Boston, MA:</strong> Education and innovation hub, oldest major U.S. city</li>
+                    <li><strong>Washington, D.C.:</strong> Nation's capital, center of federal government</li>
+                    <li><strong>Baltimore, MD:</strong> Major seaport, historic industrial city</li>
+                </ul>
+            </div>
+
+            <div class="region-section">
+                <h3>Southeast Cities</h3>
+                <p>The Sunbelt region has experienced rapid growth, with cities like Charlotte and Atlanta emerging as major business centers.</p>
+                <ul>
+                    <li><strong>Jacksonville, FL:</strong> Largest city by area in contiguous U.S.</li>
+                    <li><strong>Charlotte, NC:</strong> Major banking center, second-largest financial hub</li>
+                    <li><strong>Atlanta, GA:</strong> Transportation hub, business capital of the South</li>
+                    <li><strong>Miami, FL:</strong> Gateway to Latin America, cruise capital</li>
+                    <li><strong>Memphis, TN:</strong> Music heritage, major distribution center</li>
+                </ul>
+            </div>
+
+            <div class="region-section">
+                <h3>Midwest Cities</h3>
+                <p>Traditional manufacturing and industrial centers, with Chicago standing as the region's dominant metropolis.</p>
+                <ul>
+                    <li><strong>Chicago, IL:</strong> Third-largest city, transportation and business hub</li>
+                    <li><strong>Columbus, OH:</strong> State capital, education and research center</li>
+                    <li><strong>Indianapolis, IN:</strong> Crossroads of America, motorsports capital</li>
+                    <li><strong>Detroit, MI:</strong> Motor City, automotive industry center</li>
+                    <li><strong>Milwaukee, WI:</strong> Brewing heritage, manufacturing center</li>
+                </ul>
+            </div>
+
+            <div class="region-section">
+                <h3>Southwest Cities</h3>
+                <p>Fast-growing cities in Texas and Arizona dominate this region, benefiting from favorable business climates and warm weather.</p>
+                <ul>
+                    <li><strong>Houston, TX:</strong> Energy capital, space center, major port</li>
+                    <li><strong>Phoenix, AZ:</strong> Fifth-largest city, rapid population growth</li>
+                    <li><strong>San Antonio, TX:</strong> Military center, tourism and culture</li>
+                    <li><strong>Dallas, TX:</strong> Business and finance hub, telecommunications center</li>
+                    <li><strong>Austin, TX:</strong> Tech hub, state capital, music scene</li>
+                </ul>
+            </div>
+
+            <div class="region-section">
+                <h3>West Coast Cities</h3>
+                <p>Technology, entertainment, and trade define the Pacific Coast's major urban centers.</p>
+                <ul>
+                    <li><strong>Los Angeles, CA:</strong> Entertainment capital, second-largest city</li>
+                    <li><strong>San Diego, CA:</strong> Major naval base, biotech center</li>
+                    <li><strong>San Jose, CA:</strong> Heart of Silicon Valley, tech capital</li>
+                    <li><strong>San Francisco, CA:</strong> Financial and tech hub, cultural icon</li>
+                    <li><strong>Seattle, WA:</strong> Tech center, major port, coffee culture</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2>Fastest Growing Cities</h2>
+
+            <p>These cities have experienced the highest percentage growth in recent years, reflecting migration patterns and economic development:</p>
+
+            <h3>Population Boom Cities (2020-2023)</h3>
+            <ol>
+                <li><strong>Georgetown, TX:</strong> 14.4% growth (Austin suburb)</li>
+                <li><strong>Leander, TX:</strong> 12.1% growth (Austin suburb)</li>
+                <li><strong>Queen Creek, AZ:</strong> 11.9% growth (Phoenix suburb)</li>
+                <li><strong>Fort Myers, FL:</strong> 10.5% growth</li>
+                <li><strong>Apex, NC:</strong> 9.8% growth (Raleigh suburb)</li>
+            </ol>
+
+            <h3>Fastest Growing Major Cities</h3>
+            <ul>
+                <li><strong>Phoenix, AZ:</strong> Gained over 100,000 residents</li>
+                <li><strong>San Antonio, TX:</strong> Consistent double-digit growth</li>
+                <li><strong>Austin, TX:</strong> Tech boom driving population increase</li>
+                <li><strong>Fort Worth, TX:</strong> Part of booming DFW metroplex</li>
+                <li><strong>Charlotte, NC:</strong> Banking and business growth</li>
+            </ul>
+
+            <div class="highlight-box">
+                <strong>Sunbelt Migration:</strong> Southern and southwestern cities continue to grow rapidly as people migrate from colder, more expensive regions seeking jobs, lower taxes, and better weather.
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2>Cities by State</h2>
+
+            <h3>States with Most Large Cities (100,000+ population)</h3>
+            <ul>
+                <li><strong>California:</strong> 73 cities</li>
+                <li><strong>Texas:</strong> 38 cities</li>
+                <li><strong>Florida:</strong> 22 cities</li>
+                <li><strong>Arizona:</strong> 10 cities</li>
+                <li><strong>North Carolina:</strong> 10 cities</li>
+            </ul>
+
+            <h3>State Capitals vs. Largest Cities</h3>
+            <p>In many states, the capital is not the largest city:</p>
+            <ul>
+                <li><strong>New York:</strong> Capital is Albany, largest is New York City</li>
+                <li><strong>California:</strong> Capital is Sacramento, largest is Los Angeles</li>
+                <li><strong>Illinois:</strong> Capital is Springfield, largest is Chicago</li>
+                <li><strong>Pennsylvania:</strong> Capital is Harrisburg, largest is Philadelphia</li>
+                <li><strong>Washington:</strong> Capital is Olympia, largest is Seattle</li>
+                <li><strong>Florida:</strong> Capital is Tallahassee, largest is Jacksonville</li>
+            </ul>
+        </div>
+
+        <div class="content-section">
+            <h2>Urban Trends and Demographics</h2>
+
+            <h3>Urbanization in America</h3>
+            <p>The United States has become increasingly urbanized over the past century:</p>
+            <ul>
+                <li><strong>1900:</strong> 39.6% of Americans lived in urban areas</li>
+                <li><strong>1950:</strong> 64% urban population</li>
+                <li><strong>2000:</strong> 79% urban population</li>
+                <li><strong>2023:</strong> 83% urban population</li>
+            </ul>
+
+            <h3>Megacities and Megaregions</h3>
+            <p>The concept of megaregions represents interconnected metropolitan areas forming economic and cultural corridors:</p>
+
+            <p><strong>Northeast Megaregion (BosWash):</strong></p>
+            <ul>
+                <li>Boston to Washington D.C.</li>
+                <li>Population: 50+ million</li>
+                <li>Includes New York, Philadelphia, Baltimore</li>
+            </ul>
+
+            <p><strong>Great Lakes Megaregion:</strong></p>
+            <ul>
+                <li>Chicago to Pittsburgh</li>
+                <li>Population: 54+ million</li>
+                <li>Major manufacturing and trade corridor</li>
+            </ul>
+
+            <p><strong>Southern California Megaregion:</strong></p>
+            <ul>
+                <li>Los Angeles to San Diego</li>
+                <li>Population: 23+ million</li>
+                <li>Entertainment, tech, and trade</li>
+            </ul>
+
+            <h3>Economic Specialization</h3>
+            <p>Major cities often specialize in particular industries:</p>
+            <ul>
+                <li><strong>Finance:</strong> New York, Charlotte, Chicago</li>
+                <li><strong>Technology:</strong> San Francisco/San Jose, Seattle, Austin</li>
+                <li><strong>Healthcare:</strong> Houston, Nashville, Boston</li>
+                <li><strong>Entertainment:</strong> Los Angeles, Nashville</li>
+                <li><strong>Aerospace:</strong> Seattle, Houston, Los Angeles</li>
+                <li><strong>Energy:</strong> Houston, Denver, Oklahoma City</li>
+            </ul>
+        </div>
+
+        <div class="content-section">
+            <h2>Frequently Asked Questions</h2>
+
+            <h3>What is the largest city in the United States?</h3>
+            <p>New York City is the largest city by population with about 8.3 million people in the city proper and nearly 20 million in the metropolitan area. It's also the most densely populated major city in the U.S.</p>
+
+            <h3>Which U.S. city has the largest land area?</h3>
+            <p>Sitka, Alaska has the largest land area of any U.S. city at 2,870 square miles. Among cities in the contiguous 48 states, Jacksonville, Florida is the largest at 747 square miles.</p>
+
+            <h3>What is the fastest growing city in America?</h3>
+            <p>Georgetown, Texas (near Austin) has been the fastest growing city in recent years, with population growth exceeding 14% between 2020-2023. Among major cities, Phoenix has seen the largest absolute population increase.</p>
+
+            <h3>Which state has the most cities over 100,000 population?</h3>
+            <p>California has 73 cities with populations over 100,000, more than any other state. Texas is second with 38 cities, and Florida is third with 22 cities.</p>
+
+            <h3>What is a Metropolitan Statistical Area (MSA)?</h3>
+            <p>An MSA is a geographical region with a relatively high population density at its core and close economic ties throughout the area. It typically consists of a city and its surrounding suburbs and communities that are socially and economically integrated.</p>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Map United States</h3>
+                    <p>Your comprehensive resource for U.S. geography, maps, and state information.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="/states/">Browse States</a></li>
+                        <li><a href="/maps/">Interactive Maps</a></li>
+                        <li><a href="/quiz/">Geography Quiz</a></li>
+                        <li><a href="/compare/">Compare States</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="/download/">Printable Maps</a></li>
+                        <li><a href="/about/">About Us</a></li>
+                        <li><a href="/privacy/">Privacy Policy</a></li>
+                        <li><a href="/contact/">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Map United States. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/assets/js/utils.js" defer></script>
+    <script>
+        (function() {
+            var s = document.createElement('script');
+            s.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+            s.async = true;
+            s.onload = function() {
+                initCitiesMap();
+            };
+            document.body.appendChild(s);
+        })();
+
+        function initCitiesMap() {
+            const map = L.map('cities-map', {
+                attributionControl: false
+            }).setView([37.8, -96], 4);
+
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                maxZoom: 19
+            }).addTo(map);
+
+            // Top 100 cities with coordinates and population
+            const majorCities = [
+                { name: 'New York', state: 'NY', lat: 40.7128, lng: -74.0060, pop: 8336817 },
+                { name: 'Los Angeles', state: 'CA', lat: 34.0522, lng: -118.2437, pop: 3898747 },
+                { name: 'Chicago', state: 'IL', lat: 41.8781, lng: -87.6298, pop: 2746388 },
+                { name: 'Houston', state: 'TX', lat: 29.7604, lng: -95.3698, pop: 2304580 },
+                { name: 'Phoenix', state: 'AZ', lat: 33.4484, lng: -112.0740, pop: 1608139 },
+                { name: 'Philadelphia', state: 'PA', lat: 39.9526, lng: -75.1652, pop: 1603797 },
+                { name: 'San Antonio', state: 'TX', lat: 29.4241, lng: -98.4936, pop: 1434625 },
+                { name: 'San Diego', state: 'CA', lat: 32.7157, lng: -117.1611, pop: 1386932 },
+                { name: 'Dallas', state: 'TX', lat: 32.7767, lng: -96.7970, pop: 1304379 },
+                { name: 'San Jose', state: 'CA', lat: 37.3382, lng: -121.8863, pop: 1013240 },
+                { name: 'Austin', state: 'TX', lat: 30.2672, lng: -97.7431, pop: 961855 },
+                { name: 'Jacksonville', state: 'FL', lat: 30.3322, lng: -81.6557, pop: 949611 },
+                { name: 'Fort Worth', state: 'TX', lat: 32.7555, lng: -97.3308, pop: 918915 },
+                { name: 'Columbus', state: 'OH', lat: 39.9612, lng: -82.9988, pop: 905748 },
+                { name: 'Charlotte', state: 'NC', lat: 35.2271, lng: -80.8431, pop: 874579 },
+                { name: 'San Francisco', state: 'CA', lat: 37.7749, lng: -122.4194, pop: 873965 },
+                { name: 'Indianapolis', state: 'IN', lat: 39.7684, lng: -86.1581, pop: 867125 },
+                { name: 'Seattle', state: 'WA', lat: 47.6062, lng: -122.3321, pop: 749256 },
+                { name: 'Denver', state: 'CO', lat: 39.7392, lng: -104.9903, pop: 711463 },
+                { name: 'Oklahoma City', state: 'OK', lat: 35.4676, lng: -97.5164, pop: 687725 },
+                { name: 'Nashville', state: 'TN', lat: 36.1627, lng: -86.7816, pop: 670820 },
+                { name: 'Washington', state: 'DC', lat: 38.9072, lng: -77.0369, pop: 670050 },
+                { name: 'Boston', state: 'MA', lat: 42.3601, lng: -71.0589, pop: 650706 },
+                { name: 'El Paso', state: 'TX', lat: 31.7619, lng: -106.4850, pop: 678815 },
+                { name: 'Las Vegas', state: 'NV', lat: 36.1699, lng: -115.1398, pop: 641903 },
+                { name: 'Portland', state: 'OR', lat: 45.5152, lng: -122.6784, pop: 635067 },
+                { name: 'Detroit', state: 'MI', lat: 42.3314, lng: -83.0458, pop: 639111 },
+                { name: 'Memphis', state: 'TN', lat: 35.1495, lng: -90.0490, pop: 633104 },
+                { name: 'Louisville', state: 'KY', lat: 38.2527, lng: -85.7585, pop: 617638 },
+                { name: 'Baltimore', state: 'MD', lat: 39.2904, lng: -76.6122, pop: 585708 },
+                { name: 'Milwaukee', state: 'WI', lat: 43.0389, lng: -87.9065, pop: 577222 },
+                { name: 'Albuquerque', state: 'NM', lat: 35.0844, lng: -106.6504, pop: 564559 },
+                { name: 'Tucson', state: 'AZ', lat: 32.2226, lng: -110.9747, pop: 542629 },
+                { name: 'Fresno', state: 'CA', lat: 36.7378, lng: -119.7871, pop: 542107 },
+                { name: 'Mesa', state: 'AZ', lat: 33.4152, lng: -111.8315, pop: 504258 },
+                { name: 'Sacramento', state: 'CA', lat: 38.5816, lng: -121.4944, pop: 524943 },
+                { name: 'Atlanta', state: 'GA', lat: 33.7490, lng: -84.3880, pop: 496461 },
+                { name: 'Kansas City', state: 'MO', lat: 39.0997, lng: -94.5786, pop: 508090 },
+                { name: 'Colorado Springs', state: 'CO', lat: 38.8339, lng: -104.8214, pop: 478961 },
+                { name: 'Raleigh', state: 'NC', lat: 35.7796, lng: -78.6382, pop: 467665 },
+                { name: 'Omaha', state: 'NE', lat: 41.2565, lng: -95.9345, pop: 486051 },
+                { name: 'Miami', state: 'FL', lat: 25.7617, lng: -80.1918, pop: 449514 },
+                { name: 'Long Beach', state: 'CA', lat: 33.7701, lng: -118.1937, pop: 466742 },
+                { name: 'Virginia Beach', state: 'VA', lat: 36.8529, lng: -75.9780, pop: 450224 },
+                { name: 'Oakland', state: 'CA', lat: 37.8044, lng: -122.2712, pop: 430666 },
+                { name: 'Minneapolis', state: 'MN', lat: 44.9778, lng: -93.2650, pop: 425336 },
+                { name: 'Tulsa', state: 'OK', lat: 36.1540, lng: -95.9928, pop: 413066 },
+                { name: 'Tampa', state: 'FL', lat: 27.9506, lng: -82.4572, pop: 398173 },
+                { name: 'Arlington', state: 'TX', lat: 32.7357, lng: -97.1081, pop: 394266 },
+                { name: 'New Orleans', state: 'LA', lat: 29.9511, lng: -90.0715, pop: 383997 },
+                { name: 'Wichita', state: 'KS', lat: 37.6872, lng: -97.3301, pop: 397532 },
+                { name: 'Cleveland', state: 'OH', lat: 41.4993, lng: -81.6944, pop: 372624 },
+                { name: 'Bakersfield', state: 'CA', lat: 35.3733, lng: -119.0187, pop: 403455 },
+                { name: 'Aurora', state: 'CO', lat: 39.7294, lng: -104.8319, pop: 386261 },
+                { name: 'Anaheim', state: 'CA', lat: 33.8366, lng: -117.9143, pop: 346824 },
+                { name: 'Honolulu', state: 'HI', lat: 21.3099, lng: -157.8581, pop: 350964 },
+                { name: 'Santa Ana', state: 'CA', lat: 33.7455, lng: -117.8677, pop: 310227 },
+                { name: 'Riverside', state: 'CA', lat: 33.9533, lng: -117.3962, pop: 314998 },
+                { name: 'Corpus Christi', state: 'TX', lat: 27.8006, lng: -97.3964, pop: 317863 },
+                { name: 'Lexington', state: 'KY', lat: 38.0406, lng: -84.5037, pop: 322570 },
+                { name: 'St. Louis', state: 'MO', lat: 38.6270, lng: -90.1994, pop: 301578 },
+                { name: 'Pittsburgh', state: 'PA', lat: 40.4406, lng: -79.9959, pop: 302971 },
+                { name: 'Anchorage', state: 'AK', lat: 61.2181, lng: -149.9003, pop: 291538 },
+                { name: 'Cincinnati', state: 'OH', lat: 39.1031, lng: -84.5120, pop: 309317 },
+                { name: 'St. Paul', state: 'MN', lat: 44.9537, lng: -93.0900, pop: 311527 },
+                { name: 'Greensboro', state: 'NC', lat: 36.0726, lng: -79.7920, pop: 299035 }
+            ];
+
+            function getMarkerSize(population) {
+                if (population > 5000000) return 16;
+                if (population > 2000000) return 14;
+                if (population > 1000000) return 12;
+                if (population > 500000) return 10;
+                return 8;
+            }
+
+            function formatPopulation(pop) {
+                if (pop >= 1000000) {
+                    return (pop / 1000000).toFixed(2) + 'M';
+                } else if (pop >= 1000) {
+                    return (pop / 1000).toFixed(0) + 'K';
+                }
+                return pop.toLocaleString();
+            }
+
+            // Add markers for each city
+            majorCities.forEach(city => {
+                const markerSize = getMarkerSize(city.pop);
+
+                const marker = L.circleMarker([city.lat, city.lng], {
+                    radius: markerSize / 2,
+                    fillColor: '#2563eb',
+                    color: '#fff',
+                    weight: 2,
+                    opacity: 1,
+                    fillOpacity: 0.8
+                }).addTo(map);
+
+                marker.bindPopup(`
+                    <div class="popup-title">${city.name}</div>
+                    <div class="popup-state">${city.state}</div>
+                    <div class="popup-pop">Population: ${formatPopulation(city.pop)}</div>
+                `);
+            });
+        }
+    </script>
+</body>
+</html>

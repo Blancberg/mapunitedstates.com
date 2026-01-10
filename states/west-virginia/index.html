@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore West Virginia's interactive map featuring Charleston, the New River Gorge, and Appalachian Mountains. Discover the Mountain State's coal heritage, whitewater rafting, and country roads.">
+  <meta name="keywords" content="west virginia map, charleston, new river gorge, mountain state, appalachian mountains, coal mining, country roads, whitewater rafting, harpers ferry">
+
+  <meta property="og:title" content="West Virginia Map - The Mountain State | Appalachia & New River Gorge">
+  <meta property="og:description" content="Interactive map of West Virginia showing Charleston, mountain ranges, and major cities. Explore Appalachian heritage and outdoor adventure.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mapunitedstates.com/states/west-virginia/">
+
+  <link rel="canonical" href="https://mapunitedstates.com/states/west-virginia/">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32x32.png">
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#2563eb">
+
+  <title>West Virginia Map - Mountain State, Coal Heritage & New River Gorge | Map United States</title>
+
+  <style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{font-size:16px;-webkit-text-size-adjust:100%}body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;line-height:1.6;color:#1f2937;background:#fff}.container{max-width:1280px;margin:0 auto;padding:0 1rem}.header{background:#fff;border-bottom:1px solid #e5e7eb;position:sticky;top:0;z-index:100}.nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 0}.logo{font-size:1.25rem;font-weight:700;color:#2563eb;text-decoration:none}h1,h2,h3{font-weight:700;line-height:1.2;color:#111827}h1{font-size:2.5rem;margin-bottom:1rem}@media(max-width:768px){h1{font-size:2rem}}.leaflet-control-attribution{display:none!important}</style>
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" media="print" onload="this.media='all'">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Place",
+    "name": "West Virginia",
+    "alternateName": "The Mountain State",
+    "description": "West Virginia is the 39th most populous state, known as the Mountain State for its rugged Appalachian terrain. Home to Charleston, New River Gorge National Park, Harpers Ferry, famous for coal mining heritage, country roads, whitewater rafting, and Appalachian culture. The only state formed by seceding from a Confederate state during the Civil War.",
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": "38.5976",
+      "longitude": "-80.4549"
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "addressRegion": "WV",
+      "addressCountry": "US"
+    }
+  }
+  </script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9SES92580W"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-9SES92580W');
+</script></head>
+<body>
+  <a href="#main-content" class="skip-to-content">Skip to main content</a>
+
+  <header class="header">
+    <nav class="nav container">
+      <a href="/" class="logo">Map United States</a>
+      <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-menu">
+        <li><a href="/">Home</a></li>
+        <li><a href="/maps/time-zones/">Time Zones</a></li>
+        <li><a href="/compare/">Compare States</a></li>
+        <li><a href="/quiz/">Quiz</a></li>
+        <li><a href="/download/">Downloads</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span class="separator">/</span>
+        <a href="/">States</a>
+        <span class="separator">/</span>
+        <span aria-current="page">West Virginia</span>
+      </nav>
+
+      <article>
+        <header class="page-header">
+          <h1>West Virginia - The Mountain State</h1>
+          <p class="lead">Rugged Appalachian beauty, coal heritage, and country roads</p>
+        </header>
+
+        <div class="grid grid-2">
+          <div class="card">
+            <h2>Quick Facts</h2>
+            <table class="info-table">
+              <tr><th>Capital</th><td>Charleston</td></tr>
+              <tr><th>Largest City</th><td>Charleston</td></tr>
+              <tr><th>Population</th><td>1,770,071 (2023)</td></tr>
+              <tr><th>Area</th><td>24,230 sq mi</td></tr>
+              <tr><th>Statehood</th><td>June 20, 1863 (35th)</td></tr>
+              <tr><th>Nickname</th><td>The Mountain State</td></tr>
+              <tr><th>Time Zone</th><td>Eastern (ET)</td></tr>
+              <tr><th>State Motto</th><td>"Montani Semper Liberi" (Mountaineers Are Always Free)</td></tr>
+            </table>
+          </div>
+
+          <div class="map-container">
+            <div id="wv-map" style="height: 400px; border-radius: 8px; border: 2px solid #e5e7eb;"></div>
+            <p class="map-caption">Interactive map of West Virginia showing major cities</p>
+          </div>
+        </div>
+
+        <section class="section">
+          <h2>About West Virginia</h2>
+          <p>West Virginia, officially the State of West Virginia, is located entirely within the Appalachian Mountains in the eastern United States. With approximately 1.8 million residents, it is the only state to lie entirely within a mountain range. Charleston serves as both the state capital and largest city. West Virginia earned its nickname "The Mountain State" from its mountainous terrain—the state has the highest average elevation east of the Mississippi River.</p>
+
+          <p>West Virginia has a unique origin story among American states. It was formed during the Civil War when the northwestern counties of Virginia refused to secede from the Union along with the rest of Virginia in 1861. These pro-Union counties organized their own government and were admitted as the 35th state on June 20, 1863, making West Virginia the only state to form by seceding from a Confederate state. This history reflects the complex regional, economic, and political divisions that defined the Civil War era.</p>
+
+          <div class="info-box mt-3">
+            <h3>Geography & Climate</h3>
+            <p>West Virginia is characterized by rugged mountains, narrow valleys, and winding rivers. The climate is humid continental with four distinct seasons. Major geographic features include:</p>
+            <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+              <li>Highest point: Spruce Knob (4,863 ft), highest point in Appalachian Mountains</li>
+              <li>Major rivers: Ohio, Kanawha, Monongahela, New, Potomac</li>
+              <li>New River: One of world's oldest rivers, flows north, carved spectacular gorge</li>
+              <li>Most mountainous state east of Mississippi, average elevation 1,500 feet</li>
+              <li>Parts of four physiographic provinces: Appalachian Plateau, Ridge-and-Valley, Blue Ridge, and Great Valley</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>New River Gorge National Park</h2>
+          <p>New River Gorge, designated as America's newest national park in 2020, showcases some of the most spectacular scenery in the eastern United States. The New River, despite its name, is actually one of the oldest rivers in the world, estimated to be 260-325 million years old. It carved a deep, dramatic gorge through the Appalachian Plateau, creating 70,000 acres of rugged beauty with cliffs up to 1,000 feet high and Class V rapids for whitewater enthusiasts.</p>
+
+          <p>The New River Gorge Bridge, spanning 3,030 feet across the gorge at a height of 876 feet, was the world's longest single-span arch bridge when completed in 1977 and remains an engineering marvel. Each October, the bridge closes to traffic for Bridge Day, when thousands gather to watch BASE jumpers leap from the span—one of the few days each year when BASE jumping is legal anywhere in the United States. The event attracts over 80,000 spectators and jumpers from around the world.</p>
+
+          <p>The gorge offers world-class rock climbing with over 1,400 established routes on Nuttall sandstone cliffs. Towns like Fayetteville have transformed from coal-dependent communities into outdoor recreation hubs, with rock climbing guides, rafting outfitters, and adventure tourism now driving the local economy. The area also preserves important industrial heritage, with abandoned coal tipples, mining towns, and railroad structures telling the story of the coal boom that shaped West Virginia's 20th century.</p>
+        </section>
+
+        <section class="section">
+          <h2>Coal Mining Heritage</h2>
+          <p>Coal mining defined West Virginia's economy, culture, and identity for over a century. The state's abundant coal deposits, particularly high-quality bituminous coal, fueled America's industrial revolution, powered steel mills, generated electricity, and heated homes. At its peak in the 1940s-1950s, West Virginia produced over 170 million tons of coal annually, and the industry employed over 125,000 miners. Mining communities developed their own distinct culture, with strong unions, close-knit neighborhoods, and shared hardships.</p>
+
+          <p>The life of a coal miner was dangerous and demanding. Mine disasters punctuated West Virginia history, including the 1907 Monongah mining disaster that killed 362 men and boys—the worst industrial accident in American history. These tragedies led to improved safety regulations and strengthened the United Mine Workers of America (UMWA), which fought for better wages, conditions, and benefits. The labor struggles in West Virginia coal fields, including the 1921 Battle of Blair Mountain—the largest armed uprising in America since the Civil War—are pivotal chapters in American labor history.</p>
+
+          <p>Coal mining remains part of West Virginia's economy, though employment has declined dramatically due to mechanization, cheaper natural gas, environmental regulations, and exhaustion of the most accessible seams. The state continues producing significant coal, particularly metallurgical coal for steelmaking. Communities are working to diversify economically while preserving mining heritage through museums like the Beckley Exhibition Coal Mine and the Coal Heritage Trail, which documents the industry's profound impact on the state and nation.</p>
+        </section>
+
+        <section class="section">
+          <h2>Harpers Ferry & Civil War History</h2>
+          <p>Harpers Ferry, located at the confluence of the Potomac and Shenandoah Rivers where West Virginia, Maryland, and Virginia meet, played a pivotal role in American history. In 1859, abolitionist John Brown led a raid on the federal armory at Harpers Ferry, intending to spark a slave rebellion. The raid failed when U.S. Marines led by Colonel Robert E. Lee captured Brown, but the event deepened sectional tensions and became a catalyst for the Civil War, which began just 18 months later.</p>
+
+          <p>During the Civil War, Harpers Ferry changed hands eight times between Union and Confederate forces due to its strategic position and vital railroad connections. The war devastated the town, leaving it largely in ruins. The conflict also split Virginia, with western counties loyal to the Union forming West Virginia in 1863. This division reflected deep economic and cultural differences—western Virginia's terrain discouraged plantation agriculture and slavery, creating different interests than eastern Virginia's Tidewater plantation society.</p>
+
+          <p>Today, Harpers Ferry National Historical Park preserves this rich history. The town retains much of its 19th-century character with restored buildings, museums, and stunning views where Thomas Jefferson once stood and declared the scene "worth a voyage across the Atlantic." The Appalachian Trail crosses through Harpers Ferry, and the town is home to the Appalachian Trail Conservancy headquarters, making it a spiritual halfway point for through-hikers walking from Georgia to Maine.</p>
+        </section>
+
+        <section class="section">
+          <h2>Country Roads & Appalachian Culture</h2>
+          <p>West Virginia is immortalized in John Denver's iconic song "Take Me Home, Country Roads," which has become an unofficial state anthem. Though Denver had never visited West Virginia when he wrote the song in 1971, it perfectly captures the longing for the state's mountain beauty and the deep connection West Virginians feel to their homeland. The song is played at West Virginia University football games, where 60,000 fans sing along, often bringing visitors to tears with the emotional display of state pride.</p>
+
+          <p>Appalachian culture runs deep in West Virginia, shaped by Scots-Irish, German, and English settlers who moved into the mountains during the 18th and 19th centuries. This heritage is preserved through traditional music, particularly bluegrass and old-time string bands, crafts like quilting and basket weaving, and foodways featuring dishes like ramps (wild leeks), cornbread, stack cake, and pepperoni rolls (a West Virginia original invented in coal mining communities). The state's mountain dialect preserves older English words and pronunciations rarely heard elsewhere.</p>
+
+          <p>West Virginia's Appalachian culture values self-reliance, family, and community. The state has produced remarkable cultural contributions including the storytelling of Pearl S. Buck (Nobel Prize-winning author), the fiddle music of Clark Kessinger, and contemporary artists like Kathy Mattea and Brad Paisley. The Augusta Heritage Center at Davis & Elkins College preserves traditional Appalachian arts through workshops in music, dance, crafts, and foodways, ensuring these traditions pass to new generations.</p>
+        </section>
+
+        <section class="section">
+          <h2>Outdoor Recreation Paradise</h2>
+          <p>West Virginia has transformed into an outdoor recreation destination, leveraging its mountain terrain for adventure tourism. The state offers world-class whitewater rafting on rivers including the New River, Gauley River (home to annual "Gauley Season" featuring big water rapids), and Cheat River. The Gauley River's dam-controlled releases create some of the most challenging whitewater in eastern North America, attracting expert rafters and kayakers from around the world.</p>
+
+          <p>Mountain biking has exploded in West Virginia, with the Hatfield-McCoy Trail System offering over 700 miles of trails through reclaimed mining lands in southern West Virginia. This vast network transformed economically depressed coal towns into recreation hubs, bringing tourism dollars and jobs. Similarly, Snowshoe Mountain Resort offers the mid-Atlantic's best skiing and snowboarding, with over 250 inches of annual snowfall and 244 skiable acres at elevations up to 4,848 feet.</p>
+
+          <p>Fishing, hunting, and hiking opportunities abound across West Virginia's extensive public lands, including Monongahela National Forest covering nearly one million acres. The Cranberry Glades Botanical Area preserves a unique high-elevation bog ecosystem, while Seneca Rocks offers iconic rock climbing on a 900-foot quartzite fin. The state's rural character, low population density, and mountain geography create a haven for those seeking solitude, natural beauty, and outdoor adventure.</p>
+        </section>
+
+        <section class="section">
+          <h2>Major Cities</h2>
+          <div class="grid grid-3">
+            <div class="card">
+              <h3>Charleston</h3>
+              <p><strong>Population:</strong> 46,838<br>
+              <strong>Metro Area:</strong> 208,089<br>
+              State capital and largest city, cultural and economic center</p>
+            </div>
+            <div class="card">
+              <h3>Huntington</h3>
+              <p><strong>Population:</strong> 45,325<br>
+              <strong>Metro Area:</strong> 359,862<br>
+              Ohio River port, Marshall University, industrial heritage</p>
+            </div>
+            <div class="card">
+              <h3>Morgantown</h3>
+              <p><strong>Population:</strong> 30,347<br>
+              <strong>Metro Area:</strong> 138,176<br>
+              West Virginia University, tech growth, college town</p>
+            </div>
+            <div class="card">
+              <h3>Parkersburg</h3>
+              <p><strong>Population:</strong> 29,732<br>
+              Ohio River city, petrochemical industry</p>
+            </div>
+            <div class="card">
+              <h3>Wheeling</h3>
+              <p><strong>Population:</strong> 26,771<br>
+              Historic panhandle city, first state capital</p>
+            </div>
+            <div class="card">
+              <h3>Weirton</h3>
+              <p><strong>Population:</strong> 18,458<br>
+              Northern panhandle, steel industry history</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>Counties</h2>
+          <p>West Virginia has 55 counties. Major counties include:</p>
+          <div class="grid grid-4 mt-3">
+            <div class="card"><strong>Kanawha County</strong><br>Pop: 178,686</div>
+            <div class="card"><strong>Berkeley County</strong><br>Pop: 122,076</div>
+            <div class="card"><strong>Cabell County</strong><br>Pop: 93,076</div>
+            <div class="card"><strong>Monongalia County</strong><br>Pop: 109,426</div>
+            <div class="card"><strong>Wood County</strong><br>Pop: 84,296</div>
+            <div class="card"><strong>Raleigh County</strong><br>Pop: 74,591</div>
+            <div class="card"><strong>Harrison County</strong><br>Pop: 65,921</div>
+            <div class="card"><strong>Mercer County</strong><br>Pop: 59,664</div>
+          </div>
+        </section>
+
+        <section class="section" style="background: var(--gray-50); padding: 2rem; border-radius: var(--radius-lg);">
+          <h2>Interesting Facts</h2>
+          <div class="grid grid-2" style="gap: 1rem;">
+            <div class="card">
+              <strong>🏔️ Most Mountainous State</strong>
+              <p>Only state entirely within mountains; highest average elevation east of Mississippi River</p>
+            </div>
+            <div class="card">
+              <strong>🌉 New River Gorge Bridge</strong>
+              <p>876 feet high, hosts annual Bridge Day with legal BASE jumping watched by 80,000+ people</p>
+            </div>
+            <div class="card">
+              <strong>⛏️ Coal Heritage</strong>
+              <p>Powered America's industrial revolution; Monongah 1907 disaster killed 362—worst industrial accident in U.S. history</p>
+            </div>
+            <div class="card">
+              <strong>🎵 Country Roads</strong>
+              <p>John Denver's song became unofficial anthem; sung by 60,000 fans at WVU football games</p>
+            </div>
+            <div class="card">
+              <strong>⚔️ Civil War Birth</strong>
+              <p>Only state formed by seceding from Confederate state; broke from Virginia in 1863</p>
+            </div>
+            <div class="card">
+              <strong>📿 Harpers Ferry Raid</strong>
+              <p>John Brown's 1859 raid on armory was catalyst for Civil War; Robert E. Lee captured him</p>
+            </div>
+            <div class="card">
+              <strong>🏞️ Newest National Park</strong>
+              <p>New River Gorge became 63rd national park in 2020, America's newest</p>
+            </div>
+            <div class="card">
+              <strong>🌊 Ancient River</strong>
+              <p>New River is 260-325 million years old—one of world's oldest rivers despite name</p>
+            </div>
+            <div class="card">
+              <strong>⛰️ Spruce Knob</strong>
+              <p>At 4,863 feet, highest point in Appalachian Mountains</p>
+            </div>
+            <div class="card">
+              <strong>🚵 Hatfield-McCoy Trails</strong>
+              <p>Over 700 miles of mountain bike trails on reclaimed mining lands—largest trail system in East</p>
+            </div>
+            <div class="card">
+              <strong>🥖 Pepperoni Roll</strong>
+              <p>Official state food invented in 1920s for coal miners; bread wrapped around pepperoni</p>
+            </div>
+            <div class="card">
+              <strong>⚡ Battle of Blair Mountain</strong>
+              <p>1921 coal miners' uprising—largest armed insurrection in U.S. since Civil War</p>
+            </div>
+            <div class="card">
+              <strong>🏫 West Virginia University</strong>
+              <p>Land-grant university in Morgantown, home to the Mountaineers, "Let's Go Mountaineers!"</p>
+            </div>
+            <div class="card">
+              <strong>🌿 Appalachian Trail</strong>
+              <p>Trail Conservancy headquarters in Harpers Ferry, considered spiritual midpoint of 2,200-mile trail</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>Neighboring States</h2>
+          <div class="flex gap-2" style="flex-wrap: wrap;">
+            <a href="/states/ohio/" class="btn btn-secondary">Ohio (Northwest)</a>
+            <a href="/states/pennsylvania/" class="btn btn-secondary">Pennsylvania (North)</a>
+            <a href="/states/maryland/" class="btn btn-secondary">Maryland (Northeast)</a>
+            <a href="/states/virginia/" class="btn btn-secondary">Virginia (East & South)</a>
+            <a href="/states/kentucky/" class="btn btn-secondary">Kentucky (Southwest)</a>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="card">
+            <h2>Compare West Virginia</h2>
+            <p>Compare West Virginia with other states by population, area, economy, and demographics.</p>
+            <a href="/compare/?states=west-virginia" class="btn btn-primary mt-2">Compare with Other States</a>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div>
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/compare/">Compare States</a></li>
+            <li><a href="/quiz/">Quiz</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Neighboring States</h4>
+          <ul>
+            <li><a href="/states/ohio/">Ohio</a></li>
+            <li><a href="/states/pennsylvania/">Pennsylvania</a></li>
+            <li><a href="/states/maryland/">Maryland</a></li>
+            <li><a href="/states/virginia/">Virginia</a></li>
+            <li><a href="/states/kentucky/">Kentucky</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Popular States</h4>
+          <ul>
+            <li><a href="/states/texas/">Texas</a></li>
+            <li><a href="/states/florida/">Florida</a></li>
+            <li><a href="/states/california/">California</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Map United States. Educational resource for US geography.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/utils.js" defer></script>
+  <script>
+  (function() {
+    var s = document.createElement('script');
+    s.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+    s.async = true;
+    s.onload = function() {
+      var c = document.createElement('script');
+      c.src = '/assets/js/leaflet-config.js';
+      c.onload = function() {
+        var map = initStateMap('wv-map', 'westvirginia');
+        var cities = [
+          {name: 'Charleston', coords: [38.3498, -81.6326], isCapital: true, population: '47K'},
+          {name: 'Huntington', coords: [38.4192, -82.4452], population: '45K'},
+          {name: 'Morgantown', coords: [39.6295, -79.9559], population: '30K'},
+          {name: 'Parkersburg', coords: [39.2667, -81.5615], population: '30K'},
+          {name: 'Wheeling', coords: [40.0640, -80.7209], population: '27K'},
+          {name: 'Weirton', coords: [40.4189, -80.5895], population: '18K'}
+        ];
+        if (map && typeof addCityMarkers === 'function') {
+          addCityMarkers(map, cities);
+        }
+      };
+      document.body.appendChild(c);
+    };
+    document.body.appendChild(s);
+  })();
+  </script>
+</body>
+</html>

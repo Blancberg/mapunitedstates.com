@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore Wyoming's interactive map featuring Cheyenne, Yellowstone, and Grand Teton. Discover the Cowboy State's geysers, mountains, and western heritage.">
+  <meta name="keywords" content="wyoming map, cheyenne, yellowstone, grand teton, cowboy state, old faithful, devils tower, jackson hole, rodeo">
+
+  <meta property="og:title" content="Wyoming Map - The Cowboy State | Yellowstone & Grand Teton">
+  <meta property="og:description" content="Interactive map of Wyoming showing Yellowstone and major cities. Explore America's least populous state and national park treasures.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mapunitedstates.com/states/wyoming/">
+
+  <link rel="canonical" href="https://mapunitedstates.com/states/wyoming/">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32x32.png">
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#2563eb">
+
+  <title>Wyoming Map - Cowboy State, Yellowstone & Western Heritage | Map United States</title>
+
+  <style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{font-size:16px;-webkit-text-size-adjust:100%}body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;line-height:1.6;color:#1f2937;background:#fff}.container{max-width:1280px;margin:0 auto;padding:0 1rem}.header{background:#fff;border-bottom:1px solid #e5e7eb;position:sticky;top:0;z-index:100}.nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 0}.logo{font-size:1.25rem;font-weight:700;color:#2563eb;text-decoration:none}h1,h2,h3{font-weight:700;line-height:1.2;color:#111827}h1{font-size:2.5rem;margin-bottom:1rem}@media(max-width:768px){h1{font-size:2rem}}.leaflet-control-attribution{display:none!important}</style>
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" media="print" onload="this.media='all'">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Place",
+    "name": "Wyoming",
+    "alternateName": "The Cowboy State",
+    "description": "Wyoming is the least populous state with 576,851 residents, known as the Cowboy State. Home to Cheyenne, Yellowstone (world's first national park), Grand Teton, and Devils Tower. Famous for geysers, mountain peaks, western heritage, rodeos, coal and natural gas production, and women's suffrage leadership. Tenth-largest state by area.",
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": "42.7559",
+      "longitude": "-107.3025"
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "addressRegion": "WY",
+      "addressCountry": "US"
+    }
+  }
+  </script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9SES92580W"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-9SES92580W');
+</script></head>
+<body>
+  <a href="#main-content" class="skip-to-content">Skip to main content</a>
+
+  <header class="header">
+    <nav class="nav container">
+      <a href="/" class="logo">Map United States</a>
+      <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-menu">
+        <li><a href="/">Home</a></li>
+        <li><a href="/maps/time-zones/">Time Zones</a></li>
+        <li><a href="/compare/">Compare States</a></li>
+        <li><a href="/quiz/">Quiz</a></li>
+        <li><a href="/download/">Downloads</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span class="separator">/</span>
+        <a href="/">States</a>
+        <span class="separator">/</span>
+        <span aria-current="page">Wyoming</span>
+      </nav>
+
+      <article>
+        <header class="page-header">
+          <h1>Wyoming - The Cowboy State</h1>
+          <p class="lead">Yellowstone geysers, Grand Teton peaks, and western independence</p>
+        </header>
+
+        <div class="grid grid-2">
+          <div class="card">
+            <h2>Quick Facts</h2>
+            <table class="info-table">
+              <tr><th>Capital</th><td>Cheyenne</td></tr>
+              <tr><th>Largest City</th><td>Cheyenne</td></tr>
+              <tr><th>Population</th><td>576,851 (2023)</td></tr>
+              <tr><th>Area</th><td>97,813 sq mi</td></tr>
+              <tr><th>Statehood</th><td>July 10, 1890 (44th)</td></tr>
+              <tr><th>Nickname</th><td>The Cowboy State, Equality State</td></tr>
+              <tr><th>Time Zone</th><td>Mountain (MT)</td></tr>
+              <tr><th>State Motto</th><td>"Equal Rights"</td></tr>
+            </table>
+          </div>
+
+          <div class="map-container">
+            <div id="wy-map" style="height: 400px; border-radius: 8px; border: 2px solid #e5e7eb;"></div>
+            <p class="map-caption">Interactive map of Wyoming showing major cities</p>
+          </div>
+        </div>
+
+        <section class="section">
+          <h2>About Wyoming</h2>
+          <p>Wyoming, officially the State of Wyoming, is the least populous U.S. state with only 576,851 residents despite being the tenth-largest state by area at 97,813 square miles. This creates the second-lowest population density after Alaska. Cheyenne serves as both state capital and largest city. Wyoming's sparse population concentrates in cities and towns scattered across vast distances of mountains, high plains, and basins.</p>
+
+          <p>Wyoming embodies the American West—cowboy culture, rodeos, ranching heritage, and fierce independence. The state's economy historically relied on resource extraction including coal, natural gas, oil, and trona mining, though tourism centered on Yellowstone and Grand Teton National Parks has grown increasingly important. Wyoming's motto "Equal Rights" reflects its pioneering role in women's suffrage—Wyoming Territory granted women the right to vote in 1869, fifty years before the 19th Amendment, earning the nickname "Equality State."</p>
+
+          <div class="info-box mt-3">
+            <h3>Geography & Climate</h3>
+            <p>Wyoming features high elevation plains, mountain ranges, and basins. Climate is semi-arid continental with cold winters and warm summers. Major features include:</p>
+            <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+              <li>Highest point: Gannett Peak (13,809 ft) in Wind River Range</li>
+              <li>Major rivers: Snake, Green, Yellowstone, North Platte</li>
+              <li>Continental Divide crosses Wyoming diagonally</li>
+              <li>Average elevation 6,700 feet—second-highest state average after Colorado</li>
+              <li>Yellowstone and Grand Teton National Parks in northwest corner</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>Yellowstone National Park</h2>
+          <p>Yellowstone, established in 1872, was the world's first national park, setting a precedent for conservation that spread globally. The park preserves 2.2 million acres atop a supervolcano that last erupted 640,000 years ago and remains geologically active, creating the planet's largest concentration of geysers, hot springs, mud pots, and fumaroles. Over half the world's geothermal features are in Yellowstone, including approximately 500 geysers.</p>
+
+          <p>Old Faithful, the park's most famous geyser, erupts approximately every 90 minutes, shooting 3,700-8,400 gallons of boiling water up to 185 feet high. The Grand Prismatic Spring, Yellowstone's largest hot spring at 370 feet in diameter, displays brilliant colors—blue, green, yellow, orange, red—created by thermophilic bacteria living in different temperature zones. The Yellowstone Caldera, 30 by 45 miles, is one of the largest active volcanic systems in the world, monitored continuously by geologists.</p>
+
+          <p>Beyond geothermal features, Yellowstone protects incredible wildlife including the largest concentration of mammals in the Lower 48. Approximately 5,000 bison roam Yellowstone—descendants of the last wild bison herd in America. Grizzly bears, wolves (reintroduced in 1995), elk, moose, bighorn sheep, and over 300 bird species live in the park. The Lamar Valley is called "America's Serengeti" for wildlife viewing opportunities. Over 4 million visitors annually experience Yellowstone's natural wonders, though managing tourism impacts remains challenging.</p>
+        </section>
+
+        <section class="section">
+          <h2>Grand Teton National Park</h2>
+          <p>Grand Teton National Park protects the dramatic Teton Range, which rises abruptly 7,000 feet above the valley floor with no foothills—one of the most spectacular mountain vistas in America. The Grand Teton peak reaches 13,775 feet, surrounded by a dozen peaks over 12,000 feet. The range's dramatic relief results from fault-block geology where the Tetons rose while Jackson Hole valley dropped along the Teton Fault over millions of years.</p>
+
+          <p>The Tetons provide world-class mountaineering, hiking, and backcountry skiing. Jenny Lake, a glacially-carved lake at the mountains' base, offers boat shuttles to trailheads accessing alpine lakes, hanging canyons, and summit routes. The park preserves glaciers, pristine forests, sagebrush flats, and the Snake River corridor. Wildlife includes black bears, grizzlies, moose, elk, pronghorn, and bald eagles. The Tetons' beauty attracted early photographers including Ansel Adams, whose iconic images helped popularize American wilderness.</p>
+
+          <p>Jackson Hole, the valley at the Tetons' base, evolved from ranching community to upscale resort town. Jackson attracts wealthy visitors, second-home owners, and outdoor enthusiasts, creating economic and cultural tensions between longtime residents and newcomers. Teton County has become one of America's wealthiest counties while maintaining working ranches and western heritage. The National Elk Refuge near Jackson provides winter habitat for thousands of elk that migrate from high country, offering sleigh ride tours among massive herds.</p>
+        </section>
+
+        <section class="section">
+          <h2>Devils Tower & Western Landmarks</h2>
+          <p>Devils Tower, rising 1,267 feet above the Belle Fourche River in northeastern Wyoming, is America's first national monument (designated 1906 by Theodore Roosevelt). This geological wonder formed when magma intruded into sedimentary rocks and cooled, creating columnar joints. As surrounding softer rock eroded, the igneous core remained, forming the distinctive tower with vertical columns visible from miles away.</p>
+
+          <p>The tower is sacred to over 20 Native American tribes including Lakota, Cheyenne, and Crow, who call it by various names including "Bear's Lodge." Tribal origin stories tell of girls fleeing a bear climbing onto a rock, which rose to save them while the bear's claws created the vertical grooves. Today, the monument balances recreation (rock climbing on the columns is popular), spirituality (tribes request climbing closures in June for ceremonies), and tourism (featured in "Close Encounters of the Third Kind").</p>
+
+          <p>Other Wyoming landmarks include Independence Rock, a granite dome along the Oregon Trail where pioneers carved names (the "Register of the Desert"), Fossil Butte National Monument preserving 50-million-year-old fish fossils, and the Flaming Gorge Reservoir on the Wyoming-Utah border. Medicine Bow National Forest and the Wind River Range offer wilderness hiking, fishing, and mountaineering in some of America's most remote mountains.</p>
+        </section>
+
+        <section class="section">
+          <h2>Energy Production & Economy</h2>
+          <p>Wyoming's economy heavily depends on energy and mineral extraction. The state is America's top coal producer, extracting over 40% of U.S. coal from massive Powder River Basin surface mines. Wyoming also produces significant natural gas, ranking sixth nationally, and oil from fields throughout the state. Trona mining near Green River provides sodium carbonate for glass manufacturing—Wyoming produces 90% of U.S. trona, the world's largest deposit.</p>
+
+          <p>Energy production generates substantial tax revenue, allowing Wyoming to have no personal or corporate income tax and relatively low property taxes. However, coal decline due to competition from natural gas, renewables, and declining demand creates economic challenges. Wyoming struggles to diversify beyond resource extraction, though tourism and data centers (attracted by cheap electricity and tax incentives) offer alternatives. The state invests mineral severance taxes in permanent funds to provide revenue when resources deplete.</p>
+
+          <p>Wyoming's small population and conservative political culture create unique governance. The state legislature is part-time, meeting only 40 days annually (20 days in even years), reflecting Wyoming's preference for limited government. Low population means representatives know constituents personally, and town hall governance remains viable. This intimacy creates responsive government but also challenges attracting diverse economic opportunities and addressing 21st-century issues with 19th-century institutions.</p>
+        </section>
+
+        <section class="section">
+          <h2>Cowboy Culture & Rodeo</h2>
+          <p>Wyoming embraces cowboy identity more than any other state. The bucking horse and rider on license plates, cowboy silhouettes on signs, and western wear as everyday attire reflect ranching heritage. Rodeo is Wyoming's state sport, and communities host rodeos year-round. Cheyenne Frontier Days, held annually since 1897, is the "Daddy of 'em All"—the world's largest outdoor rodeo with ten days of competition, concerts, parades, and Western celebration attracting 200,000+ visitors.</p>
+
+          <p>Wyoming's ranching economy remains significant with approximately 11,000 ranches covering millions of acres. Cattle and sheep ranching face challenges including harsh climate, predators (wolves and grizzlies), commodity price volatility, and succession as younger generations leave for urban opportunities. However, ranching culture persists through 4-H, FFA, agricultural fairs, and strong ties between rural communities. Working ranches increasingly supplement income through hunting leases, tourism, and conservation easements.</p>
+
+          <p>Western heritage is celebrated through events like Jackson Hole's Old West Days, Cody's Nite Rodeo (nightly summer rodeo), and the Buffalo Bill Center of the West in Cody, one of America's finest Western museums. The state embraces cowboy poetry, country music, and frontier mythology. While some criticize romanticizing a past built on Native displacement and environmental exploitation, Wyoming's cowboy identity remains central to state culture and economy through tourism marketing and residents' self-conception.</p>
+        </section>
+
+        <section class="section">
+          <h2>Major Cities</h2>
+          <div class="grid grid-3">
+            <div class="card">
+              <h3>Cheyenne</h3>
+              <p><strong>Population:</strong> 65,132<br>
+              Capital and largest city, Cheyenne Frontier Days, railroad history</p>
+            </div>
+            <div class="card">
+              <h3>Casper</h3>
+              <p><strong>Population:</strong> 59,038<br>
+              Second-largest city, energy industry hub, central Wyoming</p>
+            </div>
+            <div class="card">
+              <h3>Gillette</h3>
+              <p><strong>Population:</strong> 33,403<br>
+              Coal mining center, Powder River Basin, energy boom town</p>
+            </div>
+            <div class="card">
+              <h3>Laramie</h3>
+              <p><strong>Population:</strong> 31,407<br>
+              University of Wyoming, historic downtown, mountain setting</p>
+            </div>
+            <div class="card">
+              <h3>Rock Springs</h3>
+              <p><strong>Population:</strong> 23,526<br>
+              Mining history, trona production, diverse population</p>
+            </div>
+            <div class="card">
+              <h3>Sheridan</h3>
+              <p><strong>Population:</strong> 18,737<br>
+              Northern Wyoming, Bighorn Mountains, western heritage</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>Counties</h2>
+          <p>Wyoming has 23 counties. Major counties include:</p>
+          <div class="grid grid-4 mt-3">
+            <div class="card"><strong>Laramie County</strong><br>Pop: 100,512</div>
+            <div class="card"><strong>Natrona County</strong><br>Pop: 79,955</div>
+            <div class="card"><strong>Campbell County</strong><br>Pop: 47,026</div>
+            <div class="card"><strong>Sweetwater County</strong><br>Pop: 42,272</div>
+            <div class="card"><strong>Fremont County</strong><br>Pop: 39,091</div>
+            <div class="card"><strong>Albany County</strong><br>Pop: 37,066</div>
+            <div class="card"><strong>Sheridan County</strong><br>Pop: 31,245</div>
+            <div class="card"><strong>Uinta County</strong><br>Pop: 20,450</div>
+          </div>
+        </section>
+
+        <section class="section" style="background: var(--gray-50); padding: 2rem; border-radius: var(--radius-lg);">
+          <h2>Interesting Facts</h2>
+          <div class="grid grid-2" style="gap: 1rem;">
+            <div class="card"><strong>👥 Least Populous</strong><p>Only 576,851 residents—fewer people than any other state</p></div>
+            <div class="card"><strong>🌋 First National Park</strong><p>Yellowstone (1872) was world's first national park—started global conservation movement</p></div>
+            <div class="card"><strong>💧 Old Faithful</strong><p>Famous geyser erupts every 90 minutes; Yellowstone has 500 geysers—half world's total</p></div>
+            <div class="card"><strong>🏔️ Grand Teton</strong><p>Mountains rise 7,000 feet from valley floor with no foothills—most dramatic relief</p></div>
+            <div class="card"><strong>🗳️ Women's Suffrage Pioneer</strong><p>First to grant women voting rights (1869)—50 years before 19th Amendment</p></div>
+            <div class="card"><strong>🗿 Devils Tower</strong><p>America's first national monument (1906); sacred to 20+ Native tribes</p></div>
+            <div class="card"><strong>⚡ Top Coal Producer</strong><p>Produces 40% of U.S. coal from Powder River Basin surface mines</p></div>
+            <div class="card"><strong>🦬 Last Wild Bison</strong><p>Yellowstone's 5,000 bison descended from last wild American herd</p></div>
+            <div class="card"><strong>🤠 Cheyenne Frontier Days</strong><p>"Daddy of 'em All"—world's largest outdoor rodeo since 1897</p></div>
+            <div class="card"><strong>💰 No Income Tax</strong><p>No personal or corporate income tax—funded by energy/mineral taxes</p></div>
+            <div class="card"><strong>🐺 Wolf Reintroduction</strong><p>Wolves returned to Yellowstone 1995 after 70-year absence—controversial success</p></div>
+            <div class="card"><strong>📏 Second-Highest Elevation</strong><p>Average elevation 6,700 feet—second only to Colorado</p></div>
+            <div class="card"><strong>🌡️ Supervolcano</strong><p>Yellowstone Caldera 30x45 miles—last erupted 640,000 years ago, still active</p></div>
+            <div class="card"><strong>🦌 National Elk Refuge</strong><p>Near Jackson—provides winter habitat for 7,000+ elk, sleigh ride tours</p></div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>Neighboring States</h2>
+          <div class="flex gap-2" style="flex-wrap: wrap;">
+            <a href="/states/montana/" class="btn btn-secondary">Montana (North)</a>
+            <a href="/states/south-dakota/" class="btn btn-secondary">South Dakota (East)</a>
+            <a href="/states/nebraska/" class="btn btn-secondary">Nebraska (East)</a>
+            <a href="/states/colorado/" class="btn btn-secondary">Colorado (South)</a>
+            <a href="/states/utah/" class="btn btn-secondary">Utah (Southwest)</a>
+            <a href="/states/idaho/" class="btn btn-secondary">Idaho (West)</a>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="card">
+            <h2>Compare Wyoming</h2>
+            <p>Compare Wyoming with other states by population, area, economy, and demographics.</p>
+            <a href="/compare/?states=wyoming" class="btn btn-primary mt-2">Compare with Other States</a>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div>
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/compare/">Compare States</a></li>
+            <li><a href="/quiz/">Quiz</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Neighboring States</h4>
+          <ul>
+            <li><a href="/states/montana/">Montana</a></li>
+            <li><a href="/states/south-dakota/">South Dakota</a></li>
+            <li><a href="/states/nebraska/">Nebraska</a></li>
+            <li><a href="/states/colorado/">Colorado</a></li>
+            <li><a href="/states/utah/">Utah</a></li>
+            <li><a href="/states/idaho/">Idaho</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Popular States</h4>
+          <ul>
+            <li><a href="/states/texas/">Texas</a></li>
+            <li><a href="/states/florida/">Florida</a></li>
+            <li><a href="/states/california/">California</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Map United States. Educational resource for US geography.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/utils.js" defer></script>
+  <script>
+  (function() {
+    var s = document.createElement('script');
+    s.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+    s.async = true;
+    s.onload = function() {
+      var c = document.createElement('script');
+      c.src = '/assets/js/leaflet-config.js';
+      c.onload = function() {
+        var map = initStateMap('wy-map', 'wyoming');
+        var cities = [
+          {name: 'Cheyenne', coords: [41.1400, -104.8202], isCapital: true, population: '65K'},
+          {name: 'Casper', coords: [42.8501, -106.3252], population: '59K'},
+          {name: 'Gillette', coords: [44.2911, -105.5022], population: '33K'},
+          {name: 'Laramie', coords: [41.3114, -105.5911], population: '31K'},
+          {name: 'Rock Springs', coords: [41.5875, -109.2029], population: '24K'},
+          {name: 'Sheridan', coords: [44.7972, -106.9561], population: '19K'}
+        ];
+        if (map && typeof addCityMarkers === 'function') {
+          addCityMarkers(map, cities);
+        }
+      };
+      document.body.appendChild(c);
+    };
+    document.body.appendChild(s);
+  })();
+  </script>
+</body>
+</html>

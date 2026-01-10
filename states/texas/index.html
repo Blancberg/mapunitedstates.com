@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Comprehensive guide to Texas - Explore the Lone Star State's cities, counties, geography, economy, and culture. Interactive maps of Houston, Dallas, Austin, and more.">
+  <meta name="keywords" content="texas map, texas cities, austin, houston, dallas, texas counties, lone star state, texas geography">
+  <meta property="og:title" content="Texas Map - Complete Guide to the Lone Star State">
+  <meta property="og:description" content="Explore Texas with interactive maps, city guides, and comprehensive state information.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mapunitedstates.com/states/texas/">
+  <link rel="canonical" href="https://mapunitedstates.com/states/texas/">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🗺️</text></svg>">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#2563eb">
+  <title>Texas Map - Cities, Counties & Complete State Guide</title>
+  <style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{font-size:16px;-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased}body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;line-height:1.6;color:#1f2937;background:#fff}.container{max-width:1280px;margin:0 auto;padding:0 1rem}.header{background:#fff;border-bottom:1px solid #e5e7eb;position:sticky;top:0;z-index:100}.nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 0}.logo{font-size:1.25rem;font-weight:700;color:#2563eb;text-decoration:none}h1,h2,h3{font-weight:700;line-height:1.2;color:#111827}h1{font-size:2.5rem;margin-bottom:1rem}@media(max-width:768px){h1{font-size:2rem}}</style>
+  <link rel="preconnect" href="https://unpkg.com">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="/assets/css/leaflet-custom.css" media="print" onload="this.media='all'">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Place","name":"Texas","alternateName":"TX","description":"Texas, the Lone Star State, is the second-largest US state by both area and population, known for its diverse geography, strong economy, and rich cultural heritage.","geo":{"@type":"GeoCoordinates","latitude":"31.054487","longitude":"-97.563461"},"address":{"@type":"PostalAddress","addressRegion":"TX","addressCountry":"US"}}
+  </script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9SES92580W"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-9SES92580W');
+</script></head>
+<body>
+  <a href="#main-content" class="skip-to-content">Skip to main content</a>
+  <header class="header">
+    <nav class="nav container">
+      <a href="/" class="logo">🗺️ Map United States</a>
+      <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      <ul class="nav-menu">
+        <li><a href="/">Home</a></li>
+        <li><a href="/maps/time-zones/">Time Zones</a></li>
+        <li><a href="/compare/">Compare</a></li>
+        <li><a href="/quiz/">Quiz</a></li>
+        <li><a href="/download/">Downloads</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main-content">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a><span class="separator">/</span><a href="/">States</a><span class="separator">/</span><span aria-current="page">Texas</span>
+      </nav>
+      <article>
+        <header class="hero" style="text-align: left; background: linear-gradient(135deg, #dbeafe 0%, #eff6ff 100%); padding: 2rem; border-radius: 12px; margin-top: 1rem;">
+          <h1>Texas - The Lone Star State</h1>
+          <p style="font-size: 1.125rem; color: var(--gray-700); margin-top: 0.5rem;"><strong>Capital:</strong> Austin | <strong>Abbreviation:</strong> TX | <strong>Region:</strong> South | <strong>Population:</strong> 30.0 million</p>
+        </header>
+        <div class="grid grid-2 mt-4">
+          <div class="card">
+            <h2>Quick Facts</h2>
+            <table class="data-table">
+              <tbody>
+                <tr><td><strong>Population</strong></td><td>30,029,572</td></tr>
+                <tr><td><strong>Area</strong></td><td>268,596 sq mi (695,662 km²)</td></tr>
+                <tr><td><strong>Population Rank</strong></td><td>2nd</td></tr>
+                <tr><td><strong>Area Rank</strong></td><td>2nd largest</td></tr>
+                <tr><td><strong>Capital</strong></td><td>Austin</td></tr>
+                <tr><td><strong>Largest City</strong></td><td>Houston (2.3M)</td></tr>
+                <tr><td><strong>Statehood</strong></td><td>December 29, 1845 (28th state)</td></tr>
+                <tr><td><strong>Time Zones</strong></td><td>Central & Mountain</td></tr>
+                <tr><td><strong>State Nickname</strong></td><td>The Lone Star State</td></tr>
+                <tr><td><strong>GDP</strong></td><td>$2.4 trillion (2nd)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="map-container">
+            <h2>Interactive Map</h2>
+            <div class="map-wrapper"><div id="tx-map" style="width: 100%; height: 400px;"></div></div>
+            <p class="text-center mt-2" style="font-size: 0.875rem; color: var(--gray-500);">🔴 Austin (Capital) | Major cities across Texas</p>
+          </div>
+        </div>
+        <section class="section">
+          <h2>About Texas</h2>
+          <p>Texas is the second-largest state in the United States by both area and population, covering 268,596 square miles with over 30 million residents. The state capital is Austin, a rapidly growing technology and cultural hub, while Houston is the largest city and fourth-largest in the entire nation. Texas's motto "Friendship" derives from the Caddo word "Tejas," meaning friends.</p>
+          <p>Texas has the second-largest economy in the United States with a GDP of approximately $2.4 trillion. If Texas were an independent nation, it would rank as the world's 8th largest economy. The state is a global leader in energy production (oil and natural gas), technology, aerospace, agriculture, and manufacturing. Major Fortune 500 companies headquartered in Texas include ExxonMobil, AT&T, Dell, American Airlines, and many others.</p>
+          <p>The state's geography is remarkably diverse, encompassing Gulf Coast beaches, pine forests of East Texas, Hill Country, vast plains, deserts of West Texas, and the Rio Grande Valley. Texas borders four US states and shares a 1,200-mile international border with Mexico, making it a crucial gateway for international trade.</p>
+          <div class="info-box mt-3">
+            <h3>Geography & Climate</h3>
+            <p>Texas features extraordinary geographic diversity across its massive territory:</p>
+            <ul style="margin-left: 1.5rem; margin-top: 0.5rem; line-height: 1.8;">
+              <li><strong>Gulf Coast:</strong> 367 miles of coastline with beaches, ports, and barrier islands</li>
+              <li><strong>East Texas:</strong> Pine forests, lakes, humid subtropical climate</li>
+              <li><strong>Hill Country:</strong> Central region with limestone hills, springs, and rivers</li>
+              <li><strong>High Plains:</strong> Panhandle region with flat grasslands and agriculture</li>
+              <li><strong>Trans-Pecos:</strong> West Texas mountains and deserts, including Big Bend</li>
+              <li><strong>Rio Grande Valley:</strong> Subtropical southern tip, agricultural region</li>
+              <li><strong>Climate:</strong> Ranges from humid subtropical to arid desert</li>
+            </ul>
+          </div>
+        </section>
+        <section class="section">
+          <h2>Major Cities</h2>
+          <p class="mb-3">Texas is home to three of the ten largest cities in the United States and numerous thriving metropolitan areas.</p>
+          <div class="grid grid-3">
+            <div class="card"><h3>Houston</h3><p><strong>Population:</strong> 2,304,580<br><strong>Metro:</strong> 7.1 million<br><strong>Known For:</strong> Energy capital, NASA, medical center, diverse economy, major port</p></div>
+            <div class="card"><h3>San Antonio</h3><p><strong>Population:</strong> 1,434,625<br><strong>Metro:</strong> 2.6 million<br><strong>Known For:</strong> The Alamo, River Walk, military bases, tourism, Hispanic culture</p></div>
+            <div class="card"><h3>Dallas</h3><p><strong>Population:</strong> 1,304,379<br><strong>Metro:</strong> 7.6 million (DFW)<br><strong>Known For:</strong> Financial hub, tech center, headquarters, arts district</p></div>
+            <div class="card"><h3>Austin</h3><p><strong>Population:</strong> 961,855<br><strong>Metro:</strong> 2.3 million<br><strong>Known For:</strong> State capital, tech hub, music scene, University of Texas</p></div>
+            <div class="card"><h3>Fort Worth</h3><p><strong>Population:</strong> 918,915<br><strong>Known For:</strong> Western heritage, stockyards, museums, part of DFW metroplex</p></div>
+            <div class="card"><h3>El Paso</h3><p><strong>Population:</strong> 678,815<br><strong>Known For:</strong> Border city, bilingual culture, military presence, desert location</p></div>
+          </div>
+        </section>
+        <section class="section" style="background: var(--gray-50); padding: 2rem; border-radius: 12px;">
+          <h2>Economy & Industry</h2>
+          <p>Texas has a highly diversified economy, the second-largest in the US. Key sectors:</p>
+          <div class="grid grid-2 mt-3">
+            <div><h3 style="font-size: 1.125rem; margin-bottom: 0.75rem;">Energy & Petrochemicals</h3><p>Texas is the nation's leading energy producer, responsible for over 40% of US crude oil and 25% of natural gas production. Houston serves as the global energy capital with major oil companies and refineries.</p></div>
+            <div><h3 style="font-size: 1.125rem; margin-bottom: 0.75rem;">Technology</h3><p>Austin has emerged as a major tech hub, attracting companies like Tesla, Oracle, and Samsung. Dallas-Fort Worth also hosts significant technology operations and data centers.</p></div>
+            <div><h3 style="font-size: 1.125rem; margin-bottom: 0.75rem;">Aerospace & Defense</h3><p>NASA's Johnson Space Center in Houston, major military bases, and aerospace manufacturing make Texas a leader in aerospace and defense industries.</p></div>
+            <div><h3 style="font-size: 1.125rem; margin-bottom: 0.75rem;">Agriculture & Ranching</h3><p>Texas leads the nation in cattle, cotton, and hay production. The state's agricultural output exceeds $25 billion annually with vast ranches and farms.</p></div>
+          </div>
+        </section>
+        <section class="section">
+          <h2>History & Culture</h2>
+          <p>Texas has a unique and storied history. Originally inhabited by various Native American tribes, Texas was colonized by Spain in the 1600s-1700s. After Mexican independence in 1821, American settlers began arriving in large numbers. The Texas Revolution in 1836 resulted in Texas becoming an independent republic, the Republic of Texas, for nearly 10 years before joining the United States in 1845.</p>
+          <p>The Battle of the Alamo in 1836 remains a defining moment in Texas history and culture. Texas briefly joined the Confederacy during the Civil War. The discovery of oil at Spindletop in 1901 transformed Texas into an energy powerhouse. Today, Texas culture blends Western heritage, Mexican influence, Southern traditions, and modern cosmopolitan diversity.</p>
+        </section>
+        <section class="section">
+          <h2>Interesting Facts</h2>
+          <div class="grid grid-2">
+            <ul style="margin-left: 1.5rem; line-height: 1.8;">
+              <li>Texas was an independent nation (Republic of Texas) from 1836-1845</li>
+              <li>Only state to enter the US by treaty rather than territorial annexation</li>
+              <li>State flag's single star gives Texas its nickname</li>
+              <li>Houston's NASA Space Center is mission control for space flights</li>
+              <li>Texas has 254 counties, more than any other state</li>
+              <li>No state income tax in Texas</li>
+              <li>Six Flags Over Texas refers to six nations that governed Texas</li>
+            </ul>
+            <ul style="margin-left: 1.5rem; line-height: 1.8;">
+              <li>King Ranch is larger than Rhode Island</li>
+              <li>Texas produces more wind energy than any other state</li>
+              <li>Dell, Texas Instruments, and AT&T headquartered in Texas</li>
+              <li>Big Bend National Park protects Chihuahuan Desert ecosystem</li>
+              <li>Texas barbecue and Tex-Mex cuisine are world-famous</li>
+              <li>Austin claims to be "Live Music Capital of the World"</li>
+              <li>Dallas-Fort Worth metroplex is 4th largest in the US</li>
+            </ul>
+          </div>
+        </section>
+        <section class="section">
+          <h2>Neighboring States & Borders</h2>
+          <p class="mb-3">Texas shares borders with four US states and an extensive international border with Mexico.</p>
+          <div class="flex gap-2" style="flex-wrap: wrap;">
+            <a href="/states/oklahoma/" class="btn btn-secondary">Oklahoma (North)</a>
+            <a href="/states/arkansas/" class="btn btn-secondary">Arkansas (Northeast)</a>
+            <a href="/states/louisiana/" class="btn btn-secondary">Louisiana (East)</a>
+            <a href="/states/new-mexico/" class="btn btn-secondary">New Mexico (West)</a>
+          </div>
+          <p class="mt-2" style="font-size: 0.875rem; color: var(--gray-600);">Also borders: Mexico (Rio Grande - South) | Gulf of Mexico (Southeast)</p>
+        </section>
+        <section class="section">
+          <div class="card"><h2>Compare Texas with Other States</h2><p>See how Texas compares in population, economy, and more.</p><a href="/compare/?states=texas" class="btn btn-primary mt-2">Compare Texas</a></div>
+        </section>
+      </article>
+    </div>
+  </main>
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div><h4>Navigation</h4><ul><li><a href="/">Home</a></li><li><a href="/compare/">Compare States</a></li></ul></div>
+        <div><h4>Neighboring States</h4><ul><li><a href="/states/oklahoma/">Oklahoma</a></li><li><a href="/states/arkansas/">Arkansas</a></li><li><a href="/states/louisiana/">Louisiana</a></li><li><a href="/states/new-mexico/">New Mexico</a></li></ul></div>
+        <div><h4>Popular States</h4><ul><li><a href="/states/california/">California</a></li><li><a href="/states/florida/">Florida</a></li><li><a href="/states/new-york/">New York</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><p>&copy; 2026 Map United States. Educational resource for US geography.</p></div>
+    </div>
+  </footer>
+  <script src="/assets/js/utils.js" defer></script>
+  <script>
+    (function() {
+      var script = document.createElement('script');
+      script.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+      script.async = true;
+      script.onload = function() {
+        var configScript = document.createElement('script');
+        configScript.src = '/assets/js/leaflet-config.js';
+        configScript.onload = function() {
+          var map = initStateMap('tx-map', 'texas');
+          var cities = [
+            {name: 'Austin', coords: [30.2672, -97.7431], isCapital: true, population: '962K'},
+            {name: 'Houston', coords: [29.7604, -95.3698], population: '2.30M'},
+            {name: 'San Antonio', coords: [29.4241, -98.4936], population: '1.43M'},
+            {name: 'Dallas', coords: [32.7767, -96.7970], population: '1.30M'},
+            {name: 'Fort Worth', coords: [32.7555, -97.3308], population: '919K'},
+            {name: 'El Paso', coords: [31.7619, -106.4850], population: '679K'}
+          ];
+          if (map && typeof addCityMarkers === 'function') { addCityMarkers(map, cities); }
+        };
+        document.body.appendChild(configScript);
+      };
+      document.body.appendChild(script);
+    })();
+  </script>
+</body>
+</html>

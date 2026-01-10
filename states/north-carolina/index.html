@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Comprehensive guide to North Carolina - From mountains to coast. Interactive maps of Raleigh, Charlotte, Durham, and more.">
+  <meta name="keywords" content="north carolina map, raleigh, charlotte, research triangle, outer banks, tar heel state">
+  <meta property="og:title" content="North Carolina Map - Complete Guide from Mountains to Coast">
+  <meta property="og:description" content="Explore North Carolina with interactive maps, major cities, and comprehensive state information.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mapunitedstates.com/states/north-carolina/">
+  <link rel="canonical" href="https://mapunitedstates.com/states/north-carolina/">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🗺️</text></svg>">
+  <title>North Carolina Map - Raleigh, Charlotte & Complete Guide</title>
+  <style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{font-size:16px;-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased}body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;line-height:1.6;color:#1f2937;background:#fff}.container{max-width:1280px;margin:0 auto;padding:0 1rem}.header{background:#fff;border-bottom:1px solid #e5e7eb;position:sticky;top:0;z-index:100}.nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 0}.logo{font-size:1.25rem;font-weight:700;color:#2563eb;text-decoration:none}h1,h2,h3{font-weight:700;line-height:1.2;color:#111827}h1{font-size:2.5rem;margin-bottom:1rem}@media(max-width:768px){h1{font-size:2rem}}</style>
+  <link rel="preconnect" href="https://unpkg.com">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="/assets/css/leaflet-custom.css" media="print" onload="this.media='all'">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Place","name":"North Carolina","alternateName":"NC","description":"North Carolina stretches from the Atlantic coast to the Appalachian Mountains, known for its Research Triangle, banking center, and diverse geography.","geo":{"@type":"GeoCoordinates","latitude":"35.759573","longitude":"-79.019300"},"address":{"@type":"PostalAddress","addressRegion":"NC","addressCountry":"US"}}
+  </script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9SES92580W"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-9SES92580W');
+</script></head>
+<body>
+  <a href="#main-content" class="skip-to-content">Skip to main content</a>
+  <header class="header">
+    <nav class="nav container">
+      <a href="/" class="logo">🗺️ Map United States</a>
+      <button class="menu-toggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+      <ul class="nav-menu">
+        <li><a href="/">Home</a></li>
+        <li><a href="/maps/time-zones/">Time Zones</a></li>
+        <li><a href="/compare/">Compare</a></li>
+        <li><a href="/quiz/">Quiz</a></li>
+        <li><a href="/download/">Downloads</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main-content">
+    <div class="container">
+      <nav class="breadcrumbs"><a href="/">Home</a><span class="separator">/</span><a href="/">States</a><span class="separator">/</span><span>North Carolina</span></nav>
+      <article>
+        <header class="hero" style="background: linear-gradient(135deg, #dbeafe 0%, #eff6ff 100%); padding: 2rem; border-radius: 12px; margin-top: 1rem;">
+          <h1>North Carolina - The Tar Heel State</h1>
+          <p style="font-size: 1.125rem; color: var(--gray-700); margin-top: 0.5rem;"><strong>Capital:</strong> Raleigh | <strong>Abbreviation:</strong> NC | <strong>Region:</strong> Southeast | <strong>Population:</strong> 10.7 million</p>
+        </header>
+        <div class="grid grid-2 mt-4">
+          <div class="card">
+            <h2>Quick Facts</h2>
+            <table class="data-table">
+              <tbody>
+                <tr><td><strong>Population</strong></td><td>10,698,973</td></tr>
+                <tr><td><strong>Area</strong></td><td>53,819 sq mi (139,391 km²)</td></tr>
+                <tr><td><strong>Population Rank</strong></td><td>9th</td></tr>
+                <tr><td><strong>Area Rank</strong></td><td>28th</td></tr>
+                <tr><td><strong>Capital</strong></td><td>Raleigh</td></tr>
+                <tr><td><strong>Largest City</strong></td><td>Charlotte (875K)</td></tr>
+                <tr><td><strong>Statehood</strong></td><td>November 21, 1789 (12th state)</td></tr>
+                <tr><td><strong>Time Zone</strong></td><td>Eastern (UTC-5 / UTC-4)</td></tr>
+                <tr><td><strong>Nickname</strong></td><td>The Tar Heel State</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="map-container">
+            <h2>Interactive Map</h2>
+            <div class="map-wrapper"><div id="nc-map" style="width: 100%; height: 400px;"></div></div>
+            <p class="text-center mt-2" style="font-size: 0.875rem; color: var(--gray-500);">🔴 Raleigh (Capital)</p>
+          </div>
+        </div>
+        <section class="section">
+          <h2>About North Carolina</h2>
+          <p>North Carolina is a southeastern state with a population of nearly 11 million, making it the ninth-most populous state. The state capital is Raleigh, which forms one point of the famous Research Triangle along with Durham and Chapel Hill. Charlotte is the largest city with 875,000 residents and serves as the nation's second-largest banking center after New York City. North Carolina was one of the original Thirteen Colonies and the twelfth state to ratify the Constitution.</p>
+          <p>North Carolina's geography spans from the Atlantic Ocean to the Appalachian Mountains, giving rise to the state motto "From Murphy to Manteo" (west to east). This diversity encompasses the Outer Banks barrier islands, coastal plains, Piedmont plateau, and majestic Blue Ridge and Great Smoky Mountains. The state experiences a range of climates from subtropical coastal areas to temperate mountain regions. This geographic variety has shaped North Carolina's development and economy.</p>
+          <p>The state has a robust, diversified economy ranking 11th nationally in GDP. North Carolina leads the nation in furniture production, tobacco products, and is a major force in textiles, pharmaceuticals, biotechnology, and banking. The Research Triangle Park, established in 1959, is one of the largest research parks in the world and anchors a thriving technology sector. Charlotte hosts the headquarters of Bank of America and the East Coast operations of Wells Fargo. North Carolina is also home to the largest military installation in the world by population, Fort Bragg (now Fort Liberty).</p>
+          <div class="info-box mt-3">
+            <h3>Geography & Climate</h3>
+            <p>North Carolina's geography is remarkably diverse across three distinct regions:</p>
+            <ul style="margin-left: 1.5rem; margin-top: 0.5rem; line-height: 1.8;">
+              <li><strong>Coastal Plain (East):</strong> Flat terrain, beaches, Outer Banks barrier islands, wetlands, agriculture</li>
+              <li><strong>Piedmont (Central):</strong> Rolling hills, urban centers (Charlotte, Raleigh, Greensboro), most populous region</li>
+              <li><strong>Mountains (West):</strong> Blue Ridge, Great Smoky Mountains, highest peak east of Mississippi (Mount Mitchell, 6,684 ft)</li>
+              <li><strong>Outer Banks:</strong> 200-mile stretch of barrier islands, Cape Hatteras, shipwreck sites</li>
+              <li><strong>Great Smoky Mountains:</strong> Most visited national park in the US</li>
+              <li><strong>Climate:</strong> Humid subtropical in most areas, oceanic in mountains, four distinct seasons</li>
+            </ul>
+          </div>
+        </section>
+        <section class="section">
+          <h2>Major Cities</h2>
+          <div class="grid grid-3">
+            <div class="card"><h3>Charlotte</h3><p><strong>Population:</strong> 874,579<br><strong>Metro:</strong> 2.8M<br><strong>Known For:</strong> Banking center, NASCAR, professional sports, Bank of America headquarters</p></div>
+            <div class="card"><h3>Raleigh</h3><p><strong>Population:</strong> 467,665<br><strong>Metro:</strong> 1.4M<br><strong>Known For:</strong> State capital, Research Triangle, NC State University, technology hub</p></div>
+            <div class="card"><h3>Greensboro</h3><p><strong>Population:</strong> 299,035<br><strong>Known For:</strong> Textile heritage, civil rights sit-ins, central location, education</p></div>
+            <div class="card"><h3>Durham</h3><p><strong>Population:</strong> 283,506<br><strong>Known For:</strong> Research Triangle, Duke University, medical research, biotechnology</p></div>
+            <div class="card"><h3>Winston-Salem</h3><p><strong>Population:</strong> 247,945<br><strong>Known For:</strong> Tobacco heritage, arts, Wake Forest University, medical center</p></div>
+            <div class="card"><h3>Fayetteville</h3><p><strong>Population:</strong> 208,501<br><strong>Known For:</strong> Fort Bragg/Fort Liberty, military presence, Cape Fear River</p></div>
+          </div>
+        </section>
+        <section class="section" style="background: var(--gray-50); padding: 2rem; border-radius: 12px;">
+          <h2>Research Triangle & Innovation</h2>
+          <p>North Carolina is a global leader in research, technology, and innovation:</p>
+          <ul style="margin-left: 1.5rem; margin-top: 1rem; line-height: 1.8;">
+            <li><strong>Research Triangle Park:</strong> Largest research park in North America (7,000 acres), over 300 companies, 55,000+ employees</li>
+            <li><strong>Three Major Universities:</strong> Duke University (Durham), University of North Carolina at Chapel Hill, NC State University (Raleigh)</li>
+            <li><strong>Biotechnology:</strong> Major hub for pharmaceutical and biotech companies, clinical research</li>
+            <li><strong>Technology Sector:</strong> Software development, data science, cybersecurity, growing tech startup scene</li>
+            <li><strong>Medical Research:</strong> Duke University Hospital, UNC Health, Wake Forest Baptist Medical Center</li>
+            <li><strong>Corporate Presence:</strong> IBM, Cisco, SAS Institute, Lenovo, Red Hat, and many others</li>
+            <li><strong>Education:</strong> Over 100 colleges and universities, highly educated workforce</li>
+          </ul>
+        </section>
+        <section class="section">
+          <h2>Economy & Industry</h2>
+          <p>North Carolina has a strong, diverse economy with multiple major sectors:</p>
+          <ul style="margin-left: 1.5rem; margin-top: 1rem; line-height: 1.8;">
+            <li><strong>Banking & Finance:</strong> Charlotte is 2nd largest banking center in US, Bank of America and Truist Financial headquarters</li>
+            <li><strong>Biotechnology & Pharmaceuticals:</strong> Major research and manufacturing, vaccine production, clinical trials</li>
+            <li><strong>Technology:</strong> Software, IT services, data centers, telecommunications</li>
+            <li><strong>Manufacturing:</strong> Furniture, textiles, tobacco products, food processing, aerospace</li>
+            <li><strong>Agriculture:</strong> Tobacco, sweet potatoes, hogs, poultry, Christmas trees, soybeans</li>
+            <li><strong>Military:</strong> Fort Bragg/Liberty, Camp Lejeune, multiple bases contribute $60+ billion annually</li>
+            <li><strong>Tourism:</strong> Outer Banks, Great Smoky Mountains, Asheville, Wilmington beaches, Blue Ridge Parkway</li>
+          </ul>
+        </section>
+        <section class="section">
+          <h2>History & Culture</h2>
+          <p>North Carolina has a rich history dating back to the Lost Colony of Roanoke (1587), the first English attempt at permanent settlement in the Americas. The colony mysteriously disappeared, and the word "CROATOAN" carved into a tree remains one of American history's enduring mysteries. North Carolina was one of the Thirteen Colonies and played a significant role in the American Revolution.</p>
+          <p>During the Civil War, North Carolina was the last state to join the Confederacy but contributed more troops and suffered more casualties than any other Confederate state. After the war, the state's economy transformed through industrialization, particularly in textiles, tobacco, and furniture. The 20th century saw North Carolina emerge as the "New South" with economic diversification and the establishment of Research Triangle Park.</p>
+          <p>North Carolina's cultural contributions are significant. The Wright Brothers achieved the first powered flight at Kitty Hawk in 1903. The Greensboro sit-ins of 1960 helped spark the national civil rights movement. North Carolina is the birthplace of bluegrass music legend Earl Scruggs, jazz legend Thelonious Monk, and numerous literary figures. The state has a passionate college basketball culture, particularly the Duke-UNC rivalry.</p>
+        </section>
+        <section class="section">
+          <h2>Interesting Facts</h2>
+          <div class="grid grid-2">
+            <ul style="margin-left: 1.5rem; line-height: 1.8;">
+              <li>First in Flight: Wright Brothers' first powered flight at Kitty Hawk (1903)</li>
+              <li>Great Smoky Mountains National Park is most-visited national park in US</li>
+              <li>Mount Mitchell is highest peak east of Mississippi River (6,684 feet)</li>
+              <li>Pepsi-Cola was invented in New Bern, NC in 1898</li>
+              <li>Krispy Kreme Doughnuts founded in Winston-Salem (1937)</li>
+              <li>North Carolina produces more sweet potatoes than any other state</li>
+              <li>Cape Hatteras Lighthouse is tallest brick lighthouse in North America</li>
+            </ul>
+            <ul style="margin-left: 1.5rem; line-height: 1.8;">
+              <li>Blue Ridge Parkway is America's most visited National Park unit</li>
+              <li>Biltmore Estate in Asheville is largest privately-owned house in US</li>
+              <li>State is top producer of Christmas trees in the nation</li>
+              <li>Outer Banks "Graveyard of the Atlantic" has over 2,000 shipwrecks</li>
+              <li>Roanoke Island was site of first English settlement attempt (1587)</li>
+              <li>NASCAR Hall of Fame located in Charlotte</li>
+              <li>Venus flytrap grows naturally only in North Carolina</li>
+            </ul>
+          </div>
+        </section>
+        <section class="section">
+          <h2>Neighboring States</h2>
+          <div class="flex gap-2" style="flex-wrap: wrap;">
+            <a href="/states/virginia/" class="btn btn-secondary">Virginia (North)</a>
+            <a href="/states/south-carolina/" class="btn btn-secondary">South Carolina (South)</a>
+            <a href="/states/georgia/" class="btn btn-secondary">Georgia (Southwest)</a>
+            <a href="/states/tennessee/" class="btn btn-secondary">Tennessee (West)</a>
+          </div>
+          <p class="mt-2" style="font-size: 0.875rem; color: var(--gray-600);">Also borders: Atlantic Ocean (East)</p>
+        </section>
+        <section class="section">
+          <div class="card"><h2>Compare North Carolina</h2><p>See how North Carolina compares to other states in population, economy, and more.</p><a href="/compare/?states=north-carolina" class="btn btn-primary mt-2">Compare North Carolina</a></div>
+        </section>
+      </article>
+    </div>
+  </main>
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div><h4>Navigation</h4><ul><li><a href="/">Home</a></li><li><a href="/compare/">Compare</a></li></ul></div>
+        <div><h4>Neighboring States</h4><ul><li><a href="/states/virginia/">Virginia</a></li><li><a href="/states/south-carolina/">South Carolina</a></li><li><a href="/states/tennessee/">Tennessee</a></li></ul></div>
+        <div><h4>Popular States</h4><ul><li><a href="/states/california/">California</a></li><li><a href="/states/texas/">Texas</a></li><li><a href="/states/florida/">Florida</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><p>&copy; 2026 Map United States.</p></div>
+    </div>
+  </footer>
+  <script src="/assets/js/utils.js" defer></script>
+  <script>
+    (function() {
+      var s = document.createElement('script');
+      s.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+      s.async = true;
+      s.onload = function() {
+        var c = document.createElement('script');
+        c.src = '/assets/js/leaflet-config.js';
+        c.onload = function() {
+          var map = initStateMap('nc-map', 'northcarolina');
+          var cities = [
+            {name: 'Raleigh', coords: [35.7796, -78.6382], isCapital: true, population: '468K'},
+            {name: 'Charlotte', coords: [35.2271, -80.8431], population: '875K'},
+            {name: 'Greensboro', coords: [36.0726, -79.7920], population: '299K'},
+            {name: 'Durham', coords: [35.9940, -78.8986], population: '284K'},
+            {name: 'Winston-Salem', coords: [36.0999, -80.2442], population: '248K'},
+            {name: 'Fayetteville', coords: [35.0527, -78.8784], population: '209K'}
+          ];
+          if (map && typeof addCityMarkers === 'function') { addCityMarkers(map, cities); }
+        };
+        document.body.appendChild(c);
+      };
+      document.body.appendChild(s);
+    })();
+  </script>
+</body>
+</html>

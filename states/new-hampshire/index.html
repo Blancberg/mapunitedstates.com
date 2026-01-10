@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore New Hampshire's interactive map featuring Concord, Manchester, and the White Mountains. Discover the Granite State's presidential primaries, fall foliage, and Live Free or Die motto.">
+  <meta name="keywords" content="new hampshire map, concord, manchester, granite state, white mountains, presidential primary, mount washington, live free or die, fall foliage">
+
+  <meta property="og:title" content="New Hampshire Map - The Granite State | White Mountains & First Primary">
+  <meta property="og:description" content="Interactive map of New Hampshire showing major cities and mountains. Explore the first-in-nation primary state and New England beauty.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mapunitedstates.com/states/new-hampshire/">
+
+  <link rel="canonical" href="https://mapunitedstates.com/states/new-hampshire/">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32x32.png">
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#2563eb">
+
+  <title>New Hampshire Map - Granite State, Presidential Primary & White Mountains | Map United States</title>
+
+  <style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{font-size:16px;-webkit-text-size-adjust:100%}body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;line-height:1.6;color:#1f2937;background:#fff}.container{max-width:1280px;margin:0 auto;padding:0 1rem}.header{background:#fff;border-bottom:1px solid #e5e7eb;position:sticky;top:0;z-index:100}.nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 0}.logo{font-size:1.25rem;font-weight:700;color:#2563eb;text-decoration:none}h1,h2,h3{font-weight:700;line-height:1.2;color:#111827}h1{font-size:2.5rem;margin-bottom:1rem}@media(max-width:768px){h1{font-size:2rem}}.leaflet-control-attribution{display:none!important}</style>
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" media="print" onload="this.media='all'">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Place",
+    "name": "New Hampshire",
+    "alternateName": "The Granite State",
+    "description": "New Hampshire is the 41st most populous state, known as the Granite State. Home to Concord, Manchester, White Mountains, and Mount Washington. Famous for first-in-nation presidential primary, 'Live Free or Die' motto, fall foliage, and no income or sales tax. One of the original 13 colonies.",
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": "43.1939",
+      "longitude": "-71.5724"
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "addressRegion": "NH",
+      "addressCountry": "US"
+    }
+  }
+  </script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9SES92580W"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-9SES92580W');
+</script></head>
+<body>
+  <a href="#main-content" class="skip-to-content">Skip to main content</a>
+
+  <header class="header">
+    <nav class="nav container">
+      <a href="/" class="logo">Map United States</a>
+      <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-menu">
+        <li><a href="/">Home</a></li>
+        <li><a href="/maps/time-zones/">Time Zones</a></li>
+        <li><a href="/compare/">Compare States</a></li>
+        <li><a href="/quiz/">Quiz</a></li>
+        <li><a href="/download/">Downloads</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span class="separator">/</span>
+        <a href="/">States</a>
+        <span class="separator">/</span>
+        <span aria-current="page">New Hampshire</span>
+      </nav>
+
+      <article>
+        <header class="page-header">
+          <h1>New Hampshire - The Granite State</h1>
+          <p class="lead">Live Free or Die: First-in-nation primary and New England independence</p>
+        </header>
+
+        <div class="grid grid-2">
+          <div class="card">
+            <h2>Quick Facts</h2>
+            <table class="info-table">
+              <tr><th>Capital</th><td>Concord</td></tr>
+              <tr><th>Largest City</th><td>Manchester</td></tr>
+              <tr><th>Population</th><td>1,395,231 (2023)</td></tr>
+              <tr><th>Area</th><td>9,349 sq mi</td></tr>
+              <tr><th>Statehood</th><td>June 21, 1788 (9th)</td></tr>
+              <tr><th>Nickname</th><td>The Granite State</td></tr>
+              <tr><th>Time Zone</th><td>Eastern (ET)</td></tr>
+              <tr><th>State Motto</th><td>"Live Free or Die"</td></tr>
+            </table>
+          </div>
+
+          <div class="map-container">
+            <div id="nh-map" style="height: 400px; border-radius: 8px; border: 2px solid #e5e7eb;"></div>
+            <p class="map-caption">Interactive map of New Hampshire showing major cities</p>
+          </div>
+        </div>
+
+        <section class="section">
+          <h2>About New Hampshire</h2>
+          <p>New Hampshire, officially the State of New Hampshire, is a state in the New England region of the northeastern United States. With approximately 1.4 million residents in the nation's 5th smallest state by area, New Hampshire packs remarkable geographic diversity—from 18 miles of Atlantic coastline to the towering White Mountains. Concord serves as the state capital, while Manchester is the largest city and economic center.</p>
+
+          <p>New Hampshire was one of the original Thirteen Colonies and played a crucial role in the American Revolution. It was the first colony to establish an independent government in January 1776, six months before the Declaration of Independence, and the ninth state to ratify the U.S. Constitution on June 21, 1788—the decisive vote that brought the Constitution into effect. This independent spirit continues today in the state motto "Live Free or Die," which reflects New Hampshire's libertarian streak and resistance to government intrusion.</p>
+
+          <div class="info-box mt-3">
+            <h3>Geography & Climate</h3>
+            <p>New Hampshire features mountains, lakes, forests, and a small Atlantic coastline. The climate is humid continental with distinct four seasons. Major geographic features include:</p>
+            <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+              <li>Highest point: Mount Washington (6,288 ft), highest peak in northeastern U.S.</li>
+              <li>Major rivers: Connecticut, Merrimack, Androscoggin, Piscataqua</li>
+              <li>White Mountains: Presidential Range with peaks named after U.S. presidents</li>
+              <li>Lakes Region: Over 1,000 lakes and ponds, including Lake Winnipesaukee</li>
+              <li>18 miles of Atlantic coastline—shortest ocean coastline of any state</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>First-in-the-Nation Presidential Primary</h2>
+          <p>New Hampshire holds the first primary election in the U.S. presidential nominating process, a distinction the state has jealously guarded since 1920. Iowa holds the first caucuses, but New Hampshire conducts the first primary where voters directly cast ballots. This gives the small state outsized influence in American politics—candidates spend months campaigning in New Hampshire, attending town halls, visiting diners, and meeting voters in the state's tradition of retail politics where personal interaction matters.</p>
+
+          <p>The New Hampshire primary has launched political careers and ended others. Candidates who exceed expectations gain momentum ("The Comeback Kid" Bill Clinton in 1992), while those who underperform often see their campaigns falter. The state's independent-minded electorate, ability for undeclared voters to participate in either party's primary, and tradition of ticket-splitting make New Hampshire unpredictable. The state has picked candidates from both parties and frequently swings between parties in general elections.</p>
+
+          <p>New Hampshire takes its primary responsibility seriously. Voters expect personal interactions with candidates, detailed policy discussions, and authentic engagement. Campaign infrastructure in the state is extensive, with political operatives, media, and volunteers descending every four years. The economic impact is significant, with millions spent on advertising, staffing, and logistics. Critics argue this system gives disproportionate power to a small, unrepresentative state, but defenders maintain it forces candidates to engage directly with voters rather than relying solely on money and media.</p>
+        </section>
+
+        <section class="section">
+          <h2>Mount Washington & Extreme Weather</h2>
+          <p>Mount Washington, at 6,288 feet, is the highest peak in the northeastern United States and one of the most dangerous small mountains in the world. The summit experiences some of Earth's most severe weather, with hurricane-force winds over 75 mph occurring on average 110 days per year. On April 12, 1934, Mount Washington Observatory recorded a surface wind speed of 231 mph, which stood as the world record for land-based wind speed for 62 years and remains the record for the Northern and Western Hemispheres.</p>
+
+          <p>The mountain's extreme weather results from its position where three major storm tracks converge, creating a battleground for air masses. The summit sits above treeline in an alpine zone with conditions more similar to northern Canada than the surrounding valleys. Temperatures can plummet to -50°F with wind chills below -100°F. Heavy rime ice accumulates on structures, building bizarre frozen formations. The weather is so severe that over 150 people have died on the mountain, many from hypothermia in summer when hikers unprepared for rapidly changing conditions encounter deadly weather.</p>
+
+          <p>Despite the dangers, Mount Washington attracts adventurers year-round. The Mount Washington Auto Road, built in 1861, allows tourists to drive or take guided tours to the summit. The Mount Washington Cog Railway, the world's first mountain-climbing cog railway (1869), carries passengers on a scenic three-hour round trip. Experienced hikers tackle the mountain via the Appalachian Trail and other routes, while winter mountaineers test their skills in some of the East's most challenging conditions. The Mount Washington Observatory maintains year-round staffing, conducting weather research and education.</p>
+        </section>
+
+        <section class="section">
+          <h2>Live Free or Die: No Taxes Philosophy</h2>
+          <p>New Hampshire's state motto "Live Free or Die" reflects more than revolutionary heritage—it embodies the state's modern political culture emphasizing personal freedom and limited government. New Hampshire is one of only five states with no general sales tax and one of nine with no tax on earned income. The state funds government through property taxes, business taxes, and fees, resulting in a unique tax structure that attracts residents from high-tax neighboring states, particularly Massachusetts.</p>
+
+          <p>This tax-free approach has advantages and challenges. New Hampshire consistently ranks among the lowest tax burden states, attracting businesses and residents who value keeping more of their income. The state's quality of life, good schools, low crime, and natural beauty make it appealing despite some of the nation's highest property taxes. However, the lack of broad-based taxation creates funding challenges for infrastructure, education, and social services. The state has struggled with education funding equity, leading to court battles over property tax-based school financing.</p>
+
+          <p>New Hampshire's libertarian streak extends beyond taxes. The Free State Project, launched in 2001, recruited libertarians to move to New Hampshire to influence state politics toward maximum freedom and minimal government. Thousands have relocated, and some have won seats in the state legislature. New Hampshire has no mandatory seatbelt law for adults, no motorcycle helmet requirement, and relatively permissive gun laws. This independence-minded culture clashes at times with the state's traditional conservatism and more progressive voters, particularly in the seacoast and college towns, creating a politically dynamic and often unpredictable environment.</p>
+        </section>
+
+        <section class="section">
+          <h2>Fall Foliage & Tourism</h2>
+          <p>New Hampshire's fall foliage is legendary, attracting leaf-peepers from around the world to witness the spectacular autumn display. The state's deciduous forests—dominated by sugar maples, oaks, birches, and beeches—transform into vibrant reds, oranges, and yellows each September and October. The White Mountains provide particularly stunning vistas, with colorful valleys framed by granite peaks. The Kancamagus Highway, a 34.5-mile scenic byway through the White Mountains, is considered one of America's greatest fall foliage drives.</p>
+
+          <p>Tourism is a major economic driver in New Hampshire, generating billions in annual revenue. Beyond fall foliage, visitors come for skiing and snowboarding at resorts like Loon, Cannon, Waterville Valley, and Bretton Woods. Summer brings hikers tackling the state's portion of the Appalachian Trail, including the challenging Presidential Range traverse. The Lakes Region, centered on Lake Winnipesaukee, is a summer vacation destination with boating, fishing, and lakeside communities. Portsmouth, New Hampshire's only seaport, combines colonial history with a vibrant culinary and cultural scene.</p>
+
+          <p>New Hampshire's tourism benefits from its proximity to major population centers—Boston is just an hour from the New Hampshire border, and millions of New Englanders use the state as a weekend escape. The lack of sales tax makes shopping attractive, leading to development of outlet malls near the Massachusetts border. North Conway's outlet shopping combined with mountain scenery creates a popular destination. However, tourism seasonality creates economic challenges for communities heavily dependent on visitors, and the state works to promote shoulder season and winter tourism to stabilize the industry.</p>
+        </section>
+
+        <section class="section">
+          <h2>Colonial History & Revolutionary War</h2>
+          <p>New Hampshire's European settlement began in the 1620s, making it one of America's oldest colonies. The region was named New Hampshire by Captain John Mason after Hampshire County in England. Portsmouth, founded in 1623, became a major shipbuilding center and the colonial capital. New Hampshire's forests provided timber for ship masts, particularly the tall, straight white pines prized by the British Royal Navy. Conflict over these timber resources contributed to revolutionary sentiment.</p>
+
+          <p>New Hampshire played a significant but sometimes overlooked role in the American Revolution. The colony established an independent government in January 1776, becoming the first to formally break from British rule. New Hampshire militia fought at Bunker Hill (the Battle of Bunker Hill actually occurred on Breed's Hill, and the three regiments from New Hampshire were crucial to the American position). John Stark, New Hampshire's most famous Revolutionary War general, led troops at Bunker Hill and later achieved a decisive victory at the Battle of Bennington in 1777, declaring beforehand: "There are your enemies, the Red Coats and the Tories. They are ours, or this night Molly Stark sleeps a widow!"</p>
+
+          <p>New Hampshire was the ninth and decisive state to ratify the U.S. Constitution on June 21, 1788. Under the Constitution's terms, nine states were required for ratification to take effect—New Hampshire's vote brought the new government into existence. The state convention in Exeter debated intensely before voting 57-47 to ratify, reflecting the serious consideration given to this momentous decision. New Hampshire's role in both declaring independence first and providing the decisive Constitution ratification vote demonstrates its pivotal position in American founding.</p>
+        </section>
+
+        <section class="section">
+          <h2>Major Cities</h2>
+          <div class="grid grid-3">
+            <div class="card">
+              <h3>Manchester</h3>
+              <p><strong>Population:</strong> 115,644<br>
+              Largest city, former mill town, Amoskeag Manufacturing, healthcare and education hub</p>
+            </div>
+            <div class="card">
+              <h3>Nashua</h3>
+              <p><strong>Population:</strong> 91,322<br>
+              Southern NH, technology sector, high quality of life</p>
+            </div>
+            <div class="card">
+              <h3>Concord</h3>
+              <p><strong>Population:</strong> 44,503<br>
+              State capital, government center, historic downtown</p>
+            </div>
+            <div class="card">
+              <h3>Derry</h3>
+              <p><strong>Population:</strong> 34,317<br>
+              Southern NH town, Robert Frost heritage</p>
+            </div>
+            <div class="card">
+              <h3>Dover</h3>
+              <p><strong>Population:</strong> 32,741<br>
+              Oldest continuous settlement, Seacoast region</p>
+            </div>
+            <div class="card">
+              <h3>Rochester</h3>
+              <p><strong>Population:</strong> 32,492<br>
+              Strafford County seat, historic manufacturing</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>Counties</h2>
+          <p>New Hampshire has 10 counties. Major counties include:</p>
+          <div class="grid grid-4 mt-3">
+            <div class="card"><strong>Hillsborough County</strong><br>Pop: 422,937</div>
+            <div class="card"><strong>Rockingham County</strong><br>Pop: 314,176</div>
+            <div class="card"><strong>Merrimack County</strong><br>Pop: 153,808</div>
+            <div class="card"><strong>Strafford County</strong><br>Pop: 130,889</div>
+            <div class="card"><strong>Grafton County</strong><br>Pop: 91,118</div>
+            <div class="card"><strong>Cheshire County</strong><br>Pop: 76,458</div>
+            <div class="card"><strong>Belknap County</strong><br>Pop: 63,705</div>
+            <div class="card"><strong>Carroll County</strong><br>Pop: 50,107</div>
+          </div>
+        </section>
+
+        <section class="section" style="background: var(--gray-50); padding: 2rem; border-radius: var(--radius-lg);">
+          <h2>Interesting Facts</h2>
+          <div class="grid grid-2" style="gap: 1rem;">
+            <div class="card">
+              <strong>🗳️ First Primary</strong>
+              <p>First-in-nation presidential primary since 1920, outsized influence on elections</p>
+            </div>
+            <div class="card">
+              <strong>💨 World Record Wind</strong>
+              <p>Mount Washington recorded 231 mph wind—Northern/Western Hemisphere record (1934)</p>
+            </div>
+            <div class="card">
+              <strong>💰 No Sales or Income Tax</strong>
+              <p>One of few states with neither sales nor income tax—funds via property taxes</p>
+            </div>
+            <div class="card">
+              <strong>🗽 Live Free or Die</strong>
+              <p>State motto written by Revolutionary War General John Stark in 1809</p>
+            </div>
+            <div class="card">
+              <strong>📜 First Independent</strong>
+              <p>First colony to establish independent government (January 1776), 6 months before Declaration</p>
+            </div>
+            <div class="card">
+              <strong>⚖️ Decisive Ratification</strong>
+              <p>9th state to ratify Constitution (June 21, 1788)—decisive vote bringing it into effect</p>
+            </div>
+            <div class="card">
+              <strong>🏔️ Highest Northeast Peak</strong>
+              <p>Mount Washington (6,288 ft) tallest mountain in northeastern United States</p>
+            </div>
+            <div class="card">
+              <strong>🌊 Shortest Coastline</strong>
+              <p>Only 18 miles of Atlantic coastline—shortest of any coastal state</p>
+            </div>
+            <div class="card">
+              <strong>🍁 Fall Foliage</strong>
+              <p>Kancamagus Highway rated among America's best fall foliage drives</p>
+            </div>
+            <div class="card">
+              <strong>🚂 Cog Railway</strong>
+              <p>Mount Washington Cog Railway (1869) world's first mountain-climbing cog railway</p>
+            </div>
+            <div class="card">
+              <strong>🌲 Old Man of the Mountain</strong>
+              <p>Famous granite profile on Cannon Cliff collapsed in 2003 after 200+ years; was state emblem</p>
+            </div>
+            <div class="card">
+              <strong>📖 Robert Frost</strong>
+              <p>Poet Robert Frost lived in Derry; "The Road Not Taken" and other poems inspired by NH</p>
+            </div>
+            <div class="card">
+              <strong>🏛️ Largest Legislature</strong>
+              <p>400-member House of Representatives—largest state legislature in U.S., 3rd largest English-speaking body after U.S. Congress and UK Parliament</p>
+            </div>
+            <div class="card">
+              <strong>⚡ Free State Project</strong>
+              <p>Libertarian migration project brought thousands to NH to influence politics toward freedom</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>Neighboring States</h2>
+          <div class="flex gap-2" style="flex-wrap: wrap;">
+            <a href="/states/maine/" class="btn btn-secondary">Maine (East)</a>
+            <a href="/states/massachusetts/" class="btn btn-secondary">Massachusetts (South)</a>
+            <a href="/states/vermont/" class="btn btn-secondary">Vermont (West)</a>
+          </div>
+          <p class="mt-2" style="font-size: 0.9rem; color: var(--gray-600);">New Hampshire also shares a short border with Quebec, Canada to the north.</p>
+        </section>
+
+        <section class="section">
+          <div class="card">
+            <h2>Compare New Hampshire</h2>
+            <p>Compare New Hampshire with other states by population, area, economy, and demographics.</p>
+            <a href="/compare/?states=new-hampshire" class="btn btn-primary mt-2">Compare with Other States</a>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div>
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/compare/">Compare States</a></li>
+            <li><a href="/quiz/">Quiz</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Neighboring States</h4>
+          <ul>
+            <li><a href="/states/maine/">Maine</a></li>
+            <li><a href="/states/massachusetts/">Massachusetts</a></li>
+            <li><a href="/states/vermont/">Vermont</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Popular States</h4>
+          <ul>
+            <li><a href="/states/texas/">Texas</a></li>
+            <li><a href="/states/florida/">Florida</a></li>
+            <li><a href="/states/california/">California</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Map United States. Educational resource for US geography.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/utils.js" defer></script>
+  <script>
+  (function() {
+    var s = document.createElement('script');
+    s.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+    s.async = true;
+    s.onload = function() {
+      var c = document.createElement('script');
+      c.src = '/assets/js/leaflet-config.js';
+      c.onload = function() {
+        var map = initStateMap('nh-map', 'newhampshire');
+        var cities = [
+          {name: 'Concord', coords: [43.2081, -71.5376], isCapital: true, population: '45K'},
+          {name: 'Manchester', coords: [42.9956, -71.4548], population: '116K'},
+          {name: 'Nashua', coords: [42.7654, -71.4676], population: '91K'},
+          {name: 'Derry', coords: [42.8806, -71.3273], population: '34K'},
+          {name: 'Dover', coords: [43.1979, -70.8737], population: '33K'},
+          {name: 'Rochester', coords: [43.3048, -70.9756], population: '32K'}
+        ];
+        if (map && typeof addCityMarkers === 'function') {
+          addCityMarkers(map, cities);
+        }
+      };
+      document.body.appendChild(c);
+    };
+    document.body.appendChild(s);
+  })();
+  </script>
+</body>
+</html>

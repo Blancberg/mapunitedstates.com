@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore Illinois's interactive map featuring Springfield, Chicago, and Route 66. Discover the Prairie State's skyscrapers, Lincoln heritage, and Midwest heartland.">
+  <meta name="keywords" content="illinois map, springfield, chicago, prairie state, abraham lincoln, route 66, willis tower, deep dish pizza, great lakes">
+
+  <meta property="og:title" content="Illinois Map - The Prairie State | Chicago, Lincoln & Route 66">
+  <meta property="og:description" content="Interactive map of Illinois showing Chicago and major cities. Explore Land of Lincoln and American heartland.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mapunitedstates.com/states/illinois/">
+
+  <link rel="canonical" href="https://mapunitedstates.com/states/illinois/">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32x32.png">
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#2563eb">
+
+  <title>Illinois Map - Prairie State, Chicago & Lincoln Heritage | Map United States</title>
+
+  <style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{font-size:16px;-webkit-text-size-adjust:100%}body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;line-height:1.6;color:#1f2937;background:#fff}.container{max-width:1280px;margin:0 auto;padding:0 1rem}.header{background:#fff;border-bottom:1px solid #e5e7eb;position:sticky;top:0;z-index:100}.nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 0}.logo{font-size:1.25rem;font-weight:700;color:#2563eb;text-decoration:none}h1,h2,h3{font-weight:700;line-height:1.2;color:#111827}h1{font-size:2.5rem;margin-bottom:1rem}@media(max-width:768px){h1{font-size:2rem}}.leaflet-control-attribution{display:none!important}</style>
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" media="print" onload="this.media='all'">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Place",
+    "name": "Illinois",
+    "alternateName": "The Prairie State",
+    "description": "Illinois is the 6th most populous state, known as the Prairie State and Land of Lincoln. Home to Springfield, Chicago (3rd largest city), and Route 66. Famous for Abraham Lincoln, deep dish pizza, Willis Tower, Magnificent Mile, Great Lakes access, corn and soybean agriculture, and diverse economy from finance to manufacturing.",
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": "40.3495",
+      "longitude": "-88.9861"
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "addressRegion": "IL",
+      "addressCountry": "US"
+    }
+  }
+  </script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9SES92580W"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-9SES92580W');
+</script></head>
+<body>
+  <a href="#main-content" class="skip-to-content">Skip to main content</a>
+
+  <header class="header">
+    <nav class="nav container">
+      <a href="/" class="logo">Map United States</a>
+      <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-menu">
+        <li><a href="/">Home</a></li>
+        <li><a href="/maps/time-zones/">Time Zones</a></li>
+        <li><a href="/compare/">Compare States</a></li>
+        <li><a href="/quiz/">Quiz</a></li>
+        <li><a href="/download/">Downloads</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span class="separator">/</span>
+        <a href="/">States</a>
+        <span class="separator">/</span>
+        <span aria-current="page">Illinois</span>
+      </nav>
+
+      <article>
+        <header class="page-header">
+          <h1>Illinois - The Prairie State</h1>
+          <p class="lead">Land of Lincoln, Chicago skyline, and American heartland</p>
+        </header>
+
+        <div class="grid grid-2">
+          <div class="card">
+            <h2>Quick Facts</h2>
+            <table class="info-table">
+              <tr><th>Capital</th><td>Springfield</td></tr>
+              <tr><th>Largest City</th><td>Chicago</td></tr>
+              <tr><th>Population</th><td>12,812,508 (2023)</td></tr>
+              <tr><th>Area</th><td>57,914 sq mi</td></tr>
+              <tr><th>Statehood</th><td>December 3, 1818 (21st)</td></tr>
+              <tr><th>Nickname</th><td>The Prairie State, Land of Lincoln</td></tr>
+              <tr><th>Time Zone</th><td>Central (CT)</td></tr>
+              <tr><th>State Motto</th><td>"State Sovereignty, National Union"</td></tr>
+            </table>
+          </div>
+
+          <div class="map-container">
+            <div id="il-map" style="height: 400px; border-radius: 8px; border: 2px solid #e5e7eb;"></div>
+            <p class="map-caption">Interactive map of Illinois showing major cities</p>
+          </div>
+        </div>
+
+        <section class="section">
+          <h2>About Illinois</h2>
+          <p>Illinois, officially the State of Illinois, is located in the Midwest with over 12.8 million residents, making it the sixth most populous state. Chicago, the nation's third-largest city with 2.7 million people (9.6 million metro), dominates the state economically and culturally, while Springfield serves as the state capital. Illinois's nickname "Land of Lincoln" honors Abraham Lincoln, who lived, practiced law, and launched his political career in Illinois before becoming America's 16th President.</p>
+
+          <p>Illinois features flat to gently rolling prairies (earning nickname "Prairie State") drained by the Mississippi, Illinois, and Ohio Rivers. Lake Michigan provides 63 miles of coastline along Chicago's eastern edge, crucial for transportation, recreation, and the city's development. Illinois's economy is highly diversified—finance, manufacturing, agriculture (leading corn and soybean producer), transportation/logistics, healthcare, and technology sectors create one of America's largest state economies.</p>
+
+          <div class="info-box mt-3">
+            <h3>Geography & Climate</h3>
+            <p>Illinois features prairies, river valleys, and Lake Michigan shoreline. Climate is humid continental with four distinct seasons. Major features include:</p>
+            <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+              <li>Highest point: Charles Mound (1,235 ft) in northwest corner</li>
+              <li>Major rivers: Mississippi, Illinois, Ohio, Wabash, Rock</li>
+              <li>Lake Michigan: 63 miles of shoreline along Chicago</li>
+              <li>Shawnee National Forest: 280,000 acres in southern Illinois</li>
+              <li>Mostly flat prairie—among nation's flattest states</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>Chicago: Third Largest City</h2>
+          <p>Chicago is America's third-largest city and the Midwest's economic, cultural, and transportation hub. Founded in 1833 at the strategic confluence of the Great Lakes and Mississippi River watershed, Chicago grew explosively as a railroad center, Great Lakes port, manufacturing powerhouse, and financial capital. The 1871 Great Chicago Fire destroyed much of the city but led to innovative rebuilding, including pioneering skyscraper construction that made Chicago the birthplace of the modern skyscraper.</p>
+
+          <p>Chicago's skyline is iconic—Willis Tower (formerly Sears Tower, 1,450 feet, tallest in Western Hemisphere 1973-1998), John Hancock Center, and dozens of architectural masterpieces create one of the world's most impressive urban landscapes. The Chicago School of Architecture pioneered steel-frame construction enabling tall buildings. Architects including Louis Sullivan, Daniel Burnham, Frank Lloyd Wright, and Ludwig Mies van der Rohe worked in Chicago, making it an architecture enthusiast's paradise with tours showcasing innovative buildings spanning 150 years.</p>
+
+          <p>Chicago is a global city with world-class museums (Art Institute, Field Museum, Museum of Science and Industry, Shedd Aquarium), professional sports (Cubs, White Sox, Bears, Bulls, Blackhawks), universities (University of Chicago, Northwestern), theaters, and music venues. Chicago blues, house music, and jazz thrived here. Deep dish pizza, Chicago-style hot dogs, Italian beef sandwiches, and diverse ethnic cuisines reflect immigrant communities including large Polish, Mexican, Irish, and African American populations. Lake Michigan provides beaches, Navy Pier, and Millennium Park with Cloud Gate ("The Bean") sculpture. Chicago combines big city energy with Midwestern friendliness.</p>
+        </section>
+
+        <section class="section">
+          <h2>Abraham Lincoln & Political Legacy</h2>
+          <p>Abraham Lincoln lived in Illinois from age 21 until becoming President. He settled in New Salem, studied law, moved to Springfield in 1837, married Mary Todd, practiced law, served in the state legislature and U.S. Congress, and delivered his famous "House Divided" speech launching his Senate campaign. Though losing that race to Stephen Douglas, Lincoln gained national prominence through their debates, leading to his 1860 Republican presidential nomination and election.</p>
+
+          <p>Lincoln's Springfield sites are preserved: his home, law office, Old State Capitol where he delivered the House Divided speech, and Lincoln's Tomb at Oak Ridge Cemetery where he's buried. The Abraham Lincoln Presidential Library and Museum in Springfield uses exhibits, artifacts, and multimedia to tell Lincoln's story and the Civil War. New Salem State Historic Site recreates the 1830s village where young Lincoln lived, worked, and educated himself.</p>
+
+          <p>Illinois's political legacy extends beyond Lincoln. Chicago's political machine, particularly under Mayor Richard J. Daley (1955-1976), exemplified big-city Democratic politics with patronage, ward bosses, and powerful party organization. Barack Obama launched his political career in Illinois as State Senator, U.S. Senator, and then 44th President. Illinois has produced numerous senators, representatives, and political figures, though political corruption scandals have also marked state history—four Illinois governors went to prison including Rod Blagojevich for attempting to sell Obama's Senate seat.</p>
+        </section>
+
+        <section class="section">
+          <h2>Route 66 & American Road Culture</h2>
+          <p>Route 66, America's most famous highway, began in Chicago at Grant Park and ran 2,448 miles to Santa Monica, California. Commissioned in 1926, Route 66 became the "Mother Road" symbolizing freedom, westward migration, and American road culture. John Steinbeck's "The Grapes of Wrath" called it "the road of flight" for Dust Bowl migrants heading to California. Bobby Troup's song "(Get Your Kicks on) Route 66" immortalized the highway in popular culture.</p>
+
+          <p>Illinois has more drivable stretches of historic Route 66 than any other state—over 400 miles including the original starting point in Chicago. Preserved Route 66 attractions include classic diners, motels with neon signs, vintage gas stations, and roadside oddities. Towns like Pontiac, Springfield, and Litchfield celebrate Route 66 heritage with museums, festivals, and preservation efforts. The Gemini Giant (30-foot fiberglass spaceman) in Wilmington and other quirky roadside attractions exemplify Route 66's playful Americana.</p>
+
+          <p>Route 66 was decommissioned in 1985 as interstates replaced it, but nostalgia drives tourism. The Illinois Route 66 Scenic Byway allows travelers to experience historic segments, architecture, and small-town America. Route 66 represents a bygone era of road trips before interstates homogenized highway travel, when independent businesses lined routes, and the journey itself was the destination—an American mythology of freedom and discovery that resonates today.</p>
+        </section>
+
+        <section class="section">
+          <h2>Agriculture & Manufacturing</h2>
+          <p>Despite Chicago's dominance, Illinois is a major agricultural state, typically ranking first or second nationally in corn and soybean production. The state's rich prairie soils and favorable climate support intensive farming. Illinois produces over 2 billion bushels of corn and 650 million bushels of soybeans annually, feeding livestock, producing ethanol, and supplying food ingredients and exports. Hog and cattle farming are significant. The Illinois River and Mississippi River provide transportation for agricultural products to Gulf ports.</p>
+
+          <p>Manufacturing has historically driven Illinois's economy. Caterpillar (construction equipment) headquarters in Peoria, John Deere (agricultural machinery) in Moline, and Boeing's defense division in Chicago represent major manufacturers. Illinois produces machinery, food products, chemicals, fabricated metals, and transportation equipment. However, manufacturing employment declined from deindustrialization, outsourcing, and automation. Rust Belt challenges affect cities outside Chicago including Rockford, Peoria, and Decatur, struggling with job losses and population decline.</p>
+
+          <p>Illinois's economy increasingly centers on services—finance (Chicago Mercantile Exchange, Chicago Board of Trade, Federal Reserve Bank), professional services, healthcare, education, and technology. Chicago's O'Hare International Airport is one of the world's busiest, serving as a major hub. The state works to diversify beyond traditional industries while addressing fiscal challenges including pension obligations, population loss (especially to lower-tax states), and regional disparities between prosperous Chicago suburbs and struggling downstate communities.</p>
+        </section>
+
+        <section class="section">
+          <h2>Cultural Contributions</h2>
+          <p>Illinois's cultural impact is immense, particularly through Chicago. Chicago blues emerged when African Americans migrated from the South, bringing acoustic blues traditions that electrified in Chicago clubs. Muddy Waters, Howlin' Wolf, and Willie Dixon created electric Chicago blues influencing rock and roll worldwide. Chess Records recorded blues legends. Chicago house music developed in 1980s clubs, pioneering electronic dance music. The Chicago Symphony Orchestra is among world's finest. Second City comedy troupe launched countless Saturday Night Live cast members and comedians.</p>
+
+          <p>Illinois has been home to numerous literary giants: Carl Sandburg (Chicago poet), Ernest Hemingway (Oak Park native), Ray Bradbury (Waukegan), Saul Bellow (Chicago novelist), Gwendolyn Brooks (first African American to win Pulitzer Prize for poetry). The Chicago literary scene remains vibrant with independent bookstores, readings, and writing communities. Frank Lloyd Wright's Prairie School architecture, centered in Oak Park, revolutionized residential design with horizontal lines, open floor plans, and integration with landscape.</p>
+
+          <p>Illinois cuisine is distinctive: Chicago deep dish pizza (thick crust with layers of cheese, toppings, and chunky tomato sauce baked in a pan), Chicago-style hot dogs (never ketchup!—mustard, onions, relish, tomatoes, pickles, peppers, celery salt on poppy seed bun), Italian beef sandwiches (thin-sliced beef on French roll dipped in au jus), Garrett Popcorn (caramel and cheese mix), and countless ethnic cuisines from immigrant communities. Illinois State Fair in Springfield showcases agricultural heritage with livestock competitions, carnival, concerts, and fried fair food.</p>
+        </section>
+
+        <section class="section">
+          <h2>Major Cities</h2>
+          <div class="grid grid-3">
+            <div class="card">
+              <h3>Chicago</h3>
+              <p><strong>Population:</strong> 2,746,388<br>
+              <strong>Metro Area:</strong> 9,618,502<br>
+              3rd largest U.S. city, global hub, skyline, culture, Lake Michigan</p>
+            </div>
+            <div class="card">
+              <h3>Aurora</h3>
+              <p><strong>Population:</strong> 180,542<br>
+              Chicago suburb, diverse, manufacturing heritage</p>
+            </div>
+            <div class="card">
+              <h3>Joliet</h3>
+              <p><strong>Population:</strong> 150,362<br>
+              Southwest of Chicago, historic downtown, Route 66</p>
+            </div>
+            <div class="card">
+              <h3>Naperville</h3>
+              <p><strong>Population:</strong> 149,013<br>
+              Affluent Chicago suburb, top-ranked schools, Riverwalk</p>
+            </div>
+            <div class="card">
+              <h3>Rockford</h3>
+              <p><strong>Population:</strong> 148,655<br>
+              Northern Illinois, manufacturing, Rock River</p>
+            </div>
+            <div class="card">
+              <h3>Springfield</h3>
+              <p><strong>Population:</strong> 114,394<br>
+              State capital, Lincoln heritage, government center</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>Counties</h2>
+          <p>Illinois has 102 counties. Major counties include:</p>
+          <div class="grid grid-4 mt-3">
+            <div class="card"><strong>Cook County</strong><br>Pop: 5,275,541</div>
+            <div class="card"><strong>DuPage County</strong><br>Pop: 932,877</div>
+            <div class="card"><strong>Lake County</strong><br>Pop: 714,342</div>
+            <div class="card"><strong>Will County</strong><br>Pop: 696,355</div>
+            <div class="card"><strong>Kane County</strong><br>Pop: 516,522</div>
+            <div class="card"><strong>McHenry County</strong><br>Pop: 310,229</div>
+            <div class="card"><strong>Winnebago County</strong><br>Pop: 285,350</div>
+            <div class="card"><strong>Madison County</strong><br>Pop: 265,859</div>
+          </div>
+        </section>
+
+        <section class="section" style="background: var(--gray-50); padding: 2rem; border-radius: var(--radius-lg);">
+          <h2>Interesting Facts</h2>
+          <div class="grid grid-2" style="gap: 1rem;">
+            <div class="card"><strong>🏙️ 3rd Largest City</strong><p>Chicago has 2.7 million people, 9.6 million metro—3rd largest U.S. city</p></div>
+            <div class="card"><strong>🎩 Land of Lincoln</strong><p>Abraham Lincoln lived in Illinois 1830-1861, practiced law in Springfield, elected President</p></div>
+            <div class="card"><strong>🏢 Birthplace of Skyscrapers</strong><p>Chicago pioneered steel-frame skyscrapers after 1871 Great Fire</p></div>
+            <div class="card"><strong>🛣️ Route 66 Start</strong><p>Iconic highway began in Chicago's Grant Park—over 400 miles through Illinois</p></div>
+            <div class="card"><strong>🌽 Agricultural Leader</strong><p>1st or 2nd in corn and soybeans nationally—2 billion bushels corn annually</p></div>
+            <div class="card"><strong>🍕 Deep Dish Pizza</strong><p>Chicago invented deep dish pizza 1943—thick crust with layers of toppings</p></div>
+            <div class="card"><strong>🎺 Chicago Blues</strong><p>Electric blues developed in Chicago clubs—Muddy Waters, Howlin' Wolf, Chess Records</p></div>
+            <div class="card"><strong>🏛️ Willis Tower</strong><p>1,450 feet—tallest in Western Hemisphere 1973-1998, iconic Chicago skyline</p></div>
+            <div class="card"><strong>📊 6th Most Populous</strong><p>12.8 million residents—6th largest state population</p></div>
+            <div class="card"><strong>✈️ O'Hare Airport</strong><p>One of world's busiest airports—major transportation hub</p></div>
+            <div class="card"><strong>🏈 Sports City</strong><p>Chicago has 5 major pro teams—Bears, Bulls, Cubs, White Sox, Blackhawks</p></div>
+            <div class="card"><strong>🎭 Second City Comedy</strong><p>Legendary improv theater launched countless SNL cast members</p></div>
+            <div class="card"><strong>👨 Barack Obama</strong><p>44th President launched political career in Illinois—State Senator, U.S. Senator</p></div>
+            <div class="card"><strong>🎨 Architecture Capital</strong><p>Frank Lloyd Wright, Louis Sullivan, Mies van der Rohe—architectural innovation</p></div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>Neighboring States</h2>
+          <div class="flex gap-2" style="flex-wrap: wrap;">
+            <a href="/states/wisconsin/" class="btn btn-secondary">Wisconsin (North)</a>
+            <a href="/states/indiana/" class="btn btn-secondary">Indiana (East)</a>
+            <a href="/states/kentucky/" class="btn btn-secondary">Kentucky (Southeast)</a>
+            <a href="/states/missouri/" class="btn btn-secondary">Missouri (West)</a>
+            <a href="/states/iowa/" class="btn btn-secondary">Iowa (Northwest)</a>
+          </div>
+          <p class="mt-2" style="font-size: 0.9rem; color: var(--gray-600);">Illinois also borders Lake Michigan to the northeast.</p>
+        </section>
+
+        <section class="section">
+          <div class="card">
+            <h2>Compare Illinois</h2>
+            <p>Compare Illinois with other states by population, area, economy, and demographics.</p>
+            <a href="/compare/?states=illinois" class="btn btn-primary mt-2">Compare with Other States</a>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div>
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/compare/">Compare States</a></li>
+            <li><a href="/quiz/">Quiz</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Neighboring States</h4>
+          <ul>
+            <li><a href="/states/wisconsin/">Wisconsin</a></li>
+            <li><a href="/states/indiana/">Indiana</a></li>
+            <li><a href="/states/kentucky/">Kentucky</a></li>
+            <li><a href="/states/missouri/">Missouri</a></li>
+            <li><a href="/states/iowa/">Iowa</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Popular States</h4>
+          <ul>
+            <li><a href="/states/texas/">Texas</a></li>
+            <li><a href="/states/florida/">Florida</a></li>
+            <li><a href="/states/california/">California</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Map United States. Educational resource for US geography.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/utils.js" defer></script>
+  <script>
+  (function() {
+    var s = document.createElement('script');
+    s.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+    s.async = true;
+    s.onload = function() {
+      var c = document.createElement('script');
+      c.src = '/assets/js/leaflet-config.js';
+      c.onload = function() {
+        var map = initStateMap('il-map', 'illinois');
+        var cities = [
+          {name: 'Springfield', coords: [39.7817, -89.6501], isCapital: true, population: '114K'},
+          {name: 'Chicago', coords: [41.8781, -87.6298], population: '2.7M'},
+          {name: 'Aurora', coords: [41.7606, -88.3201], population: '181K'},
+          {name: 'Joliet', coords: [41.5250, -88.0817], population: '150K'},
+          {name: 'Naperville', coords: [41.7508, -88.1535], population: '149K'},
+          {name: 'Rockford', coords: [42.2711, -89.0940], population: '149K'}
+        ];
+        if (map && typeof addCityMarkers === 'function') {
+          addCityMarkers(map, cities);
+        }
+      };
+      document.body.appendChild(c);
+    };
+    document.body.appendChild(s);
+  })();
+  </script>
+</body>
+</html>

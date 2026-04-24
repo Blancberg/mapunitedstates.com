@@ -643,3 +643,18 @@ a:focus-visible {
     scroll-behavior: auto !important;
   }
 }
+
+/* Policy links in footer bottom */
+.footer-policy-links {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  opacity: 0.9;
+}
+.footer-policy-links a {
+  color: inherit;
+  text-decoration: none;
+  margin: 0 0.125rem;
+}
+.footer-policy-links a:hover {
+  text-decoration: underline;
+}

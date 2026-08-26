@@ -108,6 +108,18 @@
 
   <!-- Specialty maps -->
   <url>
+    <loc>https://mapunitedstates.com/maps/</loc>
+    <lastmod>2026-08-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://mapunitedstates.com/maps/us-highways/</loc>
+    <lastmod>2026-08-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://mapunitedstates.com/maps/time-zones/</loc>
     <lastmod>2026-04-24</lastmod>
     <changefreq>monthly</changefreq>

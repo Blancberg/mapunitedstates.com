@@ -1,0 +1,37 @@
+# Map United States
+
+Map United States (mapunitedstates.com) is a free educational geography resource covering the United States. It publishes interactive and thematic maps of the country — interstate highways, major cities, national parks, climate zones, population density, time zones and the Electoral College — alongside a reference page for each of the 50 states, the five inhabited US territories and DC, state capitals, and the official US regions and census divisions. It also offers a state comparison tool, a geography quiz and a guide to printing maps for classroom use. All content is free, requires no sign-up, and is aimed at students, teachers, travellers and anyone looking up American geography.
+
+## Interactive and thematic maps
+
+- [Interactive US maps hub](https://mapunitedstates.com/maps/): Index of every thematic map on the site, grouped by topic.
+- [US interstate highway map](https://mapunitedstates.com/maps/highways/): All 70+ interstate routes, how interstate numbering works, longest highways, and the history of the system.
+- [US highway and road map guide](https://mapunitedstates.com/maps/us-highways/): How Interstates, US Routes and state highways fit together, shield types, US Route numbering, toll roads and the longest US Routes.
+- [US map with major cities](https://mapunitedstates.com/maps/major-cities/): 66 of the largest US cities mapped, plus the top 50 by population, metro areas, fastest-growing cities and cities by region.
+- [US national parks map](https://mapunitedstates.com/maps/national-parks/): All 63 national parks by state, with size, founding year, visitor numbers and trip-planning guidance.
+- [US climate zones map](https://mapunitedstates.com/maps/climate-zones/): Köppen climate classification across the US, temperature and precipitation patterns, and regional climate differences.
+- [US population density map](https://mapunitedstates.com/maps/population-density/): People per square mile in every state, ranked, with urban versus rural breakdowns.
+- [US time zones map](https://mapunitedstates.com/maps/time-zones/): Live clocks and a converter for all six US time zones, plus states split between two zones.
+- [Electoral College map](https://mapunitedstates.com/maps/electoral-college/): How the 538 electoral votes are distributed by state and the 270 needed to win.
+
+## States, regions and territories
+
+- [All 50 US states](https://mapunitedstates.com/states/): Directory of every state with capital, population, area and region, plus an explainer on how many states there are and what a US state is.
+- [US regions map](https://mapunitedstates.com/regions/): The four Census regions, the nine divisions, BEA regions, and the informal labels people actually use.
+- [US territories and DC](https://mapunitedstates.com/territories/): Puerto Rico, Guam, the US Virgin Islands, the Northern Mariana Islands, American Samoa and the District of Columbia — populations, capitals, status and common questions.
+- [US state capitals](https://mapunitedstates.com/capitals/): All 50 capital cities, when each became the capital, and why so few are the largest city in their state.
+- Individual state pages follow the pattern `https://mapunitedstates.com/states/<state-name>/`, for example [California](https://mapunitedstates.com/states/california/), [Texas](https://mapunitedstates.com/states/texas/) and [Florida](https://mapunitedstates.com/states/florida/).
+
+## Tools
+
+- [Compare US states](https://mapunitedstates.com/compare/): Side-by-side comparison of any two states on population, area, economy and demographics.
+- [US geography quiz](https://mapunitedstates.com/quiz/): Interactive quizzes on states, capitals and geography trivia.
+- [Printable US maps guide](https://mapunitedstates.com/download/): How to print blank, labeled and thematic US maps for classroom or homeschool use.
+
+## About and policies
+
+- [About Map United States](https://mapunitedstates.com/about.html): What the site covers and how its data is sourced.
+- [Contact](https://mapunitedstates.com/contact.html): How to reach the site with corrections or questions.
+- [Privacy policy](https://mapunitedstates.com/privacy.html): What data is collected and how it is used.
+- [Terms of use](https://mapunitedstates.com/terms.html): Terms governing use of the site's maps and content.
+- [Cookie policy](https://mapunitedstates.com/cookies.html): Cookies used for analytics and advertising.

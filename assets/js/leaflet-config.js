@@ -1,6 +1,6 @@
-// Leaflet Configuration - No Attribution, Optimized for Performance
+// Leaflet configuration (OpenStreetMap tiles, attribution shown as the tile licence requires)
 
-// Tile layer with no attribution
+// Tile layer
 const tileLayer = 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png';
 
 // US States coordinates (center points)
@@ -60,7 +60,7 @@ const stateCoordinates = {
 // Initialize a basic map
 function initMap(elementId, center, zoom = 10) {
   const map = L.map(elementId, {
-    attributionControl: false, // Remove attribution
+    attributionControl: true,
     zoomControl: true,
     scrollWheelZoom: true,
     doubleClickZoom: true,
@@ -68,8 +68,9 @@ function initMap(elementId, center, zoom = 10) {
     touchZoom: true
   }).setView(center, zoom);
 
-  // Add tile layer without attribution
+  // Add tile layer
   L.tileLayer(tileLayer, {
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
     maxZoom: 19,
     minZoom: 3
   }).addTo(map);
@@ -80,7 +81,7 @@ function initMap(elementId, center, zoom = 10) {
 // Initialize US map with all states
 function initUSMap(elementId) {
   const map = L.map(elementId, {
-    attributionControl: false,
+    attributionControl: true,
     zoomControl: true,
     scrollWheelZoom: false, // Disable on US overview
     doubleClickZoom: true,
@@ -91,6 +92,7 @@ function initUSMap(elementId) {
   }).setView([39.8283, -98.5795], 4); // Center of continental US
 
   L.tileLayer(tileLayer, {
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
     maxZoom: 10,
     minZoom: 3
   }).addTo(map);

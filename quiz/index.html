@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Test your US geography knowledge with interactive quizzes. Identify states, capitals, flags, and landmarks. Educational and fun!">
+  <meta name="description" content="Test your US geography knowledge with interactive quizzes. Three modes: state capitals, identifying states from location clues, and geography trivia. Free and instant.">
   <meta name="keywords" content="us geography quiz, state quiz, capital quiz, geography test, educational quiz">
 
   <meta property="og:title" content="US Geography Quiz | Test Your Knowledge">
@@ -12,7 +12,7 @@
   <meta property="og:url" content="https://mapunitedstates.com/quiz/">
 
   <link rel="canonical" href="https://mapunitedstates.com/quiz/">
-  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32x32.png">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🗺️</text></svg>">
   <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#2563eb">
 
@@ -21,7 +21,7 @@
 
   <title>US Geography Quiz - Test Your Knowledge | Map United States</title>
 
-  <style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{font-size:16px;-webkit-text-size-adjust:100%;scroll-behavior:smooth}body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;line-height:1.6;color:#1f2937;background:#f9fafb}.container{max-width:1100px;margin:0 auto;padding:0 1rem}.header{background:#fff;border-bottom:1px solid #e5e7eb;position:sticky;top:0;z-index:100;box-shadow:0 1px 3px rgba(0,0,0,0.05)}.nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 0}.logo{font-size:1.25rem;font-weight:700;color:#2563eb;text-decoration:none}h1,h2,h3{font-weight:700;line-height:1.2;color:#111827}h1{font-size:2.5rem;margin-bottom:1rem}h2{font-size:1.875rem;margin-bottom:0.875rem}@media(max-width:768px){h1{font-size:2rem}h2{font-size:1.5rem}}.leaflet-control-attribution{display:none!important}
+  <style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{font-size:16px;-webkit-text-size-adjust:100%;scroll-behavior:smooth}body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;line-height:1.6;color:#1f2937;background:#f9fafb}.container{max-width:1100px;margin:0 auto;padding:0 1rem}.header{background:#fff;border-bottom:1px solid #e5e7eb;position:sticky;top:0;z-index:100;box-shadow:0 1px 3px rgba(0,0,0,0.05)}.nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 0}.logo{font-size:1.25rem;font-weight:700;color:#2563eb;text-decoration:none}h1,h2,h3{font-weight:700;line-height:1.2;color:#111827}h1{font-size:2.5rem;margin-bottom:1rem}h2{font-size:1.875rem;margin-bottom:0.875rem}@media(max-width:768px){h1{font-size:2rem}h2{font-size:1.5rem}}
   .hero{background:linear-gradient(135deg,#dbeafe 0%,#eff6ff 100%);padding:3rem 1rem;text-align:center;margin-bottom:2rem}.hero h1{color:#111827}.hero-subtitle{font-size:1.125rem;color:#4b5563;margin-top:0.5rem}.quiz-selector{background:#fff;border-radius:16px;padding:2rem;box-shadow:0 1px 3px rgba(0,0,0,0.1);margin-bottom:2rem}.selector-header{text-align:center;margin-bottom:2rem}.quiz-modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem}.quiz-mode-card{background:#fff;border:2px solid #e5e7eb;border-radius:12px;padding:2rem;text-align:center;cursor:pointer;transition:all 0.3s ease}.quiz-mode-card:hover{transform:translateY(-4px);border-color:#2563eb;box-shadow:0 8px 20px rgba(0,0,0,0.1)}.mode-icon{font-size:3rem;margin-bottom:1rem}.mode-title{font-size:1.25rem;font-weight:700;color:#111827;margin-bottom:0.5rem}.mode-description{font-size:0.875rem;color:#6b7280;margin-bottom:1rem}.mode-stats{display:flex;justify-content:center;gap:1.5rem;padding-top:1rem;border-top:1px solid #f3f4f6}.mode-stat{text-align:center}.mode-stat-value{font-family:ui-monospace,SFMono-Regular,Monaco,monospace;font-weight:700;color:#2563eb;font-size:1.125rem}.mode-stat-label{font-size:0.75rem;color:#9ca3af;text-transform:uppercase;letter-spacing:0.05em}.quiz-container{display:none;background:#fff;border-radius:16px;padding:2rem;box-shadow:0 1px 3px rgba(0,0,0,0.1)}.quiz-container.active{display:block}.quiz-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:2rem;padding-bottom:1rem;border-bottom:2px solid #f3f4f6;flex-wrap:wrap;gap:1rem}.quiz-title{font-size:1.5rem;color:#111827}.quiz-progress{display:flex;gap:1.5rem;align-items:center}.progress-item{text-align:center}.progress-label{font-size:0.75rem;color:#6b7280;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.25rem}.progress-value{font-family:ui-monospace,SFMono-Regular,Monaco,monospace;font-size:1.25rem;font-weight:700;color:#2563eb}.progress-bar{width:100%;height:8px;background:#f3f4f6;border-radius:100px;overflow:hidden;margin-bottom:2rem}.progress-fill{height:100%;background:linear-gradient(90deg,#2563eb,#3b82f6);border-radius:100px;transition:width 0.3s ease}.question-card{background:linear-gradient(135deg,#f0f9ff 0%,#e0f2fe 100%);border-radius:12px;padding:2rem;margin-bottom:2rem}.question-number{font-size:0.875rem;color:#6b7280;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:0.5rem}.question-text{font-size:1.5rem;font-weight:700;color:#111827;margin-bottom:1.5rem}.quiz-map{height:350px;width:100%;border-radius:8px;border:2px solid #bae6fd;margin-bottom:1.5rem}.answer-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}.answer-btn{padding:1rem 1.5rem;background:#fff;border:2px solid #e5e7eb;border-radius:8px;font-size:1rem;font-weight:600;color:#111827;cursor:pointer;transition:all 0.2s ease;text-align:left}.answer-btn:hover:not(:disabled){border-color:#2563eb;transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,0.1)}.answer-btn:disabled{cursor:not-allowed;opacity:0.6}.answer-btn.correct{background:#10b981;border-color:#10b981;color:#fff}.answer-btn.incorrect{background:#ef4444;border-color:#ef4444;color:#fff}.answer-feedback{display:none;padding:1.5rem;border-radius:8px;margin-bottom:1.5rem}.answer-feedback.show{display:block}.feedback-correct{background:#d1fae5;border:2px solid #10b981;color:#065f46}.feedback-incorrect{background:#fee2e2;border:2px solid #ef4444;color:#991b1b}.feedback-icon{font-size:1.5rem;margin-right:0.5rem}.quiz-actions{display:flex;gap:1rem;justify-content:center}.btn{padding:1rem 2rem;border:none;border-radius:8px;font-size:1rem;font-weight:600;cursor:pointer;transition:all 0.2s ease}.btn-primary{background:#2563eb;color:#fff}.btn-primary:hover{background:#1d4ed8;transform:translateY(-2px);box-shadow:0 4px 12px rgba(37,99,235,0.3)}.btn-secondary{background:#fff;color:#6b7280;border:2px solid #e5e7eb}.btn-secondary:hover{border-color:#cbd5e1;color:#374151}.results-card{text-align:center;padding:3rem 2rem}.results-icon{font-size:5rem;margin-bottom:1rem}.results-title{font-size:2rem;font-weight:700;color:#111827;margin-bottom:0.5rem}.results-score{font-family:ui-monospace,SFMono-Regular,Monaco,monospace;font-size:3rem;font-weight:700;color:#2563eb;margin-bottom:1rem}.results-message{font-size:1.125rem;color:#6b7280;margin-bottom:2rem}.results-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1.5rem;max-width:600px;margin:0 auto 2rem}.stat-box{background:#f9fafb;border-radius:8px;padding:1.5rem}.stat-value{font-family:ui-monospace,SFMono-Regular,Monaco,monospace;font-size:2rem;font-weight:700;color:#111827;margin-bottom:0.25rem}.stat-label{font-size:0.875rem;color:#6b7280}</style>
   <link rel="stylesheet" href="/assets/css/main.css">
 <!-- Google tag (gtag.js) -->
@@ -91,7 +91,7 @@
           <div class="quiz-mode-card" data-mode="identify">
             <div class="mode-icon">🗺️</div>
             <div class="mode-title">Identify States</div>
-            <div class="mode-description">Identify states by their location on the map</div>
+            <div class="mode-description">Identify states from clues about where they are on the map</div>
             <div class="mode-stats">
               <div class="mode-stat">
                 <div class="mode-stat-value">20</div>
@@ -178,7 +178,7 @@
       </div>
       <div class="footer-bottom">
         <p>&copy; 2026 Map United States. Educational resource for US geography.</p>
-        <p class="footer-policy-links"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/cookies.html">Cookies</a></p>
+        <p class="footer-policy-links"><a href="/about">About</a> · <a href="/contact">Contact</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/cookies">Cookies</a></p>
       </div>
     </div>
   </footer>
@@ -201,7 +201,66 @@
         {q: "What is the capital of Nevada?", a: "Carson City", opts: ["Las Vegas", "Reno", "Carson City", "Henderson"]},
         {q: "What is the capital of Oregon?", a: "Salem", opts: ["Portland", "Eugene", "Salem", "Bend"]},
         {q: "What is the capital of Colorado?", a: "Denver", opts: ["Denver", "Colorado Springs", "Aurora", "Boulder"]},
-        {q: "What is the capital of Missouri?", a: "Jefferson City", opts: ["Kansas City", "St. Louis", "Springfield", "Jefferson City"]}
+        {q: "What is the capital of Missouri?", a: "Jefferson City", opts: ["Kansas City", "St. Louis", "Springfield", "Jefferson City"]},
+        {q: "What is the capital of Alabama?", a: "Montgomery", opts: ["Montgomery", "Dover", "Annapolis", "Albany"]},
+        {q: "What is the capital of Alaska?", a: "Juneau", opts: ["Tallahassee", "Juneau", "Boston", "Raleigh"]},
+        {q: "What is the capital of Arkansas?", a: "Little Rock", opts: ["Honolulu", "St. Paul", "Columbus", "Little Rock"]},
+        {q: "What is the capital of Connecticut?", a: "Hartford", opts: ["Indianapolis", "Helena", "Hartford", "Harrisburg"]},
+        {q: "What is the capital of Delaware?", a: "Dover", opts: ["Des Moines", "Lincoln", "Providence", "Dover"]},
+        {q: "What is the capital of Hawaii?", a: "Honolulu", opts: ["Baton Rouge", "Trenton", "Honolulu", "Nashville"]},
+        {q: "What is the capital of Idaho?", a: "Boise", opts: ["Augusta", "Santa Fe", "Austin", "Boise"]},
+        {q: "What is the capital of Indiana?", a: "Indianapolis", opts: ["Boston", "Indianapolis", "Raleigh", "Montpelier"]},
+        {q: "What is the capital of Iowa?", a: "Des Moines", opts: ["Lansing", "Bismarck", "Des Moines", "Richmond"]},
+        {q: "What is the capital of Kansas?", a: "Topeka", opts: ["St. Paul", "Columbus", "Olympia", "Topeka"]},
+        {q: "What is the capital of Kentucky?", a: "Frankfort", opts: ["Frankfort", "Jackson", "Oklahoma City", "Charleston"]},
+        {q: "What is the capital of Louisiana?", a: "Baton Rouge", opts: ["Jefferson City", "Baton Rouge", "Salem", "Madison"]},
+        {q: "What is the capital of Maine?", a: "Augusta", opts: ["Helena", "Harrisburg", "Augusta", "Cheyenne"]},
+        {q: "What is the capital of Maryland?", a: "Annapolis", opts: ["Lincoln", "Providence", "Montgomery", "Annapolis"]},
+        {q: "What is the capital of Michigan?", a: "Lansing", opts: ["Concord", "Lansing", "Pierre", "Phoenix"]},
+        {q: "What is the capital of Minnesota?", a: "St. Paul", opts: ["Trenton", "Nashville", "St. Paul", "Little Rock"]},
+        {q: "What is the capital of Mississippi?", a: "Jackson", opts: ["Santa Fe", "Austin", "Sacramento", "Jackson"]},
+        {q: "What is the capital of Montana?", a: "Helena", opts: ["Raleigh", "Helena", "Montpelier", "Hartford"]},
+        {q: "What is the capital of Nebraska?", a: "Lincoln", opts: ["Bismarck", "Richmond", "Lincoln", "Dover"]},
+        {q: "What is the capital of New Hampshire?", a: "Concord", opts: ["Concord", "Oklahoma City", "Charleston", "Atlanta"]},
+        {q: "What is the capital of New Jersey?", a: "Trenton", opts: ["Salem", "Trenton", "Madison", "Honolulu"]},
+        {q: "What is the capital of New Mexico?", a: "Santa Fe", opts: ["Harrisburg", "Cheyenne", "Santa Fe", "Boise"]},
+        {q: "What is the capital of North Carolina?", a: "Raleigh", opts: ["Raleigh", "Columbia", "Juneau", "Indianapolis"]},
+        {q: "What is the capital of North Dakota?", a: "Bismarck", opts: ["Pierre", "Bismarck", "Phoenix", "Des Moines"]},
+        {q: "What is the capital of Oklahoma?", a: "Oklahoma City", opts: ["Austin", "Sacramento", "Frankfort", "Oklahoma City"]},
+        {q: "What is the capital of Rhode Island?", a: "Providence", opts: ["Richmond", "Dover", "Providence", "Annapolis"]},
+        {q: "What is the capital of South Carolina?", a: "Columbia", opts: ["Olympia", "Tallahassee", "Boston", "Columbia"]},
+        {q: "What is the capital of South Dakota?", a: "Pierre", opts: ["Pierre", "Charleston", "Atlanta", "Lansing"]},
+        {q: "What is the capital of Tennessee?", a: "Nashville", opts: ["Madison", "Nashville", "Honolulu", "St. Paul"]},
+        {q: "What is the capital of Utah?", a: "Salt Lake City", opts: ["Montgomery", "Springfield", "Jefferson City", "Salt Lake City"]},
+        {q: "What is the capital of Vermont?", a: "Montpelier", opts: ["Montpelier", "Juneau", "Indianapolis", "Helena"]},
+        {q: "What is the capital of Virginia?", a: "Richmond", opts: ["Phoenix", "Richmond", "Des Moines", "Lincoln"]},
+        {q: "What is the capital of West Virginia?", a: "Charleston", opts: ["Sacramento", "Frankfort", "Concord", "Charleston"]},
+        {q: "What is the capital of Wisconsin?", a: "Madison", opts: ["Madison", "Denver", "Baton Rouge", "Trenton"]},
+        {q: "What is the capital of Wyoming?", a: "Cheyenne", opts: ["Hartford", "Cheyenne", "Augusta", "Santa Fe"]}
+      ],
+      identify: [
+        {q: "Which state lies directly north of Oregon?", a: "Washington", opts: ["Washington", "Idaho", "Montana", "California"]},
+        {q: "Which state lies directly south of Georgia?", a: "Florida", opts: ["Alabama", "South Carolina", "Florida", "Mississippi"]},
+        {q: "Which state sits in the far northeastern corner of the country and borders only one other state?", a: "Maine", opts: ["Vermont", "Maine", "New Hampshire", "Massachusetts"]},
+        {q: "Which state is made up of two peninsulas surrounded by the Great Lakes?", a: "Michigan", opts: ["Wisconsin", "Ohio", "Michigan", "Minnesota"]},
+        {q: "Which state sits between Mississippi and Georgia?", a: "Alabama", opts: ["Tennessee", "Alabama", "Louisiana", "South Carolina"]},
+        {q: "Which state borders California to the north?", a: "Oregon", opts: ["Washington", "Nevada", "Idaho", "Oregon"]},
+        {q: "Which state has the longest border with Mexico?", a: "Texas", opts: ["Texas", "California", "Arizona", "New Mexico"]},
+        {q: "Which of these states does NOT meet at the Four Corners?", a: "Nevada", opts: ["Utah", "Colorado", "Nevada", "New Mexico"]},
+        {q: "Which state lies directly west of Colorado?", a: "Utah", opts: ["Utah", "Nevada", "Kansas", "Wyoming"]},
+        {q: "Which state lies between North Dakota and Nebraska?", a: "South Dakota", opts: ["Minnesota", "South Dakota", "Iowa", "Wyoming"]},
+        {q: "Which state is a chain of islands in the Pacific Ocean?", a: "Hawaii", opts: ["Alaska", "Hawaii", "Florida", "California"]},
+        {q: "Which state has a panhandle that sits between Texas and Kansas?", a: "Oklahoma", opts: ["Nebraska", "New Mexico", "Oklahoma", "Arkansas"]},
+        {q: "Which state lies directly east of Illinois?", a: "Indiana", opts: ["Indiana", "Ohio", "Iowa", "Missouri"]},
+        {q: "Which state lies directly south of Oklahoma?", a: "Texas", opts: ["Louisiana", "Kansas", "Arkansas", "Texas"]},
+        {q: "Which state borders New York to the east along Lake Champlain?", a: "Vermont", opts: ["Vermont", "New Hampshire", "Connecticut", "Maine"]},
+        {q: "Which state is separated from the rest of the country by Canada?", a: "Alaska", opts: ["Hawaii", "Alaska", "Washington", "Maine"]},
+        {q: "Which state ties with Missouri for bordering the most other states (eight)?", a: "Tennessee", opts: ["Kentucky", "Colorado", "Tennessee", "Pennsylvania"]},
+        {q: "Which state lies directly north of Iowa?", a: "Minnesota", opts: ["Minnesota", "Wisconsin", "South Dakota", "Illinois"]},
+        {q: "Which state lies between Ohio and New Jersey?", a: "Pennsylvania", opts: ["New York", "Pennsylvania", "West Virginia", "Maryland"]},
+        {q: "Which state lies directly south of Arkansas?", a: "Louisiana", opts: ["Texas", "Alabama", "Oklahoma", "Louisiana"]},
+        {q: "Which state lies across the Potomac River from Washington, D.C.?", a: "Virginia", opts: ["Delaware", "Virginia", "Pennsylvania", "West Virginia"]},
+        {q: "Which state lies directly north of Wyoming?", a: "Montana", opts: ["Montana", "Idaho", "North Dakota", "Colorado"]}
       ],
       trivia: [
         {q: "Which state is known as the 'Golden State'?", a: "California", opts: ["Nevada", "California", "Arizona", "New Mexico"]},
@@ -255,7 +314,7 @@
         questions = shuffleArray([...quizData.trivia]).slice(0, 20);
       } else if (mode === 'identify') {
         document.getElementById('quizModeTitle').textContent = 'Identify States Quiz';
-        questions = shuffleArray([...quizData.trivia]).slice(0, 20); // Placeholder
+        questions = shuffleArray([...quizData.identify]).slice(0, 20);
       }
 
       document.getElementById('totalQ').textContent = questions.length;

@@ -10,9 +10,9 @@
   <meta property="og:description" content="The 5 inhabited US territories plus DC, with populations, capitals, and how their status differs from a state.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://mapunitedstates.com/territories/">
-  <meta property="og:updated_time" content="2026-04-24T00:00:00Z">
+  <meta property="og:updated_time" content="2026-12-27T00:00:00Z">
 
-  <meta name="last-modified" content="2026-04-24">
+  <meta name="last-modified" content="2026-12-27">
   <link rel="canonical" href="https://mapunitedstates.com/territories/">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🗺️</text></svg>">
   <link rel="manifest" href="/manifest.json">
@@ -21,6 +21,8 @@
   <title>US Territories Map - All 5 Inhabited Territories + DC</title>
 
   <style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{font-size:16px;-webkit-text-size-adjust:100%;scroll-behavior:smooth}body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;line-height:1.6;color:#1f2937;background:#fff}.container{max-width:960px;margin:0 auto;padding:0 1rem}.header{background:#fff;border-bottom:1px solid #e5e7eb;position:sticky;top:0;z-index:100;box-shadow:0 1px 3px rgba(0,0,0,0.05)}.nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 0;gap:2rem}.logo{font-size:1.25rem;font-weight:700;color:#2563eb;text-decoration:none}h1,h2,h3,h4{font-weight:700;line-height:1.25;color:#111827}h1{font-size:2.25rem;margin-bottom:0.75rem}h2{font-size:1.625rem;margin:2.5rem 0 1rem;padding-bottom:0.5rem;border-bottom:2px solid #e5e7eb}h3{font-size:1.3rem;margin:1.75rem 0 0.5rem;color:#1e40af}p{margin-bottom:1rem}ul,ol{margin:0 0 1rem 1.25rem}li{margin-bottom:0.35rem}a{color:#2563eb}a:hover{text-decoration:underline}@media(max-width:768px){h1{font-size:1.75rem}h2{font-size:1.35rem}}.hero{background:linear-gradient(135deg,#dbeafe 0%,#eff6ff 100%);padding:2.5rem 1rem;text-align:center;margin-bottom:2rem}.last-reviewed{font-size:0.875rem;color:#6b7280;margin-top:0.5rem}.body{padding:1rem 0 3rem}.territory-card{background:#f9fafb;border:1px solid #e5e7eb;border-left:4px solid #2563eb;border-radius:8px;padding:1.5rem;margin:1.5rem 0}.territory-card h3{margin-top:0;color:#1e40af}.fact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0.75rem;margin:0.75rem 0 1rem;font-size:0.9375rem}.fact-grid div{background:#fff;border-radius:6px;padding:0.5rem 0.75rem;border:1px solid #e5e7eb}.fact-grid strong{color:#374151;display:block;font-size:0.8125rem;margin-bottom:0.1rem}table{width:100%;border-collapse:collapse;margin:1rem 0 2rem;font-size:0.9375rem}th{background:#f3f4f6;text-align:left;padding:0.65rem;border-bottom:2px solid #e5e7eb;color:#374151;font-weight:600}td{padding:0.65rem;border-bottom:1px solid #f3f4f6;vertical-align:top}.callout{background:#eff6ff;border-left:4px solid #2563eb;padding:1rem 1.25rem;border-radius:4px;margin:1.5rem 0}.callout strong{color:#1e40af}</style>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="/assets/css/leaflet-custom.css">
   <link rel="stylesheet" href="/assets/css/main.css">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-9SES92580W"></script>
@@ -53,7 +55,7 @@
       <div class="container">
         <h1>US Territories and the District of Columbia</h1>
         <p>The places under the US flag that are not one of the 50 states: Puerto Rico, Guam, the US Virgin Islands, the Northern Mariana Islands, American Samoa, and the District of Columbia.</p>
-        <p class="last-reviewed">Last reviewed on April 24, 2026</p>
+        <p class="last-reviewed">Last reviewed on December 27, 2026</p>
       </div>
     </section>
 
@@ -69,6 +71,10 @@
         <li><strong>Minor outlying islands:</strong> A set of mostly uninhabited Pacific and Caribbean islands (Navassa Island, Wake Island, Midway Atoll, and others) administered by the federal government.</li>
       </ul>
       <p>The District of Columbia is not a territory. It is a federal district, created specifically to host the national capital, and is constitutionally distinct from both states and territories.</p>
+
+      <h2 id="map">Map of US territories</h2>
+      <div id="territoriesMap" style="height:420px;border:1px solid #e5e7eb;border-radius:8px;margin:1rem 0 0.5rem;" role="img" aria-label="Map showing the locations of the five inhabited US territories and Washington, DC"></div>
+      <p style="font-size:0.9rem;color:#6b7280;">The five inhabited territories and the District of Columbia. Two territories are in the Caribbean and three are in the Pacific; Guam and the Northern Mariana Islands lie west of the International Date Line, about a day ahead of the mainland by the clock. Click a marker for the capital and population.</p>
 
       <h2>Inhabited US territories at a glance</h2>
 
@@ -93,35 +99,35 @@
           <tr>
             <td>Guam</td>
             <td>Hagåtña</td>
-            <td>~170,000</td>
+            <td>~154,000</td>
             <td>Western Pacific</td>
             <td>Organized, unincorporated</td>
           </tr>
           <tr>
             <td>US Virgin Islands</td>
             <td>Charlotte Amalie</td>
-            <td>~100,000</td>
+            <td>~87,000</td>
             <td>Caribbean</td>
             <td>Organized, unincorporated</td>
           </tr>
           <tr>
             <td>Northern Mariana Islands</td>
             <td>Saipan</td>
-            <td>~50,000</td>
+            <td>~47,000</td>
             <td>Western Pacific</td>
             <td>Commonwealth</td>
           </tr>
           <tr>
             <td>American Samoa</td>
             <td>Pago Pago</td>
-            <td>~45,000</td>
+            <td>~50,000</td>
             <td>South Pacific</td>
             <td>Unorganized, unincorporated</td>
           </tr>
         </tbody>
       </table>
 
-      <p>Population figures round recent Census estimates. Territories are not part of the Census regions used for the 50 states, so the "Region" column above is geographic rather than a Census label. For the official Census grouping of the 50 states, see <a href="/regions/">US Regions and Divisions Explained</a>.</p>
+      <p>Population figures are rounded: Puerto Rico is the Census Bureau estimate for July 1, 2025; the four smaller territories are 2020 Census counts, the most recent official figures. Territories are not part of the Census regions used for the 50 states, so the "Region" column above is geographic rather than a Census label. For the official Census grouping of the 50 states, see <a href="/regions/">US Regions and Divisions Explained</a>.</p>
 
       <h2>Puerto Rico</h2>
       <div class="territory-card">
@@ -143,7 +149,7 @@
         <h3>Territory of Guam</h3>
         <div class="fact-grid">
           <div><strong>Capital</strong>Hagåtña</div>
-          <div><strong>Population</strong>~170,000</div>
+          <div><strong>Population</strong>~154,000</div>
           <div><strong>Area</strong>~210 sq mi (544 km²)</div>
           <div><strong>Time zone</strong>Chamorro (ChST, UTC+10)</div>
           <div><strong>Official languages</strong>English and Chamorro</div>
@@ -157,13 +163,13 @@
         <h3>United States Virgin Islands</h3>
         <div class="fact-grid">
           <div><strong>Capital</strong>Charlotte Amalie</div>
-          <div><strong>Population</strong>~100,000</div>
+          <div><strong>Population</strong>~87,000</div>
           <div><strong>Area</strong>~134 sq mi (347 km²)</div>
           <div><strong>Time zone</strong>Atlantic (AST, no DST)</div>
           <div><strong>Official language</strong>English</div>
           <div><strong>Currency</strong>US dollar</div>
         </div>
-        <p>The US Virgin Islands are a group of Caribbean islands east of Puerto Rico. The three largest — Saint Thomas, Saint John, and Saint Croix — along with about 50 smaller islands and cays, were purchased from Denmark in 1917. Residents are US citizens. The territory's economy relies heavily on tourism, rum production, and a large petroleum-refining facility on Saint Croix. The US Virgin Islands drive on the left side of the road — a holdover from the Danish era — which is unusual among US jurisdictions.</p>
+        <p>The US Virgin Islands are a group of Caribbean islands east of Puerto Rico. The three largest — Saint Thomas, Saint John, and Saint Croix — along with about 50 smaller islands and cays, were purchased from Denmark in 1917. Residents are US citizens. The territory's economy relies heavily on tourism and rum production; a large oil refinery on Saint Croix was long a major employer but has been idle in recent years. The US Virgin Islands drive on the left side of the road — a holdover from the Danish era — which is unusual among US jurisdictions.</p>
       </div>
 
       <h2>Northern Mariana Islands</h2>
@@ -171,7 +177,7 @@
         <h3>Commonwealth of the Northern Mariana Islands (CNMI)</h3>
         <div class="fact-grid">
           <div><strong>Capital</strong>Saipan</div>
-          <div><strong>Population</strong>~50,000</div>
+          <div><strong>Population</strong>~47,000</div>
           <div><strong>Area</strong>~179 sq mi (464 km²)</div>
           <div><strong>Time zone</strong>Chamorro (ChST, UTC+10)</div>
           <div><strong>Official languages</strong>English, Chamorro, Carolinian</div>
@@ -185,7 +191,7 @@
         <h3>American Samoa</h3>
         <div class="fact-grid">
           <div><strong>Capital</strong>Pago Pago</div>
-          <div><strong>Population</strong>~45,000</div>
+          <div><strong>Population</strong>~50,000</div>
           <div><strong>Area</strong>~77 sq mi (199 km²)</div>
           <div><strong>Time zone</strong>Samoa (SST, UTC−11)</div>
           <div><strong>Official languages</strong>English and Samoan</div>
@@ -304,9 +310,31 @@
       </div>
       <div class="footer-bottom">
         <p>&copy; 2026 Map United States. All rights reserved. | Free educational resource for US geography.</p>
-        <p class="footer-policy-links"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/cookies.html">Cookies</a></p>
+        <p class="footer-policy-links"><a href="/about">About</a> · <a href="/contact">Contact</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/cookies">Cookies</a></p>
       </div>
     </div>
   </footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+  (function () {
+    if (typeof L === 'undefined') { return; }
+    var PLACES = [["Puerto Rico", "San Juan", "about 3.2 million", 18.22, -66.4, "Caribbean"], ["US Virgin Islands", "Charlotte Amalie", "about 87,000", 18.34, -64.9, "Caribbean"], ["Guam", "Hagåtña", "about 154,000", 13.45, -215.22, "Western Pacific"], ["Northern Mariana Islands", "Saipan", "about 47,000", 15.19, -214.25, "Western Pacific"], ["American Samoa", "Pago Pago", "about 50,000", -14.28, -170.7, "South Pacific"], ["District of Columbia", "", "about 694,000", 38.9, -77.03, "Federal district, not a territory"]];
+    var map = L.map('territoriesMap', { scrollWheelZoom: false, attributionControl: true, worldCopyJump: false }).setView([18, -140], 2);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 9, minZoom: 1,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    }).addTo(map);
+    var pts = [];
+    PLACES.forEach(function (p) {
+      var isDC = p[0] === 'District of Columbia';
+      L.circleMarker([p[3], p[4]], { radius: 8, color: '#ffffff', weight: 2, fillColor: isDC ? '#6b7280' : '#dc2626', fillOpacity: 0.9 })
+        .addTo(map)
+        .bindPopup('<strong>' + p[0] + '</strong>' + (p[1] ? '<br>Capital: ' + p[1] : '') + '<br>Population: ' + p[2] + '<br>' + p[5])
+        .bindTooltip(p[0]);
+      pts.push([p[3], p[4]]);
+    });
+    map.fitBounds(pts, { padding: [30, 30] });
+  })();
+</script>
 </body>
 </html>

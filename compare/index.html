@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Compare US states side-by-side by population, area, economy, demographics, and geography. Interactive state comparison tool with detailed statistics.">
+  <meta name="description" content="Compare two to four US states side by side: population, density, area, GDP, household income, region and time zone in one interactive comparison tool.">
   <meta name="keywords" content="compare states, state comparison, us states statistics, state population, state area, state economy">
 
   <meta property="og:title" content="Compare US States | Interactive State Comparison Tool">
-  <meta property="og:description" content="Compare any US states side-by-side with detailed statistics on population, area, economy, and demographics.">
+  <meta property="og:description" content="Compare any US states side by side on population, density, area, economy, region and time zone.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://mapunitedstates.com/compare/">
 
   <link rel="canonical" href="https://mapunitedstates.com/compare/">
-  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32x32.png">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🗺️</text></svg>">
   <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#2563eb">
 
@@ -129,6 +129,7 @@
         <div class="results-header">
           <h2>State Comparison Results</h2>
           <p id="comparisonSummary">Comparing selected states</p>
+          <p style="font-size:0.875rem;color:#6b7280;margin-top:0.5rem;">Population: US Census Bureau estimates for July 1, 2025. Density is people per square mile of land; area is total area (land and water). GDP and median household income are approximate figures from earlier Bureau of Economic Analysis and Census Bureau releases and are meant for rough comparison only. Regions are the four Census Bureau regions.</p>
         </div>
 
         <div class="comparison-grid" id="stateCards"></div>
@@ -251,7 +252,7 @@
       </div>
       <div class="footer-bottom">
         <p>&copy; 2026 Map United States. Educational resource for US geography.</p>
-        <p class="footer-policy-links"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/cookies.html">Cookies</a></p>
+        <p class="footer-policy-links"><a href="/about">About</a> · <a href="/contact">Contact</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/cookies">Cookies</a></p>
       </div>
     </div>
   </footer>
@@ -259,56 +260,56 @@
   <script src="/assets/js/utils.js" defer></script>
   <script>
     const stateData = {
-      "alabama": {name: "Alabama", nickname: "Yellowhammer State", capital: "Montgomery", founded: 1819, population: 5024279, area: 52420, density: 95.8, popRank: 24, areaRank: 30, gdp: 274.6, income: 56929, region: "South", timezone: "Central"},
-      "alaska": {name: "Alaska", nickname: "Last Frontier", capital: "Juneau", founded: 1959, population: 733391, area: 665384, density: 1.1, popRank: 48, areaRank: 1, gdp: 63.6, income: 77845, region: "West", timezone: "Alaska/Hawaii-Aleutian"},
-      "arizona": {name: "Arizona", nickname: "Grand Canyon State", capital: "Phoenix", founded: 1912, population: 7151502, area: 113990, density: 62.7, popRank: 14, areaRank: 6, gdp: 447.6, income: 65913, region: "West", timezone: "Mountain"},
-      "arkansas": {name: "Arkansas", nickname: "Natural State", capital: "Little Rock", founded: 1836, population: 3011524, area: 53179, density: 56.6, popRank: 34, areaRank: 29, gdp: 149.0, income: 52528, region: "South", timezone: "Central"},
-      "california": {name: "California", nickname: "Golden State", capital: "Sacramento", founded: 1850, population: 39538223, area: 163695, density: 241.7, popRank: 1, areaRank: 3, gdp: 3894.2, income: 84907, region: "West", timezone: "Pacific"},
-      "colorado": {name: "Colorado", nickname: "Centennial State", capital: "Denver", founded: 1876, population: 5773714, area: 104094, density: 55.5, popRank: 21, areaRank: 8, gdp: 440.9, income: 82254, region: "West", timezone: "Mountain"},
-      "connecticut": {name: "Connecticut", nickname: "Constitution State", capital: "Hartford", founded: 1788, population: 3605944, area: 5543, density: 650.3, popRank: 29, areaRank: 48, gdp: 313.2, income: 83771, region: "Northeast", timezone: "Eastern"},
-      "delaware": {name: "Delaware", nickname: "First State", capital: "Dover", founded: 1787, population: 989948, area: 2489, density: 397.6, popRank: 45, areaRank: 49, gdp: 82.2, income: 72724, region: "Northeast", timezone: "Eastern"},
-      "florida": {name: "Florida", nickname: "Sunshine State", capital: "Tallahassee", founded: 1845, population: 21538187, area: 65758, density: 327.5, popRank: 3, areaRank: 22, gdp: 1390.8, income: 63062, region: "South", timezone: "Eastern/Central"},
-      "georgia": {name: "Georgia", nickname: "Peach State", capital: "Atlanta", founded: 1788, population: 10711908, area: 59425, density: 180.2, popRank: 8, areaRank: 24, gdp: 712.1, income: 66559, region: "South", timezone: "Eastern"},
-      "hawaii": {name: "Hawaii", nickname: "Aloha State", capital: "Honolulu", founded: 1959, population: 1455271, area: 10932, density: 133.1, popRank: 40, areaRank: 43, gdp: 98.7, income: 88005, region: "West", timezone: "Hawaii-Aleutian"},
-      "idaho": {name: "Idaho", nickname: "Gem State", capital: "Boise", founded: 1890, population: 1839106, area: 83569, density: 22.0, popRank: 38, areaRank: 14, gdp: 99.7, income: 63377, region: "West", timezone: "Mountain/Pacific"},
-      "illinois": {name: "Illinois", nickname: "Prairie State", capital: "Springfield", founded: 1818, population: 12812508, area: 57914, density: 221.2, popRank: 6, areaRank: 25, gdp: 987.6, income: 72205, region: "Midwest", timezone: "Central"},
-      "indiana": {name: "Indiana", nickname: "Hoosier State", capital: "Indianapolis", founded: 1816, population: 6785528, area: 36420, density: 186.3, popRank: 17, areaRank: 38, gdp: 427.4, income: 61785, region: "Midwest", timezone: "Eastern/Central"},
-      "iowa": {name: "Iowa", nickname: "Hawkeye State", capital: "Des Moines", founded: 1846, population: 3190369, area: 56273, density: 56.7, popRank: 31, areaRank: 26, gdp: 218.9, income: 65600, region: "Midwest", timezone: "Central"},
-      "kansas": {name: "Kansas", nickname: "Sunflower State", capital: "Topeka", founded: 1861, population: 2937880, area: 82278, density: 35.7, popRank: 35, areaRank: 15, gdp: 197.0, income: 65425, region: "Midwest", timezone: "Central/Mountain"},
-      "kentucky": {name: "Kentucky", nickname: "Bluegrass State", capital: "Frankfort", founded: 1792, population: 4505836, area: 40408, density: 111.5, popRank: 26, areaRank: 37, gdp: 245.1, income: 56094, region: "South", timezone: "Eastern/Central"},
-      "louisiana": {name: "Louisiana", nickname: "Pelican State", capital: "Baton Rouge", founded: 1812, population: 4657757, area: 52378, density: 88.9, popRank: 25, areaRank: 31, gdp: 278.7, income: 54622, region: "South", timezone: "Central"},
-      "maine": {name: "Maine", nickname: "Pine Tree State", capital: "Augusta", founded: 1820, population: 1362359, area: 35380, density: 38.5, popRank: 42, areaRank: 39, gdp: 73.5, income: 63182, region: "Northeast", timezone: "Eastern"},
-      "maryland": {name: "Maryland", nickname: "Old Line State", capital: "Annapolis", founded: 1788, population: 6177224, area: 12406, density: 497.9, popRank: 19, areaRank: 42, gdp: 451.1, income: 90203, region: "Northeast", timezone: "Eastern"},
-      "massachusetts": {name: "Massachusetts", nickname: "Bay State", capital: "Boston", founded: 1788, population: 7029917, area: 10554, density: 666.0, popRank: 15, areaRank: 44, gdp: 646.6, income: 89026, region: "Northeast", timezone: "Eastern"},
-      "michigan": {name: "Michigan", nickname: "Great Lakes State", capital: "Lansing", founded: 1837, population: 10077331, area: 96714, density: 104.2, popRank: 10, areaRank: 11, gdp: 597.7, income: 64488, region: "Midwest", timezone: "Eastern/Central"},
-      "minnesota": {name: "Minnesota", nickname: "North Star State", capital: "St. Paul", founded: 1858, population: 5706494, area: 86936, density: 65.6, popRank: 22, areaRank: 12, gdp: 424.6, income: 77706, region: "Midwest", timezone: "Central"},
-      "mississippi": {name: "Mississippi", nickname: "Magnolia State", capital: "Jackson", founded: 1817, population: 2961279, area: 48432, density: 61.1, popRank: 34, areaRank: 32, gdp: 124.4, income: 49111, region: "South", timezone: "Central"},
-      "missouri": {name: "Missouri", nickname: "Show Me State", capital: "Jefferson City", founded: 1821, population: 6154913, area: 69707, density: 88.3, popRank: 19, areaRank: 21, gdp: 361.3, income: 61043, region: "Midwest", timezone: "Central"},
-      "montana": {name: "Montana", nickname: "Treasure State", capital: "Helena", founded: 1889, population: 1084225, area: 147040, density: 7.4, popRank: 44, areaRank: 4, gdp: 59.7, income: 60560, region: "West", timezone: "Mountain"},
-      "nebraska": {name: "Nebraska", nickname: "Cornhusker State", capital: "Lincoln", founded: 1867, population: 1961504, area: 77348, density: 25.4, popRank: 37, areaRank: 16, gdp: 139.2, income: 66817, region: "Midwest", timezone: "Central/Mountain"},
-      "nevada": {name: "Nevada", nickname: "Silver State", capital: "Carson City", founded: 1864, population: 3104614, area: 110572, density: 28.1, popRank: 32, areaRank: 7, gdp: 203.5, income: 67276, region: "West", timezone: "Pacific/Mountain"},
-      "new-hampshire": {name: "New Hampshire", nickname: "Granite State", capital: "Concord", founded: 1788, population: 1377529, area: 9349, density: 147.3, popRank: 41, areaRank: 46, gdp: 95.4, income: 83449, region: "Northeast", timezone: "Eastern"},
-      "new-jersey": {name: "New Jersey", nickname: "Garden State", capital: "Trenton", founded: 1787, population: 9288994, area: 8723, density: 1065.0, popRank: 11, areaRank: 47, gdp: 707.7, income: 88559, region: "Northeast", timezone: "Eastern"},
-      "new-mexico": {name: "New Mexico", nickname: "Land of Enchantment", capital: "Santa Fe", founded: 1912, population: 2117522, area: 121590, density: 17.4, popRank: 36, areaRank: 5, gdp: 113.4, income: 53992, region: "West", timezone: "Mountain"},
-      "new-york": {name: "New York", nickname: "Empire State", capital: "Albany", founded: 1788, population: 20201249, area: 54555, density: 370.3, popRank: 4, areaRank: 27, gdp: 2053.2, income: 79557, region: "Northeast", timezone: "Eastern"},
-      "north-carolina": {name: "North Carolina", nickname: "Tar Heel State", capital: "Raleigh", founded: 1789, population: 10439388, area: 53819, density: 194.0, popRank: 9, areaRank: 28, gdp: 671.2, income: 61972, region: "South", timezone: "Eastern"},
-      "north-dakota": {name: "North Dakota", nickname: "Peace Garden State", capital: "Bismarck", founded: 1889, population: 779094, area: 70698, density: 11.0, popRank: 47, areaRank: 19, gdp: 64.9, income: 68882, region: "Midwest", timezone: "Central/Mountain"},
-      "ohio": {name: "Ohio", nickname: "Buckeye State", capital: "Columbus", founded: 1803, population: 11799448, area: 44826, density: 263.3, popRank: 7, areaRank: 34, gdp: 780.4, income: 62262, region: "Midwest", timezone: "Eastern"},
-      "oklahoma": {name: "Oklahoma", nickname: "Sooner State", capital: "Oklahoma City", founded: 1907, population: 3959353, area: 69899, density: 56.6, popRank: 28, areaRank: 20, gdp: 219.6, income: 57826, region: "South", timezone: "Central"},
-      "oregon": {name: "Oregon", nickname: "Beaver State", capital: "Salem", founded: 1859, population: 4237256, area: 98379, density: 43.1, popRank: 27, areaRank: 9, gdp: 278.9, income: 70084, region: "West", timezone: "Pacific/Mountain"},
-      "pennsylvania": {name: "Pennsylvania", nickname: "Keystone State", capital: "Harrisburg", founded: 1787, population: 13002700, area: 46054, density: 282.3, popRank: 5, areaRank: 33, gdp: 861.7, income: 68957, region: "Northeast", timezone: "Eastern"},
-      "rhode-island": {name: "Rhode Island", nickname: "Ocean State", capital: "Providence", founded: 1790, population: 1097379, area: 1545, density: 710.2, popRank: 43, areaRank: 50, gdp: 66.5, income: 74008, region: "Northeast", timezone: "Eastern"},
-      "south-carolina": {name: "South Carolina", nickname: "Palmetto State", capital: "Columbia", founded: 1788, population: 5118425, area: 32020, density: 159.9, popRank: 23, areaRank: 40, gdp: 267.0, income: 59318, region: "South", timezone: "Eastern"},
-      "south-dakota": {name: "South Dakota", nickname: "Mount Rushmore State", capital: "Pierre", founded: 1889, population: 886667, area: 77116, density: 11.5, popRank: 46, areaRank: 17, gdp: 62.5, income: 64090, region: "Midwest", timezone: "Central/Mountain"},
-      "tennessee": {name: "Tennessee", nickname: "Volunteer State", capital: "Nashville", founded: 1796, population: 6910840, area: 42144, density: 164.0, popRank: 16, areaRank: 36, gdp: 432.4, income: 60030, region: "South", timezone: "Eastern/Central"},
-      "texas": {name: "Texas", nickname: "Lone Star State", capital: "Austin", founded: 1845, population: 29145505, area: 268596, density: 108.5, popRank: 2, areaRank: 2, gdp: 2355.9, income: 67404, region: "South", timezone: "Central/Mountain"},
-      "utah": {name: "Utah", nickname: "Beehive State", capital: "Salt Lake City", founded: 1896, population: 3271616, area: 84897, density: 38.5, popRank: 30, areaRank: 13, gdp: 219.0, income: 79133, region: "West", timezone: "Mountain"},
-      "vermont": {name: "Vermont", nickname: "Green Mountain State", capital: "Montpelier", founded: 1791, population: 643077, area: 9616, density: 66.9, popRank: 49, areaRank: 45, gdp: 37.9, income: 67674, region: "Northeast", timezone: "Eastern"},
-      "virginia": {name: "Virginia", nickname: "Old Dominion", capital: "Richmond", founded: 1788, population: 8631393, area: 42775, density: 201.7, popRank: 12, areaRank: 35, gdp: 623.3, income: 80963, region: "South", timezone: "Eastern"},
-      "washington": {name: "Washington", nickname: "Evergreen State", capital: "Olympia", founded: 1889, population: 7705281, area: 71298, density: 108.1, popRank: 13, areaRank: 18, gdp: 690.6, income: 82742, region: "West", timezone: "Pacific"},
-      "west-virginia": {name: "West Virginia", nickname: "Mountain State", capital: "Charleston", founded: 1863, population: 1793716, area: 24230, density: 74.0, popRank: 39, areaRank: 41, gdp: 85.5, income: 51615, region: "South", timezone: "Eastern"},
-      "wisconsin": {name: "Wisconsin", nickname: "Badger State", capital: "Madison", founded: 1848, population: 5893718, area: 65496, density: 90.0, popRank: 20, areaRank: 23, gdp: 371.6, income: 67125, region: "Midwest", timezone: "Central"},
-      "wyoming": {name: "Wyoming", nickname: "Equality State", capital: "Cheyenne", founded: 1890, population: 576851, area: 97813, density: 5.9, popRank: 50, areaRank: 10, gdp: 44.3, income: 68002, region: "West", timezone: "Mountain"}
+      "alabama": {name: "Alabama", nickname: "Yellowhammer State", capital: "Montgomery", founded: 1819, population: 5193088, area: 52420, density: 102.5, popRank: 24, areaRank: 30, gdp: 274.6, income: 56929, region: "South", timezone: "Central"},
+      "alaska": {name: "Alaska", nickname: "Last Frontier", capital: "Juneau", founded: 1959, population: 737270, area: 665384, density: 1.3, popRank: 48, areaRank: 1, gdp: 63.6, income: 77845, region: "West", timezone: "Alaska/Hawaii-Aleutian"},
+      "arizona": {name: "Arizona", nickname: "Grand Canyon State", capital: "Phoenix", founded: 1912, population: 7623818, area: 113990, density: 67.1, popRank: 14, areaRank: 6, gdp: 447.6, income: 65913, region: "West", timezone: "Mountain"},
+      "arkansas": {name: "Arkansas", nickname: "Natural State", capital: "Little Rock", founded: 1836, population: 3114791, area: 53179, density: 59.9, popRank: 33, areaRank: 29, gdp: 149.0, income: 52528, region: "South", timezone: "Central"},
+      "california": {name: "California", nickname: "Golden State", capital: "Sacramento", founded: 1850, population: 39355309, area: 163696, density: 252.6, popRank: 1, areaRank: 3, gdp: 3894.2, income: 84907, region: "West", timezone: "Pacific"},
+      "colorado": {name: "Colorado", nickname: "Centennial State", capital: "Denver", founded: 1876, population: 6012561, area: 104094, density: 58.0, popRank: 20, areaRank: 8, gdp: 440.9, income: 82254, region: "West", timezone: "Mountain"},
+      "connecticut": {name: "Connecticut", nickname: "Constitution State", capital: "Hartford", founded: 1788, population: 3688496, area: 5543, density: 761.8, popRank: 29, areaRank: 48, gdp: 313.2, income: 83771, region: "Northeast", timezone: "Eastern"},
+      "delaware": {name: "Delaware", nickname: "First State", capital: "Dover", founded: 1787, population: 1059952, area: 2489, density: 543.8, popRank: 45, areaRank: 49, gdp: 82.2, income: 72724, region: "South", timezone: "Eastern"},
+      "florida": {name: "Florida", nickname: "Sunshine State", capital: "Tallahassee", founded: 1845, population: 23462518, area: 65758, density: 437.5, popRank: 3, areaRank: 22, gdp: 1390.8, income: 63062, region: "South", timezone: "Eastern/Central"},
+      "georgia": {name: "Georgia", nickname: "Peach State", capital: "Atlanta", founded: 1788, population: 11302748, area: 59425, density: 196.5, popRank: 8, areaRank: 24, gdp: 712.1, income: 66559, region: "South", timezone: "Eastern"},
+      "hawaii": {name: "Hawaii", nickname: "Aloha State", capital: "Honolulu", founded: 1959, population: 1432820, area: 10932, density: 223.1, popRank: 40, areaRank: 43, gdp: 98.7, income: 88005, region: "West", timezone: "Hawaii-Aleutian"},
+      "idaho": {name: "Idaho", nickname: "Gem State", capital: "Boise", founded: 1890, population: 2029733, area: 83569, density: 24.6, popRank: 37, areaRank: 14, gdp: 99.7, income: 63377, region: "West", timezone: "Mountain/Pacific"},
+      "illinois": {name: "Illinois", nickname: "Prairie State", capital: "Springfield", founded: 1818, population: 12719141, area: 57914, density: 229.1, popRank: 6, areaRank: 25, gdp: 987.6, income: 72205, region: "Midwest", timezone: "Central"},
+      "indiana": {name: "Indiana", nickname: "Hoosier State", capital: "Indianapolis", founded: 1816, population: 6973333, area: 36420, density: 194.6, popRank: 17, areaRank: 38, gdp: 427.4, income: 61785, region: "Midwest", timezone: "Eastern/Central"},
+      "iowa": {name: "Iowa", nickname: "Hawkeye State", capital: "Des Moines", founded: 1846, population: 3238387, area: 56273, density: 58.0, popRank: 32, areaRank: 26, gdp: 218.9, income: 65600, region: "Midwest", timezone: "Central"},
+      "kansas": {name: "Kansas", nickname: "Sunflower State", capital: "Topeka", founded: 1861, population: 2977220, area: 82278, density: 36.4, popRank: 34, areaRank: 15, gdp: 197.0, income: 65425, region: "Midwest", timezone: "Central/Mountain"},
+      "kentucky": {name: "Kentucky", nickname: "Bluegrass State", capital: "Frankfort", founded: 1792, population: 4606864, area: 40408, density: 116.7, popRank: 26, areaRank: 37, gdp: 245.1, income: 56094, region: "South", timezone: "Eastern/Central"},
+      "louisiana": {name: "Louisiana", nickname: "Pelican State", capital: "Baton Rouge", founded: 1812, population: 4618189, area: 52378, density: 106.9, popRank: 25, areaRank: 31, gdp: 278.7, income: 54622, region: "South", timezone: "Central"},
+      "maine": {name: "Maine", nickname: "Pine Tree State", capital: "Augusta", founded: 1820, population: 1414874, area: 35380, density: 45.9, popRank: 42, areaRank: 39, gdp: 73.5, income: 63182, region: "Northeast", timezone: "Eastern"},
+      "maryland": {name: "Maryland", nickname: "Old Line State", capital: "Annapolis", founded: 1788, population: 6265347, area: 12406, density: 645.4, popRank: 19, areaRank: 42, gdp: 451.1, income: 90203, region: "South", timezone: "Eastern"},
+      "massachusetts": {name: "Massachusetts", nickname: "Bay State", capital: "Boston", founded: 1788, population: 7154084, area: 10554, density: 917.2, popRank: 16, areaRank: 44, gdp: 646.6, income: 89026, region: "Northeast", timezone: "Eastern"},
+      "michigan": {name: "Michigan", nickname: "Great Lakes State", capital: "Lansing", founded: 1837, population: 10127884, area: 96714, density: 179.1, popRank: 10, areaRank: 11, gdp: 597.7, income: 64488, region: "Midwest", timezone: "Eastern/Central"},
+      "minnesota": {name: "Minnesota", nickname: "North Star State", capital: "St. Paul", founded: 1858, population: 5830405, area: 86936, density: 73.2, popRank: 22, areaRank: 12, gdp: 424.6, income: 77706, region: "Midwest", timezone: "Central"},
+      "mississippi": {name: "Mississippi", nickname: "Magnolia State", capital: "Jackson", founded: 1817, population: 2954160, area: 48432, density: 63.0, popRank: 35, areaRank: 32, gdp: 124.4, income: 49111, region: "South", timezone: "Central"},
+      "missouri": {name: "Missouri", nickname: "Show Me State", capital: "Jefferson City", founded: 1821, population: 6270541, area: 69707, density: 91.2, popRank: 18, areaRank: 21, gdp: 361.3, income: 61043, region: "Midwest", timezone: "Central"},
+      "montana": {name: "Montana", nickname: "Treasure State", capital: "Helena", founded: 1889, population: 1144694, area: 147040, density: 7.9, popRank: 43, areaRank: 4, gdp: 59.7, income: 60560, region: "West", timezone: "Mountain"},
+      "nebraska": {name: "Nebraska", nickname: "Cornhusker State", capital: "Lincoln", founded: 1867, population: 2018006, area: 77348, density: 26.3, popRank: 38, areaRank: 16, gdp: 139.2, income: 66817, region: "Midwest", timezone: "Central/Mountain"},
+      "nevada": {name: "Nevada", nickname: "Silver State", capital: "Carson City", founded: 1864, population: 3282188, area: 110572, density: 29.9, popRank: 31, areaRank: 7, gdp: 203.5, income: 67276, region: "West", timezone: "Pacific/Mountain"},
+      "new-hampshire": {name: "New Hampshire", nickname: "Granite State", capital: "Concord", founded: 1788, population: 1415342, area: 9349, density: 158.1, popRank: 41, areaRank: 46, gdp: 95.4, income: 83449, region: "Northeast", timezone: "Eastern"},
+      "new-jersey": {name: "New Jersey", nickname: "Garden State", capital: "Trenton", founded: 1787, population: 9548215, area: 8723, density: 1298.4, popRank: 11, areaRank: 47, gdp: 707.7, income: 88559, region: "Northeast", timezone: "Eastern"},
+      "new-mexico": {name: "New Mexico", nickname: "Land of Enchantment", capital: "Santa Fe", founded: 1912, population: 2125498, area: 121590, density: 17.5, popRank: 36, areaRank: 5, gdp: 113.4, income: 53992, region: "West", timezone: "Mountain"},
+      "new-york": {name: "New York", nickname: "Empire State", capital: "Albany", founded: 1788, population: 20002427, area: 54555, density: 424.4, popRank: 4, areaRank: 27, gdp: 2053.2, income: 79557, region: "Northeast", timezone: "Eastern"},
+      "north-carolina": {name: "North Carolina", nickname: "Tar Heel State", capital: "Raleigh", founded: 1789, population: 11197968, area: 53819, density: 230.3, popRank: 9, areaRank: 28, gdp: 671.2, income: 61972, region: "South", timezone: "Eastern"},
+      "north-dakota": {name: "North Dakota", nickname: "Peace Garden State", capital: "Bismarck", founded: 1889, population: 799358, area: 70698, density: 11.6, popRank: 47, areaRank: 19, gdp: 64.9, income: 68882, region: "Midwest", timezone: "Central/Mountain"},
+      "ohio": {name: "Ohio", nickname: "Buckeye State", capital: "Columbus", founded: 1803, population: 11900510, area: 44826, density: 291.2, popRank: 7, areaRank: 34, gdp: 780.4, income: 62262, region: "Midwest", timezone: "Eastern"},
+      "oklahoma": {name: "Oklahoma", nickname: "Sooner State", capital: "Oklahoma City", founded: 1907, population: 4123288, area: 69899, density: 60.1, popRank: 28, areaRank: 20, gdp: 219.6, income: 57826, region: "South", timezone: "Central"},
+      "oregon": {name: "Oregon", nickname: "Beaver State", capital: "Salem", founded: 1859, population: 4273586, area: 98379, density: 44.5, popRank: 27, areaRank: 9, gdp: 278.9, income: 70084, region: "West", timezone: "Pacific/Mountain"},
+      "pennsylvania": {name: "Pennsylvania", nickname: "Keystone State", capital: "Harrisburg", founded: 1787, population: 13059432, area: 46054, density: 291.9, popRank: 5, areaRank: 33, gdp: 861.7, income: 68957, region: "Northeast", timezone: "Eastern"},
+      "rhode-island": {name: "Rhode Island", nickname: "Ocean State", capital: "Providence", founded: 1790, population: 1114521, area: 1545, density: 1077.9, popRank: 44, areaRank: 50, gdp: 66.5, income: 74008, region: "Northeast", timezone: "Eastern"},
+      "south-carolina": {name: "South Carolina", nickname: "Palmetto State", capital: "Columbia", founded: 1788, population: 5570274, area: 32020, density: 185.3, popRank: 23, areaRank: 40, gdp: 267.0, income: 59318, region: "South", timezone: "Eastern"},
+      "south-dakota": {name: "South Dakota", nickname: "Mount Rushmore State", capital: "Pierre", founded: 1889, population: 935094, area: 77116, density: 12.3, popRank: 46, areaRank: 17, gdp: 62.5, income: 64090, region: "Midwest", timezone: "Central/Mountain"},
+      "tennessee": {name: "Tennessee", nickname: "Volunteer State", capital: "Nashville", founded: 1796, population: 7315076, area: 42144, density: 177.4, popRank: 15, areaRank: 36, gdp: 432.4, income: 60030, region: "South", timezone: "Eastern/Central"},
+      "texas": {name: "Texas", nickname: "Lone Star State", capital: "Austin", founded: 1845, population: 31709821, area: 268596, density: 121.4, popRank: 2, areaRank: 2, gdp: 2355.9, income: 67404, region: "South", timezone: "Central/Mountain"},
+      "utah": {name: "Utah", nickname: "Beehive State", capital: "Salt Lake City", founded: 1896, population: 3538904, area: 84897, density: 43.1, popRank: 30, areaRank: 13, gdp: 219.0, income: 79133, region: "West", timezone: "Mountain"},
+      "vermont": {name: "Vermont", nickname: "Green Mountain State", capital: "Montpelier", founded: 1791, population: 644663, area: 9616, density: 69.9, popRank: 49, areaRank: 45, gdp: 37.9, income: 67674, region: "Northeast", timezone: "Eastern"},
+      "virginia": {name: "Virginia", nickname: "Old Dominion", capital: "Richmond", founded: 1788, population: 8880107, area: 42775, density: 224.9, popRank: 12, areaRank: 35, gdp: 623.3, income: 80963, region: "South", timezone: "Eastern"},
+      "washington": {name: "Washington", nickname: "Evergreen State", capital: "Olympia", founded: 1889, population: 8001020, area: 71298, density: 120.4, popRank: 13, areaRank: 18, gdp: 690.6, income: 82742, region: "West", timezone: "Pacific"},
+      "west-virginia": {name: "West Virginia", nickname: "Mountain State", capital: "Charleston", founded: 1863, population: 1766147, area: 24230, density: 73.5, popRank: 39, areaRank: 41, gdp: 85.5, income: 51615, region: "South", timezone: "Eastern"},
+      "wisconsin": {name: "Wisconsin", nickname: "Badger State", capital: "Madison", founded: 1848, population: 5972787, area: 65496, density: 110.3, popRank: 21, areaRank: 23, gdp: 371.6, income: 67125, region: "Midwest", timezone: "Central"},
+      "wyoming": {name: "Wyoming", nickname: "Equality State", capital: "Cheyenne", founded: 1890, population: 588753, area: 97813, density: 6.1, popRank: 50, areaRank: 10, gdp: 44.3, income: 68002, region: "West", timezone: "Mountain"}
     };
 
     const selectedStates = [];
@@ -457,7 +458,7 @@
 
       // Population data
       generateComparisonRows('populationData', [
-        {label: 'Total Population', key: 'population', format: v => v.toLocaleString(), higher: true},
+        {label: 'Population (2025 est.)', key: 'population', format: v => v.toLocaleString(), higher: true},
         {label: 'Population Rank', key: 'popRank', format: v => '#' + v, lower: true},
         {label: 'Population Density', key: 'density', format: v => v.toFixed(1) + ' per mi²', higher: true}
       ], validStates);
@@ -470,8 +471,8 @@
 
       // Economy data
       generateComparisonRows('economyData', [
-        {label: 'GDP (Billions)', key: 'gdp', format: v => '$' + v.toFixed(1) + 'B', higher: true},
-        {label: 'Median Income', key: 'income', format: v => '$' + v.toLocaleString(), higher: true}
+        {label: 'GDP (approx., billions)', key: 'gdp', format: v => '$' + v.toFixed(1) + 'B', higher: true},
+        {label: 'Median Household Income (approx.)', key: 'income', format: v => '$' + v.toLocaleString(), higher: true}
       ], validStates);
 
       // Info data

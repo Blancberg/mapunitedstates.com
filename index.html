@@ -45,14 +45,6 @@
     "name": "Map United States",
     "url": "https://mapunitedstates.com/",
     "description": "Interactive maps and detailed information about all 50 United States",
-    "potentialAction": {
-      "@type": "SearchAction",
-      "target": {
-        "@type": "EntryPoint",
-        "urlTemplate": "https://mapunitedstates.com/search?q={search_term_string}"
-      },
-      "query-input": "required name=search_term_string"
-    },
     "publisher": {
       "@type": "Organization",
       "name": "Map United States",
@@ -117,7 +109,7 @@
       <div class="container">
         <div class="map-container">
           <h2 class="text-center mb-3">Interactive United States Map</h2>
-          <p class="text-center mb-4" style="color: var(--gray-600);">Click on any state marker to view detailed information, or use the search above to find a specific state.</p>
+          <p class="text-center mb-4" style="color: var(--gray-600);">Click on any state marker to view detailed information, or use the search above to find a specific state. Populations are Census Bureau estimates for July 1, 2025.</p>
 
           <div class="map-wrapper" id="us-map-wrapper">
             <div id="us-map" style="width: 100%; height: 100%;"></div>
@@ -125,7 +117,7 @@
 
           <div class="info-box mt-4">
             <h3>About This Map</h3>
-            <p>This interactive map displays all 50 United States with markers for each state capital. Click any marker to see quick facts including the state capital, population, total area, and a direct link to comprehensive state information. The map is fully interactive - zoom in/out and drag to explore different regions of the country.</p>
+            <p>This interactive map shows all 50 states with one marker per state. Click any marker to see quick facts including the state capital, population, total area, and a direct link to comprehensive state information. The map is fully interactive - zoom in/out and drag to explore different regions of the country.</p>
           </div>
         </div>
       </div>
@@ -143,7 +135,7 @@
             <div class="state-name">Alabama</div>
             <div class="state-capital">Capital: Montgomery</div>
             <div class="state-stats">
-              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">5.07M</span></div>
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">5.19M</span></div>
               <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">52,420 sq mi</span></div>
               <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">Southeast</span></div>
             </div>
@@ -153,7 +145,7 @@
             <div class="state-name">Alaska</div>
             <div class="state-capital">Capital: Juneau</div>
             <div class="state-stats">
-              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">733K</span></div>
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">737K</span></div>
               <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">665,384 sq mi</span></div>
               <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">West</span></div>
             </div>
@@ -163,7 +155,7 @@
             <div class="state-name">Arizona</div>
             <div class="state-capital">Capital: Phoenix</div>
             <div class="state-stats">
-              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">7.36M</span></div>
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">7.62M</span></div>
               <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">113,990 sq mi</span></div>
               <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">Southwest</span></div>
             </div>
@@ -173,7 +165,7 @@
             <div class="state-name">Arkansas</div>
             <div class="state-capital">Capital: Little Rock</div>
             <div class="state-stats">
-              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">3.05M</span></div>
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">3.11M</span></div>
               <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">53,179 sq mi</span></div>
               <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">South</span></div>
             </div>
@@ -183,7 +175,7 @@
             <div class="state-name">California</div>
             <div class="state-capital">Capital: Sacramento</div>
             <div class="state-stats">
-              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">39.0M</span></div>
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">39.4M</span></div>
               <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">163,696 sq mi</span></div>
               <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">West</span></div>
             </div>
@@ -193,7 +185,7 @@
             <div class="state-name">Colorado</div>
             <div class="state-capital">Capital: Denver</div>
             <div class="state-stats">
-              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">5.84M</span></div>
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">6.01M</span></div>
               <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">104,094 sq mi</span></div>
               <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">West</span></div>
             </div>
@@ -203,7 +195,7 @@
             <div class="state-name">Connecticut</div>
             <div class="state-capital">Capital: Hartford</div>
             <div class="state-stats">
-              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">3.63M</span></div>
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">3.69M</span></div>
               <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">5,543 sq mi</span></div>
               <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">Northeast</span></div>
             </div>
@@ -213,7 +205,7 @@
             <div class="state-name">Delaware</div>
             <div class="state-capital">Capital: Dover</div>
             <div class="state-stats">
-              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">1.02M</span></div>
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">1.06M</span></div>
               <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">2,489 sq mi</span></div>
               <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">Northeast</span></div>
             </div>
@@ -223,7 +215,7 @@
             <div class="state-name">Florida</div>
             <div class="state-capital">Capital: Tallahassee</div>
             <div class="state-stats">
-              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">22.2M</span></div>
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">23.5M</span></div>
               <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">65,758 sq mi</span></div>
               <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">Southeast</span></div>
             </div>
@@ -233,7 +225,7 @@
             <div class="state-name">Georgia</div>
             <div class="state-capital">Capital: Atlanta</div>
             <div class="state-stats">
-              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">10.9M</span></div>
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">11.3M</span></div>
               <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">59,425 sq mi</span></div>
               <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">Southeast</span></div>
             </div>
@@ -243,7 +235,7 @@
             <div class="state-name">Hawaii</div>
             <div class="state-capital">Capital: Honolulu</div>
             <div class="state-stats">
-              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">1.44M</span></div>
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">1.43M</span></div>
               <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">10,932 sq mi</span></div>
               <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">West</span></div>
             </div>
@@ -253,7 +245,7 @@
             <div class="state-name">Idaho</div>
             <div class="state-capital">Capital: Boise</div>
             <div class="state-stats">
-              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">1.94M</span></div>
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">2.03M</span></div>
               <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">83,569 sq mi</span></div>
               <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">West</span></div>
             </div>
@@ -263,7 +255,7 @@
             <div class="state-name">Illinois</div>
             <div class="state-capital">Capital: Springfield</div>
             <div class="state-stats">
-              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">12.6M</span></div>
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">12.7M</span></div>
               <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">57,914 sq mi</span></div>
               <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">Midwest</span></div>
             </div>
@@ -273,7 +265,7 @@
             <div class="state-name">Indiana</div>
             <div class="state-capital">Capital: Indianapolis</div>
             <div class="state-stats">
-              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">6.83M</span></div>
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">6.97M</span></div>
               <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">36,420 sq mi</span></div>
               <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">Midwest</span></div>
             </div>
@@ -283,7 +275,7 @@
             <div class="state-name">Iowa</div>
             <div class="state-capital">Capital: Des Moines</div>
             <div class="state-stats">
-              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">3.20M</span></div>
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">3.24M</span></div>
               <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">56,273 sq mi</span></div>
               <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">Midwest</span></div>
             </div>
@@ -293,7 +285,7 @@
             <div class="state-name">Kansas</div>
             <div class="state-capital">Capital: Topeka</div>
             <div class="state-stats">
-              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">2.94M</span></div>
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">2.98M</span></div>
               <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">82,278 sq mi</span></div>
               <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">Midwest</span></div>
             </div>
@@ -303,7 +295,7 @@
             <div class="state-name">Kentucky</div>
             <div class="state-capital">Capital: Frankfort</div>
             <div class="state-stats">
-              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">4.51M</span></div>
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">4.61M</span></div>
               <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">40,408 sq mi</span></div>
               <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">South</span></div>
             </div>
@@ -313,7 +305,7 @@
             <div class="state-name">Louisiana</div>
             <div class="state-capital">Capital: Baton Rouge</div>
             <div class="state-stats">
-              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">4.59M</span></div>
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">4.62M</span></div>
               <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">52,378 sq mi</span></div>
               <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">South</span></div>
             </div>
@@ -323,7 +315,7 @@
             <div class="state-name">Maine</div>
             <div class="state-capital">Capital: Augusta</div>
             <div class="state-stats">
-              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">1.39M</span></div>
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">1.41M</span></div>
               <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">35,380 sq mi</span></div>
               <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">Northeast</span></div>
             </div>
@@ -333,7 +325,7 @@
             <div class="state-name">Maryland</div>
             <div class="state-capital">Capital: Annapolis</div>
             <div class="state-stats">
-              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">6.16M</span></div>
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">6.27M</span></div>
               <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">12,406 sq mi</span></div>
               <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">Northeast</span></div>
             </div>
@@ -343,7 +335,7 @@
             <div class="state-name">Massachusetts</div>
             <div class="state-capital">Capital: Boston</div>
             <div class="state-stats">
-              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">6.98M</span></div>
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">7.15M</span></div>
               <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">10,554 sq mi</span></div>
               <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">Northeast</span></div>
             </div>
@@ -353,7 +345,7 @@
             <div class="state-name">Michigan</div>
             <div class="state-capital">Capital: Lansing</div>
             <div class="state-stats">
-              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">10.0M</span></div>
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">10.1M</span></div>
               <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">96,714 sq mi</span></div>
               <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">Midwest</span></div>
             </div>
@@ -363,7 +355,7 @@
             <div class="state-name">Minnesota</div>
             <div class="state-capital">Capital: St. Paul</div>
             <div class="state-stats">
-              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">5.72M</span></div>
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">5.83M</span></div>
               <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">86,936 sq mi</span></div>
               <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">Midwest</span></div>
             </div>
@@ -373,7 +365,7 @@
             <div class="state-name">Mississippi</div>
             <div class="state-capital">Capital: Jackson</div>
             <div class="state-stats">
-              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">2.94M</span></div>
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">2.95M</span></div>
               <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">48,432 sq mi</span></div>
               <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">South</span></div>
             </div>
@@ -383,7 +375,7 @@
             <div class="state-name">Missouri</div>
             <div class="state-capital">Capital: Jefferson City</div>
             <div class="state-stats">
-              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">6.18M</span></div>
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">6.27M</span></div>
               <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">69,707 sq mi</span></div>
               <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">Midwest</span></div>
             </div>
@@ -393,7 +385,7 @@
             <div class="state-name">Montana</div>
             <div class="state-capital">Capital: Helena</div>
             <div class="state-stats">
-              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">1.12M</span></div>
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">1.14M</span></div>
               <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">147,040 sq mi</span></div>
               <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">West</span></div>
             </div>
@@ -403,7 +395,7 @@
             <div class="state-name">Nebraska</div>
             <div class="state-capital">Capital: Lincoln</div>
             <div class="state-stats">
-              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">1.97M</span></div>
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">2.02M</span></div>
               <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">77,348 sq mi</span></div>
               <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">Midwest</span></div>
             </div>
@@ -413,7 +405,7 @@
             <div class="state-name">Nevada</div>
             <div class="state-capital">Capital: Carson City</div>
             <div class="state-stats">
-              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">3.18M</span></div>
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">3.28M</span></div>
               <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">110,572 sq mi</span></div>
               <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">West</span></div>
             </div>
@@ -423,7 +415,7 @@
             <div class="state-name">New Hampshire</div>
             <div class="state-capital">Capital: Concord</div>
             <div class="state-stats">
-              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">1.40M</span></div>
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">1.42M</span></div>
               <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">9,349 sq mi</span></div>
               <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">Northeast</span></div>
             </div>
@@ -433,7 +425,7 @@
             <div class="state-name">New Jersey</div>
             <div class="state-capital">Capital: Trenton</div>
             <div class="state-stats">
-              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">9.29M</span></div>
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">9.55M</span></div>
               <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">8,723 sq mi</span></div>
               <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">Northeast</span></div>
             </div>
@@ -443,7 +435,7 @@
             <div class="state-name">New Mexico</div>
             <div class="state-capital">Capital: Santa Fe</div>
             <div class="state-stats">
-              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">2.11M</span></div>
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">2.13M</span></div>
               <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">121,590 sq mi</span></div>
               <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">Southwest</span></div>
             </div>
@@ -453,7 +445,7 @@
             <div class="state-name">New York</div>
             <div class="state-capital">Capital: Albany</div>
             <div class="state-stats">
-              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">19.7M</span></div>
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">20.0M</span></div>
               <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">54,555 sq mi</span></div>
               <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">Northeast</span></div>
             </div>
@@ -463,7 +455,7 @@
             <div class="state-name">North Carolina</div>
             <div class="state-capital">Capital: Raleigh</div>
             <div class="state-stats">
-              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">10.7M</span></div>
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">11.2M</span></div>
               <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">53,819 sq mi</span></div>
               <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">Southeast</span></div>
             </div>
@@ -473,7 +465,7 @@
             <div class="state-name">North Dakota</div>
             <div class="state-capital">Capital: Bismarck</div>
             <div class="state-stats">
-              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">779K</span></div>
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">799K</span></div>
               <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">70,698 sq mi</span></div>
               <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">Midwest</span></div>
             </div>
@@ -483,7 +475,7 @@
             <div class="state-name">Ohio</div>
             <div class="state-capital">Capital: Columbus</div>
             <div class="state-stats">
-              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">11.8M</span></div>
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">11.9M</span></div>
               <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">44,826 sq mi</span></div>
               <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">Midwest</span></div>
             </div>
@@ -493,7 +485,7 @@
             <div class="state-name">Oklahoma</div>
             <div class="state-capital">Capital: Oklahoma City</div>
             <div class="state-stats">
-              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">4.02M</span></div>
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">4.12M</span></div>
               <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">69,899 sq mi</span></div>
               <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">South</span></div>
             </div>
@@ -503,7 +495,7 @@
             <div class="state-name">Oregon</div>
             <div class="state-capital">Capital: Salem</div>
             <div class="state-stats">
-              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">4.24M</span></div>
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">4.27M</span></div>
               <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">98,379 sq mi</span></div>
               <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">West</span></div>
             </div>
@@ -513,7 +505,7 @@
             <div class="state-name">Pennsylvania</div>
             <div class="state-capital">Capital: Harrisburg</div>
             <div class="state-stats">
-              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">13.0M</span></div>
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">13.1M</span></div>
               <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">46,054 sq mi</span></div>
               <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">Northeast</span></div>
             </div>
@@ -523,7 +515,7 @@
             <div class="state-name">Rhode Island</div>
             <div class="state-capital">Capital: Providence</div>
             <div class="state-stats">
-              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">1.09M</span></div>
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">1.11M</span></div>
               <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">1,545 sq mi</span></div>
               <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">Northeast</span></div>
             </div>
@@ -533,7 +525,7 @@
             <div class="state-name">South Carolina</div>
             <div class="state-capital">Capital: Columbia</div>
             <div class="state-stats">
-              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">5.28M</span></div>
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">5.57M</span></div>
               <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">32,020 sq mi</span></div>
               <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">Southeast</span></div>
             </div>
@@ -543,7 +535,7 @@
             <div class="state-name">South Dakota</div>
             <div class="state-capital">Capital: Pierre</div>
             <div class="state-stats">
-              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">910K</span></div>
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">935K</span></div>
               <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">77,116 sq mi</span></div>
               <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">Midwest</span></div>
             </div>
@@ -553,7 +545,7 @@
             <div class="state-name">Tennessee</div>
             <div class="state-capital">Capital: Nashville</div>
             <div class="state-stats">
-              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">7.05M</span></div>
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">7.32M</span></div>
               <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">42,144 sq mi</span></div>
               <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">South</span></div>
             </div>
@@ -563,7 +555,7 @@
             <div class="state-name">Texas</div>
             <div class="state-capital">Capital: Austin</div>
             <div class="state-stats">
-              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">30.0M</span></div>
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">31.7M</span></div>
               <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">268,596 sq mi</span></div>
               <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">South</span></div>
             </div>
@@ -573,7 +565,7 @@
             <div class="state-name">Utah</div>
             <div class="state-capital">Capital: Salt Lake City</div>
             <div class="state-stats">
-              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">3.38M</span></div>
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">3.54M</span></div>
               <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">84,897 sq mi</span></div>
               <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">West</span></div>
             </div>
@@ -583,7 +575,7 @@
             <div class="state-name">Vermont</div>
             <div class="state-capital">Capital: Montpelier</div>
             <div class="state-stats">
-              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">647K</span></div>
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">645K</span></div>
               <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">9,616 sq mi</span></div>
               <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">Northeast</span></div>
             </div>
@@ -593,7 +585,7 @@
             <div class="state-name">Virginia</div>
             <div class="state-capital">Capital: Richmond</div>
             <div class="state-stats">
-              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">8.68M</span></div>
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">8.88M</span></div>
               <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">42,775 sq mi</span></div>
               <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">Southeast</span></div>
             </div>
@@ -603,7 +595,7 @@
             <div class="state-name">Washington</div>
             <div class="state-capital">Capital: Olympia</div>
             <div class="state-stats">
-              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">7.79M</span></div>
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">8.00M</span></div>
               <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">71,298 sq mi</span></div>
               <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">West</span></div>
             </div>
@@ -613,7 +605,7 @@
             <div class="state-name">West Virginia</div>
             <div class="state-capital">Capital: Charleston</div>
             <div class="state-stats">
-              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">1.78M</span></div>
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">1.77M</span></div>
               <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">24,230 sq mi</span></div>
               <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">South</span></div>
             </div>
@@ -623,7 +615,7 @@
             <div class="state-name">Wisconsin</div>
             <div class="state-capital">Capital: Madison</div>
             <div class="state-stats">
-              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">5.89M</span></div>
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">5.97M</span></div>
               <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">65,496 sq mi</span></div>
               <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">Midwest</span></div>
             </div>
@@ -633,7 +625,7 @@
             <div class="state-name">Wyoming</div>
             <div class="state-capital">Capital: Cheyenne</div>
             <div class="state-stats">
-              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">577K</span></div>
+              <div class="stat"><span class="stat-label">Population:</span><span class="stat-value">589K</span></div>
               <div class="stat"><span class="stat-label">Area:</span><span class="stat-value">97,813 sq mi</span></div>
               <div class="stat"><span class="stat-label">Region:</span><span class="stat-value">West</span></div>
             </div>
@@ -645,7 +637,7 @@
     <section class="section">
       <div class="container">
         <h2 class="text-center mb-4">Specialty Maps &amp; Tools</h2>
-        <p class="text-center mb-4" style="color: var(--gray-600);">Nine ways to see the country at once. Browse them all on the <a href="/maps/">interactive US maps hub</a>.</p>
+        <p class="text-center mb-4" style="color: var(--gray-600);">Different ways to see the country at once. Browse them all on the <a href="/maps/">interactive US maps hub</a>.</p>
 
         <div class="grid grid-3">
           <a href="/maps/time-zones/" class="card">
@@ -655,7 +647,7 @@
 
           <a href="/maps/population-density/" class="card">
             <h3>👥 Population Density Map</h3>
-            <p>View detailed population distribution and density across all US states and major metropolitan areas. Includes historical population trends, growth rates, and demographic statistics.</p>
+            <p>People per square mile in all 50 states, ranked from New Jersey to Alaska, on a color-coded map built from the latest Census Bureau estimates.</p>
           </a>
 
           <a href="/maps/electoral-college/" class="card">
@@ -670,17 +662,17 @@
 
           <a href="/maps/national-parks/" class="card">
             <h3>🏞️ National Parks Map</h3>
-            <p>Locate all 63 national parks, hundreds of monuments, historic sites, and recreation areas. Plan your visit with detailed information about each location.</p>
+            <p>Locate all 63 US national parks on one map, with a state-by-state list, founding years and the most-visited parks.</p>
           </a>
 
           <a href="/maps/major-cities/" class="card">
             <h3>🏙️ Major Cities Map</h3>
-            <p>Find the largest cities and metropolitan areas in the United States. Explore city populations, economic centers, and urban development patterns.</p>
+            <p>The largest US cities plotted on one map, plus the top 50 cities and top 20 metropolitan areas ranked by population.</p>
           </a>
 
           <a href="/maps/highways/" class="card">
             <h3>🛣️ Interstate Highway Map</h3>
-            <p>Complete map of the Interstate Highway System connecting all 50 states. View major routes, distances, and highway numbers for trip planning.</p>
+            <p>Map of the major coast-to-coast and border-to-border interstates, with how the numbering works, the longest routes and the history of the system.</p>
           </a>
 
           <a href="/maps/us-highways/" class="card">
@@ -688,14 +680,24 @@
             <p>How Interstates, US Routes and state highways fit together on an American road map, what the numbers mean, and the longest roads in the country.</p>
           </a>
 
+          <a href="/maps/interstate-list/" class="card">
+            <h3>🔢 List of Interstate Highways</h3>
+            <p>Every primary interstate from I-2 to I-99 in one table: where it starts and ends, how long it is and which states it crosses.</p>
+          </a>
+
+          <a href="/states-by-area/" class="card">
+            <h3>📏 States by Size</h3>
+            <p>All 50 states ranked by total area, with land area, water area and easy size comparisons from Alaska down to Rhode Island.</p>
+          </a>
+
           <a href="/compare/" class="card">
             <h3>📊 State Comparison Tool</h3>
-            <p>Compare any two states side by side including population, area, economy, education, demographics, climate, and quality of life metrics.</p>
+            <p>Compare two to four states side by side on population, density, area, GDP, household income, region and time zone.</p>
           </a>
 
           <a href="/quiz/" class="card">
             <h3>🎯 Geography Quiz</h3>
-            <p>Test your knowledge of US geography with interactive quizzes on state capitals, locations, flags, and interesting facts. Track your score and compete with friends.</p>
+            <p>Test your knowledge of US geography with three quiz modes: state capitals, identifying states from location clues, and geography trivia.</p>
           </a>
         </div>
       </div>
@@ -736,32 +738,32 @@
         <div style="max-width: 800px; margin: 0 auto;">
           <div class="info-box">
             <h3>How many states are in the United States?</h3>
-            <p>There are 50 states in the United States of America. The most recent states to join the union were Alaska and Hawaii, both admitted in 1959. The original 13 colonies became states in 1776.</p>
+            <p>There are 50 states in the United States of America. The most recent states to join the union were Alaska and Hawaii, both admitted in 1959. The original 13 states were the former British colonies that declared independence in 1776 and ratified the Constitution between 1787 and 1790.</p>
           </div>
 
           <div class="info-box">
             <h3>What is the largest state by area?</h3>
-            <p>Alaska is by far the largest state with 665,384 square miles (1,723,337 km²), more than twice the size of Texas which is second at 268,596 square miles. Alaska accounts for about 18% of the total US land area.</p>
+            <p>Alaska is by far the largest state with 665,384 square miles (1,723,337 km²), more than twice the size of Texas which is second at 268,596 square miles. Alaska accounts for roughly one-sixth of the total area of the United States.</p>
           </div>
 
           <div class="info-box">
             <h3>What is the most populous state?</h3>
-            <p>California is the most populous state with approximately 39 million residents, representing about 12% of the total US population. Texas (30M) and Florida (22M) are second and third respectively.</p>
+            <p>California is the most populous state with about 39.4 million residents, roughly 11.5% of the US population. Texas (31.7 million) and Florida (23.5 million) are second and third. Figures are US Census Bureau estimates for July 1, 2025.</p>
           </div>
 
           <div class="info-box">
             <h3>Which is the smallest state?</h3>
-            <p>Rhode Island is the smallest state by area with just 1,545 square miles (4,001 km²). However, it has a population of over 1 million people, making it one of the most densely populated states.</p>
+            <p>Rhode Island is the smallest state by area with just 1,545 square miles (4,001 km²). However, it has a population of about 1.1 million people, making it the second most densely populated state after New Jersey.</p>
           </div>
 
           <div class="info-box">
             <h3>Are these maps free to use?</h3>
-            <p>Yes! All maps on this website are completely free to view online and use for educational purposes. Printable versions are available for download for personal, educational, and non-commercial use.</p>
+            <p>Yes. All maps on this website are free to view online and to print from your browser for personal, classroom and other non-commercial use. See the <a href="/download/">printable maps guide</a> for print settings.</p>
           </div>
 
           <div class="info-box">
             <h3>How often is the information updated?</h3>
-            <p>We regularly update our state information, population data, and maps to reflect the most recent census data and geographic changes. Major updates occur annually with the latest demographic information.</p>
+            <p>State populations on this site use the US Census Bureau's July 1, 2025 estimates, the most recent available; areas are the Census Bureau's total-area figures. Pages are reviewed when new annual estimates are published.</p>
           </div>
         </div>
       </div>
@@ -773,7 +775,7 @@
         <p style="max-width: 700px; margin: 0 auto; font-size: 1.125rem; line-height: 1.7; color: var(--gray-700);">
           MapUnitedStates.com is a free educational reference about the geography of the United States. Interactive maps of all 50 states, a side-by-side state comparison tool, a geography quiz, and reference pages on US regions, state capitals, and territories make it easy to look up a fact, study for a class, or plan a lesson. Factual content is drawn from public sources such as the US Census Bureau, the Bureau of Economic Analysis, and the National Park Service, and is reviewed periodically.
         </p>
-        <p style="margin-top: 1rem; font-size: 0.875rem; color: var(--gray-600);">Last reviewed on April 24, 2026 · <a href="/about.html" style="color:#2563eb;">Read more about this site</a></p>
+        <p style="margin-top: 1rem; font-size: 0.875rem; color: var(--gray-600);">Last reviewed on December 27, 2026 · <a href="/about" style="color:#2563eb;">Read more about this site</a></p>
       </div>
     </section>
   </main>
@@ -825,7 +827,7 @@
 
       <div class="footer-bottom">
         <p>&copy; 2026 Map United States. All rights reserved. | Free educational resource for US geography and map information.</p>
-        <p class="footer-policy-links"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/cookies.html">Cookies</a></p>
+        <p class="footer-policy-links"><a href="/about">About</a> · <a href="/contact">Contact</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/cookies">Cookies</a></p>
       </div>
     </div>
   </footer>

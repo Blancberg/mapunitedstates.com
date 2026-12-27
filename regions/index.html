@@ -10,9 +10,9 @@
   <meta property="og:description" content="The 4 US regions and 9 census divisions, and which region every state belongs to.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://mapunitedstates.com/regions/">
-  <meta property="og:updated_time" content="2026-04-24T00:00:00Z">
+  <meta property="og:updated_time" content="2026-12-27T00:00:00Z">
 
-  <meta name="last-modified" content="2026-04-24">
+  <meta name="last-modified" content="2026-12-27">
   <link rel="canonical" href="https://mapunitedstates.com/regions/">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🗺️</text></svg>">
   <link rel="manifest" href="/manifest.json">
@@ -21,6 +21,8 @@
   <title>US Regions Map - Northeast, Midwest, South &amp; West</title>
 
   <style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{font-size:16px;-webkit-text-size-adjust:100%;scroll-behavior:smooth}body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;line-height:1.6;color:#1f2937;background:#fff}.container{max-width:960px;margin:0 auto;padding:0 1rem}.header{background:#fff;border-bottom:1px solid #e5e7eb;position:sticky;top:0;z-index:100;box-shadow:0 1px 3px rgba(0,0,0,0.05)}.nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 0;gap:2rem}.logo{font-size:1.25rem;font-weight:700;color:#2563eb;text-decoration:none}h1,h2,h3,h4{font-weight:700;line-height:1.25;color:#111827}h1{font-size:2.25rem;margin-bottom:0.75rem}h2{font-size:1.625rem;margin:2.5rem 0 1rem;padding-bottom:0.5rem;border-bottom:2px solid #e5e7eb}h3{font-size:1.25rem;margin:1.75rem 0 0.5rem;color:#1e40af}p{margin-bottom:1rem}ul,ol{margin:0 0 1rem 1.25rem}li{margin-bottom:0.35rem}a{color:#2563eb}a:hover{text-decoration:underline}@media(max-width:768px){h1{font-size:1.75rem}h2{font-size:1.35rem}}.hero{background:linear-gradient(135deg,#dbeafe 0%,#eff6ff 100%);padding:2.5rem 1rem;text-align:center;margin-bottom:2rem}.last-reviewed{font-size:0.875rem;color:#6b7280;margin-top:0.5rem}.body{padding:1rem 0 3rem}.region-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.25rem;margin:1.5rem 0}.region-card{border:1px solid #e5e7eb;border-left:4px solid #2563eb;border-radius:8px;padding:1.25rem;background:#f9fafb}.region-card h3{margin:0 0 0.5rem;color:#1e40af}.region-card ul{margin-left:1.1rem;font-size:0.9375rem}.region-card.northeast{border-left-color:#2563eb}.region-card.midwest{border-left-color:#10b981}.region-card.south{border-left-color:#f59e0b}.region-card.west{border-left-color:#8b5cf6}table{width:100%;border-collapse:collapse;margin:1rem 0 2rem;font-size:0.9375rem}th{background:#f3f4f6;text-align:left;padding:0.65rem;border-bottom:2px solid #e5e7eb;color:#374151;font-weight:600}td{padding:0.65rem;border-bottom:1px solid #f3f4f6;vertical-align:top}.callout{background:#eff6ff;border-left:4px solid #2563eb;padding:1rem 1.25rem;border-radius:4px;margin:1.5rem 0}.callout strong{color:#1e40af}</style>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="/assets/css/leaflet-custom.css">
   <link rel="stylesheet" href="/assets/css/main.css">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-9SES92580W"></script>
@@ -53,12 +55,15 @@
       <div class="container">
         <h1>US Regions Map: Northeast, Midwest, South and West</h1>
         <p>A map of the four US regions and the nine census divisions inside them — which states belong to each, and why the label on a state page is not the only answer.</p>
-        <p class="last-reviewed">Last reviewed on April 24, 2026</p>
+        <p class="last-reviewed">Last reviewed on December 27, 2026</p>
       </div>
     </section>
 
     <div class="container body">
       <p>The United States is usually divided into four regions — Northeast, Midwest, South and West. But ask five people which region Maryland belongs to and you may get five different answers. That is not a failure of geography — it is a reminder that "region" in the US is not one thing. There are several official groupings, each drawn for a different purpose, and several informal groupings that exist only in everyday speech. This page walks through the system most commonly used on this site and in government data, and then shows where other systems disagree.</p>
+
+      <div id="regionsMap" style="height:460px;border:1px solid #e5e7eb;border-radius:8px;margin:1.5rem 0 0.5rem;" role="img" aria-label="Map of the United States with each state colored by Census region"></div>
+      <p style="font-size:0.9rem;color:#6b7280;">Map of the four Census regions: <span style="color:#2563eb;font-weight:600;">Northeast</span>, <span style="color:#16a34a;font-weight:600;">Midwest</span>, <span style="color:#dc2626;font-weight:600;">South</span> and <span style="color:#d97706;font-weight:600;">West</span>. Hover over or tap a state to see its region and division.</p>
 
       <h2>The four US Census Bureau regions</h2>
       <p>The US Census Bureau divides the 50 states and the District of Columbia into four regions. This is the grouping used by most federal statistics, by the economic releases on this site, and in the "Region" field on each <a href="/states/">state page</a>. Every state belongs to exactly one region.</p>
@@ -250,9 +255,33 @@
       </div>
       <div class="footer-bottom">
         <p>&copy; 2026 Map United States. All rights reserved. | Free educational resource for US geography.</p>
-        <p class="footer-policy-links"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/cookies.html">Cookies</a></p>
+        <p class="footer-policy-links"><a href="/about">About</a> · <a href="/contact">Contact</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/cookies">Cookies</a></p>
       </div>
     </div>
   </footer>
+<script src="/assets/js/us-population-density.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+  (function () {
+    if (typeof L === 'undefined' || typeof usStatesGeo === 'undefined') { return; }
+    var REGION = {"Connecticut": ["Northeast", "New England"], "Maine": ["Northeast", "New England"], "Massachusetts": ["Northeast", "New England"], "New Hampshire": ["Northeast", "New England"], "Rhode Island": ["Northeast", "New England"], "Vermont": ["Northeast", "New England"], "New Jersey": ["Northeast", "Middle Atlantic"], "New York": ["Northeast", "Middle Atlantic"], "Pennsylvania": ["Northeast", "Middle Atlantic"], "Illinois": ["Midwest", "East North Central"], "Indiana": ["Midwest", "East North Central"], "Michigan": ["Midwest", "East North Central"], "Ohio": ["Midwest", "East North Central"], "Wisconsin": ["Midwest", "East North Central"], "Iowa": ["Midwest", "West North Central"], "Kansas": ["Midwest", "West North Central"], "Minnesota": ["Midwest", "West North Central"], "Missouri": ["Midwest", "West North Central"], "Nebraska": ["Midwest", "West North Central"], "North Dakota": ["Midwest", "West North Central"], "South Dakota": ["Midwest", "West North Central"], "Delaware": ["South", "South Atlantic"], "District of Columbia": ["South", "South Atlantic"], "Florida": ["South", "South Atlantic"], "Georgia": ["South", "South Atlantic"], "Maryland": ["South", "South Atlantic"], "North Carolina": ["South", "South Atlantic"], "South Carolina": ["South", "South Atlantic"], "Virginia": ["South", "South Atlantic"], "West Virginia": ["South", "South Atlantic"], "Alabama": ["South", "East South Central"], "Kentucky": ["South", "East South Central"], "Mississippi": ["South", "East South Central"], "Tennessee": ["South", "East South Central"], "Arkansas": ["South", "West South Central"], "Louisiana": ["South", "West South Central"], "Oklahoma": ["South", "West South Central"], "Texas": ["South", "West South Central"], "Arizona": ["West", "Mountain"], "Colorado": ["West", "Mountain"], "Idaho": ["West", "Mountain"], "Montana": ["West", "Mountain"], "Nevada": ["West", "Mountain"], "New Mexico": ["West", "Mountain"], "Utah": ["West", "Mountain"], "Wyoming": ["West", "Mountain"], "Alaska": ["West", "Pacific"], "California": ["West", "Pacific"], "Hawaii": ["West", "Pacific"], "Oregon": ["West", "Pacific"], "Washington": ["West", "Pacific"]};
+    var COLOR = { Northeast: '#2563eb', Midwest: '#16a34a', South: '#dc2626', West: '#f59e0b' };
+    var map = L.map('regionsMap', { scrollWheelZoom: false, attributionControl: true }).setView([38.5, -96.5], 4);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 8, minZoom: 3,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    }).addTo(map);
+    L.geoJson(usStatesGeo, {
+      filter: function (feature) { return !!REGION[feature.properties.name]; },
+      style: function (feature) {
+        return { weight: 1, color: '#ffffff', fillOpacity: 0.65, fillColor: COLOR[REGION[feature.properties.name][0]] };
+      },
+      onEachFeature: function (feature, layer) {
+        var r = REGION[feature.properties.name];
+        layer.bindTooltip('<strong>' + feature.properties.name + '</strong><br>' + r[0] + ' region<br>' + r[1] + ' division', { sticky: true });
+      }
+    }).addTo(map);
+  })();
+</script>
 </body>
 </html>
